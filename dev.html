@@ -166,6 +166,13 @@
 		<h2>遇到BUG及时反馈,我会在周末尽快修</h2>
         <button class="modal-close-btn" id="modalCloseBtn">确定</button>
         <br>
+        <h3>2026.12.6 更新日志:</h3>
+        <h3 style="color:#72ff30">1.歌单新增在线加载：直接从 api.c.zero0.asia 读取，连不上会自动回退到 GitHub 源</h3>
+        <h3 style="color:#72ff30">2.新增在线上传：做好歌可以直接从这里传到云端歌单，审核通过后所有人可见</h3>
+        <h3>3.打开新文件时，底部上传区的文件名会自动跟着更新</h3>
+        <h3>4.导入 MIDI 时自动调整八度，把音高拉进 Minecraft 音符盒的有效范围</h3>
+        <h3>5.又清理了一批屎山</h3>
+        <br>
         <h3>2026.11.28 更新日志:</h3>
         <h3 style="color:#72ff30">1.红石音乐新增「NBS经典布局」样式，还原NBS软件自带的电路排版</h3>
         <h3>2.歌单改为多来源加载，主域名到期或某个源不通时会自动换下一个</h3>
@@ -311,7 +318,20 @@
             <button id="closePlaylistBtn" class="modal-close-btn" style="padding:6px 20px; font-size:14px;">✕ 关闭</button>
         </div>
         <div style="margin-bottom:12px;">
-            <input type="text" id="playlistSearch" placeholder="搜索歌曲名称..." style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
+            <input type="text" id="playlistSearch" placeholder="搜索歌曲名称，或输入 #ID 精确查找..." style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
+        </div>
+        <!-- O.B 排序栏（API 模式专用，原始部分不受影响） -->
+        <div id="apiSortBar" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+            <span style="color:var(--text-muted); font-size:13px;">排序</span>
+            <select id="apiSortField" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:5px 8px; font-size:13px; border-radius:4px;">
+                <option value="id">ID</option>
+                <option value="time">时间</option>
+                <option value="name">名称</option>
+                <option value="duration">时长</option>
+                <option value="group">乐器组数量</option>
+                <option value="downloads">下载量</option>
+            </select>
+            <button id="apiSortDir" class="page-btn" style="padding:5px 12px; font-size:13px;">↑ 升序</button>
         </div>
         <div id="playlistList" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px;">
         </div>
@@ -352,7 +372,8 @@
     </div>
     <div class="playlist-quick" id="playlistQuick">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="color:var(--text-secondary); font-size:14px;">在线歌单<span id="playlistSource" style="color:var(--text-muted); font-size:12px;"></span></span>
+            <span style="color:var(--text-secondary); font-size:14px;">在线歌单<span id="playlistSource" style="color:var(--text-muted); font-size:12px;"></span>
+                <span id="apiStatus" style="font-size:12px; margin-left:8px; display:none;"></span></span>
             <button id="openPlaylistBtn" style="background:var(--bg-btn-primary); padding:4px 16px; font-size:13px;">查看全部</button>
         </div>
         <div id="latestSongs" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
@@ -515,6 +536,17 @@
             <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
         </div>
     </div>
+
+<div class="box" id="apiUploadBox" style="display:none">
+    <h4>上传到歌单库</h4>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span style="font-size:13px; color:var(--text-muted);">文件名</span>
+        <input type="text" id="apiUploadName" placeholder="歌曲文件名（不含 .cbnd）" maxlength="120"
+               style="flex:1; min-width:220px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-family:monospace; font-size:13px; box-sizing:border-box;">
+        <button id="apiUploadBtn">上传到歌单库</button>
+    </div>
+    <div id="apiUploadStatus" style="font-size:13px; color:var(--text-muted); margin-top:8px;"></div>
+</div>
 </div>
 <footer style="max-width:1400px;margin:0 auto 20px;text-align:center;font-size:12px;color:var(--text-muted);">
     GitHub: <a href="https://github.com/Zero-Raltal/MCBE-CBNoteBlock/" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;">https://github.com/Zero-Raltal/MCBE-CBNoteBlock/</a>
@@ -736,6 +768,37 @@ function parseMIDI(arrayBuffer,enableSnap){
             allNotes[nn].key=k;
         }
     }
+    // 音域归一：把非鼓音符的 key 按乐器整八度平移到 0..127。
+    // 不做这一步，负 key 会在导出 CBND 时被压成 0，导致不同音高塌缩、播放走调。
+    (function apiNormalizeKeyRange(){
+        var rangeByInstr=new Map();
+        for(var a=0;a<allNotes.length;a++){
+            var n0=allNotes[a];
+            if(n0.channel===9)continue;          // 鼓已按 42..65 处理过
+            var ins=n0.instrument|0, kv=n0.key;
+            var rec=rangeByInstr.get(ins);
+            if(!rec){rangeByInstr.set(ins,{min:kv,max:kv});}
+            else{if(kv<rec.min)rec.min=kv;if(kv>rec.max)rec.max=kv;}
+        }
+        var offsetByInstr=new Map();
+        rangeByInstr.forEach(function(rec,ins){
+            var off=0;
+            // 整八度平移：先抬到 >=0，再压到 <=127。
+            // 若该乐器跨度本身就超过 127（极罕见），只能尽量靠近。
+            while(rec.min+off<0)off+=12;
+            while(rec.max+off>127)off-=12;
+            offsetByInstr.set(ins,off);
+        });
+        for(var b=0;b<allNotes.length;b++){
+            var n1=allNotes[b];
+            if(n1.channel===9)continue;
+            var off1=offsetByInstr.get(n1.instrument|0)||0;
+            var k1=n1.key+off1;
+            if(k1<0)k1=0;
+            else if(k1>127)k1=127;
+            n1.key=k1;
+        }
+    })();
     return{notes:allNotes,songLength:maxTick,songName:"MIDI导入",tempo:bestTempo};
 }
 // C NBS 解析器
@@ -1818,6 +1881,7 @@ document.getElementById('copyAll').addEventListener('click',()=>{
 });
 // K 页面初始化
 window.addEventListener('DOMContentLoaded',function(){
+    try{if(typeof initApiPanel==='function')initApiPanel();}catch(e){console.warn('API 面板初始化失败:',e);}
     document.getElementById('playBtn').innerHTML=`${ICON_PLAY} 播放`;
     document.getElementById('stopBtn').innerHTML=`${ICON_STOP} 停止`;
     var modal=document.getElementById('updateModal');
@@ -2314,8 +2378,958 @@ function getRandomSongs(arr,count){
     for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
     return shuffled.slice(0,Math.min(count,shuffled.length));
 }
+// ===== BEGIN API CLIENT (auto-injected) =====
+
+// W 在线歌单 API 客户端
+// 默认走 api.c.zero0.asia；连不上就自动回退 GitHub 源。用户不需要做任何配置。
+//
+// 地址写死在这里。以后换节点只改这一行。
+// 必须是 https：服务端已切到 TLS（frp 代理类型也从 http 改成了 https），
+// 明文 HTTP 现在会被 frps 直接拒掉。写死 http 会让前端探测全部失败，
+// 静默退回 GitHub 源 —— 那种故障很难看出来。
+const DEFAULT_API_BASE='https://api.c.zero0.asia';
+let apiBase=DEFAULT_API_BASE;
+let apiOnline=null;             // null=未探测, true=在线, false=离线
+let apiLastError='';
+let apiSongs=[];                // API 返回的歌曲（规范化后与 playlistData 同构）
+let apiProbeTimer=null;
+const API_TIMEOUT_MS=2500;      // 探测超时，超时就当离线（宁可用 GitHub 源也别卡住）
+const API_REQ_TIMEOUT_MS=8000;  // 普通请求超时
+
+// W.1 配置与状态
+
+// 兼容旧版残留的 localStorage 配置：
+// 之前有"启用自建 API"的勾选框，会在 localStorage 里留 cbnd_api_enabled='0'。
+// 现在没有这个开关了，必须把旧值忽略掉，否则老用户会一直被当成"未启用"。
+function apiLoadConfig(){
+    try{
+        localStorage.removeItem('cbnd_api_enabled');
+        localStorage.removeItem('cbnd_api_base');
+    }catch(_){}
+}
+
+// 带超时的 fetch。
+// 优先用 AbortController；老浏览器没有它时退化为"Promise.race 超时"——
+// 虽然不能真正中断底层请求，但至少调用方不会被卡死。
+async function apiFetch(path,opts,timeoutMs){
+    const ms=timeoutMs||API_REQ_TIMEOUT_MS;
+    const url=apiBase.replace(/\/+$/,'')+path;
+    const init=Object.assign({cache:'no-store'},opts||{});
+    const hasAbort=(typeof AbortController!=='undefined');
+    if(hasAbort){
+        const ctrl=new AbortController();
+        init.signal=ctrl.signal;
+        const timer=setTimeout(function(){try{ctrl.abort();}catch(_){}} ,ms);
+        try{
+            return await fetch(url,init);
+        }finally{
+            clearTimeout(timer);
+        }
+    }
+    // 退化路径
+    let timer=null;
+    const timeoutPromise=new Promise(function(_,reject){
+        timer=setTimeout(function(){
+            const e=new Error('请求超时（'+ms+'ms）');
+            e.name='TimeoutError';
+            reject(e);
+        },ms);
+    });
+    try{
+        return await Promise.race([fetch(url,init),timeoutPromise]);
+    }finally{
+        if(timer)clearTimeout(timer);
+    }
+}
+
+// 探测健康状态。返回 true/false，并把结果写进 apiOnline。
+// 顺带记下 health 里的 count —— 这样加载时不用再单独请求一页来拿总数。
+let apiHealthCount=null;
+async function apiProbe(){
+    if(!apiBase){apiOnline=false;return false;}
+    try{
+        const r=await apiFetch('/api/health',null,API_TIMEOUT_MS);
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();
+        if(!j||j.ok!==true||typeof j.count!=='number')throw new Error('响应格式不符');
+        apiOnline=true;
+        apiLastError='';
+        apiHealthCount=j.count;
+        return true;
+    }catch(e){
+        apiOnline=false;
+        apiHealthCount=null;
+        const nm=(e&&e.name)||'';
+        apiLastError=(nm==='AbortError'||nm==='TimeoutError')
+            ?'探测超时（隧道可能不通）'
+            :String((e&&e.message)||e);
+        return false;
+    }
+}
+
+// 把 API 返回的条目转成生成器内部统一的歌单项结构。
+//
+// 服务端精简字段 → 内部结构：
+//   id / name / sec(时长) / length(总tick) / group(乐器组数)
+// 省略的按默认值补：tempo→20，loop→false，downloads→0
+//
+// 下载地址用数字 ID（/api/download/<id>），不再拼文件名 ——
+// 文件名可能含空格/中文/重名后缀，用 ID 最稳。
+function apiToPlaylistItem(s,idx){
+    return {
+        index:idx+1,
+        name:s.name,
+        // 原有逻辑直接用 song.file 去 fetch，这里给 API 下载地址，
+        // "点击即加载"完全复用 loadSongFromPlaylist。
+        file:apiBase.replace(/\/+$/,'')+'/api/download/'+encodeURIComponent(s.id),
+        type:'cbnd',
+        durationSec:s.sec,
+        instrumentGroups:(s.group!=null?s.group:0),
+        songLengthTicks:s.length,
+        tempo:(s.tempo!=null?s.tempo:20),
+        supportsLoop:(s.loop===true),
+        downloads:(s.downloads||0),
+        apiId:s.id
+    };
+}
+
+// ---- 分页状态 ----
+// 以前这里一次性拉全量（page=1&size=200 再循环补齐），
+// 146 首的时候看着没事，但那等于把分页接口当摆设用：
+// 歌变多以后首屏就要等好几轮请求，纯属浪费。
+// 现在改成真分页：只取当前页 20 首，翻页再取。
+let apiPageCache={};          // { '页号_每页数': {items,total,totalPages} }
+let apiTotal=0;
+let apiTotalPages=1;
+
+// ---- ETag 协商缓存 ----
+//
+// 服务端给每个 JSON 响应带 ETag（对【未压缩】JSON 算的 sha256）。
+// 我们把 url → {etag, body} 记下来；下次请求同一 url 时带上 If-None-Match：
+//   - 304：内容没变，直接用本地那份（不解析、不重绘数据）
+//   - 200：内容变了，用新数据并更新 ETag
+//
+// 为什么必须手动做：服务端是 Cache-Control: no-store，
+// 浏览器不会替我们发 If-None-Match，也不会自己用缓存。
+// 存 sessionStorage：刷新页面后还能命中（同一标签页内有效），
+// 且不会把歌单数据永久留在磁盘上。
+const API_ETAG_KEY='cbnd_api_etag_v1';
+let apiEtagStore=null;
+
+function apiEtagLoad(){
+    if(apiEtagStore)return apiEtagStore;
+    try{
+        const raw=sessionStorage.getItem(API_ETAG_KEY);
+        apiEtagStore=raw?JSON.parse(raw):{};
+    }catch(_){
+        apiEtagStore={};
+    }
+    return apiEtagStore;
+}
+
+function apiEtagSave(){
+    try{
+        const store=apiEtagLoad();
+        // 别无限涨：只留最近 60 条
+        const keys=Object.keys(store);
+        if(keys.length>60){
+            for(const k of keys.slice(0,keys.length-60))delete store[k];
+        }
+        sessionStorage.setItem(API_ETAG_KEY,JSON.stringify(store));
+    }catch(_){}
+}
+
+/**
+ * 带 ETag 协商的 JSON 请求。
+ *
+ * 返回解析后的 JSON。命中 304 时返回本地缓存的那份对象（原样，不重新解析）。
+ * 注意：/api/health 这种每次都该拿最新值的接口不要用这个，直接用 apiFetch。
+ */
+async function apiFetchJsonCached(url){
+    const store=apiEtagLoad();
+    const hit=store[url];
+    const init={};
+    if(hit&&hit.etag){
+        init.headers={'If-None-Match':hit.etag};
+    }
+
+    let r;
+    try{
+        r=await apiFetch(url,init);
+    }catch(e){
+        // 网络挂了：有本地副本就先用着（离线可读），否则往上抛
+        if(hit&&hit.body)return hit.body;
+        throw e;
+    }
+
+    if(r.status===304){
+        // 内容没变，直接用本地那份
+        if(hit&&hit.body)return hit.body;
+        // 理论不会发生（没本地副本却收到 304），兜底再请求一次不带 If-None-Match
+        r=await apiFetch(url);
+    }
+
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();
+
+    const etag=r.headers.get('ETag');
+    if(etag){
+        store[url]={etag:etag,body:j};
+        apiEtagSave();
+    }else{
+        // 服务端没给 ETag（比如老版本），别留脏数据
+        if(store[url]){delete store[url];apiEtagSave();}
+    }
+    return j;
+}
+
+/** 取某一页（带缓存）。返回 {items, total, totalPages} */
+async function apiFetchPage(page,size){
+    const key=page+'_'+size;
+    if(apiPageCache[key])return apiPageCache[key];
+    const j=await apiFetchJsonCached('/api/songs?page='+page+'&size='+size);
+    if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error('歌单响应格式不符');
+    const base=(page-1)*size;
+    const items=j.items.map((s,i)=>apiToPlaylistItem(s,base+i));
+    const out={items,total:j.total,totalPages:j.totalPages};
+    apiTotal=j.total; apiTotalPages=j.totalPages;
+    // 缓存别无限涨（最多留 30 页）
+    const keys=Object.keys(apiPageCache);
+    if(keys.length>30)delete apiPageCache[keys[0]];
+    apiPageCache[key]=out;
+    return out;
+}
+
+// 兼容旧调用：返回"当前页"的歌单条目（不再拉全量）
+async function apiLoadPlaylist(page,size){
+    const p=page||1, n=size||20;
+    const r=await apiFetchPage(p,n);
+    return r.items;
+}
+
+// W.2 API 专属分页器
+//
+// 为什么另做一套，而不是改原有的 renderPlaylistPage：
+//   原有那套是"先把全部歌放进 filteredPlaylist，再本地 slice"——
+//   对 GitHub 源是对的做法（多个 json 文件，本来就得全拉）。
+//   对 API 源就不合适：一进来就拉全量，分页接口等于没用。
+//
+//   两套并行：API 模式下用下面这套（远程分页 + 远程搜索），
+//   GitHub 模式仍然用原来的 renderPlaylistPage / filterPlaylist，一行不改。
+let apiMode=false;          // 当前是否处于 API 模式（决定用哪套分页）
+let apiCurPage=1;
+let apiPageSize=10;
+let apiQuery='';            // 当前搜索词
+let apiSearchSeq=0;         // 防止旧搜索的响应盖掉新结果
+
+// ---- 排序状态（刷新不丢：存在 localStorage）----
+// 排序由服务端做，前端只传字段名和方向。
+// 可选字段：id / time / name / duration / group / downloads
+// 排序字段。id 是内部顺序（歌名/文件名的库内次序），
+// 名称是按歌名排序 —— 两者不同，用户可能需要其中一个。
+const API_SORT_FIELDS=['id','time','name','duration','group','downloads'];
+// 默认按时间降序：最新的歌在前面。
+// 只在本地没有存过排序规则时生效（见 apiLoadSort）。
+let apiSort='time';
+let apiOrder='desc';
+const API_SORT_LABELS={id:'ID',time:'时间',name:'名称',duration:'时长',group:'乐器组',downloads:'下载量'};
+
+function apiLoadSort(){
+    try{
+        const s=localStorage.getItem('cbnd_api_sort');
+        const o=localStorage.getItem('cbnd_api_order');
+        if(s&&API_SORT_FIELDS.indexOf(s)>=0)apiSort=s;
+        if(o==='desc'||o==='asc')apiOrder=o;
+    }catch(_){}
+}
+function apiSaveSort(){
+    try{
+        localStorage.setItem('cbnd_api_sort',apiSort);
+        localStorage.setItem('cbnd_api_order',apiOrder);
+    }catch(_){}
+}
+
+/** 拼排序参数（服务端按这个返回数据，前端不排序） */
+function apiSortQS(){
+    return '&sort='+encodeURIComponent(apiSort)+'&order='+encodeURIComponent(apiOrder);
+}
+
+/** 渲染一页 API 歌单 */
+async function apiRenderPage(page){
+    const listEl=document.getElementById('playlistList');
+    if(!listEl)return;
+    if(page<1)page=1;
+
+    let items,total,totalPages;
+    try{
+        if(apiQuery){
+            // 搜索走服务端（同样带 ETag：重复搜同一个词不重复传输）
+            const j=await apiFetchJsonCached('/api/search?q='+encodeURIComponent(apiQuery)
+                +'&page='+page+'&size='+apiPageSize+apiSortQS());
+            if(!j||j.ok!==true)throw new Error(j&&j.error?j.error.message:'搜索失败');
+            const base=(page-1)*apiPageSize;
+            items=(j.items||[]).map((s,i)=>apiToPlaylistItem(s,base+i));
+            total=j.total||0;
+            totalPages=j.totalPages||1;
+        }else{
+            const j=await apiFetchJsonCached('/api/songs?page='+page+'&size='+apiPageSize+apiSortQS());
+            if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error('歌单响应格式不符');
+            const base=(page-1)*apiPageSize;
+            items=j.items.map((s,i)=>apiToPlaylistItem(s,base+i));
+            total=j.total||0;
+            totalPages=j.totalPages||1;
+            apiTotal=total; apiTotalPages=totalPages;
+        }
+    }catch(e){
+        listEl.innerHTML='<div style="color:var(--text-error); padding:20px; text-align:center;">'
+            +'加载失败：'+escapeHtml(String((e&&e.message)||e))+'</div>';
+        return;
+    }
+
+    if(page>totalPages)page=totalPages;
+    apiCurPage=page;
+
+    // 注意：这里【不】往 playlistData / filteredPlaylist 里塞数据。
+    // 那两个数组属于原有的全量内存模型，塞"当前页"进去会让原渲染器
+    // 算出错误的页码（第 1/1 页）。API 模式的页码由 apiRenderPage 自己管。
+    // 原渲染器本身由 apiPatchRender 接管，不会去读这两个数组。
+
+    if(items.length===0){
+        listEl.innerHTML='<div style="color:var(--text-muted); padding:20px; text-align:center;">'
+            +(apiQuery?'没有匹配的歌曲':'歌单是空的')+'</div>';
+    }else{
+        listEl.innerHTML=items.map(function(song){
+            // 列表格式：13:24 | 178 CB | 16 t/s | ↓1
+            //   时长   乐器组数   tempo  下载次数
+            //
+            // 注意：这里的 CB 是 group（乐器组数量），不是文件大小。
+            // 之前误写成了 sizeKB，导致服务端返回 group:178 却显示 26。
+            const dur=song.durationSec!=null?fmtDuration(song.durationSec):'--:--';
+            const group=(song.instrumentGroups!=null?song.instrumentGroups:'--');
+            const tempo=song.tempo!=null?song.tempo:'--';
+            const dl=song.downloads||0;
+            const loopTag=song.supportsLoop
+                ?'<span class="badge" style="background:var(--text-success);color:#111;">循环</span>'
+                :'';
+            const tip=song.name+'　ID '+song.apiId
+                +(song.songLengthTicks!=null?'　总tick '+song.songLengthTicks:'');
+            return '<div class="playlist-item" data-file="'+escapeHtml(song.file)+'" data-type="cbnd"'
+                +' data-name="'+escapeHtml(song.name)+'"'
+                +' title="'+escapeHtml(tip)+'">'
+                +'<span class="info">'
+                +'<span style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
+                +'<span>'+escapeHtml(song.name)+'</span>'
+                +'</span>'
+                +'<span style="display:flex; gap:8px; align-items:center; font-family:monospace; font-size:12px; color:var(--text-muted); white-space:nowrap;">'
+                +'<span>'+escapeHtml(dur)+'</span>'
+                +'<span>|</span>'
+                +'<span>'+escapeHtml(String(group))+' CB</span>'
+                +'<span>|</span>'
+                +'<span>'+escapeHtml(String(tempo))+' t/s</span>'
+                +'<span>|</span>'
+                +'<span>↓'+dl+'</span>'
+                +loopTag
+                +'</span>'
+                +'</div>';
+        }).join('');
+
+        listEl.querySelectorAll('.playlist-item').forEach(function(el){
+            el.addEventListener('click',function(){
+                // 记下真实歌名：下载地址是 /api/download/<id>，
+                // 页面从 URL 推出来的会是 ID 而不是歌名。
+                const nm=this.getAttribute('data-name');
+                if(nm)apiLastLoadedName=nm;
+                loadSongFromPlaylist(this.dataset.file,this.dataset.type);
+                document.getElementById('playlistModal').classList.add('hidden');
+                document.body.style.overflow='';
+                // 文件名同步不在这里定时轮询了 —— 见 apiHookFileNameChange()
+                // （原函数赋值 originalFileName 时会主动通知我们）
+            });
+        });
+    }
+
+    // 同步原有分页控件
+    const info=document.getElementById('playlistPageInfo');
+    if(info)info.textContent='第 '+page+' / '+totalPages+' 页';
+    const prev=document.getElementById('playlistPrev');
+    const next=document.getElementById('playlistNext');
+    if(prev)prev.disabled=(page<=1);
+    if(next)next.disabled=(page>=totalPages);
+    const jump=document.getElementById('playlistJump');
+    if(jump){jump.value=page;}
+}
+
+/** 秒数 -> 分:秒 */
+function fmtDuration(sec){
+    if(sec==null||isNaN(sec))return '';
+    const m=Math.floor(sec/60), s=Math.round(sec%60);
+    return m+':'+String(s).padStart(2,'0');
+}
+
+/** 渲染"最新歌曲"那一排：交给服务端随机挑，每次刷新都不同 */
+async function apiRenderRandom(){
+    try{
+        const r=await apiFetch('/api/random?count=5');
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();
+        if(!j||j.ok!==true)throw new Error('格式不符');
+        // /api/random 现在只返回 {id, name}（只够显示歌名）。
+        // apiToPlaylistItem 会按 id 拼出下载地址，缺的字段有默认值兜底。
+        const arr=j.data||j.items||[];
+        if(!arr.length)throw new Error('随机结果为空');
+        renderLatestSongs(arr.map(apiToPlaylistItem));
+    }catch(e){
+        // 随机推荐挂了不该影响主歌单，静默忽略
+        console.warn('随机推荐加载失败:',e);
+    }
+}
+
+/** API 模式下的搜索 */
+async function apiSearch(keyword){
+    apiQuery=String(keyword||'').trim();
+    apiCurPage=1;
+    await apiRenderPage(1);
+}
+
+// 把翻页/搜索/跳页事件接到 API 分页器上（只在 API 模式生效）
+function apiHookPager(){
+    const prev=document.getElementById('playlistPrev');
+    const next=document.getElementById('playlistNext');
+    const jumpBtn=document.getElementById('playlistJumpBtn');
+    const jump=document.getElementById('playlistJump');
+    const search=document.getElementById('playlistSearch');
+
+    // 用捕获阶段抢先处理，然后阻止原有监听器（它在冒泡阶段）
+    function hook(el,handler){
+        if(!el)return;
+        el.addEventListener('click',function(e){
+            if(!apiMode)return;              // 非 API 模式：交给原逻辑
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            handler(e);
+        },true);
+    }
+
+    hook(prev,function(){if(apiCurPage>1)apiRenderPage(apiCurPage-1);});
+    hook(next,function(){apiRenderPage(apiCurPage+1).catch(function(){});});
+    hook(jumpBtn,function(){
+        const v=parseInt(jump&&jump.value);
+        if(v>=1)apiRenderPage(v).catch(function(){});
+    });
+
+    // 「查看全部」：列表改为按需加载，点开时才拉第一页。
+    //
+    // 注意：原代码在打开时会强制 playlistSearch.value='' 并 filterPlaylist('')，
+    // 也就是每次都清空搜索框、跳回第一页 —— 关掉再开就丢失了浏览位置。
+    // API 模式下我们要保留搜索词和页码，所以用捕获阶段拦下原监听器，
+    // 自己恢复状态。回退 GitHub 源时（apiMode=false）完全不干预，行为保持原样。
+    const openBtn=document.getElementById('openPlaylistBtn');
+    if(openBtn){
+        openBtn.addEventListener('click',function(e){
+            if(!apiMode)return;
+            e.stopImmediatePropagation();
+            e.preventDefault();
+
+            // 恢复上次的搜索词（关闭时不清理 apiQuery / search 框的值）
+            const searchEl=document.getElementById('playlistSearch');
+            if(searchEl)searchEl.value=apiQuery;
+
+            // 弹窗该显示还得显示
+            const modal=document.getElementById('playlistModal');
+            if(modal)modal.classList.remove('hidden');
+            document.body.style.overflow='hidden';
+
+            // 按上次浏览的页码重新渲染（数据是新的，但位置保留）
+            apiRenderPage(apiCurPage||1).catch(function(err){
+                console.warn('加载歌单失败:',err);
+            });
+        },true);
+    }
+
+    if(search){
+        search.addEventListener('input',function(e){
+            if(!apiMode)return;
+            e.stopImmediatePropagation();
+            const kw=this.value;
+            // 防抖，别每敲一个字就发请求
+            clearTimeout(apiSearchTimer);
+            apiSearchTimer=setTimeout(function(){apiSearch(kw).catch(function(){});},250);
+        },true);
+        search.addEventListener('keydown',function(e){
+            if(!apiMode)return;
+            if(e.key==='Enter'){e.stopImmediatePropagation();}
+        },true);
+    }
+}
+let apiSearchTimer=null;
+
+/**
+ * 排序栏：字段下拉 + 升降序按钮。
+ *
+ * 关键：切换排序时【重新请求】服务端，不是在前端 sort 数组。
+ * 分页 + 排序必须由同一方计算，否则会出现"第 2 页是第一页的延续"之类的错乱。
+ * 排序规则存在 localStorage，刷新后保持。
+ */
+function apiInitSortBar(){
+    const bar=document.getElementById('apiSortBar');
+    const sel=document.getElementById('apiSortField');
+    const dirBtn=document.getElementById('apiSortDir');
+    if(!bar||!sel||!dirBtn)return;
+
+    apiLoadSort();
+
+    function syncUI(){
+        // 下拉里没有 id 这个选项（默认顺序不暴露给用户），
+        // 这时选第一个可选项，避免显示空白。
+        sel.value=(API_SORT_FIELDS.indexOf(apiSort)>=0)?apiSort:API_SORT_FIELDS[0];
+        dirBtn.textContent=(apiOrder==='desc'?'↓ 降序':'↑ 升序');
+    }
+    syncUI();
+
+    sel.addEventListener('change',function(){
+        if(!apiMode)return;
+        apiSort=this.value;
+        apiSaveSort();
+        syncUI();
+        apiCurPage=1;
+        apiRenderPage(1).catch(function(){});
+    });
+
+    dirBtn.addEventListener('click',function(){
+        if(!apiMode)return;
+        apiOrder=(apiOrder==='desc'?'asc':'desc');
+        apiSaveSort();
+        syncUI();
+        apiCurPage=1;
+        apiRenderPage(1).catch(function(){});
+    });
+}
+
+/** 显示/隐藏排序栏（只在 API 模式显示，回退 GitHub 源时藏起来） */
+function apiToggleSortBar(){
+    const bar=document.getElementById('apiSortBar');
+    if(!bar)return;
+    bar.style.display=apiMode?'flex':'none';
+}
+
+/**
+ * 把当前打开的文件名填进上传输入框。
+ *
+ * 光靠 originalFileName 不够：API 模式的下载地址是 /api/download/<数字ID>，
+ * 页面从 URL 末段推导出来的名字会是 "71" 这种 ID，不是歌名。
+ *
+ * 所以优先用 apiLastLoadedName（我们点歌时记下的真实歌名），
+ * 没有再退回 originalFileName（本地选文件的情况）。
+ *
+ * 用户手动改过输入框就不再覆盖。
+ */
+let apiUploadNameDirty=false;
+let apiLastLoadedName='';   // 最近一次从歌单加载的歌名
+
+function apiSyncUploadName(){
+    const el=document.getElementById('apiUploadName');
+    if(!el)return;
+    if(apiUploadNameDirty)return;
+    // 优先用歌单里的真实歌名；本地选文件时才用 originalFileName
+    const src=String(apiLastLoadedName||originalFileName||'').trim();
+    if(!src)return;
+    // 去掉扩展名，去掉可能残留的纯数字 ID
+    let clean=src.replace(/\.(cbnd|nbs|mid|midi)$/i,'');
+    if(!clean||/^\d+$/.test(clean))return;
+    el.value=clean;
+}
+
+/**
+ * 让上传输入框跟随"当前打开的文件"自动更新。
+ *
+ * 【为什么不能只靠定时器】
+ * 早先是点歌单后 setTimeout 猜两次（300ms / 1200ms）。这有两个毛病：
+ *   1) 本地选文件（fileInput）走的也是 handleFile，那条路径完全没有同步，
+ *      所以"解析新文件后输入框还是旧名字"。
+ *   2) 定时器是猜的 —— 大文件解析慢就猜早了，小文件又白等，
+ *      点得快还会串味（前一首的定时器改掉后一首的名字）。
+ *
+ * 【改成事件驱动】
+ * 包装原 handleFile：解析完成后（成功或失败）主动通知一次。
+ * 这样不管文件从哪来（歌单点击 / 本地选择 / 拖拽），
+ * 名字都在解析完成的瞬间更新，不依赖任何时间假设。
+ *
+ * 同时也盯住 originalFileName 的赋值时机：选文件时它先于解析被赋值，
+ * 这时先把输入框清成新文件名，解析完再用真实歌名覆盖，
+ * 避免解析期间输入框停留在上一首的名字上。
+ */
+let apiRawHandleFile=null;
+function apiHookFileNameChange(){
+    // 1) 包装 handleFile：解析完成即同步
+    if(typeof handleFile==='function'&&!apiRawHandleFile){
+        apiRawHandleFile=handleFile;
+        handleFile=function(arrayBuffer,fileType){
+            // 【不要在这里清 apiLastLoadedName】
+            // handleFile 是两条路径共用的：从歌单点歌时，apiLastLoadedName
+            // 刚被记成真实歌名（因为下载地址是 /api/download/<id>，
+            // 页面从 URL 推出来只会是数字 ID）。在这儿清掉它，
+            // 输入框就会退化成那个数字 ID，等于把歌名弄丢了。
+            // 只有在"本地选文件"时才该清 —— 那条路径在下面的 change 监听里处理。
+            apiSyncUploadName();
+            const ret=apiRawHandleFile.apply(this,arguments);
+            // handleFile 内部是同步解析的，返回前已写好 originalFileName；
+            // 这里再同步一次，确保用的是最终的歌曲名。
+            apiSyncUploadName();
+            return ret;
+        };
+    }
+    // 2) 本地选文件时 originalFileName 在解析前就被赋值，
+    //    这里补一次同步，让输入框立刻反映"即将解析的文件"。
+    const fileInput=document.getElementById('fileInput');
+    if(fileInput&&!fileInput.__apiNameHooked){
+        fileInput.__apiNameHooked=true;
+        fileInput.addEventListener('change',function(){
+            // 本地选文件：上一次从歌单记下的歌名已经无关了，清掉
+            apiLastLoadedName='';
+            // change 事件里原始监听器先跑（它赋值 originalFileName），
+            // 用微任务排到它之后，拿到的就是新名字。
+            Promise.resolve().then(apiSyncUploadName);
+        });
+    }
+}
+
+// W.3 接管原渲染器
+//
+// 问题背景：页面里有多处会调用 renderPlaylistPage（"查看全部"、重开弹窗、
+// 某些状态刷新）。API 模式下 playlistData 是空的（我们没全量拉），
+// 所以原渲染器一跑就是"没有匹配的歌曲" —— 这就是列表永远空着的根因。
+//
+// 解法：把 renderPlaylistPage 包一层。apiMode 为真时转发给 apiRenderPage，
+// 假的时候原样调用原函数。原函数本身一个字都没改。
+let apiRawRenderPage=null;
+function apiPatchRender(){
+    // 原函数是「函数声明」，会提升到本作用域顶部，所以这里一定拿得到。
+    // （注入代码在原函数定义之前，靠声明提升生效。）
+    if(typeof renderPlaylistPage!=='function')return;
+    if(apiRawRenderPage)return;                 // 已经包过了，别重复包
+    apiRawRenderPage=renderPlaylistPage;
+    renderPlaylistPage=function(page){
+        if(!apiMode){
+            return apiRawRenderPage.apply(this,arguments);
+        }
+        // API 模式：按 API 当前页渲染，不受传进来的页号影响
+        apiRenderPage(page||apiCurPage||1).catch(function(e){
+            console.warn('API 分页渲染失败:',e);
+        });
+        return undefined;
+    };
+}
+
+/**
+ * 统一入口：尝试 API，失败则回退原有 GitHub 源。
+ * 这是唯一被 loadPlaylist 调用的函数。
+ */
+async function apiOrFallbackLoad(){
+    const online=await apiProbe();
+    if(online){
+        try{
+            // 【不再拉 /api/songs?page=1】
+            //
+            // 以前这里为了拿总数会先请求一页，哪怕用户根本没点「查看全部」。
+            // 但 apiProbe() 请求的 /api/health 本来就返回 count ——
+            // 直接用它，首屏就只剩 health + random 两个请求。
+            const total=apiHealthCount;
+            if(total===null){
+                throw new Error('健康检查未返回歌曲总数');
+            }
+            if(total>0){
+                apiMode=true;               // 切到 API 分页器
+                apiToggleSortBar();
+                apiCurPage=1;
+                apiQuery='';
+                const search=document.getElementById('playlistSearch');
+                if(search)search.value='';
+                // "最新歌曲"那一排交给服务器随机挑，每次刷新都不同
+                await apiRenderRandom();
+                // 【注意】这里【不】渲染歌单列表。
+                // 用户还没点「查看全部」，弹窗是关着的，渲染那 10 条纯属白拉一次。
+                // 列表改成"点开才加载"：openPlaylistBtn 里再调 apiRenderPage(1)。
+                // 只传"数据源名字"，不要传完整句子。
+                // updatePlaylistSource 内部会拼成「（从 XXX 加载）」，
+                // 这里再写一遍"从…加载"就会变成
+                // 「（从 从 api.c.zero0.asia 加载 加载）」。
+                // 参考页面原有调用：updatePlaylistSource('github.com/...')。
+                updatePlaylistSource('api.c.zero0.asia');
+                apiRenderStatus(true);
+                return true;
+            }
+            apiLastError='歌单为空';
+        }catch(e){
+            apiLastError=String((e&&e.message)||e);
+            console.warn('自建歌单加载失败，回退 GitHub 源:',e);
+        }
+    }
+    // 回退：走原来的多源逻辑（含它自己那套分页/搜索）
+    apiMode=false;
+    apiToggleSortBar();
+    const ok=await loadPlaylistLegacy();
+    // 无论回退成功与否都要刷新一次状态 —— 这个函数同时负责
+    // 上传区的显隐，漏调就会让上传框一直停在初始的隐藏状态。
+    apiRenderStatus(false);
+    return ok;
+}
+
+// 状态条：正常时不显示（用自建源是常态，不该打扰用户），
+// 只有回退时才用一行小字说明原因。
+//
+// 同时负责上传区的显隐：上传依赖在线歌单库，API 不可用时点了必然失败，
+// 与其让用户对着一个传不上去的框填半天，不如直接不显示。
+function apiRenderStatus(online){
+    // 上传区跟着在线状态走
+    const upBox=document.getElementById('apiUploadBox');
+    if(upBox)upBox.style.display=online?'':'none';
+
+    const el=document.getElementById('apiStatus');
+    if(!el)return;
+    if(online){
+        // 在线：不占地方，什么都不显示
+        el.innerHTML='';
+        el.style.display='none';
+        return;
+    }
+    const why=apiLastError?'（'+escapeHtml(apiLastError)+'）':'';
+    el.style.display='';
+    el.innerHTML='<span style="color:var(--text-muted);">已回退 GitHub 源'+why+'</span>';
+}
+
+/** 与 doExportCBND 完全相同的构建路径，只是不回下载、返回字节 */
+function apiBuildCBNDBytes(){
+    const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
+    const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
+    if(!cmds||cmds.length===0)throw new TypeError('没有可导出的指令数据，请先解析文件');
+    const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
+    // 走标准导出路径：按 (乐器,key) 归并后写出。
+    // MIDI 导入阶段已经把 key 归一进 0..127，所以不会再有
+    // "多个原始音高被 clamp 成同一个 key" 造成的分段歧义，
+    // 同一首歌无论从 MIDI 还是从 CBND 进来，导出的字节都一致。
+    const binary=exportToCBND(cmds,tempo);
+    if(!binary||binary.length===0)throw new TypeError('构建 CBND 失败：产物为空');
+    return binary;
+}
+
+// W.4 上传：先构建 CBND，再上传
+/**
+ * 把当前歌曲导出为 CBND 字节（复用导出用的构建逻辑），然后上传到 API。
+ * 任何一步失败都把原因展示给用户。
+ */
+/**
+ * 对字节算 sha256（小写十六进制）。
+ *
+ * 用 Web Crypto（subtle.digest），原生实现，比 JS 自己算快得多。
+ * 注意 crypto.subtle 只在安全上下文可用（https 或 localhost）；
+ * 生成器常见用法是 file:// 打开 —— 那种情况下 subtle 可能不存在，
+ * 所以这里要有兜底，不能因为算不出哈希就让人没法上传。
+ */
+async function apiSha256Hex(bytes){
+    const subtle=(typeof crypto!=='undefined'&&crypto.subtle)?crypto.subtle:null;
+    if(subtle){
+        const buf=await subtle.digest('SHA-256',bytes);
+        return Array.from(new Uint8Array(buf))
+            .map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    // 兜底：纯 JS 实现（只在没有 Web Crypto 时用，慢但正确）
+    return apiSha256HexFallback(bytes);
+}
+
+/** 纯 JS 的 SHA-256（FIPS 180-4），仅在 crypto.subtle 不可用时用 */
+function apiSha256HexFallback(bytes){
+    const K=[
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const len=bytes.length;
+    // 补位：0x80 + 若干 0 + 64 位长度
+    const withOne=len+1;
+    const blocks=Math.ceil((withOne+8)/64);
+    const total=blocks*64;
+    const msg=new Uint8Array(total);
+    msg.set(bytes);
+    msg[len]=0x80;
+    const dv=new DataView(msg.buffer);
+    // 长度按 bit 存，用 32 位高位 + 低位（JS 数字安全范围内够用）
+    const bitLenHi=Math.floor(len*8/0x100000000);
+    const bitLenLo=(len*8)>>>0;
+    dv.setUint32(total-8,bitLenHi);
+    dv.setUint32(total-4,bitLenLo);
+
+    const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+    for(let i=0;i<total;i+=64){
+        const w=new Array(64);
+        for(let t=0;t<16;t++)w[t]=dv.getUint32(i+t*4);
+        for(let t=16;t<64;t++){
+            const s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
+            const s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
+            w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0;
+        }
+        let [a,b,c,d,e,f,g,h]=H;
+        for(let t=0;t<64;t++){
+            const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+            const ch=(e&f)^((~e)&g);
+            const temp1=(h+S1+ch+K[t]+w[t])>>>0;
+            const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+            const maj=(a&b)^(a&c)^(b&c);
+            const temp2=(S0+maj)>>>0;
+            h=g;g=f;f=e;e=(d+temp1)>>>0;
+            d=c;c=b;b=a;a=(temp1+temp2)>>>0;
+        }
+        H=[(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,
+           (H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+    }
+    return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+
+async function apiUploadCurrentSong(){
+    const statusEl=document.getElementById('apiUploadStatus');
+    const setStatus=(html)=>{if(statusEl)statusEl.innerHTML=html;};
+    try{
+        if(!currentNotes||currentNotes.length===0){throw new Error('还没有加载任何歌曲');}
+        setStatus('<span style="color:var(--text-muted);">正在构建 CBND…</span>');
+
+        // 构建与"导出 CBND"完全相同的字节
+        let binary;
+        try{
+            binary=apiBuildCBNDBytes();
+        }catch(be){
+            throw new TypeError('构建 CBND 失败：'+String((be&&be.message)||be));
+        }
+        const maxBytes=512*1024;
+        if(binary.length>maxBytes){
+            throw new Error('CBND 有 '+Math.round(binary.length/1024)+' KB，超过服务器 512 KB 上限');
+        }
+
+        // 歌名来源优先级：
+        //   1) 用户在输入框里写的（最明确的意图）
+        //   2) originalFileName（来自在线歌单的真实文件名）
+        //   3) currentSongName —— 但 CBND 导入时它恒为 "CBND导入"（parseCBND 里写死），
+        //      拿它当名字会把所有歌都叫成"CBND导入"，所以放最后。
+        const nameInput=document.getElementById('apiUploadName');
+        const typedName=nameInput?String(nameInput.value||'').trim():'';
+        const rawName=typedName
+            || String(originalFileName||'').trim()
+            || String(currentSongName||'').trim()
+            || 'upload';
+        const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
+
+        // ---- 上传前预检：本地算 sha256，先在服务端查一遍 ----
+        //
+        // 两道防线：
+        //   a) 先单独请求 /api/upload/check —— 明确告诉用户重复了，连请求都不必发
+        //   b) 把哈希放进 X-Content-Sha256 头 —— 万一直接走到上传，
+        //      服务端也能【在接收文件体之前】就拒掉，一个字节都不收。
+        //
+        // b 是关键：只有 a 的话，用户网络慢时可能已经开始传了才发现重复。
+        // 这个头让服务端有机会在读 body 前就终止。
+        //
+        // 注意：这两个都是"提前告知"，服务端收到文件后仍会自己再算一遍 ——
+        // 客户端传的哈希不可信。
+        setStatus('<span style="color:var(--text-muted);">正在检查是否重复…</span>');
+        let digest=null;
+        try{
+            digest=await apiSha256Hex(binary);
+            const qr=await apiFetch('/api/upload/check?sha256='+digest,null,8000);
+            if(qr.ok){
+                const qj=await qr.json();
+                if(qj&&qj.ok&&qj.exists){
+                    // 直接告诉用户重复了，一个字节都不发
+                    setStatus('<span style="color:var(--text-warning,#e0a80d);">'
+                        +escapeHtml(qj.message||'重复文件，请勿重复上传')
+                        +'</span>');
+                    return;
+                }
+            }
+            // 服务端查重接口出错时不阻断上传 —— 真正的把关在 /api/upload
+        }catch(_e){
+            // 算不出哈希或网络抖动：照常上传，让服务端兜底
+            digest=null;
+        }
+
+        setStatus('<span style="color:var(--text-muted);">正在上传（'+Math.round(binary.length/1024)+' KB）…</span>');
+
+        let r;
+        try{
+            // 带上哈希头：服务端读到它就先查库，命中就不收文件体了
+            const upHeaders={'Content-Type':'application/octet-stream'};
+            if(digest)upHeaders['X-Content-Sha256']=digest;
+            r=await apiFetch('/api/upload?name='+encodeURIComponent(songName+'.cbnd'),{
+                method:'POST',
+                headers:upHeaders,
+                body:binary
+            },30000);
+        }catch(e){
+            const m=(e&&e.name==='AbortError')?'上传超时':String((e&&e.message)||e);
+            throw new Error('无法连接服务器：'+m);
+        }
+
+        let j=null;
+        try{j=await r.json();}catch(_){}
+
+        if(!r.ok||!j||j.ok!==true){
+            // 把服务端给的原因原样展示 —— 这是需求明确要求的
+            const code=j&&j.error?j.error.code:'HTTP_'+r.status;
+            const msg=j&&j.error&&j.error.message?j.error.message:('服务器返回 HTTP '+r.status);
+            const detail=(j&&j.error&&j.error.detail)?(' '+JSON.stringify(j.error.detail)):'';
+            throw new Error(msg+(detail?'（'+code+'）':''));
+        }
+
+        // 服务端现在返回 {status:'pending', message, item:{...}, quota:{...}}
+        // 兼容旧结构（j.data），但优先按待审核流程展示 —— 绝不能骗用户说"已发布"。
+        const pending = (j.status==='pending');
+        const it = j.item || j.data || {};
+        const songName2 = it.name || songName;
+
+        if(pending){
+            setStatus('<span style="color:var(--text-warning,#e0a80d);">已提交审核：《'+
+                escapeHtml(songName2)+'》 '+
+                Math.round(it.durationSec||0)+'s · '+(it.instrumentGroups||0)+' 乐器组'+
+                (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+
+                '<br><span style="color:var(--text-muted);font-size:.9em;">'+
+                '管理员审核通过后才会出现在歌单里。待审核编号 '+
+                escapeHtml(it.id||'-')+'</span></span>');
+            // 注意：这里【不】刷新歌单 —— 还没审核通过，刷了也没有这首歌，
+            // 反而让用户以为上传失败。
+        }else{
+            setStatus('<span style="color:var(--text-success);">上传成功：《'+escapeHtml(songName2)+'》 '+
+                Math.round(it.durationSec||0)+'s · '+ (it.instrumentGroups||0) +' 乐器组'+
+                (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+'</span>');
+
+            // 只有真的发布了才刷新歌单
+            if(typeof apiLoadPlaylist==='function'){
+                try{
+                    const items=await apiLoadPlaylist();
+                    playlistData=items;
+                    filteredPlaylist=[...items];
+                    renderPlaylistPage(1);
+                }catch(_){}
+            }
+        }
+    }catch(e){
+        setStatus('<span style="color:var(--text-error);">上传失败：'+escapeHtml(String((e&&e.message)||e))+'</span>');
+    }
+}
+
+// ===== END API CLIENT (auto-injected) =====
 // O.2 加载歌单
 async function loadPlaylist(){
+    // 有自建 API 且启用时优先用；任何失败都自动回退到原来的 GitHub 源。
+    if(typeof apiOrFallbackLoad==='function'){
+        return await apiOrFallbackLoad();
+    }
+    return await loadPlaylistLegacy();
+}
+async function loadPlaylistLegacy(){
+    // 原实现：按 LOCAL -> JSDECLIVR -> MIRROR -> GITHUB_IO 顺序尝试
     const JSDELIVR='https://cdn.jsdelivr.net/gh/Zero-Raltal/MCBE-CBNoteBlock@main/songs/';
     const MIRROR='https://c.zero0.asia/songs/';
     const GITHUB_IO='https://zero-raltal.github.io/MCBE-CBNoteBlock/songs/';
@@ -2355,13 +3369,14 @@ async function loadPlaylist(){
             filteredPlaylist=[...playlistData];
             renderPlaylistPage(1);
             updatePlaylistSource(src.label);
-            return;
+            return true;
         }catch(e){
             console.warn('歌单源失败:',src.url,e);
         }
     }
     const quick=document.getElementById('playlistQuick');
     if(quick)quick.style.display='none';
+    return false;
 }
 function updatePlaylistSource(label){
     const el=document.getElementById('playlistSource');
@@ -2519,6 +3534,46 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName){
     }
 }
 // O.6 歌单弹窗事件
+function initApiPanel(){
+    // 绑定上传按钮（页面最底部的独立区块）
+    apiLoadConfig();
+
+    const btnUp=document.getElementById('apiUploadBtn');
+    if(btnUp)btnUp.addEventListener('click',function(){apiUploadCurrentSong();});
+
+    // 文件名输入框：用户手动改过之后，就不再自动覆盖
+    const nameEl=document.getElementById('apiUploadName');
+    if(nameEl){
+        nameEl.addEventListener('input',function(){apiUploadNameDirty=true;});
+        // 初始填一次（如果已经有歌加载好了）
+        apiSyncUploadName();
+    }
+
+    // 让输入框跟随"当前打开的文件"。
+    // 这里用的是事件钩子（包装 handleFile + 监听 fileInput），
+    // 不是定时器 —— 见 apiHookFileNameChange 里的说明。
+    apiHookFileNameChange();
+
+    // 兜底：解析后如果还有别的地方改了 originalFileName，
+    // 通过 #stats 的变动再补一次同步（handleFile 每条分支都会更新它）。
+    const statsEl=document.getElementById('stats');
+    if(statsEl&&typeof MutationObserver!=='undefined'){
+        new MutationObserver(function(){apiSyncUploadName();})
+            .observe(statsEl,{childList:true,subtree:true,characterData:true});
+    }
+    // 打开歌单时也同步一次（从在线歌单点进去的歌，文件名更可靠）
+    const openBtnEl=document.getElementById('openPlaylistBtn');
+    if(openBtnEl)openBtnEl.addEventListener('click',function(){
+        setTimeout(apiSyncUploadName,60);
+    });
+
+    // 接管原渲染器：API 模式下避免"没有匹配的歌曲"
+    apiPatchRender();
+    // 把翻页/搜索接到 API 分页器上
+    apiHookPager();
+    // 排序栏
+    apiInitSortBar();
+}
 function initPlaylistEvents(){
     document.getElementById('openPlaylistBtn').addEventListener('click',function(){
         const modal=document.getElementById('playlistModal');
@@ -3943,1243 +4998,3 @@ async function renderWAVBytes(){
     let endSec=Math.max(1,previewSongLength)*secPerTick;
     for(const n of src){
         const buf=sampleBuffers[getSoundFileName(n.instrument,previewHarpOnly)];
-        if(!buf)continue;
-        const playRate=Math.pow(2,((n.key|0)+shift*12-54)/12);
-        const startSec=(n.tick|0)*secPerTick;
-        const durSec=buf.duration/playRate;
-        items.push({buf:buf,playRate:playRate,gain:Math.max(0,(n.velocity===undefined?100:n.velocity)/100),startSec:startSec});
-        if(startSec+durSec>endSec)endSec=startSec+durSec;
-    }
-    if(items.length===0)throw new Error('没有可渲染的音符');
-    const frames=Math.max(1,Math.ceil(endSec*sampleRate));
-    if(frames>40000000)throw new Error('歌曲过长，无法导出 WAV');
-    const mix=new Float32Array(frames);
-    for(let k=0;k<items.length;k++){
-        const it=items[k],srcBuf=it.buf.getChannelData(0),n=srcBuf.length;
-        const start=Math.round(it.startSec*sampleRate);
-        const end=Math.min(frames,start+Math.ceil(n/it.playRate));
-        let pos=0;
-        for(let o=start;o<end;o++){
-            const ip=pos|0;
-            if(ip>=n)break;
-            const frac=pos-ip;
-            const s0=srcBuf[ip];
-            const s1=(ip+1<n)?srcBuf[ip+1]:0;
-            mix[o]+=(s0+(s1-s0)*frac)*it.gain;
-            pos+=it.playRate;
-        }
-        if((k&63)===63)await new Promise(r=>setTimeout(r,0));
-    }
-    let peak=0;
-    for(let i=0;i<frames;i++){const a=mix[i]<0?-mix[i]:mix[i];if(a>peak)peak=a;}
-    const norm=peak>1?(1/peak):1;
-    const dataLen=frames*2;
-    const ab=new ArrayBuffer(44+dataLen);
-    const dv=new DataView(ab);
-    const ws=(off,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(off+i,s.charCodeAt(i));};
-    ws(0,'RIFF');dv.setUint32(4,36+dataLen,true);ws(8,'WAVE');
-    ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
-    dv.setUint32(24,sampleRate,true);dv.setUint32(28,sampleRate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);
-    ws(36,'data');dv.setUint32(40,dataLen,true);
-    const out=new Int16Array(ab,44,frames);
-    for(let i=0;i<frames;i++){
-        let x=mix[i]*norm;
-        if(x>0.85)x=0.85+0.15*Math.tanh((x-0.85)/0.15);
-        else if(x<-0.85)x=-0.85-0.15*Math.tanh((-x-0.85)/0.15);
-        let v=Math.round(x*32767);
-        if(v>32767)v=32767;else if(v<-32768)v=-32768;
-        out[i]=v;
-    }
-    return ab;
-}
-async function doExportWAV(){
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
-    const btn=document.getElementById('exportBtn');
-    const oldText=btn?btn.textContent:'导出';
-    if(btn){btn.disabled=true;btn.textContent='渲染中…';}
-    try{
-        const ab=await renderWAVBytes();
-        downloadBinary(new Uint8Array(ab),`${originalFileName||'song'}.wav`,'audio/wav');
-    }finally{
-        if(btn){btn.disabled=false;btn.textContent=oldText;}
-    }
-}
-// T.4 下拉框与导出按钮事件
-document.getElementById('exportTypeSelect').addEventListener('change',function(){
-    document.getElementById('exportBtn').disabled=!this.value;
-    var rs=document.getElementById('rsControl');
-    if(rs)rs.style.display=this.value.indexOf('rs_')===0?'flex':'none';
-    if(this.value.indexOf('rs_')===0)updateRedstoneInfo();
-});
-document.getElementById('exportBtn').addEventListener('click',async function(){
-    const type=document.getElementById('exportTypeSelect').value;
-    if(!type)return;
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
-    try{
-        switch(type){
-            case 'cbnd':await doExportCBND();break;
-            case 'nbs':doExportNBS();break;
-            case 'wav':await doExportWAV();break;
-            case 'structure_be':await doExportStructure('bedrock');break;
-            case 'structure_java':await doExportStructure('java');break;
-            case 'mcworld':await doExportMcWorld();break;
-            case 'text':doExportText();break;
-            case 'rs_structure_be':await doExportRedstone('bedrock_structure');break;
-            case 'rs_structure_java':await doExportRedstone('java_structure');break;
-            case 'rs_mcworld':await doExportRedstone('bedrock_world');break;
-        }
-    }catch(e){
-        console.error(e);
-        alert('导出失败：'+(e&&e.message?e.message:e));
-    }
-});
-// V 红石音乐导出
-// V.1 乐器映射到音符盒下方方块
-const RS_INS_BLOCKS=[
-    {java:'minecraft:dirt',         be:'minecraft:dirt'},
-    {java:'minecraft:oak_planks',   be:'minecraft:oak_planks'},
-    {java:'minecraft:cobblestone',  be:'minecraft:cobblestone'},
-    {java:'minecraft:sand',         be:'minecraft:sand'},
-    {java:'minecraft:glass',        be:'minecraft:glass'},
-    {java:'minecraft:white_wool',   be:'minecraft:white_wool'},
-    {java:'minecraft:clay',         be:'minecraft:clay'},
-    {java:'minecraft:gold_block',   be:'minecraft:gold_block'},
-    {java:'minecraft:packed_ice',   be:'minecraft:packed_ice'},
-    {java:'minecraft:bone_block',   be:'minecraft:bone_block'},
-    {java:'minecraft:iron_block',   be:'minecraft:iron_block'},
-    {java:'minecraft:soul_sand',    be:'minecraft:soul_sand'},
-    {java:'minecraft:pumpkin',      be:'minecraft:pumpkin'},
-    {java:'minecraft:emerald_block',be:'minecraft:emerald_block'},
-    {java:'minecraft:hay_block',    be:'minecraft:hay_block'},
-    {java:'minecraft:glowstone',    be:'minecraft:glowstone'}
-];
-const RS_INS_JAVA_NAMES=['harp','bass','basedrum','snare','hat','guitar','flute','bell','chime','xylophone','iron_xylophone','cow_bell','didgeridoo','bit','banjo','pling'];
-const RS_KEY_MIN=42,RS_KEY_MAX=66;
-const RS_MAX_DELAY=4;
-const RS_ROW_STRIDE=3;
-const RS_BASE_Y=0,RS_POWER_Y=1,RS_CIRCUIT_Y=2;
-const RS_MAX_CHAIN=11;
-const RS_ROW_SPAN_MIN=16,RS_ROW_SPAN_MAX=256,RS_ROW_SPAN_STEP=16;
-const RS_SIGN_ROTATION=4;
-const RS_CHAIN_MAX_MID=15;
-const RS_CHAIN_MAX_TAIL=15-1-RS_ROW_STRIDE;
-const RS_DEFAULT_SUPPORT_BLOCK='minecraft:stone';
-function rsNormalizeBlockId(raw){
-    var s=String(raw==null?'':raw).trim().toLowerCase();
-    if(!s)return RS_DEFAULT_SUPPORT_BLOCK;
-    var br=s.indexOf('[');
-    if(br!==-1)s=s.slice(0,br);
-    s=s.replace(/[^a-z0-9_:./-]/g,'');
-    if(!s)return RS_DEFAULT_SUPPORT_BLOCK;
-    if(s.indexOf(':')===-1)s='minecraft:'+s;
-    var parts=s.split(':');
-    if(parts.length!==2||!parts[0]||!parts[1])return RS_DEFAULT_SUPPORT_BLOCK;
-    return s;
-}
-function rsNormalizeRowSpan(v){
-    var n=parseInt(v,10);
-    if(!isFinite(n)||n<=0)n=RS_ROW_SPAN_MIN;
-    n=Math.round(n/RS_ROW_SPAN_STEP)*RS_ROW_SPAN_STEP;
-    if(n<RS_ROW_SPAN_MIN)n=RS_ROW_SPAN_MIN;
-    if(n>RS_ROW_SPAN_MAX)n=RS_ROW_SPAN_MAX;
-    return n;
-}
-// ---- 电路样式 ----
-const RS_NBS_NOTES_PER_ROW_MIN=2,RS_NBS_NOTES_PER_ROW_MAX=64,RS_NBS_NOTES_PER_ROW_DEFAULT=20;
-function rsNormalizeNotesPerRow(v){
-    var n=parseInt(v,10);
-    if(!isFinite(n)||n<=0)n=RS_NBS_NOTES_PER_ROW_DEFAULT;
-    n=Math.round(n/2)*2;
-    if(n<RS_NBS_NOTES_PER_ROW_MIN)n=RS_NBS_NOTES_PER_ROW_MIN;
-    if(n>RS_NBS_NOTES_PER_ROW_MAX)n=RS_NBS_NOTES_PER_ROW_MAX;
-    return n;
-}
-const RS_STYLE_DEFAULT='default',RS_STYLE_NBS='nbs';
-function rsNormalizeStyle(v){
-    return String(v)==='nbs'?RS_STYLE_NBS:RS_STYLE_DEFAULT;
-}
-
-// ---- NBS 经典布局（严格移植 schematic.js 的 layout>=2 分支） ----
-const RS_NBS_LAYER_H=3;
-const RS_NBS_BASE_H=4;
-const RS_NBS_REPEATER_DIR=['south','west','north','east'];
-const RS_NBS_TORCH_ATTACH=['west','east','north','south','top'];
-const RS_FD_NUM={north:2,south:3,west:4,east:5};
-const RS_NBS_FD_NAME={2:'north',3:'south',4:'west',5:'east'};
-function buildNbsClassicLayout(notes,opt){
-    const msPerTick=opt.msPerTick||50;
-    const supportBlock=rsNormalizeBlockId(opt.supportBlock);
-    const notesPerRow=rsNormalizeNotesPerRow(opt.notesPerRow);
-    // ---- 1) 音高折进两个八度 ----
-    const folded=[];
-    for(const n of notes){
-        let k=n.key|0;
-        while(k<RS_KEY_MIN)k+=12;
-        while(k>RS_KEY_MAX)k-=12;
-        if(k<RS_KEY_MIN||k>RS_KEY_MAX)continue;
-        folded.push({ins:Math.max(0,Math.min(15,n.instrument|0)),note:k-RS_KEY_MIN,tick:n.tick|0});
-    }
-    if(folded.length===0)return null;
-    // ---- 2) 按红石 tick 归并 ----
-    const rsPerTick=msPerTick/100;
-    const byTick=new Map();
-    for(const n of folded){
-        const t=Math.max(0,Math.round(n.tick*rsPerTick));
-        let a=byTick.get(t);
-        if(!a){a=[];byTick.set(t,a);}
-        a.push(n);
-    }
-    const targets=[...byTick.keys()].sort((a,b)=>a-b);
-    const lastTick=targets[targets.length-1];
-    // ---- 3) 时间轴：照搬源码的 rep 计数（rep===4 或该列有音符就出一列）----
-    const cols=[];
-    let rep=0;
-    for(let t=0;t<=lastTick;t++){
-        const group=byTick.get(t)||null;
-        rep+=1;
-        if((group&&group.length)||rep===4){cols.push({list:group||[],rep});rep=0;}
-    }
-    if(cols.length===0)return null;
-    // ---- 4) 分层 ----
-    const SLOTS_PER_LAYER=4;
-    let maxSim=1;
-    for(const c of cols)maxSim=Math.max(maxSim,c.list.length);
-    const GRAVITY_INS=new Set(['snare']);   // 音色表里唯一的重力方块是 snare(sand)
-    const isGravityNote=(n)=>n&&GRAVITY_INS.has(RS_INS_JAVA_NAMES[n.ins|0]);
-    let layers=Math.max(1,Math.ceil(maxSim/SLOTS_PER_LAYER));
-    {
-        let needLayers=1;
-        for(const c of cols){
-            const gs=(c.list||[]).filter(isGravityNote).length;
-            if(gs>0)needLayers=Math.max(needLayers,Math.ceil(gs/2));
-        }
-        if(needLayers>layers)layers=needLayers;
-    }
-    const perCol=[];
-    let carry=[];
-    for(let i=0;i<cols.length;i++){
-        let list=carry.concat(cols[i].list);
-        carry=[];
-        const cap=layers*SLOTS_PER_LAYER;
-        if(list.length>cap){list=list.slice(0,cap);carry=[];}
-        perCol.push({list,rep:cols[i].rep});
-    }
-    // ---- 4.5) 沙音挪进安全槽位 ----
-    {
-        const slots=[];
-        for(let ci=0;ci<perCol.length;ci++){
-            const list=perCol[ci].list;
-            for(let L=0;L<layers;L++)for(let k=0;k<SLOTS_PER_LAYER;k++){
-                slots.push({ci,L,k,note:list[L*SLOTS_PER_LAYER+k]||null});
-            }
-        }
-        const isSand=(n)=>n&&GRAVITY_INS.has(RS_INS_JAVA_NAMES[n.ins|0]);
-        const safe=(s)=>s.k<2;
-        const bad=slots.filter((s)=>isSand(s.note)&&!safe(s));
-        if(bad.length){
-            const free=slots.filter((s)=>safe(s)&&!isSand(s.note));
-            for(const bs of bad){
-                const tgt=free.find((f)=>!f.note)||free.find((f)=>f.L===bs.L)||free[0];
-                if(!tgt)break;
-                const tmp=tgt.note;tgt.note=bs.note;bs.note=tmp;
-                free.splice(free.indexOf(tgt),1);
-            }
-            for(const s of slots)perCol[s.ci].list[s.L*SLOTS_PER_LAYER+s.k]=s.note;
-        }
-    }
-    // ---- 5) 尺寸（照搬 schematicLength/Width/Height 的 layout>=2 分支）----
-    const wid=notesPerRow*2+3;
-    const hei=RS_NBS_BASE_H+layers*RS_NBS_LAYER_H;
-    const len=Math.max(6,Math.ceil((perCol.length+2)/notesPerRow)*RS_NBS_LAYER_H+1);
-    // ---- 6) 铺设 ----
-    const blocks=[];
-    const put=(x,y,z,t,extra)=>blocks.push(Object.assign({x,y,z,t,row:0,part:'body'},extra||{}));
-    const nb=(a,b,c,t,extra)=>put(wid-1-b,c,a,t,extra);
-    const walk=(a,b,c)=>nb(a,b,c,'solid',{block:supportBlock});
-    const circ=(a,b,c)=>walk(a,b,c);
-    const glass=(opt.glass!==false);
-    for(let a=0;a<len;a++){
-        for(let b=0;b<wid-1;b++){
-            if(a>0&&b>0&&a<len-1&&b<wid-2&&glass)nb(a,b,hei-3,'glass');
-            else walk(a,b,hei-3);
-        }
-    }
-    walk(2,wid-2,hei-2); walk(3,wid-2,hei-2);
-    nb(2,wid-2,hei-1,'wool',{color:'red'});
-    nb(3,wid-2,hei-1,'wool',{color:'red'});
-    nb(2,wid-3,hei-1,'sign',{text:String(opt.signText||''),wallFacing:'east'});
-    nb(3,wid-3,hei-1,'button');
-    nb(3,wid-1,hei-1,'wire');
-    circ(3,wid-1,hei-2);
-    nb(2,wid-1,hei-2,'wire');
-    circ(2,wid-1,hei-3);
-    nb(1,wid-1,hei-3,'torch',{att:'south',lit:true});
-    let c1=1;
-    for(let a=layers-1;a>=0;a--){
-        let d=a*2;
-        for(let b=wid-2-c1;b>wid-8;b--){
-            circ(1,b,a*RS_NBS_LAYER_H+1);
-            if(d>0&&b<wid-2-c1){
-                nb(1,b,a*RS_NBS_LAYER_H+2,'repeater',
-                   {facing:'west',delay:Math.min(4,d)});
-                d-=4;
-            }else nb(1,b,a*RS_NBS_LAYER_H+2,'wire');
-        }
-        if(a>0)nb(1,wid-1-c1,a*RS_NBS_LAYER_H+1,'torch',{att:'east',lit:true});
-        circ(1,wid-1,a*RS_NBS_LAYER_H+3-c1);
-        nb(1,wid-1,a*RS_NBS_LAYER_H+4-c1,'wire');
-        nb(1,wid-2,a*RS_NBS_LAYER_H+3-c1,'torch',{att:'west',lit:false});
-        c1=c1?0:1;
-    }
-    for(let cc=1;cc<hei-2;cc++){
-        walk(0,wid-2,cc);
-        nb(0,wid-1,cc,'ladder',{facing:'west'});
-    }
-    // ---- 7) 主循环（照搬源码 layout>=2 分支）----
-    let xx=1, yy=wid-7, dir=-1;
-    let noteCount=0;
-    const stepTime=[];
-    for(let a=0;a<perCol.length;a++){
-        const col=perCol[a];
-        const list=col.list;
-        const y1=yy+dir;
-        const dirData=3*(dir===1?1:0)+(dir===-1?1:0);
-        const rf=RS_NBS_REPEATER_DIR[dirData&3];
-        for(let b=0;b<layers;b++){
-            const L0=b*RS_NBS_LAYER_H;
-            nb(xx,y1,L0+2,'repeater',{facing:rf,delay:Math.max(1,Math.min(4,col.rep||1))});
-            circ(xx,y1,L0+1);
-            circ(xx,y1+dir,L0+2);
-            if(b>0){circ(xx,y1,L0);circ(xx,y1+dir,L0);}
-            circ(xx,y1+dir*2,L0+1);
-            nb(xx,y1+dir,L0+1,'wire');
-            const pos=[
-                {a:xx-1,b:y1+dir*2,c:L0+1},
-                {a:xx+1,b:y1+dir*2,c:L0+1},
-                {a:xx-1,b:y1+dir,  c:L0+2},
-                {a:xx+1,b:y1+dir,  c:L0+2}
-            ];
-            for(let k=0;k<SLOTS_PER_LAYER;k++){
-                const n=list[b*SLOTS_PER_LAYER+k];
-                if(!n)continue;
-                const p=pos[k];
-                nb(p.a,p.b,p.c,'noteblock',{ins:n.ins,note:n.note,step:a});
-                nb(p.a,p.b,p.c-1,'instrument',{ins:n.ins,step:a});
-                noteCount++;
-            }
-        }
-        stepTime.push(a);
-        yy+=2*dir;
-        let turn=0;
-        if(dir===1)turn=(yy>=wid-4)?1:0;
-        if(dir===-1)turn=(yy<=2)?1:0;
-        if(a===perCol.length-1)turn=0;
-        if(turn){
-            for(let b=0;b<layers;b++){
-                nb(xx,yy,b*RS_NBS_LAYER_H+1,'wire');
-                if(b>0)circ(xx,yy,b*RS_NBS_LAYER_H+3);
-                nb(xx,yy+dir,b*RS_NBS_LAYER_H+2,'wire');
-                circ(xx,yy+dir,b*RS_NBS_LAYER_H+1);
-                for(let cc2=0;cc2<4;cc2++){
-                    nb(xx+cc2,yy+dir*2,b*RS_NBS_LAYER_H+2,'wire');
-                    circ(xx+cc2,yy+dir*2,b*RS_NBS_LAYER_H+1);
-                }
-            }
-            yy+=dir*2;
-            dir=-dir;
-            xx+=RS_NBS_LAYER_H;
-        }
-    }
-    // ---- 7.5) 按钮附着面 ----
-    {
-        const cell=new Map();
-        for(const b of blocks)cell.set(b.x+','+b.y+','+b.z,b);
-        const solidAt=(x,y,z)=>{
-            const t=cell.get(x+','+y+','+z);
-            if(!t)return false;
-            return t.t==='solid'||t.t==='noteblock'||t.t==='instrument'||t.t==='glass'||t.t==='wool';
-        };
-        const WALLS=[
-            ['east',-1,0,0],['west',1,0,0],
-            ['south',0,0,-1],['north',0,0,1]
-        ];
-        for(const b of blocks){
-            if(b.t!=='button')continue;
-            if(b.face)continue;          // 已显式指定就不动（默认布局不带 face，走这里）
-            let done=false;
-            for(const [f,dx,dy,dz] of WALLS){
-                if(solidAt(b.x+dx,b.y+dy,b.z+dz)){b.face='wall';b.facing=f;done=true;break;}
-            }
-            if(!done&&solidAt(b.x,b.y-1,b.z)){b.face='floor';b.facing='north';done=true;}
-            if(!done&&solidAt(b.x,b.y+1,b.z)){b.face='ceiling';b.facing='north';done=true;}
-        }
-    }
-    // ---- 7.6) 给悬空的红石粉补支撑 ----
-    {
-        const cell=new Map();
-        for(const b of blocks)cell.set(b.x+','+b.y+','+b.z,b);
-        const add=[];
-        for(const b of blocks){
-            if(b.t!=='wire')continue;
-            const k=b.x+','+(b.y-1)+','+b.z;
-            if(cell.has(k)||b.y-1<0)continue;
-            add.push({x:b.x,y:b.y-1,z:b.z});
-        }
-        for(const p of add){
-            const rec={x:p.x,y:p.y,z:p.z,t:'solid',row:0,part:'body',block:supportBlock};
-            blocks.push(rec);
-            cell.set(p.x+','+p.y+','+p.z,rec);
-        }
-    }
-    // ---- 7.5) 按钮附着面 ----
-    {
-        const cell=new Map();
-        for(const b of blocks)cell.set(b.x+','+b.y+','+b.z,b);
-        const solidAt=(x,y,z)=>{
-            const t=cell.get(x+','+y+','+z);
-            if(!t)return false;
-            return t.t==='solid'||t.t==='noteblock'||t.t==='instrument'||t.t==='glass'||t.t==='wool';
-        };
-        const WALLS=[
-            ['east',-1,0,0],['west',1,0,0],
-            ['south',0,0,-1],['north',0,0,1]
-        ];
-        for(const b of blocks){
-            if(b.t!=='button')continue;
-            if(b.face)continue;          // 已显式指定就不动（默认布局不带 face，走这里）
-            let done=false;
-            for(const [f,dx,dy,dz] of WALLS){
-                if(solidAt(b.x+dx,b.y+dy,b.z+dz)){b.face='wall';b.facing=f;done=true;break;}
-            }
-            if(!done&&solidAt(b.x,b.y-1,b.z)){b.face='floor';b.facing='north';done=true;}
-            if(!done&&solidAt(b.x,b.y+1,b.z)){b.face='ceiling';b.facing='north';done=true;}
-        }
-    }
-    // ---- 7.7) 最底层整层填充 ----
-    {
-        const cell=new Map();
-        for(const b of blocks)cell.set(b.x+','+b.y+','+b.z,b);
-        let mx=0,mz=0;
-        for(const b of blocks){
-            if(b.x>mx)mx=b.x;
-            if(b.z>mz)mz=b.z;
-        }
-        for(let x=0;x<=mx;x++)for(let z=0;z<=mz;z++){
-            const k=x+',0,'+z;
-            if(cell.has(k))continue;
-            const rec={x,y:0,z,t:'solid',row:0,part:'body',block:supportBlock};
-            blocks.push(rec);
-            cell.set(k,rec);
-        }
-    }
-    // ---- 8) 去重（后写覆盖先写，等同源码 Map 语义）----
-    {
-        const byCell=new Map();
-        for(const b of blocks)byCell.set(b.x+','+b.y+','+b.z,b);
-        blocks.length=0;
-        for(const b of byCell.values())blocks.push(b);
-    }
-    // ---- 9) 归一 ----
-    let minX=1e9,minY=1e9,minZ=1e9,maxX=-1e9,maxY=-1e9,maxZ=-1e9;
-    for(const b of blocks){
-        if(b.x<minX)minX=b.x;if(b.x>maxX)maxX=b.x;
-        if(b.y<minY)minY=b.y;if(b.y>maxY)maxY=b.y;
-        if(b.z<minZ)minZ=b.z;if(b.z>maxZ)maxZ=b.z;
-    }
-    noteCount=blocks.reduce((n,b)=>n+(b.t==='noteblock'?1:0),0);
-    for(const b of blocks){b.x-=minX;b.y-=minY;b.z-=minZ;}
-    const size=[maxX-minX+1,maxY-minY+1,maxZ-minZ+1];
-    let dustCells=0;for(const b of blocks)if(b.t==='wire')dustCells++;
-    let repeaters=0;for(const b of blocks)if(b.t==='repeater')repeaters++;
-    const btnPos={x:2-minX,y:(hei-1)-minY,z:3-minZ};
-    return{
-        blocks,size,button:btnPos,style:RS_STYLE_NBS,
-        stats:{supportBlock,maxChain:RS_MAX_CHAIN,slotsPerStep:layers*SLOTS_PER_LAYER,
-               maxSim,rows:1,steps:perCol.length,redstoneTicks:perCol.length,
-               noteCount,dropped:0,skipped:notes.length-folded.length,
-               rowSpan:notesPerRow,dustCells,repeaters,
-               rowPadded:0,rowPadShort:0,rowSplitAdded:0,rowWidthExact:true,
-               rowWidths:[],rowWidthsOk:true,stepTime,
-               nbsClassic:true,notesPerRow,layers,length:len,width:wid,height:hei}
-    };
-}
-// V.2 主入口
-function buildRedstoneLayout(notes,options){
-    const opt=Object.assign({msPerTick:50,rowSpan:64},options||{});
-    if(rsNormalizeStyle(opt.style)===RS_STYLE_NBS)return buildNbsClassicLayout(notes,opt);
-    const rowSpanTarget=rsNormalizeRowSpan(opt.rowSpan);
-    const supportBlock=rsNormalizeBlockId(opt.supportBlock);
-    // V.2.1 音高折进两个八度
-    const folded=[];
-    for(const n of notes){
-        let k=n.key|0;
-        while(k<RS_KEY_MIN)k+=12;
-        while(k>RS_KEY_MAX)k-=12;
-        if(k<RS_KEY_MIN||k>RS_KEY_MAX)continue;
-        folded.push({ins:Math.max(0,Math.min(15,n.instrument|0)),note:k-RS_KEY_MIN,tick:n.tick|0});
-    }
-    if(folded.length===0)return null;
-    // V.2.2 song tick -> 红石 tick
-    const rsPerTick=opt.msPerTick/100;
-    const byTick=new Map();
-    for(const n of folded){
-        const t=Math.max(0,Math.round(n.tick*rsPerTick));
-        let a=byTick.get(t);
-        if(!a){a=[];byTick.set(t,a);}
-        a.push(n);
-    }
-    const targets=[...byTick.keys()].sort((a,b)=>a-b);
-    let maxSim=1;
-    for(const t of targets)maxSim=Math.max(maxSim,byTick.get(t).length);
-    // V.2.3 时间轴
-    const slotsPerStep=2*RS_MAX_CHAIN;
-    const steps=[];
-    let cursor=0;
-    let droppedNotes=0;
-    for(let ti=0;ti<targets.length;ti++){
-        const t=targets[ti];
-        const group=byTick.get(t);
-        let remaining=(t+1)-cursor;
-        if(remaining<1)remaining=1;
-        for(;;){
-            const d=Math.min(RS_MAX_DELAY,remaining);
-            const isFinal=(remaining===d);
-            let mine=null,cl=0;
-            if(isFinal){
-                mine=group.slice(0,slotsPerStep);
-                if(group.length>slotsPerStep)droppedNotes+=group.length-slotsPerStep;
-                cl=Math.max(1,Math.min(RS_MAX_CHAIN,Math.ceil(mine.length/2)));
-            }
-            steps.push({delay:d,notes:mine,cl:cl});
-            cursor+=d;
-            remaining-=d;
-            if(isFinal)break;
-        }
-    }
-    // V.2.4 分行
-    const stepRow=[];
-    let rowPadShort=0;
-    {
-        const rowsIdx=[];
-        {
-            let r=0,used=0;
-            for(let i=0;i<steps.length;i++){
-                const mn=steps[i].cl+1+(steps[i].cl===0?1:0);
-                if(used>0&&used+mn>rowSpanTarget){r++;used=0;}
-                if(!rowsIdx[r])rowsIdx[r]=[];
-                rowsIdx[r].push(i);
-                used+=mn;
-            }
-        }
-        const outSteps=[];
-        for(let ri=0;ri<rowsIdx.length;ri++){
-            const mine=rowsIdx[ri].map(i=>({delay:steps[i].delay,notes:steps[i].notes,cl:steps[i].cl}));
-            const rowLen=()=>{
-                let len=0;
-                for(const s of mine)len+=s.cl+1;
-                if(mine[mine.length-1].cl===0)len+=1;
-                return len;
-            };
-            const short=()=>rowSpanTarget-rowLen();
-            const grow=(k)=>{
-                const lim=(k===mine.length-1)?RS_CHAIN_MAX_TAIL:RS_CHAIN_MAX_MID;
-                while(mine[k].cl<lim&&short()>0)mine[k].cl++;
-            };
-            const growAll=()=>{
-                for(let k=0;k<mine.length;k++)if(mine[k].cl>0)grow(k);
-                for(let k=0;k<mine.length;k++)if(mine[k].cl===0)grow(k);
-            };
-            growAll();
-            let guard=0;
-            while(short()>0&&guard++<1024){
-                const room=short();
-                let best=-1,bestAdd=0;
-                for(let k=0;k<mine.length;k++){
-                    const d=mine[k].delay;
-                    if(d<=1)continue;
-                    const add=d-1;
-                    if(add<=room&&add>bestAdd){best=k;bestAdd=add;}
-                }
-                if(best<0)break;
-                const s=mine[best],d=s.delay;
-                const subs=[];
-                for(let q=0;q<d;q++){
-                    const isLast=(q===d-1);
-                    subs.push({delay:1,notes:isLast?s.notes:null,cl:isLast?s.cl:0});
-                }
-                mine.splice(best,1,...subs);
-                growAll();
-            }
-            const isLastRow=(ri===rowsIdx.length-1);
-            if(isLastRow){
-                let guard2=0;
-                while(short()>0&&guard2++<4096){
-                    const room=short();
-                    const add=Math.min(room-1,RS_CHAIN_MAX_MID);
-                    if(add<0)break;
-                    mine.push({delay:1,notes:null,cl:add});
-                }
-            }
-            const pad=short();
-            if(pad>0)rowPadShort+=pad;
-            for(const s of mine){stepRow.push(ri);outSteps.push(s);}
-        }
-        steps.length=0;
-        for(const s of outSteps)steps.push(s);
-        cursor=0;
-        for(const s of steps)cursor+=s.delay;
-    }
-    // V.2.5 铺设几何
-    const blocks=[];
-    let rowOfPut=0, partOfPut='body';
-    const put=(x,y,z,t,extra)=>{blocks.push(Object.assign({x,y,z,t,row:rowOfPut,part:partOfPut},extra||{}));};
-    const solidAt=(x,z)=>{
-        put(x,RS_POWER_Y,z,'support',{block:supportBlock});
-        put(x,RS_BASE_Y,z,'support',{block:supportBlock});
-    };
-    let row=0,X0=1,dir=1,zR=1;
-    let lastRep=null;
-    let zChainEnd=null;
-    let curRowIdx=-1;
-    for(let si=0;si<steps.length;si++){
-        const st=steps[si];
-        const span=st.cl+1;
-        if(stepRow[si]!==curRowIdx&&curRowIdx!==-1){
-            const zConn=(zChainEnd!==null)?zChainEnd:(lastRep!==null?lastRep+dir:zR);
-            if(zChainEnd===null){
-                put(X0,RS_CIRCUIT_Y,zConn,'wire');
-                solidAt(X0,zConn);
-            }
-            const zCorner=zConn+dir;
-            partOfPut='corner';
-            for(let c=0;c<=RS_ROW_STRIDE;c++){
-                put(X0+c,RS_CIRCUIT_Y,zCorner,'wire');
-                solidAt(X0+c,zCorner);
-            }
-            partOfPut='body';
-            dir=-dir;
-            X0=X0+RS_ROW_STRIDE;
-            zR=zConn;
-            row++;
-            lastRep=null;
-            zChainEnd=null;
-        }
-        if(stepRow[si]!==curRowIdx){curRowIdx=stepRow[si];rowOfPut=curRowIdx;}
-        put(X0,RS_CIRCUIT_Y,zR,'repeater',{facing:dir>0?'north':'south',delay:st.delay});
-        solidAt(X0,zR);
-        lastRep=zR;
-        zChainEnd=null;
-        if(st.cl>0){
-            const zStart=zR+dir;
-            for(let c=0;c<st.cl;c++){
-                const zd=zStart+dir*c;
-                put(X0,RS_CIRCUIT_Y,zd,'wire');
-                solidAt(X0,zd);
-                zChainEnd=zd;
-            }
-            if(st.notes){
-                for(let k=0;k<st.notes.length;k++){
-                    const n=st.notes[k];
-                    const cell=k>>1;
-                    const zd=zStart+dir*cell;
-                    const nx=X0+((k&1)?1:-1);
-                    put(nx,RS_POWER_Y,zd,'noteblock',{ins:n.ins,note:n.note});
-                    put(nx,RS_BASE_Y,zd,'instrument',{ins:n.ins});
-                }
-            }
-        }
-        zR=zR+dir*span;
-    }
-    // V.2.6 按钮与告示牌
-    partOfPut='aux';
-    const firstRep=blocks.find(b=>b.t==='repeater');
-    if(firstRep){
-        const zIn=firstRep.z+(firstRep.facing==='north'?-1:1);
-        put(firstRep.x,RS_CIRCUIT_Y,zIn,'button');
-        solidAt(firstRep.x,zIn);
-        const sx=firstRep.x+1;
-        put(sx,RS_CIRCUIT_Y,zIn,'sign',{text:String(opt.signText||''),rot:RS_SIGN_ROTATION});
-        solidAt(sx,zIn);
-    }
-    // V.2.7 尺寸与平移
-    let minX=1e9,minY=1e9,minZ=1e9,maxX=-1e9,maxY=-1e9,maxZ=-1e9;
-    for(const b of blocks){
-        if(b.x<minX)minX=b.x;if(b.x>maxX)maxX=b.x;
-        if(b.y<minY)minY=b.y;if(b.y>maxY)maxY=b.y;
-        if(b.z<minZ)minZ=b.z;if(b.z>maxZ)maxZ=b.z;
-    }
-    for(const b of blocks){b.x-=minX;b.y-=minY;b.z-=minZ;}
-    const size=[maxX-minX+1,maxY-minY+1,maxZ-minZ+1];
-    let dustCells=0;
-    for(const b of blocks)if(b.t==='wire')dustCells++;
-    let rowWidthsOk=true;
-    {
-        const m=new Map();
-        for(const b of blocks){
-            if(b.part!=='body')continue;
-            if(b.t!=='wire'&&b.t!=='repeater')continue;
-            if(!m.has(b.row))m.set(b.row,{lo:1e9,hi:-1e9});
-            const e=m.get(b.row);
-            if(b.z<e.lo)e.lo=b.z;
-            if(b.z>e.hi)e.hi=b.z;
-        }
-        for(const e of m.values())if(e.hi-e.lo+1!==rowSpanTarget)rowWidthsOk=false;
-    }
-    return{
-        blocks,size,
-        stats:{supportBlock,slotsPerStep,maxSim,rows:row+1,steps:steps.length,
-               redstoneTicks:cursor,noteCount:folded.length,dropped:droppedNotes,
-               skipped:notes.length-folded.length,rowSpan:rowSpanTarget,
-               dustCells,rowPadShort,rowWidthsOk}
-    };
-}
-// V.3 逻辑方块 -> Java 方块状态
-function rsJavaBlock(b){
-    switch(b.t){
-        case 'support':  return{name:b.block||RS_DEFAULT_SUPPORT_BLOCK,props:{}};
-        case 'wire':     return{name:'minecraft:redstone_wire',props:{north:'side',south:'side',east:'side',west:'side',power:'0'}};
-        case 'repeater': return{name:'minecraft:repeater',props:{facing:b.facing,delay:String(b.delay),locked:'false',powered:'false'}};
-        case 'noteblock':return{name:'minecraft:note_block',props:{instrument:RS_INS_JAVA_NAMES[b.ins]||'harp',note:String(b.note),powered:'false'}};
-        case 'instrument':return{name:RS_INS_BLOCKS[b.ins].java,props:{}};
-        case 'sign':     return b.wallFacing
-                            ?{name:'minecraft:oak_wall_sign',props:{facing:b.wallFacing,waterlogged:'false'}}
-                            :{name:'minecraft:oak_sign',props:{rotation:String(b.rot||0),waterlogged:'false'}};
-        case 'glass':    return{name:'minecraft:glass',props:{}};
-        case 'wool':     return{name:'minecraft:'+(b.color||'white')+'_wool',props:{}};
-        case 'torch':    return (b.att==='top'||!b.att)
-                            ?{name:'minecraft:redstone_torch',props:{lit:String(b.lit!==false)}}
-                            :{name:'minecraft:redstone_wall_torch',
-                              props:{facing:b.att,lit:String(b.lit!==false)}};
-        case 'ladder':   return{name:'minecraft:ladder',props:{facing:b.facing||'west',waterlogged:'false'}};
-        case 'button':   return{name:'minecraft:stone_button',props:{
-                            face:b.face||'floor',facing:b.facing||'north',powered:'false'}};
-        case 'solid':    return{name:b.block||'minecraft:stone',props:{}};
-        default:         return{name:'minecraft:air',props:{}};
-    }
-}
-// V.4 Java 版红石结构导出
-function rsJavaPaletteEntry(block){
-    const j=rsJavaBlock(block);
-    const props=Object.entries(j.props);
-    return props.length?{Name:j.name,Properties:props}:{Name:j.name};
-}
-function rsJavaStructureNBT(size,blocks){
-    const palette=[];
-    const palMap=new Map();
-    function palIdx(block){
-        const j=rsJavaBlock(block);
-        const key=j.name+'|'+JSON.stringify(j.props);
-        if(palMap.has(key))return palMap.get(key);
-        palette.push(rsJavaPaletteEntry(block));
-        const i=palette.length-1;
-        palMap.set(key,i);
-        return i;
-    }
-    for(const b of blocks)palIdx(b);
-    const blockItems=blocks.map(b=>{
-        const c=[];
-        c.push({name:'pos',type:NBT_TYPE.List,value:{itemType:NBT_TYPE.Int,items:[b.x,b.y,b.z]}});
-        c.push({name:'state',type:NBT_TYPE.Int,value:palIdx(b)});
-        c.push({name:'nbt',type:NBT_TYPE.Compound,value:rsJavaBlockNbt(b)});
-        return c;
-    });
-    const root=[];
-    root.push({name:'DataVersion',type:NBT_TYPE.Int,value:1519});
-    root.push({name:'author',type:NBT_TYPE.String,value:'CBND Redstone Exporter'});
-    root.push({name:'size',type:NBT_TYPE.List,value:{itemType:NBT_TYPE.Int,items:size}});
-    root.push({name:'palette',type:NBT_TYPE.List,value:{itemType:NBT_TYPE.Compound,items:palette.map(e=>{
-        const c=[{name:'Name',type:NBT_TYPE.String,value:e.Name}];
-        if(e.Properties)c.push({name:'Properties',type:NBT_TYPE.Compound,value:e.Properties.map(([k,v])=>({name:k,type:NBT_TYPE.String,value:v}))});
-        return c;
-    })}});
-    root.push({name:'blocks',type:NBT_TYPE.List,value:{itemType:NBT_TYPE.Compound,items:blockItems}});
-    root.push({name:'entities',type:NBT_TYPE.List,value:{itemType:NBT_TYPE.Compound,items:[]}});
-    return root;
-}
-function rsJavaSignLineJson(lineText){
-    const segs=rsSignLegacyToSegments(lineText);
-    const real=segs.filter(s=>s&&s.text!=null&&String(s.text).length>0);
-    const segToJson=(s)=>{
-        const o={text:String(s.text==null?'':s.text)};
-        if(s.color)o.color=s.color;
-        if(s.bold)o.bold=true;
-        if(s.italic)o.italic=true;
-        if(s.underlined)o.underlined=true;
-        if(s.struckthrough)o.strikethrough=true;
-        if(s.obfuscated)o.obfuscated=true;
-        return o;
-    };
-    if(real.length===0)return JSON.stringify({text:''});
-    if(real.length===1)return JSON.stringify(segToJson(real[0]));
-    const root=segToJson(real[0]);
-    root.extra=real.slice(1).map(segToJson);
-    return JSON.stringify(root);
-}
-function rsJavaBlockNbt(b){
-    if(b.t!=='sign')return[];
-    const lines=rsSignTextToBedrockLines(b.text);
-    const out=[
-        {name:'id',type:NBT_TYPE.String,value:'minecraft:sign'},
-        {name:'Color',type:NBT_TYPE.String,value:'black'}
-    ];
-    for(let i=0;i<4;i++)out.push({name:'Text'+(i+1),type:NBT_TYPE.String,value:rsJavaSignLineJson(lines[i])});
-    return out;
-}
-function rsTileLayout(layout,tileSize){
-    const T=tileSize||RS_JAVA_TILE;
-    const [sx,sy,sz]=layout.size;
-    const nx=Math.ceil(sx/T),ny=Math.ceil(sy/T),nz=Math.ceil(sz/T);
-    const tiles=[];
-    for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++)for(let iz=0;iz<nz;iz++){
-        const ox=ix*T,oy=iy*T,oz=iz*T;
-        const w=Math.min(T,sx-ox),h=Math.min(T,sy-oy),d=Math.min(T,sz-oz);
-        const list=[];
-        for(const b of layout.blocks){
-            if(b.x>=ox&&b.x<ox+w&&b.y>=oy&&b.y<oy+h&&b.z>=oz&&b.z<oz+d){
-                list.push({x:b.x-ox,y:b.y-oy,z:b.z-oz,src:b});
-            }
-        }
-        if(list.length===0)continue;
-        tiles.push({size:[w,h,d],blocks:list,offset:[ox,oy,oz],index:[ix,iy,iz]});
-    }
-    return{tiles,nx,ny,nz};
-}
-
-// V.6 基岩版导出
-const RS_BE_BLOCK_VERSION=17825808;
-function rsBedrockPaletteInfo(b){
-    switch(b.t){
-        case 'support':  return{name:b.block||RS_DEFAULT_SUPPORT_BLOCK,states:[]};
-        case 'wire':     return{name:'minecraft:redstone_wire',states:[{name:'redstone_signal',type:3,value:0}]};
-        case 'repeater': return{name:'minecraft:unpowered_repeater',states:[
-                            {name:'minecraft:cardinal_direction',type:8,value:b.facing},
-                            {name:'repeater_delay',type:3,value:Math.max(0,Math.min(3,b.delay-1))}]};
-        case 'noteblock':return{name:'minecraft:noteblock',states:[],be:{id:'Music',note:b.note}};
-        case 'instrument':return{name:RS_INS_BLOCKS[b.ins].be,states:RS_INS_BLOCKS[b.ins].beStates?Object.entries(RS_INS_BLOCKS[b.ins].beStates).map(([k,v])=>({name:k,type:8,value:v})):[]};
-        case 'sign':     return b.wallFacing
-                            ?{name:'minecraft:wall_sign',states:[
-                                {name:'facing_direction',type:3,value:(RS_FD_NUM[b.wallFacing]||5)}],
-                              sign:rsSignTextToBedrockLines(b.text)}
-                            :{name:'minecraft:standing_sign',states:[
-                                {name:'ground_sign_direction',type:3,value:b.rot||0}],
-                              sign:rsSignTextToBedrockLines(b.text)};
-        case 'glass':    return{name:'minecraft:glass',states:[]};
-        case 'wool':     return{name:'minecraft:'+(b.color||'white')+'_wool',states:[]};
-        case 'torch':    return{name:(b.lit===false?'minecraft:unlit_redstone_torch'
-                                                  :'minecraft:redstone_torch'),states:[
-                            {name:'torch_facing_direction',type:8,
-                             value:(b.att==='top'||!b.att)?'top':b.att}]};
-        case 'ladder':   return{name:'minecraft:ladder',states:[
-                            {name:'facing_direction',type:3,value:(RS_FD_NUM[b.facing||'west']||4)}]};
-        case 'button':   return{name:'minecraft:stone_button',states:[
-                            {name:'button_pressed_bit',type:1,value:0},
-                            {name:'facing_direction',type:3,
-                             value:((!b.face||b.face==='floor')?1:(RS_FD_NUM[b.facing||'north']||2))}]};
-        case 'solid':    return{name:b.block||'minecraft:stone',states:[]};
-        default:         return{name:'minecraft:air',states:[]};
-    }
-}
-function rsBedrockNoteBlockEntity(note,x,y,z){
-    return bSerializeBE([
-        {name:'id',type:8,value:'Music'},
-        {name:'note',type:1,value:Math.max(0,Math.min(24,note))},
-        {name:'x',type:3,value:x},
-        {name:'y',type:3,value:y},
-        {name:'z',type:3,value:z}
-    ]);
-}
-function rsBuildBedrockStructure(layout){
-    const [sx,sy,sz]=layout.size;
-    const total=sx*sy*sz;
-    const palette=[];
-    const palMap=new Map();
-    function palIdx(b){
-        const info=rsBedrockPaletteInfo(b);
-        const key=info.name+'|'+JSON.stringify(info.states);
-        if(palMap.has(key))return palMap.get(key);
-        palette.push({name:info.name,states:info.states,version:RS_BE_BLOCK_VERSION});
-        const i=palette.length-1;
-        palMap.set(key,i);
-        return i;
-    }
-    const indices=new Array(total).fill(-1);
-    const bpData=new Map();
-    for(const b of layout.blocks){
-        if(b.x<0||b.y<0||b.z<0||b.x>=sx||b.y>=sy||b.z>=sz)continue;
-        const idx=palIdx(b);
-        const flat=b.x*(sy*sz)+b.y*sz+b.z;
-        indices[flat]=idx;
-        if(b.t==='noteblock'){
-            bpData.set(String(flat),[
-                {name:'block_entity_data',type:10,value:[
-                    {name:'id',type:8,value:'Music'},
-                    {name:'note',type:1,value:Math.max(0,Math.min(24,b.note))},
-                    {name:'x',type:3,value:b.x},
-                    {name:'y',type:3,value:b.y},
-                    {name:'z',type:3,value:b.z}
-                ]}
-            ]);
-        }else if(b.t==='sign'){
-            bpData.set(String(flat),[
-                {name:'block_entity_data',type:10,
-                 value:mcwSignBlockEntityTags(String(b.text||''),b.x,b.y,b.z)}
-            ]);
-        }
-    }
-    const paletteEntries=palette.map(e=>[
-        {name:'name',type:8,value:e.name},
-        {name:'states',type:10,value:e.states},
-        {name:'version',type:3,value:e.version}
-    ]);    const bpEntries=[];
-    for(const[k,v]of bpData)bpEntries.push({name:k,type:10,value:v});
-    const root=[
-        {name:'format_version',type:3,value:1},
-        {name:'size',type:9,value:{itemType:3,items:[sx,sy,sz]}},
-        {name:'structure',type:10,value:[
-            {name:'block_indices',type:9,value:{itemType:9,items:[
-                {itemType:3,items:indices},
-                {itemType:3,items:new Array(total).fill(-1)}
-            ]}},
-            {name:'entities',type:9,value:{itemType:10,items:[]}},
-            {name:'palette',type:10,value:[
-                {name:'default',type:10,value:[
-                    {name:'block_palette',type:9,value:{itemType:10,items:paletteEntries}},
-                    {name:'block_position_data',type:10,value:bpEntries}
-                ]}
-            ]}
-        ]},
-        {name:'structure_world_origin',type:9,value:{itemType:3,items:[0,0,0]}}
-    ];
-    return{bytes:bSerializeBE(root),paletteSize:palette.length,noteEntities:bpData.size,total};
-}
-// V.6 基岩版存档导出
-const RS_WORLD_BASE_Y=-60;
-function rsChunkKey(cx,cz,tag,subY){
-    const len=subY!==undefined?10:9;
-    const k=new Uint8Array(len);
-    const dv=new DataView(k.buffer);
-    dv.setInt32(0,cx,true);
-    dv.setInt32(4,cz,true);
-    k[8]=tag;
-    if(subY!==undefined)k[9]=subY&0xFF;
-    return k;
-}
-function rsBuildRedstoneWorldEntries(layout){
-    const chunks=new Map();
-    {
-        const [sx,,sz]=layout.size;
-        const groundSubY=Math.floor((RS_WORLD_BASE_Y-4)/16);
-        const maxCX=Math.floor((sx-1)/16),maxCZ=Math.floor((sz-1)/16);
-        for(let cx=0;cx<=maxCX;cx++)for(let cz=0;cz<=maxCZ;cz++){
-            const ck=cx+','+cz;
-            if(!chunks.has(ck))chunks.set(ck,{cx,cz,subs:new Map()});
-            const ch=chunks.get(ck);
-            if(!ch.subs.has(groundSubY))ch.subs.set(groundSubY,{palette:[],palKeys:new Map(),blocks:[],entities:[]});
-            const sub=ch.subs.get(groundSubY);
-            const layers=[
-                {y:0,name:'minecraft:bedrock',states:[{name:'infiniburn_bit',type:1,value:0}]},
-                {y:1,name:'minecraft:dirt',states:[]},
-                {y:2,name:'minecraft:dirt',states:[]},
-                {y:3,name:'minecraft:grass_block',states:[]}
-            ];
-            const idxs=[];
-            for(const lay of layers){
-                const pk=lay.name+'|'+JSON.stringify(lay.states);
-                let pi;
-                if(sub.palKeys.has(pk))pi=sub.palKeys.get(pk);
-                else{
-                    sub.palette.push({name:lay.name,states:lay.states,version:RS_BE_BLOCK_VERSION});
-                    pi=sub.palette.length-1;
-                    sub.palKeys.set(pk,pi);
-                }
-                idxs.push(pi);
-            }
-            for(let lx=0;lx<16;lx++)for(let lz=0;lz<16;lz++){
-                for(let li=0;li<layers.length;li++){
-                    sub.blocks.push({x:lx,y:layers[li].y,z:lz,paletteIdx:idxs[li]});
-                }
-            }
-        }
-    }
-    for(const b of layout.blocks){
-        const wx=b.x, wy=RS_WORLD_BASE_Y+b.y, wz=b.z;
-        if(wy<-64||wy>319)continue;
-        const cx=Math.floor(wx/16), cz=Math.floor(wz/16);
-        const ck=cx+','+cz;
-        if(!chunks.has(ck))chunks.set(ck,{cx,cz,subs:new Map()});
-        const ch=chunks.get(ck);
-        const subY=Math.floor(wy/16);
-        if(!ch.subs.has(subY))ch.subs.set(subY,{palette:[],palKeys:new Map(),blocks:[],entities:[]});
-        const sub=ch.subs.get(subY);
-        const info=rsBedrockPaletteInfo(b);
-        const pk=info.name+'|'+JSON.stringify(info.states);
-        let pi;
-        if(sub.palKeys.has(pk))pi=sub.palKeys.get(pk);
-        else{
-            sub.palette.push({name:info.name,states:info.states,version:RS_BE_BLOCK_VERSION});
-            pi=sub.palette.length-1;
-            sub.palKeys.set(pk,pi);
-        }
-        const lx=((wx%16)+16)%16, ly=((wy%16)+16)%16, lz=((wz%16)+16)%16;
-        sub.blocks.push({x:lx,y:ly,z:lz,paletteIdx:pi});
-        if(b.t==='noteblock')sub.entities.push({kind:'noteblock',note:b.note,wx,wy,wz});
-        if(b.t==='sign')sub.entities.push({kind:'sign',text:String(b.text||''),wx,wy,wz});
-    }
-    const v2b=new Uint8Array(540);
-    for(let i=0;i<270;i++)v2b[i*2]=0x04;
-    const tag2c=new Uint8Array([0x2a]);
-    const tag36=new Uint8Array([2,0,0,0]);
-    const tag3f=new Uint8Array([0xb5,0x60,0x75,0xfd,0x69,0x2a,0x3c,0x93]);
-    const tag40=new Uint8Array([0x00,0x0a]);
-    const tag41=new Uint8Array([0x00]);
-    const tag77=new Uint8Array(0);
-    const entries=[];
-    for(const ch of chunks.values()){
-        const beBytes=[];
-        for(const[subY,sub]of ch.subs){
-            const AIRKEY='minecraft:air|[]';
-            if(!sub.palKeys.has(AIRKEY)){
-                sub.palette.unshift({name:'minecraft:air',states:[],version:RS_BE_BLOCK_VERSION});
-                for(const k of [...sub.palKeys.keys()])sub.palKeys.set(k,sub.palKeys.get(k)+1);
-                sub.palKeys.set(AIRKEY,0);
-                for(const bb of sub.blocks)bb.paletteIdx+=1;
-            }
-            const palBytes=sub.palette.map(e=>bSerializeBE([
-                {name:'name',type:8,value:e.name},
-                {name:'states',type:10,value:e.states},
-                {name:'version',type:3,value:e.version}
-            ]));
-            const sc=mcwBuildSubChunk(palBytes,sub.blocks,subY);
-            entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2f,subY&0xFF),value:sc.bytes});
-            for(const en of sub.entities){
-                if(en.kind==='sign')beBytes.push(mcwBuildSignBlockEntityNbt(en.text||'',en.wx,en.wy,en.wz));
-                else beBytes.push(rsBedrockNoteBlockEntity(en.note,en.wx,en.wy,en.wz));
-            }
-        }
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2b),value:v2b});
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2c),value:tag2c});
-        if(beBytes.length){
-            let total=0;
-            for(const n of beBytes)total+=n.length;
-            const combined=new Uint8Array(total);
-            let off=0;
-            for(const n of beBytes){combined.set(n,off);off+=n.length;}
-            entries.push({key:rsChunkKey(ch.cx,ch.cz,0x31),value:combined});
-        }
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x36),value:tag36});
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x3f),value:tag3f});
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x40),value:tag40});
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x41),value:tag41});
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x77),value:tag77});
-    }
-    return{entries,chunkCount:chunks.size};
-}
-async function rsBuildRedstoneMcWorld(layout,worldName,meta){
-    const{entries,chunkCount}=rsBuildRedstoneWorldEntries(layout);
-    const LDB_FILE_NUMBER=5;
-    const ldbBytes=mcwBuildSSTable(entries);
-    const sortedKeys=entries.map(e=>e.key).sort((a,b)=>{
-        const n=Math.min(a.length,b.length);
-        for(let i=0;i<n;i++)if(a[i]!==b[i])return a[i]-b[i];
-        return a.length-b.length;
-    });
-    const manifestBytes=mcwBuildManifestWithLdb(0,LDB_FILE_NUMBER,ldbBytes.length,sortedKeys[0],sortedKeys[sortedKeys.length-1]);
-    const currentBytes=NBT_ENCODER.encode('MANIFEST-000004\n');
-    const iconBytes=generateWorldIcon(worldName,meta.durationStr,meta.instrumentCount);
-    const zip=new McwZipBuilder();
-    await zip.addFile('level.dat',mcwBuildLevelDat(worldName),true);
-    await zip.addFile(`db/00000${LDB_FILE_NUMBER}.ldb`,ldbBytes,true);
-    await zip.addFile('db/CURRENT',currentBytes,true);
-    await zip.addFile('db/MANIFEST-000004',manifestBytes,true);
-    await zip.addFile('levelname.txt',NBT_ENCODER.encode(worldName),true);
-    await zip.addFile('world_behavior_packs.json',NBT_ENCODER.encode('[]'),true);
-    await zip.addFile('world_resource_packs.json',NBT_ENCODER.encode('[]'),true);
-    await zip.addFile('world_icon.jpeg',iconBytes,false);
-    return{bytes:zip.build(),chunkCount,entryCount:entries.length};
-}
-// V.7 红石导出入口
-function getRedstoneOptions(){
-    var el=document.getElementById('rsRowLen');
-    var rowSpan=el?rsNormalizeRowSpan(el.value):64;
-    var sbEl=document.getElementById('rsSupportBlock');
-    var supportBlock=rsNormalizeBlockId(sbEl?sbEl.value:'');
-    var stEl=document.getElementById('rsStyle');
-    var style=rsNormalizeStyle(stEl?stEl.value:'');
-    var npEl=document.getElementById('rsNotesPerRow');
-    var notesPerRow=rsNormalizeNotesPerRow(npEl?npEl.value:'');
-    return{msPerTick:previewTimePerTick||50,rowSpan:rowSpan,supportBlock:supportBlock,
-           signText:getRedstoneSignText(),style:style,notesPerRow:notesPerRow};
-}
-function getRedstoneSignText(){
-    var now=new Date();
-    var pad=function(n){return String(n).padStart(2,'0');};
-    var dateStr=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
-    var timeStr=pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
-    return '§l§d@ZeroRaltal\n§b导出时间:\n§r§o§7'+dateStr+'\n'+timeStr;
-}
-var RS_SIGN_COLOR_CODE={black:'0',dark_blue:'1',dark_green:'2',dark_aqua:'3',dark_red:'4',
-    dark_purple:'5',gold:'6',gray:'7',dark_gray:'8',blue:'9',green:'a',aqua:'b',red:'c',
-    light_purple:'d',yellow:'e',white:'f'};
-var RS_SIGN_CODE_COLOR=(function(){var m={};for(var k in RS_SIGN_COLOR_CODE)m[RS_SIGN_COLOR_CODE[k]]=k;return m;})();
-function rsSignLegacyToSegments(line){
-    var segs=[],buf='',color=null,bold=false,italic=false,underlined=false,struck=false,obf=false;
-    function flush(){
-        if(!buf)return;
-        var s={text:buf};
-        if(color)s.color=color;
-        if(bold)s.bold=true;
-        if(italic)s.italic=true;
-        if(underlined)s.underlined=true;
-        if(struck)s.struckthrough=true;
-        if(obf)s.obfuscated=true;
-        segs.push(s);buf='';
-    }
-    line=String(line==null?'':line);
-    for(var i=0;i<line.length;i++){
-        var ch=line[i];
-        if(ch==='§'&&i+1<line.length){
-            var code=line[i+1].toLowerCase();i++;
-            flush();
-            if(code==='r'){color=null;bold=italic=underlined=struck=obf=false;}
-            else if(code==='l')bold=true;
-            else if(code==='o')italic=true;
-            else if(code==='n')underlined=true;
-            else if(code==='m')struck=true;
-            else if(code==='k')obf=true;
-            else if(RS_SIGN_CODE_COLOR[code])color=RS_SIGN_CODE_COLOR[code];
-            continue;
-        }
-        buf+=ch;
-    }
-    flush();
-    return segs;
-}
-function rsSignTextToBedrockLines(text){
-    var parts=String(text==null?'':text).split('\n');
-    var out=[];
-    for(var i=0;i<4;i++)out.push(parts[i]||'');
-    return out;
-}
-function buildCurrentRedstoneLayout(){
-    if(!currentNotes||currentNotes.length===0)return null;
-    var opt=getRedstoneOptions();
-    var notes=currentNotes;
-    var octaveShift=parseInt(document.getElementById('octaveShift').value)||0;
-    var mode=document.querySelector('input[name="soundMode"]:checked').value;
-    if(octaveShift!==0){
-        notes=notes.map(function(n){
-            var k=n.key+octaveShift*12;
-            return{tick:n.tick,key:k,instrument:n.instrument,velocity:n.velocity};
-        });
-    }
-    if(mode==='harp'){
-        notes=notes.map(function(n){
-            var isPerc=PERCUSSION_INSTRUMENTS.indexOf(n.instrument)!==-1;
-            return{tick:n.tick,key:n.key,instrument:isPerc?n.instrument:0,velocity:n.velocity};
-        });
-    }
-    return buildRedstoneLayout(notes,opt);
-}
-function updateRedstoneInfo(){
-    var el=document.getElementById('rsInfo');
-    if(!el)return;
-    var sbEl=document.getElementById('rsSupportBlock');
-    var warnEl=document.getElementById('rsBlockWarn');
-    if(warnEl){
-        var raw=sbEl?String(sbEl.value||'').trim():'';
-        warnEl.style.display=raw?'inline':'none';
-    }
-    if(!currentNotes||currentNotes.length===0){el.textContent='';return;}
-    try{
-        var L=buildCurrentRedstoneLayout();
-        if(!L){el.textContent='无可用音符';return;}
-        var s=L.stats;
-        if(s.nbsClassic){
-            el.textContent='音符 '+s.noteCount+' | 中继器 '+s.repeaters+' | 红石粉 '+s.dustCells+
-                ' | 层数 '+s.layers+' | 尺寸 '+L.size.join('x')+
-                ' | 同刻最大 '+s.maxSim+'（容量 '+s.slotsPerStep+'）'+
-                ' | 方块 '+s.supportBlock+
-                (s.skipped>0?' | 超音域跳过 '+s.skipped:'');
-            return;
-        }
-        el.textContent='音符 '+s.noteCount+' | 中继器 '+s.steps+' | 红石粉 '+s.dustCells+
-            ' | 行数 '+s.rows+' | 尺寸 '+L.size.join('x')+
-            (s.rowWidthsOk?' | 行宽 '+s.rowSpan+'✓':' | 行宽不足 '+s.rowPadShort)+
-            ' | 方块 '+s.supportBlock+
-            (s.skipped>0?' | 超音域跳过 '+s.skipped:'')+(s.dropped>0?' | 同刻超限丢弃 '+s.dropped:'');
-    }catch(e){el.textContent='';}
-}
-function checkRedstoneFeasibility(L){
-    if(!L)return null;
-    var s=L.stats;
-    if(!s.nbsClassic&&s.dropped>0){
-        return '有 '+s.dropped+' 个音符因「同一时刻音符过多」被丢弃。\n\n'+
-            '原因：一条红石延时线每步最多挂 '+s.slotsPerStep+' 个音符盒'+
-            '（每格红石线左右各一个，链长受红石线 15 格信号衰减限制），'+
-            '本曲最大同时发音数为 '+s.maxSim+'。\n\n'+
-            '仍可导出，但会缺少这部分音符。若需完整还原，请把「电路样式」切换为 NBS 经典（不限制同时发声数）。';
-    }
-    if(!s.nbsClassic&&s.rowPadShort>0){
-        return '有 '+s.rowPadShort+' 格无法补进「每行跨度」：本曲音符太稀疏，'+
-            '即使把中继器拆到最细、红石粉加到最长，也填不满 '+s.rowSpan+' 格的行。\n\n'+
-            '这些行会比目标短一截（结构仍可用，只是边缘不齐）。\n'+
-            '如需完全对齐，请把「每行跨度」调小。';
-    }
-    if(s.skipped>0){
-        return '有 '+s.skipped+' 个音符超出音符盒音域（F#3–F#5 两个八度），已自动折进音域。';
-    }
-    return null;
-}
-document.getElementById('rsRowLen').addEventListener('change',updateRedstoneInfo);
-document.getElementById('rsSupportBlock').addEventListener('input',updateRedstoneInfo);
-function syncRedstoneStyleUI(){
-    var stEl=document.getElementById('rsStyle');
-    var isNbs=rsNormalizeStyle(stEl?stEl.value:'')===RS_STYLE_NBS;
-    var npWrap=document.getElementById('rsNotesPerRowWrap');
-    if(npWrap)npWrap.style.display=isNbs?'inline-flex':'none';
-    var rowWrap=document.getElementById('rsRowLenWrap');
-    if(rowWrap)rowWrap.style.display=isNbs?'none':'inline-flex';
-    updateRedstoneInfo();
-}
-{
-    var stEl=document.getElementById('rsStyle');
-    if(stEl)stEl.addEventListener('change',syncRedstoneStyleUI);
-    var npEl=document.getElementById('rsNotesPerRow');
-    if(npEl)npEl.addEventListener('change',updateRedstoneInfo);
-    syncRedstoneStyleUI();
-}
-function downloadBlobBytes(bytes,filename,mime){
-    var blob=new Blob([bytes],{type:mime||'application/octet-stream'});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement('a');
-    a.href=url;a.download=filename;
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-async function doExportRedstone(kind){
-    var L=buildCurrentRedstoneLayout();
-    if(!L){alert('没有可用于红石导出的音符。');return;}
-    var base=(originalFileName||currentSongName||'redstone').trim()||'redstone';
-    var s=L.stats;
-    var warn=checkRedstoneFeasibility(L);
-    if(warn&&!confirm(warn+'\n\n是否继续导出？'))return;
-    if(kind==='java_structure'){
-        var jb=L.blocks.map(function(b){return Object.assign({},b,{x:b.x,y:b.y,z:b.z});});
-        var root=rsJavaStructureNBT(L.size,jb);
-        var gz=await gzipBytes(serializeNBTCompound(root));
-        downloadBlobBytes(gz,randomName()+'.nbt');
-    }else if(kind==='bedrock_structure'){
-        var r=rsBuildBedrockStructure(L);
-        downloadBlobBytes(r.bytes,base+'_redstone.mcstructure');
-    }else{
-        var w=await rsBuildRedstoneMcWorld(L,base,{
-            durationStr:Math.floor((s.redstoneTicks/10)/60)+':'+String(Math.floor(s.redstoneTicks/10)%60).padStart(2,'0'),
-            instrumentCount:new Set(L.blocks.filter(function(b){return b.t==='noteblock';}).map(function(b){return b.ins;})).size
-        });
-        downloadBlobBytes(w.bytes,base+'_redstone.mcworld');
-    }
-}
-// U 控制台签名
-console.warn(`\n  _____ _____  ____    ___  \n |__  /| ____||  _ \\  / _ \\ \n   / / |  _|  | |_) || | | |\n  / /_ | |___ |  _ < | |_| |\n /____||_____||_| \\_\\ \\___/ \n  ____         _  _          _ \n |  _ \\  __ _ | || |_  __ _ | |\n | |_) |/ _' || || __|/ _' || |\n |  _ < ||_| || || |_ ||_| || |\n |_| \\_\\\\__,_||_| \\__|\\__,_||_|\n\n`);
-</script>
-</html>
