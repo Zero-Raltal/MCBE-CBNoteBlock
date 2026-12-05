@@ -152,7 +152,73 @@
         .import-nav-btn{flex:0 0 auto;min-width:90px;padding:8px 20px;margin:0;font-size:14px;font-family:monospace;background:var(--bg-btn-preview);color:#fff;border:0;border-radius:4px;cursor:pointer}
         .import-nav-btn:hover:not(:disabled){background:var(--bg-btn-preview-running)}
         .import-nav-btn:disabled{opacity:0.4;cursor:not-allowed}
-    </style>
+    
+/* ===== 歌单列表：窄屏适配（自动注入） ===== */
+/* 歌名默认不换行，超长省略；宽屏下这行不起作用（有足够空间） */
+#playlistList .playlist-item .pl-name{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+/* 让 .info 能真正压缩：flex 子项默认 min-width:auto 不会缩 */
+#playlistList .playlist-item .info{
+    min-width:0;
+    flex:1 1 auto;
+}
+/* 右侧元信息：宽屏下保持单行、小字号等宽体。
+   这些原本写成内联样式，但内联优先级更高，会盖掉下面的媒体查询，
+   所以统一挪到类里（渲染时不再给 font-size / white-space）。 */
+#playlistList .playlist-item .pl-meta{
+    font-size:12px;
+    white-space:nowrap;
+}
+
+@media (max-width:640px){
+    /* 上下两行：左侧信息区、右侧元信息各占一行 */
+    #playlistList .playlist-item{
+        flex-direction:column;
+        align-items:stretch;
+        gap:4px;
+    }
+    /* 第一行：ID + 歌名，横向排 */
+    #playlistList .playlist-item .info{
+        width:100%;
+        flex-wrap:nowrap;
+    }
+    /* 歌名占满剩余宽度，超长省略而不是换行（换行会让行高不齐） */
+    #playlistList .playlist-item .pl-name{
+        flex:1 1 auto;
+        min-width:0;
+    }
+    /* 第二行：元信息，允许换行，字号略小。
+       box-sizing 必须显式写上：这一行的内边距是横向的，
+       不加的话 width:100% 再加上 padding 就会超出父元素，
+       表现为底部多出一条横向滚动条。 */
+    #playlistList .playlist-item .pl-meta{
+        width:100%;
+        box-sizing:border-box;
+        flex-wrap:wrap;
+        white-space:normal;
+        font-size:11px;
+        gap:6px;
+        row-gap:2px;
+        padding-left:calc(2.5em + 12px); /* 和歌名左对齐，跳过 #ID 那一列 */
+    }
+    /* 窄屏下分隔符是多余视觉噪音，隐藏掉，靠 gap 分隔 */
+    #playlistList .playlist-item .pl-sep{
+        display:none;
+    }
+}
+
+/* 超窄屏（小于 380px）：进一步压缩，避免元信息挤成两行以上 */
+@media (max-width:380px){
+    #playlistList .playlist-item .pl-meta{
+        font-size:10px;
+        gap:5px;
+        padding-left:0;   /* 太窄时干脆左对齐到边，省出宽度 */
+    }
+}
+</style>
 </head>
 <body class="loading">
 <div id="loadingOverlay">
@@ -167,11 +233,9 @@
         <button class="modal-close-btn" id="modalCloseBtn">确定</button>
         <br>
         <h3>2026.12.6 更新日志:</h3>
-        <h3 style="color:#72ff30">1.歌单新增在线加载：直接从 api.c.zero0.asia 读取，连不上会自动回退到 GitHub 源</h3>
-        <h3 style="color:#72ff30">2.新增在线上传：做好歌可以直接从这里传到云端歌单，审核通过后所有人可见</h3>
-        <h3>3.打开新文件时，底部上传区的文件名会自动跟着更新</h3>
-        <h3>4.导入 MIDI 时自动调整八度，把音高拉进 Minecraft 音符盒的有效范围</h3>
-        <h3>5.又清理了一批屎山</h3>
+        <h3 style="color:#72ff30">1.在线歌单服务全面升级，API文档：<a href="https://api.c.zero0.asia/" target="_blank" rel="noopener noreferrer" style="color:#72ff30;text-decoration:underline;">https://api.c.zero0.asia/</a></h3>
+        <h3 style="color:#72ff30">2.新增在线上传，自己的曲子可以直接从这里传到云端歌单，审核通过后所有人可见</h3>
+        <h3>3.再次清理了一批屎山</h3>
         <br>
         <h3>2026.11.28 更新日志:</h3>
         <h3 style="color:#72ff30">1.红石音乐新增「NBS经典布局」样式，还原NBS软件自带的电路排版</h3>
@@ -2717,17 +2781,24 @@ async function apiRenderPage(page){
                 +' data-name="'+escapeHtml(song.name)+'"'
                 +' title="'+escapeHtml(tip)+'">'
                 +'<span class="info">'
-                +'<span style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
-                +'<span>'+escapeHtml(song.name)+'</span>'
+                +'<span class="pl-id" style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
+                +'<span class="pl-name">'+escapeHtml(song.name)+'</span>'
                 +'</span>'
-                +'<span style="display:flex; gap:8px; align-items:center; font-family:monospace; font-size:12px; color:var(--text-muted); white-space:nowrap;">'
+                // 右侧元信息。类名 pl-meta 是为了让窄屏下的 CSS 能把它
+                // 整体挪到第二行（见 .pl-meta 的媒体查询）。
+                //
+                // 【注意】font-size 和 white-space 不要写在这里。
+                // 内联样式的优先级高于类选择器，写在 style 里的话
+                // 媒体查询里的字号调整就永远不生效（踩过一次：
+                // 窄屏规则写了 11px，实际渲染还是 12px）。
+                +'<span class="pl-meta" style="display:flex; gap:8px; align-items:center; font-family:monospace; color:var(--text-muted);">'
                 +'<span>'+escapeHtml(dur)+'</span>'
-                +'<span>|</span>'
+                +'<span class="pl-sep">|</span>'
                 +'<span>'+escapeHtml(String(group))+' CB</span>'
-                +'<span>|</span>'
+                +'<span class="pl-sep">|</span>'
                 +'<span>'+escapeHtml(String(tempo))+' t/s</span>'
-                +'<span>|</span>'
-                +'<span>↓'+dl+'</span>'
+                +'<span class="pl-sep">|</span>'
+                +'<span class="pl-dl">↓'+dl+'</span>'
                 +loopTag
                 +'</span>'
                 +'</div>';
@@ -4927,74 +4998,3 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     str('');
     u8(loopOn?1:0);
     u8(loopOn?Math.max(0,Math.min(255,lp.totalLoops|0)):0);
-    i16(loopOn?(lp.startTick|0):0);
-    // ---- 音符：按 tick 递增，写 tick 差值 ----
-    let prevTick=-1;
-    for(const t of ticks){
-        i16(t-prevTick);
-        prevTick=t;
-        const arr=byTick.get(t);
-        const byInstr=new Map();
-        for(const x of arr){
-            let a=byInstr.get(x.instr);
-            if(!a){a=[];byInstr.set(x.instr,a);}
-            a.push(x);
-        }
-        const slots=[];
-        for(const id of instrOrder){
-            const list=byInstr.get(id);
-            if(!list)continue;
-            list.sort((a,b)=>b.keyByte-a.keyByte);   // 高音在前 -> 落在更靠上的层
-            const base=layerStart.get(id);
-            for(let i=0;i<list.length;i++)slots.push({layer:base+i,note:list[i]});
-        }
-        slots.sort((a,b)=>a.layer-b.layer);
-        let prevLayer=-1;
-        for(const s of slots){
-            i16(s.layer-prevLayer);   // 层差值，恒为正
-            prevLayer=s.layer;
-            u8(s.note.instr);
-            u8(s.note.keyByte);
-            u8(s.note.vel);
-            u8(100);                  // 声像 0 -> 100
-            i16(0);                   // 音高微调
-        }
-        i16(0);                   // 本 tick 结束
-    }
-    i16(0);                       // 全曲结束
-    // ---- 层信息：每层名字就是它所属的乐器 ----
-    for(const id of instrOrder){
-        const cnt=maxPoly.get(id);
-        const nm=INSTRUMENT_SOUND_MAP[id]||('inst'+id);
-        for(let i=0;i<cnt;i++){
-            str(cnt>1?(nm+' '+(i+1)):nm);
-            u8(0);                    // 锁定/独奏标志
-            u8(100);                  // 音量
-            u8(100);                  // 声像 0 -> 100
-        }
-    }
-    u8(0);                        // 自定义乐器数量
-    return{dropped:dropped,bytes:new Uint8Array(bytes)};
-}
-function doExportNBS(){
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
-    const src=(previewNotes&&previewNotes.length)?previewNotes:currentNotes;
-    const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
-    const notes=src.map(n=>({tick:n.tick,key:(n.key|0)+shift*12,instrument:n.instrument,velocity:n.velocity}));
-    const tempoValue=previewTimePerTick>0?1000/previewTimePerTick:20;
-    const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,currentSongName,currentSongAuthor);
-    downloadBinary(built.bytes,`${originalFileName||'song'}.nbs`,'application/octet-stream');
-}
-// T.3.2 导出为 WAV（离线渲染，用内置音源）
-async function renderWAVBytes(){
-    await preloadAllSamples();
-    let sampleRate=0;
-    for(const nm of SAMPLE_NAMES){const b=sampleBuffers[nm];if(b){sampleRate=b.sampleRate;break;}}
-    if(!sampleRate)throw new Error('音源样本尚未加载，无法导出 WAV');
-    const src=(previewNotes&&previewNotes.length)?previewNotes:currentNotes;
-    const secPerTick=(previewTimePerTick>0?previewTimePerTick:50)/1000;
-    const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
-    const items=[];
-    let endSec=Math.max(1,previewSongLength)*secPerTick;
-    for(const n of src){
-        const buf=sampleBuffers[getSoundFileName(n.instrument,previewHarpOnly)];
