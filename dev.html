@@ -2445,12 +2445,7 @@ function getRandomSongs(arr,count){
 // ===== BEGIN API CLIENT (auto-injected) =====
 
 // W 在线歌单 API 客户端
-// 默认走 api.c.zero0.asia；连不上就自动回退 GitHub 源。用户不需要做任何配置。
-//
-// 地址写死在这里。以后换节点只改这一行。
-// 必须是 https：服务端已切到 TLS（frp 代理类型也从 http 改成了 https），
-// 明文 HTTP 现在会被 frps 直接拒掉。写死 http 会让前端探测全部失败，
-// 静默退回 GitHub 源 —— 那种故障很难看出来。
+// 默认 api.c.zero0.asia；必须 https，明文会被 frps 拒掉并静默退回 GitHub。
 const DEFAULT_API_BASE='https://api.c.zero0.asia';
 let apiBase=DEFAULT_API_BASE;
 let apiOnline=null;             // null=未探测, true=在线, false=离线
@@ -2462,9 +2457,7 @@ const API_REQ_TIMEOUT_MS=8000;  // 普通请求超时
 
 // W.1 配置与状态
 
-// 兼容旧版残留的 localStorage 配置：
-// 之前有"启用自建 API"的勾选框，会在 localStorage 里留 cbnd_api_enabled='0'。
-// 现在没有这个开关了，必须把旧值忽略掉，否则老用户会一直被当成"未启用"。
+// 忽略旧版残留的 cbnd_api_enabled，否则老用户会被当成"未启用"。
 function apiLoadConfig(){
     try{
         localStorage.removeItem('cbnd_api_enabled');
@@ -2472,9 +2465,7 @@ function apiLoadConfig(){
     }catch(_){}
 }
 
-// 带超时的 fetch。
-// 优先用 AbortController；老浏览器没有它时退化为"Promise.race 超时"——
-// 虽然不能真正中断底层请求，但至少调用方不会被卡死。
+// 带超时的 fetch：优先 AbortController，老浏览器退化为 Promise.race。
 async function apiFetch(path,opts,timeoutMs){
     const ms=timeoutMs||API_REQ_TIMEOUT_MS;
     const url=apiBase.replace(/\/+$/,'')+path;
@@ -2531,14 +2522,8 @@ async function apiProbe(){
     }
 }
 
-// 把 API 返回的条目转成生成器内部统一的歌单项结构。
-//
-// 服务端精简字段 → 内部结构：
-//   id / name / sec(时长) / length(总tick) / group(乐器组数)
-// 省略的按默认值补：tempo→20，loop→false，downloads→0
-//
-// 下载地址用数字 ID（/api/download/<id>），不再拼文件名 ——
-// 文件名可能含空格/中文/重名后缀，用 ID 最稳。
+// API 条目 -> 内部歌单项。下载地址用 id（/api/download/<id>），
+// 不依赖文件名，换源改名都不变。
 function apiToPlaylistItem(s,idx){
     return {
         index:idx+1,
@@ -2549,7 +2534,6 @@ function apiToPlaylistItem(s,idx){
         type:'cbnd',
         durationSec:s.sec,
         instrumentGroups:(s.group!=null?s.group:0),
-        songLengthTicks:s.length,
         tempo:(s.tempo!=null?s.tempo:20),
         supportsLoop:(s.loop===true),
         downloads:(s.downloads||0),
@@ -2557,26 +2541,13 @@ function apiToPlaylistItem(s,idx){
     };
 }
 
-// ---- 分页状态 ----
-// 以前这里一次性拉全量（page=1&size=200 再循环补齐），
-// 146 首的时候看着没事，但那等于把分页接口当摆设用：
-// 歌变多以后首屏就要等好几轮请求，纯属浪费。
-// 现在改成真分页：只取当前页 20 首，翻页再取。
+// W.1.1 分页状态：只取当前页 20 首，翻页再取（不再一次性拉全量）。
 let apiPageCache={};          // { '页号_每页数': {items,total,totalPages} }
 let apiTotal=0;
 let apiTotalPages=1;
 
-// ---- ETag 协商缓存 ----
-//
-// 服务端给每个 JSON 响应带 ETag（对【未压缩】JSON 算的 sha256）。
-// 我们把 url → {etag, body} 记下来；下次请求同一 url 时带上 If-None-Match：
-//   - 304：内容没变，直接用本地那份（不解析、不重绘数据）
-//   - 200：内容变了，用新数据并更新 ETag
-//
-// 为什么必须手动做：服务端是 Cache-Control: no-store，
-// 浏览器不会替我们发 If-None-Match，也不会自己用缓存。
-// 存 sessionStorage：刷新页面后还能命中（同一标签页内有效），
-// 且不会把歌单数据永久留在磁盘上。
+// W.1.2 ETag 协商缓存
+// 服务端 no-store，浏览器不会自己发 If-None-Match，所以要手动做。
 const API_ETAG_KEY='cbnd_api_etag_v1';
 let apiEtagStore=null;
 
@@ -2672,25 +2643,15 @@ async function apiLoadPlaylist(page,size){
 }
 
 // W.2 API 专属分页器
-//
-// 为什么另做一套，而不是改原有的 renderPlaylistPage：
-//   原有那套是"先把全部歌放进 filteredPlaylist，再本地 slice"——
-//   对 GitHub 源是对的做法（多个 json 文件，本来就得全拉）。
-//   对 API 源就不合适：一进来就拉全量，分页接口等于没用。
-//
-//   两套并行：API 模式下用下面这套（远程分页 + 远程搜索），
-//   GitHub 模式仍然用原来的 renderPlaylistPage / filterPlaylist，一行不改。
+// 原渲染器是全量进内存再 slice，对 API 源等于废掉分页，所以另做一套。
 let apiMode=false;          // 当前是否处于 API 模式（决定用哪套分页）
 let apiCurPage=1;
 let apiPageSize=10;
 let apiQuery='';            // 当前搜索词
 let apiSearchSeq=0;         // 防止旧搜索的响应盖掉新结果
 
-// ---- 排序状态（刷新不丢：存在 localStorage）----
-// 排序由服务端做，前端只传字段名和方向。
-// 可选字段：id / time / name / duration / group / downloads
-// 排序字段。id 是内部顺序（歌名/文件名的库内次序），
-// 名称是按歌名排序 —— 两者不同，用户可能需要其中一个。
+// W.1.3 排序状态（存 localStorage，刷新不丢）
+// 排序由服务端做，前端只传字段名和方向。id 是库内次序，name 是按歌名，两者不同。
 const API_SORT_FIELDS=['id','time','name','duration','group','downloads'];
 // 默认按时间降序：最新的歌在前面。
 // 只在本地没有存过排序规则时生效（见 apiLoadSort）。
@@ -2753,21 +2714,16 @@ async function apiRenderPage(page){
     if(page>totalPages)page=totalPages;
     apiCurPage=page;
 
-    // 注意：这里【不】往 playlistData / filteredPlaylist 里塞数据。
-    // 那两个数组属于原有的全量内存模型，塞"当前页"进去会让原渲染器
-    // 算出错误的页码（第 1/1 页）。API 模式的页码由 apiRenderPage 自己管。
-    // 原渲染器本身由 apiPatchRender 接管，不会去读这两个数组。
+    // 不要往 playlistData / filteredPlaylist 塞"当前页"：那是全量模型，
+    // 塞进去会让原渲染器算出错误页码。API 模式页码由 apiRenderPage 自己管。
 
     if(items.length===0){
         listEl.innerHTML='<div style="color:var(--text-muted); padding:20px; text-align:center;">'
             +(apiQuery?'没有匹配的歌曲':'歌单是空的')+'</div>';
     }else{
         listEl.innerHTML=items.map(function(song){
-            // 列表格式：13:24 | 178 CB | 16 t/s | ↓1
-            //   时长   乐器组数   tempo  下载次数
-            //
-            // 注意：这里的 CB 是 group（乐器组数量），不是文件大小。
-            // 之前误写成了 sizeKB，导致服务端返回 group:178 却显示 26。
+            // 列表格式：13:24 | 178 CB | 16 t/s | ↓1（时长/乐器组数/tempo/下载）
+            // CB 是 group 不是文件大小 —— 曾误写成 sizeKB，178 会显示成 26。
             const dur=song.durationSec!=null?fmtDuration(song.durationSec):'--:--';
             const group=(song.instrumentGroups!=null?song.instrumentGroups:'--');
             const tempo=song.tempo!=null?song.tempo:'--';
@@ -2776,7 +2732,7 @@ async function apiRenderPage(page){
                 ?'<span class="badge" style="background:var(--text-success);color:#111;">循环</span>'
                 :'';
             const tip=song.name+'　ID '+song.apiId
-                +(song.songLengthTicks!=null?'　总tick '+song.songLengthTicks:'');
+;
             return '<div class="playlist-item" data-file="'+escapeHtml(song.file)+'" data-type="cbnd"'
                 +' data-name="'+escapeHtml(song.name)+'"'
                 +' title="'+escapeHtml(tip)+'">'
@@ -2784,13 +2740,8 @@ async function apiRenderPage(page){
                 +'<span class="pl-id" style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
                 +'<span class="pl-name">'+escapeHtml(song.name)+'</span>'
                 +'</span>'
-                // 右侧元信息。类名 pl-meta 是为了让窄屏下的 CSS 能把它
-                // 整体挪到第二行（见 .pl-meta 的媒体查询）。
-                //
-                // 【注意】font-size 和 white-space 不要写在这里。
-                // 内联样式的优先级高于类选择器，写在 style 里的话
-                // 媒体查询里的字号调整就永远不生效（踩过一次：
-                // 窄屏规则写了 11px，实际渲染还是 12px）。
+                // 右侧元信息。pl-meta 让窄屏 CSS 能整体挪到第二行。
+                // font-size / white-space 不要写内联：内联优先级高于类，媒体查询会失效。
                 +'<span class="pl-meta" style="display:flex; gap:8px; align-items:center; font-family:monospace; color:var(--text-muted);">'
                 +'<span>'+escapeHtml(dur)+'</span>'
                 +'<span class="pl-sep">|</span>'
@@ -2888,12 +2839,8 @@ function apiHookPager(){
         if(v>=1)apiRenderPage(v).catch(function(){});
     });
 
-    // 「查看全部」：列表改为按需加载，点开时才拉第一页。
-    //
-    // 注意：原代码在打开时会强制 playlistSearch.value='' 并 filterPlaylist('')，
-    // 也就是每次都清空搜索框、跳回第一页 —— 关掉再开就丢失了浏览位置。
-    // API 模式下我们要保留搜索词和页码，所以用捕获阶段拦下原监听器，
-    // 自己恢复状态。回退 GitHub 源时（apiMode=false）完全不干预，行为保持原样。
+    // 「查看全部」按需加载，点开才拉第一页。
+    // 原代码打开时会清空搜索框并跳回第一页，API 模式用捕获阶段拦下以保留状态。
     const openBtn=document.getElementById('openPlaylistBtn');
     if(openBtn){
         openBtn.addEventListener('click',function(e){
@@ -3035,12 +2982,8 @@ function apiHookFileNameChange(){
     if(typeof handleFile==='function'&&!apiRawHandleFile){
         apiRawHandleFile=handleFile;
         handleFile=function(arrayBuffer,fileType){
-            // 【不要在这里清 apiLastLoadedName】
-            // handleFile 是两条路径共用的：从歌单点歌时，apiLastLoadedName
-            // 刚被记成真实歌名（因为下载地址是 /api/download/<id>，
-            // 页面从 URL 推出来只会是数字 ID）。在这儿清掉它，
-            // 输入框就会退化成那个数字 ID，等于把歌名弄丢了。
-            // 只有在"本地选文件"时才该清 —— 那条路径在下面的 change 监听里处理。
+            // 不要在这里清 apiLastLoadedName：handleFile 两条路径共用，
+            // 从歌单点歌时清掉会让输入框退化成数字 ID。本地选文件才清，在 change 监听里。
             apiSyncUploadName();
             const ret=apiRawHandleFile.apply(this,arguments);
             // handleFile 内部是同步解析的，返回前已写好 originalFileName；
@@ -3065,13 +3008,7 @@ function apiHookFileNameChange(){
 }
 
 // W.3 接管原渲染器
-//
-// 问题背景：页面里有多处会调用 renderPlaylistPage（"查看全部"、重开弹窗、
-// 某些状态刷新）。API 模式下 playlistData 是空的（我们没全量拉），
-// 所以原渲染器一跑就是"没有匹配的歌曲" —— 这就是列表永远空着的根因。
-//
-// 解法：把 renderPlaylistPage 包一层。apiMode 为真时转发给 apiRenderPage，
-// 假的时候原样调用原函数。原函数本身一个字都没改。
+// API 模式 playlistData 是空的，原渲染器会报"没有匹配的歌曲"，所以包一层转发。
 let apiRawRenderPage=null;
 function apiPatchRender(){
     // 原函数是「函数声明」，会提升到本作用域顶部，所以这里一定拿得到。
@@ -3099,11 +3036,8 @@ async function apiOrFallbackLoad(){
     const online=await apiProbe();
     if(online){
         try{
-            // 【不再拉 /api/songs?page=1】
-            //
-            // 以前这里为了拿总数会先请求一页，哪怕用户根本没点「查看全部」。
-            // 但 apiProbe() 请求的 /api/health 本来就返回 count ——
-            // 直接用它，首屏就只剩 health + random 两个请求。
+            // 不再拉 /api/songs?page=1：/api/health 本来就返回 count，
+            // 首屏只剩 health + random 两个请求。
             const total=apiHealthCount;
             if(total===null){
                 throw new Error('健康检查未返回歌曲总数');
@@ -3117,14 +3051,8 @@ async function apiOrFallbackLoad(){
                 if(search)search.value='';
                 // "最新歌曲"那一排交给服务器随机挑，每次刷新都不同
                 await apiRenderRandom();
-                // 【注意】这里【不】渲染歌单列表。
-                // 用户还没点「查看全部」，弹窗是关着的，渲染那 10 条纯属白拉一次。
-                // 列表改成"点开才加载"：openPlaylistBtn 里再调 apiRenderPage(1)。
-                // 只传"数据源名字"，不要传完整句子。
-                // updatePlaylistSource 内部会拼成「（从 XXX 加载）」，
-                // 这里再写一遍"从…加载"就会变成
-                // 「（从 从 api.c.zero0.asia 加载 加载）」。
-                // 参考页面原有调用：updatePlaylistSource('github.com/...')。
+                // 这里不渲染歌单列表：弹窗还关着，渲染纯属白拉一次，点开时再调 apiRenderPage(1)。
+                // 只传数据源名字，updatePlaylistSource 内部会拼「（从 XXX 加载）」。
                 updatePlaylistSource('api.c.zero0.asia');
                 apiRenderStatus(true);
                 return true;
@@ -3145,11 +3073,8 @@ async function apiOrFallbackLoad(){
     return ok;
 }
 
-// 状态条：正常时不显示（用自建源是常态，不该打扰用户），
-// 只有回退时才用一行小字说明原因。
-//
-// 同时负责上传区的显隐：上传依赖在线歌单库，API 不可用时点了必然失败，
-// 与其让用户对着一个传不上去的框填半天，不如直接不显示。
+// 状态条：正常不显示，只有回退时用小字说明原因。
+// 同时管上传区显隐：API 不可用时上传必然失败，不如不显示。
 function apiRenderStatus(online){
     // 上传区跟着在线状态走
     const upBox=document.getElementById('apiUploadBox');
@@ -3174,10 +3099,8 @@ function apiBuildCBNDBytes(){
     const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
     if(!cmds||cmds.length===0)throw new TypeError('没有可导出的指令数据，请先解析文件');
     const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
-    // 走标准导出路径：按 (乐器,key) 归并后写出。
-    // MIDI 导入阶段已经把 key 归一进 0..127，所以不会再有
-    // "多个原始音高被 clamp 成同一个 key" 造成的分段歧义，
-    // 同一首歌无论从 MIDI 还是从 CBND 进来，导出的字节都一致。
+    // 走标准导出路径：按 (乐器,key) 归并后写出。MIDI 导入已把 key 归一进 0..127，
+    // 所以同一首歌不管从 MIDI 还是 CBND 进来，导出字节都一致。
     const binary=exportToCBND(cmds,tempo);
     if(!binary||binary.length===0)throw new TypeError('构建 CBND 失败：产物为空');
     return binary;
@@ -3280,11 +3203,8 @@ async function apiUploadCurrentSong(){
             throw new Error('CBND 有 '+Math.round(binary.length/1024)+' KB，超过服务器 512 KB 上限');
         }
 
-        // 歌名来源优先级：
-        //   1) 用户在输入框里写的（最明确的意图）
-        //   2) originalFileName（来自在线歌单的真实文件名）
-        //   3) currentSongName —— 但 CBND 导入时它恒为 "CBND导入"（parseCBND 里写死），
-        //      拿它当名字会把所有歌都叫成"CBND导入"，所以放最后。
+        // 歌名来源优先级：输入框 > originalFileName > currentSongName。
+        // currentSongName 在 CBND 导入时恒为"CBND导入"，所以放最后。
         const nameInput=document.getElementById('apiUploadName');
         const typedName=nameInput?String(nameInput.value||'').trim():'';
         const rawName=typedName
@@ -3293,18 +3213,8 @@ async function apiUploadCurrentSong(){
             || 'upload';
         const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
 
-        // ---- 上传前预检：本地算 sha256，先在服务端查一遍 ----
-        //
-        // 两道防线：
-        //   a) 先单独请求 /api/upload/check —— 明确告诉用户重复了，连请求都不必发
-        //   b) 把哈希放进 X-Content-Sha256 头 —— 万一直接走到上传，
-        //      服务端也能【在接收文件体之前】就拒掉，一个字节都不收。
-        //
-        // b 是关键：只有 a 的话，用户网络慢时可能已经开始传了才发现重复。
-        // 这个头让服务端有机会在读 body 前就终止。
-        //
-        // 注意：这两个都是"提前告知"，服务端收到文件后仍会自己再算一遍 ——
-        // 客户端传的哈希不可信。
+        // W.4 上传前预检：本地算 sha256 先问服务端
+        // 先查 /api/upload/check；再把哈希放 X-Content-Sha256 头，服务端可在读 body 前拒掉。
         setStatus('<span style="color:var(--text-muted);">正在检查是否重复…</span>');
         let digest=null;
         try{
@@ -3620,9 +3530,8 @@ function initApiPanel(){
         apiSyncUploadName();
     }
 
-    // 让输入框跟随"当前打开的文件"。
-    // 这里用的是事件钩子（包装 handleFile + 监听 fileInput），
-    // 不是定时器 —— 见 apiHookFileNameChange 里的说明。
+    // 让输入框跟随"当前打开的文件"。用事件钩子（包装 handleFile + 监听 fileInput），
+    // 不用定时器。
     apiHookFileNameChange();
 
     // 兜底：解析后如果还有别的地方改了 originalFileName，
@@ -4982,7 +4891,7 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     const tempoField=Math.max(1,Math.min(32767,Math.round((tempoValue||20)*100)));
     const lp=loopInfo&&loopInfo.enabled?loopInfo:null;
     const loopOn=!!(lp&&(lp.startTick|0)>=0&&(lp.startTick|0)<songLen);
-    // ---- 文件头 ----
+    // 文件头
     i16(0);                       // 现代格式标记
     u8(5);                        // 版本 5
     u8(16);                       // 原版乐器数量
@@ -4998,3 +4907,94 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     str('');
     u8(loopOn?1:0);
     u8(loopOn?Math.max(0,Math.min(255,lp.totalLoops|0)):0);
+    i16(loopOn?(lp.startTick|0):0);
+    // 音符：按 tick 递增，写 tick 差值
+    let prevTick=-1;
+    for(const t of ticks){
+        i16(t-prevTick);
+        prevTick=t;
+        const arr=byTick.get(t);
+        const byInstr=new Map();
+        for(const x of arr){
+            let a=byInstr.get(x.instr);
+            if(!a){a=[];byInstr.set(x.instr,a);}
+            a.push(x);
+        }
+        const slots=[];
+        for(const id of instrOrder){
+            const list=byInstr.get(id);
+            if(!list)continue;
+            list.sort((a,b)=>b.keyByte-a.keyByte);   // 高音在前 -> 落在更靠上的层
+            const base=layerStart.get(id);
+            for(let i=0;i<list.length;i++)slots.push({layer:base+i,note:list[i]});
+        }
+        slots.sort((a,b)=>a.layer-b.layer);
+        let prevLayer=-1;
+        for(const s of slots){
+            i16(s.layer-prevLayer);   // 层差值，恒为正
+            prevLayer=s.layer;
+            u8(s.note.instr);
+            u8(s.note.keyByte);
+            u8(s.note.vel);
+            u8(100);                  // 声像 0 -> 100
+            i16(0);                   // 音高微调
+        }
+        i16(0);                   // 本 tick 结束
+    }
+    i16(0);                       // 全曲结束
+    // 层信息：层名即所属乐器
+    for(const id of instrOrder){
+        const cnt=maxPoly.get(id);
+        const nm=INSTRUMENT_SOUND_MAP[id]||('inst'+id);
+        for(let i=0;i<cnt;i++){
+            str(cnt>1?(nm+' '+(i+1)):nm);
+            u8(0);                    // 锁定/独奏标志
+            u8(100);                  // 音量
+            u8(100);                  // 声像 0 -> 100
+        }
+    }
+    u8(0);                        // 自定义乐器数量
+    return{dropped:dropped,bytes:new Uint8Array(bytes)};
+}
+function doExportNBS(){
+    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
+    const src=(previewNotes&&previewNotes.length)?previewNotes:currentNotes;
+    const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
+    const notes=src.map(n=>({tick:n.tick,key:(n.key|0)+shift*12,instrument:n.instrument,velocity:n.velocity}));
+    const tempoValue=previewTimePerTick>0?1000/previewTimePerTick:20;
+    const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,currentSongName,currentSongAuthor);
+    downloadBinary(built.bytes,`${originalFileName||'song'}.nbs`,'application/octet-stream');
+}
+// T.3.2 导出为 WAV（离线渲染，用内置音源）
+async function renderWAVBytes(){
+    await preloadAllSamples();
+    let sampleRate=0;
+    for(const nm of SAMPLE_NAMES){const b=sampleBuffers[nm];if(b){sampleRate=b.sampleRate;break;}}
+    if(!sampleRate)throw new Error('音源样本尚未加载，无法导出 WAV');
+    const src=(previewNotes&&previewNotes.length)?previewNotes:currentNotes;
+    const secPerTick=(previewTimePerTick>0?previewTimePerTick:50)/1000;
+    const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
+    const items=[];
+    let endSec=Math.max(1,previewSongLength)*secPerTick;
+    for(const n of src){
+        const buf=sampleBuffers[getSoundFileName(n.instrument,previewHarpOnly)];
+        if(!buf)continue;
+        const playRate=Math.pow(2,((n.key|0)+shift*12-54)/12);
+        const startSec=(n.tick|0)*secPerTick;
+        const durSec=buf.duration/playRate;
+        items.push({buf:buf,playRate:playRate,gain:Math.max(0,(n.velocity===undefined?100:n.velocity)/100),startSec:startSec});
+        if(startSec+durSec>endSec)endSec=startSec+durSec;
+    }
+    if(items.length===0)throw new Error('没有可渲染的音符');
+    const frames=Math.max(1,Math.ceil(endSec*sampleRate));
+    if(frames>40000000)throw new Error('歌曲过长，无法导出 WAV');
+    const mix=new Float32Array(frames);
+    for(let k=0;k<items.length;k++){
+        const it=items[k],srcBuf=it.buf.getChannelData(0),n=srcBuf.length;
+        const start=Math.round(it.startSec*sampleRate);
+        const end=Math.min(frames,start+Math.ceil(n/it.playRate));
+        let pos=0;
+        for(let o=start;o<end;o++){
+            const ip=pos|0;
+            if(ip>=n)break;
+            const frac=pos-ip;
