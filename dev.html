@@ -17,9 +17,9 @@
 	<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR42n2TT0vDQBDF8z1EibFgkqZaaQIWShWVCnopBalYoTc/gRdvoh68Cnryw475jZ3tZvvnMLxMdt/svLezUdZK5KRIG1EdtzXKo7yRh3GYxBLx8XJ3Ke/TC/mYDBSJ53F/Jew/CIfiWuDzcSTj3r68TfsOZ6epfM+vZD4o5PfpVpF8VrU0h6MFep1cXidDGWV78vMwlOt8dy2y/nV/7pBuyyL774C2/NPtVHJD7ao+Xbuou0MG3Ig2KKCndWLdAEI8y3Zcbkgh/sNpeGAafc0NTxbabR2OdoAO9IQaQ0+2ekA1vzqn+V7YjYC2z92CeWDawJtusqIZpBvzpuEBjob3vmkuDOFoAXQwB+u0bpsHOBs9CO/fR5vG5S3UD8bmAO0QDdEK2hyYF+YBXPeY/EdDdSL8RrflcLSD9CBWLURVB2+DsG9bKxd5t73cg4l/FJHaEezZJsMAAAAASUVORK5CYII=">
     <title>Minecraft 音乐生成器 by-ZeroRaltal</title>
     <style>
-        :root{--bg-body:#1a2a32;--bg-box:#1e2f38;--bg-pre:#021016;--bg-stats:#071016;--bg-mode:#0a151a;--bg-waterfall:#0a151a;--bg-waterfall-label:#071016;--bg-progress-track:#2a3d3f;--bg-input:#2a3d3f;--bg-select:#2a3d3f;--bg-option:#1a2a32;--bg-cmd-playing:#1a3a2a;--bg-cmd-copied:#555555;--bg-btn-copy:#2d5f55;--bg-btn-primary:#3e8e62;--bg-btn-primary-hover:#4fa573;--bg-btn-preview:#3e5f6b;--bg-btn-preview-running:#8a4f3c;--bg-btn-close:#3e8e62;--bg-btn-close-hover:#57b984;--bg-modal:#1e2f38;--bg-overlay:#000000b3;--bg-scrollbar-track:#0a151a;--bg-scrollbar-thumb:#3e8e62;--bg-scrollbar-thumb-hover:#57b984;--text-primary:#ffffff;--text-secondary:#8abf9a;--text-muted:#5f8b78;--text-error:#ff6655;--text-success:#57b984;--text-modal-title:#ffff30;--text-update-green:#72ff30;--text-warning-red:#ff3030;--text-tick:#8abf9a;--border-accent:#57b984;--border-cmd-playing:#ffaa44;--border-cmd-copied:#666666;--border-input:#5f8b78;--border-input-focus:#57b984;--border-select-hover:#57b984;--border-waterfall-grid:#1a2a32;--border-waterfall-current:#57b984;--btn-text:#ffffff;--progress-fill:#57b984;--seq-bg:#2e5f4b;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#3e8e62 #0a151a;--shadow-modal:0 10px 40px #00000099;--bg-playlist-item:#12222b;--border-playlist:#2d5f55;--bg-playlist-hover:#2e5f4b}
-        [data-theme="dark-yellow"]{--bg-body:#0d0d0d;--bg-box:#1a1a1a;--bg-pre:#111111;--bg-stats:#0d0d0d;--bg-mode:#1a1a1a;--bg-waterfall:#0d0d0d;--bg-waterfall-label:#111111;--bg-progress-track:#2a2a2a;--bg-input:#2a2a2a;--bg-select:#2a2a2a;--bg-option:#1a1a1a;--bg-cmd-playing:#2a2a1a;--bg-cmd-copied:#666666;--bg-btn-copy:#d4a020;--bg-btn-primary:#d4a020;--bg-btn-primary-hover:#ffe100;--bg-btn-preview:#d4a020;--bg-btn-preview-running:#772a21;--bg-btn-close:#d4a020;--bg-btn-close-hover:#f0c040;--bg-modal:#1a1a1a;--bg-overlay:#000000cc;--bg-scrollbar-track:#1a1a1a;--bg-scrollbar-thumb:#d4a020;--bg-scrollbar-thumb-hover:#f0c040;--text-primary:#ffffff;--text-secondary:#f0d060;--text-muted:#a09050;--text-error:#ff6655;--text-success:#f0c040;--text-modal-title:#ffd700;--text-update-green:#b0ff50;--text-warning-red:#ff5050;--text-tick:#f0d060;--border-accent:#f0c040;--border-cmd-playing:#fffebd;--border-cmd-copied:#888888;--border-input:#8a7a40;--border-input-focus:#f0c040;--border-select-hover:#f0c040;--border-waterfall-grid:#2a2a2a;--border-waterfall-current:#f0c040;--btn-text:#ffffff;--progress-fill:#f0c040;--seq-bg:#d4a020;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#d4a020 #1a1a1a;--shadow-modal:0 10px 40px #000000cc;--bg-playlist-item:#222222;--border-playlist:#8a7a40;--bg-playlist-hover:#3a3a2a}
-        [data-theme="light-blue"]{--bg-body:#eef3f7;--bg-box:#ffffff;--bg-pre:#f0f4f8;--bg-stats:#e8ecf0;--bg-mode:#e8ecf0;--bg-waterfall:#eef3f7;--bg-waterfall-label:#e0e4e8;--bg-progress-track:#d0d8e0;--bg-input:#ffffff;--bg-select:#ffffff;--bg-option:#ffffff;--bg-cmd-playing:#d4e8f0;--bg-cmd-copied:#d0d0d0;--bg-btn-copy:#2c6fb0;--bg-btn-primary:#2c6fb0;--bg-btn-primary-hover:#4a90d9;--bg-btn-preview:#2c6fb0;--bg-btn-preview-running:#c8a060;--bg-btn-close:#2c6fb0;--bg-btn-close-hover:#4a90d9;--bg-modal:#ffffff;--bg-overlay:#00000066;--bg-scrollbar-track:#d0d8e0;--bg-scrollbar-thumb:#2c6fb0;--bg-scrollbar-thumb-hover:#4a90d9;--text-primary:#1a2a3a;--text-secondary:#2c6fb0;--text-muted:#5a7a8a;--text-error:#cc3333;--text-success:#2c6fb0;--text-modal-title:#1a5a8a;--text-update-green:#2a8a3a;--text-warning-red:#cc3333;--text-tick:#2c6fb0;--border-accent:#2c6fb0;--border-cmd-playing:#8dddff;--border-cmd-copied:#999999;--border-input:#8a9aa8;--border-input-focus:#2c6fb0;--border-select-hover:#2c6fb0;--border-waterfall-grid:#d0d8e0;--border-waterfall-current:#2c6fb0;--btn-text:#ffffff;--progress-fill:#2c6fb0;--seq-bg:#2c6fb0;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#2c6fb0 #d0d8e0;--shadow-modal:0 10px 40px #00000044;--bg-playlist-item:#f0f4f8;--border-playlist:#c0d0e0;--bg-playlist-hover:#e0eaf5}
+        :root{--bg-body:#1a2a32;--bg-box:#1e2f38;--bg-pre:#021016;--bg-stats:#071016;--bg-mode:#0a151a;--bg-waterfall:#0a151a;--bg-waterfall-label:#071016;--bg-progress-track:#2a3d3f;--bg-input:#2a3d3f;--bg-select:#2a3d3f;--bg-option:#1a2a32;--bg-cmd-playing:#1a3a2a;--bg-cmd-copied:#555555;--bg-btn-copy:#2d5f55;--bg-btn-primary:#3e8e62;--bg-btn-primary-hover:#4fa573;--bg-btn-preview:#3e5f6b;--bg-btn-preview-running:#8a4f3c;--bg-btn-close:#3e8e62;--bg-btn-close-hover:#57b984;--bg-modal:#1e2f38;--bg-overlay:#000000b3;--bg-scrollbar-track:#0a151a;--bg-scrollbar-thumb:#3e8e62;--bg-scrollbar-thumb-hover:#57b984;--text-primary:#ffffff;--text-secondary:#8abf9a;--text-muted:#5f8b78;--text-error:#ff6655;--text-success:#57b984;--text-modal-title:#ffff30;--text-update-green:#72ff30;--text-warning-red:#ff3030;--text-tick:#8abf9a;--border-accent:#57b984;--border-cmd-playing:#ffaa44;--border-cmd-copied:#666666;--border-input:#5f8b78;--border-input-focus:#57b984;--border-select-hover:#57b984;--border-waterfall-grid:#1a2a32;--border-waterfall-current:#57b984;--btn-text:#ffffff;--progress-fill:#57b984;--seq-bg:#2e5f4b;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#3e8e62 #0a151a;--shadow-modal:0 10px 40px #00000099;--bg-playlist-item:#12222b;--border-playlist:#2d5f55;--bg-playlist-hover:#2e5f4b;--badge-loop-text:#111111;--toast-warn:#e8a54b}
+        [data-theme="dark-yellow"]{--bg-body:#0d0d0d;--bg-box:#1a1a1a;--bg-pre:#111111;--bg-stats:#0d0d0d;--bg-mode:#1a1a1a;--bg-waterfall:#0d0d0d;--bg-waterfall-label:#111111;--bg-progress-track:#2a2a2a;--bg-input:#2a2a2a;--bg-select:#2a2a2a;--bg-option:#1a1a1a;--bg-cmd-playing:#2a2a1a;--bg-cmd-copied:#666666;--bg-btn-copy:#d4a020;--bg-btn-primary:#d4a020;--bg-btn-primary-hover:#ffe100;--bg-btn-preview:#d4a020;--bg-btn-preview-running:#772a21;--bg-btn-close:#d4a020;--bg-btn-close-hover:#f0c040;--bg-modal:#1a1a1a;--bg-overlay:#000000cc;--bg-scrollbar-track:#1a1a1a;--bg-scrollbar-thumb:#d4a020;--bg-scrollbar-thumb-hover:#f0c040;--text-primary:#ffffff;--text-secondary:#f0d060;--text-muted:#a09050;--text-error:#ff6655;--text-success:#f0c040;--text-modal-title:#ffd700;--text-update-green:#b0ff50;--text-warning-red:#ff5050;--text-tick:#f0d060;--border-accent:#f0c040;--border-cmd-playing:#fffebd;--border-cmd-copied:#888888;--border-input:#8a7a40;--border-input-focus:#f0c040;--border-select-hover:#f0c040;--border-waterfall-grid:#2a2a2a;--border-waterfall-current:#f0c040;--btn-text:#ffffff;--progress-fill:#f0c040;--seq-bg:#d4a020;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#d4a020 #1a1a1a;--shadow-modal:0 10px 40px #000000cc;--bg-playlist-item:#222222;--border-playlist:#8a7a40;--bg-playlist-hover:#3a3a2a;--badge-loop-text:#111111;--toast-warn:#e8a54b}
+        [data-theme="light-blue"]{--bg-body:#eef3f7;--bg-box:#ffffff;--bg-pre:#f0f4f8;--bg-stats:#e8ecf0;--bg-mode:#e8ecf0;--bg-waterfall:#eef3f7;--bg-waterfall-label:#e0e4e8;--bg-progress-track:#d0d8e0;--bg-input:#ffffff;--bg-select:#ffffff;--bg-option:#ffffff;--bg-cmd-playing:#d4e8f0;--bg-cmd-copied:#d0d0d0;--bg-btn-copy:#2c6fb0;--bg-btn-primary:#2c6fb0;--bg-btn-primary-hover:#4a90d9;--bg-btn-preview:#2c6fb0;--bg-btn-preview-running:#c8a060;--bg-btn-close:#2c6fb0;--bg-btn-close-hover:#4a90d9;--bg-modal:#ffffff;--bg-overlay:#00000066;--bg-scrollbar-track:#d0d8e0;--bg-scrollbar-thumb:#2c6fb0;--bg-scrollbar-thumb-hover:#4a90d9;--text-primary:#1a2a3a;--text-secondary:#2c6fb0;--text-muted:#5a7a8a;--text-error:#cc3333;--text-success:#2c6fb0;--text-modal-title:#1a5a8a;--text-update-green:#2a8a3a;--text-warning-red:#cc3333;--text-tick:#2c6fb0;--border-accent:#2c6fb0;--border-cmd-playing:#8dddff;--border-cmd-copied:#999999;--border-input:#8a9aa8;--border-input-focus:#2c6fb0;--border-select-hover:#2c6fb0;--border-waterfall-grid:#d0d8e0;--border-waterfall-current:#2c6fb0;--btn-text:#ffffff;--progress-fill:#2c6fb0;--seq-bg:#2c6fb0;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#2c6fb0 #d0d8e0;--shadow-modal:0 10px 40px #00000044;--bg-playlist-item:#f0f4f8;--border-playlist:#c0d0e0;--bg-playlist-hover:#e0eaf5;--badge-loop-text:#ffffff;--toast-warn:#c07d18}
         body{background:var(--bg-body);font-family:monospace;padding:20px;color:var(--text-primary);transition:background 0.3s ease,color 0.3s ease}
         .box{background:var(--bg-box);padding:15px;margin-bottom:20px;border:0;border-radius:4px;transition:background 0.3s ease}
         button{background:var(--bg-btn-primary);color:var(--btn-text);border:0;padding:8px 16px;margin:5px;cursor:pointer;border-radius:4px;transition:background 0.2s ease,color 0.2s ease}
@@ -102,7 +102,6 @@
         .rs-control .snap-prefix{color:var(--text-primary);font-size:13px;user-select:none}
         .rs-control .snap-suffix{color:var(--text-primary);font-size:13px;display:inline-flex;align-items:center;gap:6px;user-select:none}
         .shift-control label{color:var(--text-primary);font-size:13px;user-select:none;transition:color 0.3s ease}
-        /* 计分板 / 选择器：各占一排，窄屏时 label 不会被挤成竖排 */
         .shift-control.sb-control{flex-direction:column;align-items:stretch;gap:8px}
         .sb-row{display:flex;align-items:center;gap:8px;min-width:0}
         .sb-row label{white-space:nowrap;flex:0 0 auto}
@@ -152,72 +151,37 @@
         .import-nav-btn{flex:0 0 auto;min-width:90px;padding:8px 20px;margin:0;font-size:14px;font-family:monospace;background:var(--bg-btn-preview);color:#fff;border:0;border-radius:4px;cursor:pointer}
         .import-nav-btn:hover:not(:disabled){background:var(--bg-btn-preview-running)}
         .import-nav-btn:disabled{opacity:0.4;cursor:not-allowed}
-    
-/* ===== 歌单列表：窄屏适配（自动注入） ===== */
-/* 歌名默认不换行，超长省略；宽屏下这行不起作用（有足够空间） */
-#playlistList .playlist-item .pl-name{
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-}
-/* 让 .info 能真正压缩：flex 子项默认 min-width:auto 不会缩 */
-#playlistList .playlist-item .info{
-    min-width:0;
-    flex:1 1 auto;
-}
-/* 右侧元信息：宽屏下保持单行、小字号等宽体。
-   这些原本写成内联样式，但内联优先级更高，会盖掉下面的媒体查询，
-   所以统一挪到类里（渲染时不再给 font-size / white-space）。 */
-#playlistList .playlist-item .pl-meta{
-    font-size:12px;
-    white-space:nowrap;
-}
-
-@media (max-width:640px){
-    /* 上下两行：左侧信息区、右侧元信息各占一行 */
-    #playlistList .playlist-item{
-        flex-direction:column;
-        align-items:stretch;
-        gap:4px;
-    }
-    /* 第一行：ID + 歌名，横向排 */
-    #playlistList .playlist-item .info{
-        width:100%;
-        flex-wrap:nowrap;
-    }
-    /* 歌名占满剩余宽度，超长省略而不是换行（换行会让行高不齐） */
-    #playlistList .playlist-item .pl-name{
-        flex:1 1 auto;
-        min-width:0;
-    }
-    /* 第二行：元信息，允许换行，字号略小。
-       box-sizing 必须显式写上：这一行的内边距是横向的，
-       不加的话 width:100% 再加上 padding 就会超出父元素，
-       表现为底部多出一条横向滚动条。 */
-    #playlistList .playlist-item .pl-meta{
-        width:100%;
-        box-sizing:border-box;
-        flex-wrap:wrap;
-        white-space:normal;
-        font-size:11px;
-        gap:6px;
-        row-gap:2px;
-        padding-left:calc(2.5em + 12px); /* 和歌名左对齐，跳过 #ID 那一列 */
-    }
-    /* 窄屏下分隔符是多余视觉噪音，隐藏掉，靠 gap 分隔 */
-    #playlistList .playlist-item .pl-sep{
-        display:none;
-    }
-}
-
-/* 超窄屏（小于 380px）：进一步压缩，避免元信息挤成两行以上 */
-@media (max-width:380px){
-    #playlistList .playlist-item .pl-meta{
-        font-size:10px;
-        gap:5px;
-        padding-left:0;   /* 太窄时干脆左对齐到边，省出宽度 */
-    }
-}
+        #playlistList .playlist-item .pl-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        #playlistList .playlist-item .info{min-width:0;flex:1 1 auto}
+        #playlistList .playlist-item .pl-meta{font-size:12px;white-space:nowrap}
+        @media (max-width:640px){
+            #playlistList .playlist-item{flex-direction:column;align-items:stretch;gap:4px}
+            #playlistList .playlist-item .info{width:100%;flex-wrap:nowrap}
+            #playlistList .playlist-item .pl-name{flex:1 1 auto;min-width:0}
+            #playlistList .playlist-item .pl-meta{width:100%;box-sizing:border-box;flex-wrap:wrap;white-space:normal;font-size:11px;gap:6px;row-gap:2px;padding-left:calc(2.5em + 12px)}
+            #playlistList .playlist-item .pl-sep{display:none}
+        }
+        @media (max-width:380px){
+            #playlistList .playlist-item .pl-meta{font-size:10px;gap:5px;padding-left:0}
+        }
+        #toastStack{position:fixed;top:14px;right:14px;z-index:99990;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 28px));pointer-events:none}
+        .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:6px;background:var(--bg-box);color:var(--text-primary);border:1px solid var(--border-accent);border-left:3px solid var(--text-error);box-shadow:0 6px 20px #00000066;font-size:13px;line-height:1.5;opacity:0;transform:translateX(12px);transition:opacity 0.18s ease,transform 0.18s ease;word-break:break-word}
+        .toast.show{opacity:1;transform:translateX(0)}
+        .toast.t-error{border-left-color:var(--text-error)}
+        .toast.t-warn{border-left-color:var(--toast-warn)}
+        .toast.t-ok{border-left-color:var(--text-success)}
+        .toast.t-info{border-left-color:var(--border-accent)}
+        .toast-icon{flex:0 0 auto;margin-top:1px;color:var(--text-error)}
+        .toast.t-warn .toast-icon{color:var(--toast-warn)}
+        .toast.t-ok .toast-icon{color:var(--text-success)}
+        .toast.t-info .toast-icon{color:var(--text-secondary)}
+        .toast-body{flex:1 1 auto;min-width:0}
+        .toast-close{flex:0 0 auto;background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:16px;line-height:1;padding:0 0 0 2px;font-family:inherit}
+        .toast-close:hover{color:var(--text-primary)}
+        @media (max-width:520px){
+            #toastStack{top:8px;right:8px;left:8px;max-width:none}
+            .toast{font-size:12.5px;padding:9px 10px}
+        }
 </style>
 </head>
 <body class="loading">
@@ -255,7 +219,6 @@
         <div style="margin-bottom:12px;">
             <input type="text" id="playlistSearch" placeholder="搜索歌曲名称，或输入 #ID 精确查找..." style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
         </div>
-        <!-- O.B 排序栏（API 模式专用，原始部分不受影响） -->
         <div id="apiSortBar" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
             <span style="color:var(--text-muted); font-size:13px;">排序</span>
             <select id="apiSortField" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:5px 8px; font-size:13px; border-radius:4px;">
@@ -471,7 +434,6 @@
             <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
         </div>
     </div>
-
 <div class="box" id="apiUploadBox" style="display:none">
     <h4>上传到歌单库</h4>
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -489,9 +451,11 @@
 <footer style="max-width:1400px;margin:0 auto 20px;text-align:center;font-size:12px;color:var(--text-muted);">
     GitHub: <a href="https://github.com/Zero-Raltal/MCBE-CBNoteBlock/" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;">https://github.com/Zero-Raltal/MCBE-CBNoteBlock/</a>
 </footer>
+<div id="toastStack" aria-live="polite" aria-atomic="false"></div>
 </body>
 <script>
 // A 全局状态与图标
+// A.1 文件与播放状态
 var currentFileArrayBuffer=null;
 var currentFileType=null;
 let originalFileName='',currentSongName='',currentSongAuthor='',previewTimePerTick=50,previewTimer=null,playbackStartTime=0,isDragging=false,dragTargetTick=0,isDraggingProgress=false,wasPlayingBeforeDrag=false,importSeq=0,importCopiedSet=new Set(),importCanvas=null,importCtx=null,importFlashUntil=0;
@@ -505,7 +469,80 @@ const ICON_NOTE=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentCo
 const ICON_SUCCESS=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
 const ICON_ERROR=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`;
 const ICON_CHECK=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+// A.3 Toast 通知
+var TOAST_TTL={error:8000,warn:6000,ok:3500,info:4000};
+var toastStackEl=null;
+function toastStack(){
+    if(!toastStackEl)toastStackEl=document.getElementById('toastStack');
+    return toastStackEl;
+}
+function showToast(msg,type,ttl){
+    const kind=(type==='error'||type==='warn'||type==='ok')?type:'info';
+    const box=toastStack();
+    if(!box)return;
+    const text=String(msg==null?'':msg).trim();
+    if(!text)return;
+    const icon=kind==='ok'?ICON_SUCCESS:(kind==='info'?ICON_NOTE:ICON_ERROR);
+    const el=document.createElement('div');
+    el.className='toast t-'+kind;
+    const iconEl=document.createElement('span');
+    iconEl.className='toast-icon';
+    iconEl.innerHTML=icon;
+    const bodyEl=document.createElement('div');
+    bodyEl.className='toast-body';
+    bodyEl.textContent=text;
+    const closeEl=document.createElement('button');
+    closeEl.className='toast-close';
+    closeEl.type='button';
+    closeEl.textContent='×';
+    closeEl.setAttribute('aria-label','关闭');
+    closeEl.addEventListener('click',function(){removeToast(el);});
+    el.appendChild(iconEl);
+    el.appendChild(bodyEl);
+    el.appendChild(closeEl);
+    box.appendChild(el);
+    requestAnimationFrame(function(){
+        requestAnimationFrame(function(){el.classList.add('show');});
+    });
+    const life=(ttl==null)?(TOAST_TTL[kind]||4000):ttl;
+    if(life>0)el._toastTimer=setTimeout(function(){removeToast(el);},life);
+    return el;
+}
+function removeToast(el){
+    if(!el||!el.parentNode)return;
+    if(el._toastTimer){clearTimeout(el._toastTimer);el._toastTimer=null;}
+    el.classList.remove('show');
+    setTimeout(function(){
+        if(el.parentNode)el.parentNode.removeChild(el);
+    },200);
+}
+function clearToasts(){
+    const box=toastStack();
+    if(!box)return;
+    Array.prototype.slice.call(box.children).forEach(removeToast);
+}
+const API_DEAD_MSG='API服务器有点死了呢，等等吧...';
+function isApiUnreachable(e){
+    const nm=(e&&e.name)||'';
+    if(nm==='AbortError'||nm==='TimeoutError')return true;
+    const m=String((e&&e.message)||e||'');
+    if(/Failed to fetch|NetworkError|Load failed|请求超时|net::ERR/i.test(m))return true;
+    return false;
+}
+function reportError(msg,opts){
+    const o=opts||{};
+    const text=String(msg==null?'':msg);
+    if(!o.silent){
+        const el=(typeof o.el==='string')?document.getElementById(o.el):o.el;
+        if(el){
+            el.innerHTML='<span class="error">'+ICON_ERROR+' '
+                +escapeHtml((o.prefix||'')+text)+'</span>';
+        }
+    }
+    showToast((o.prefix||'')+(o.toast!=null?o.toast:text),'error');
+}
 // B MIDI 解析器
+// B.1 MIDI 二进制解析
 class midiParser{
     static parse(buffer){
         const u8=new Uint8Array(buffer);
@@ -601,7 +638,7 @@ function makeTickToSeconds(division,tempoEvents){
         return segTimes[lo]+(tick-segTicks[lo])*(segTempos[lo]/1000000/division);
     };
 }
-// B.3 计算最佳 tempo
+// B.2 计算最佳 tempo
 function computeBestTempo(secondsArray){
     if(!secondsArray||secondsArray.length===0)return 20;
     var minTempo=15,maxTempo=25,step=0.05;
@@ -618,7 +655,7 @@ function computeBestTempo(secondsArray){
     }
     return bestTempo;
 }
-// B.4 MIDI 文件处理入口
+// B.3 MIDI 文件处理入口
 function processMidi(arrayBuffer,enableSnap){
     var result=parseMIDI(arrayBuffer,enableSnap);
     result.timePerTick=50;
@@ -633,14 +670,14 @@ function processMidi(arrayBuffer,enableSnap){
     if(mode==='custom')customSoundKey=sanitizeCustomSound(document.getElementById('customSoundInput').value);
     renderResults(result.notes,result.songLength,currentSongName,octaveShift,isHarpOrCustom,result.timePerTick,customSoundKey);
 }
-// B.5 MIDI 优化选项监听
+// B.4 MIDI 优化选项监听
 document.getElementById('enableSnap').addEventListener('change',function(){
     if(currentFileType==='midi'&&currentFileArrayBuffer){
         stopPreview();
         processMidi(currentFileArrayBuffer,this.checked);
     }
 });
-// B.6 MIDI 解析并提取音符
+// B.5 MIDI 解析并提取音符
 function parseMIDI(arrayBuffer,enableSnap){
     var parsed=midiParser.parse(arrayBuffer);
     var timeDivision=parsed.timeDivision;
@@ -703,10 +740,10 @@ function parseMIDI(arrayBuffer,enableSnap){
             allNotes[nn].key=k;
         }
     }
-    // 音域统一在导出时处理
     return{notes:allNotes,songLength:maxTick,songName:"MIDI导入",tempo:bestTempo};
 }
 // C NBS 解析器
+// C.1 NBS 文件解析
 function parseNBS(arrayBuffer){
     class BufferWrapper{
         buffer;viewer;nextByte=0;
@@ -896,6 +933,7 @@ function parseNBS(arrayBuffer){
     }
 }
 // D 乐器映射常量
+// D.1 GM 到 MC 映射
 const GM_TO_MINECRAFT=[0,15,15,15,0,0,5,14,7,7,7,10,10,9,7,5,6,10,6,6,6,6,6,6,5,5,0,5,1,12,12,5,1,1,1,1,5,5,1,15,6,6,6,6,6,1,0,3,6,6,6,6,6,6,6,3,6,6,6,12,6,12,12,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,13,6,6,6,5,6,6,1,7,6,6,6,6,6,6,8,8,6,8,5,15,6,6,5,14,14,14,5,10,6,6,6,8,11,10,9,2,3,3,8,4,6,8,6,7,2,3,3];
 const GM_OCTAVE_OFFSET=[0,0,0,0,0,0,12,0,-24,-24,-24,0,0,-24,-24,12,-12,0,-12,-12,-12,-12,-12,-12,12,12,0,12,24,24,24,36,24,24,24,24,12,12,24,0,-12,-12,-12,-12,-12,24,0,0,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,24,-12,24,24,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,-12,0,-12,-12,-12,12,-12,-12,24,-24,-12,-12,-12,-12,-12,-12,-24,-24,-12,-24,12,0,-12,-12,12,0,0,0,12,0,-12,-12,-12,-24,-12,0,-24,0,0,0,-24,12,-12,-24,12,24,0,0,0];
 const DRUM_TO_MINECRAFT={24:13,25:3,26:4,27:3,28:3,29:4,30:4,31:4,32:4,33:4,34:8,35:2,36:2,37:4,38:3,39:4,40:3,41:2,42:3,43:2,44:3,45:2,46:3,47:2,48:2,49:3,50:2,51:3,52:3,53:3,54:4,55:3,56:11,57:3,58:4,59:3,60:4,61:4,62:4,63:2,64:2,65:3,66:3,67:9,68:9,69:4,70:4,71:6,72:6,73:4,74:4,75:4,76:4,77:4,78:12,79:12,80:4,81:8,82:3,83:8,84:8,85:4,86:2,87:2};
@@ -906,18 +944,17 @@ const JAVA_SOUND_MAP={0:"harp",1:"bass",2:"basedrum",3:"snare",4:"hat",5:"guitar
 const JAVA_KEY_MIN=42;
 const JAVA_KEY_MAX=66;
 // E 音频采样与 Base91 解码
+// E.1 音频采样数据
 const SAMPLE_LZ91='$$thE,y_fAFHKM__YL$4CDILP7d~.hXADA0k9xmg^>Qua3bmKABA^FAAGOC&JA]AlqigS[%dLR|BG"HA=p%yCtL&*hhAAA7FQABA@Q@}:4pK?DL&AA@Ap)NTNudZAAFBB2/E9j;UkEAAaLEs<FJBi"bA@Q":P%ChzKuBAA<snPIdM+qeYGEdu[EL4<d,ljMd+|Kv5E$`hfXcA+WkoK[`t:k5x(FA/:%p,?dZvyf)(+{TDln8,F4*^jkvmDPK1wOu.2a>1H1z&]LUF4#Cdx_bw@<[/@#T,3#{$q~%_dEO`*Rb6Im3$UHl1dzM:d[v`>WBk8R$eck0g#03Sw_q??Wn2<.$`6hW:Jgf=z%9fSxk^hcx|.z+R@~|rpszSz":u1b@c}v:y(6nGo^pr1,A3&JQg=UWDzt3LH9{(VPjy5H!4@ky8gc6:3^~T<5yR0_$vcwvtWwUi#5@xiwL|]k_bEn;i=M|g9PZ`(j60C)0Q6`w]eUt8EB}EjgQ//}|Ap!&_31D{+Tlc.cH&Vf&Wl~nlK,pgPQVh[,>BANpnnQ*L@gTS3ey=Ph5_@w,DiY>kMP1|=CNB7!!|j^/6y}<0OhoIR.!2GI{@0Vu7&f}[ktA]wy(l![n]Aaq+$8gZ0]U?0jd>yGCpAeSy6DY*eV8"5OF<.SC{O9Ev_yxAurJZa<X1x?W"5X?s}oPJVAABZU+s;CIMAT4cH3vux!7wNHeeB_7U)9XgqOw_(p.~PJy(eUU8XYIo8LoQW/?o2J2=.HBzZ"PJVAAI$pX5pt{q~!G<|E9T1Mb:H!ZTT@0LYoP$]C}_smw/x38=uFe6DfwB_(m]0hvc3T@1/jqFEd%k_K^de5)](1;0f#ZQ{20MtS3_XvhjJhY)DQD*$.nvzX(/4T)IT3*~FPW&&A6x[V>vF[is#bp8WT|AFm+qlZ)C.nN7?nK$`qF.?@(L@QOPWM3"O[j:PEK{7t0r/[%^?f@|D2HGgR[Vhq;3U>#9GsWQAPABt^mOkm/Zd!MJR#?MO;lfT<!QuzTz]]XgR70XWh)!MARdCU@r2cDMKB+pD%PX#I2W",x8W?I:&q*HMa~az0F?pb(C.4=KXc[_=dE?>`kJC4RySTq{O_<fogUB]~v3!s1B?%BS=ct#{{v(D{=eFm>LqsP/K_~KNO!Wvj)]I+HR//N3M;pgRn<aPPPrN?,fKT=Ic<6qpX@Xh]HQ{B`=U|9@ss6"`?A8A+>Hoz57>LJt7U7SJPOI?#cnen_8XfdC+O>5<0[Ct_BpI:wzN"hZ`5z)~/H>p(k1?v},{U%T]LDU_gU:[:xowGueKJ`U{mZ8E<{g{4gRQ3<Ra*<5QeuWkvh`mWkJY.mZCh^{r/L4{{L"g+YVe0~4BmW^56qK(o,MJ!>VsfyvSB=ME<YGjjd#mA<1!FfhHa6BE0`U]j:6BoFG}.o;foI@z`s"Q=_I]TXTL6r1jf7autkWSAa~qi[*rRLPg9/%5W(uMTLkDuQmsNQ."jOq?Hn>99%/{4rM%Gd>nY(C=W|.Fd+kh:w)v#B^{:!K"[`OxwWtIva{h1+U{I^h^t^kKKFL#g.@U*C;zUuf/X5!KqvuX:2dq46$J4:U"HAy:KFML3u)*BEABfjh2]H"#bnV&,v&i@X[0wPG^hkJDLco~^Q#a<.tDLGWt:%Uao~<ukR;C$G>&b1%(^eBIF8q%k0B=Q^C+W;,Xx.3@An~+LN)"tp)<_|&2DB]fGnkJub/<w+GS5h&9/^~Oh5m"#]rA&"_9/4_BGOm!;L9<hw%H04`B$$%>6UGaNqOP+y@cX}J>#&jr?h+B&^"9uem/7%O<A9H}!}894h>mA""K]>CE.&enCLp/>#:n&J/?01*;mc*!.$kxf*0a|owA"70>BNLJjiy)+=9i%(EfVU%TGi5`JJUB89gy9U#qSqZE*"OYrdONZt+GXLTcI<h]uqP6:fjU)O20njY3Vu.aIOSB)![{r]@*Q#5>1TsPc#Bo>Mwl@<_wPk%awAiJqmKq1B8ABt<>X>|.JVPuQ3l$;U_nc:&1"Gqy64B{nYwOP.Kcep@D3{"2cG>7EK^CA9p[X0v}xQ7"pFXL0/VED*]s31HKGEw3bCg@z1/NWIR)gOc,Mw,E!N$|=jPC!5PG23(zbgr@kQ5lCF+MADRgibMBFfC"L5;e.q.yWoef7#~M#ExDc>BV6VG%!WBjww37[StaFI|C|}pcXG4ok8yFobK+M)p#/<smb(fmItHAQ@<.+_?jk<NVgr0j"2@+".n1}RmG8KfUjnUI2Br]cs%w%ITT6DHhTtU3JnQUfHU!YKTtm1IrM"HAQ@8Qr.GN07x))4~l(LsFV$2Mj9n%t<Heo{m@`IcPoRJI44b("L"vT7ANC$"faK*#m)ebe9TVN"HA+>J/#~;Fr2n=6,.zYZFL$TLZzni.I&?=K8=R<0n[}@5!IqJ<GE>|,SxBj&67DDN"LSe&$%$D^HC"_}t)&L,vYrnU50@NqUVBRqM<O}(2(*QIIl)9=LvPlt7$1sr&>vHfth0/x#fh~Tq|0zLebiGDZFAA9`8|5t|3ci.U+IN]T/wf64R8gf*]cf_|K[ocw%&JuoH|?0l%}S/rNA;[@>vK1U/Iwq.|$;@J:&q!9{)SA{=KU]xFEmy>6ch|T,iJqz?~(tZyZY0c+t#a1ndW;}mO[.yWbK=bLTmbl!y?iKH8aSUAT3g}wgO=,:mt|JM(%afl}vyu=q8?Fs`!QuSA5O3KE:|zhKP^s1qY&bE7FnOXSJDF!G%gu2`?sB6CC"Xf=$Ts]yWXj&%hL)@2L*!(?1~`tC9&*Cg_Q#96ueRjLWsvF?<4M]1ue5ayp/I6RQ(w4^#0bE;PAA+/4&bI<{h2"+mQrR>Dm=VL,T!x?_*v}e!8]1Aaht"qV*.nPw5WaCD:N|4gc2Cm):OFIeNnyHyKAA?zsDt[?(Q:yL#)w))8!Nn`Gf^(6YPMNf_y+d6Y:|3Zf^Xd[.im;B<6d(8t;Qc+JA,>&BiBwWaA.oX3(!#($s2*|6x|H>M#^{z.az?`L>`w#F!oRRpZAalkO]aegWsr)e88RJ@i,<wpEa4ey%au/SJVAAvvP42aRM_"3JB/tZGQ`BS/MDDm+Mhx^Y^5t8/ziM{^&otYJ61a*mH},,3)/|[KeIg=w1KWXSJVAA]m3^^dw)BPJPx:/u7I<xKMm[gVrNo(Kbl;taeAO6{ADre(ZSim<9?>|:[O3MH&LC%l`,J<LU4}+~J_<Jt1h%iRp+V0nLev|jJ_(xv>#*lF8I0$qA4^r^#)[q#CLV;t>Kss%T,LOENHUEao,?qD6CC"kVVrq/[iBShAEMQGvTqDJA{sl#HOFO=;QR,=Vx@=TtDj#h==/p`fhY0?ph|&/|7(;=S+6WCG6yN][S]JOM`Ie:@}mj4j^>OcwXyK&jJ6UEik|0M9/C)n5_2yRLa.`aKyDGi?4_8@=k=r%Hg,mA|DuWZ:9o8#qj4]qB.1*fsn`8Z^cIN~$b.pO`AkR#IXf=mxd@f&}u3)K5?FFfCji|f!~u+n(TV~WZx(DAIo6gFX;]kbQC+8m2BjqQfTk+K5f[zKI1t*<k@Ue]l7`PY(+ck_DRk8`+y|C2AwB{UK%u=eR9FtHA1[r|I.t/yk>]QBLm5P+iSv|X(y)n"xqI$yZ_:HZ0%f7Vw~M}K"XTK%;eqI|[ERB/#@C]R:a7ARJVAA3b=RlrK$zMCYQx"~;j1r9DRpPj6PQcpU@*:$Xz#K(YERvyV]@I,x4fzthg((.thY}~Qq}RyLF76~IdIY#W>k3C3GdOnXtlad^cP3q<i{JvI6{6bP81539Uv<(C^Jf;a48o;*`]!:*CR3}.6|GtHA|;+V=#nMtny+a3$=d@7ePe/4erRy@tWjYT~D_.NdKsLmdGhE#kcoMtOeJvRe~|i2Sg:G3>m1TAW;WDVHRp2NsR;JjL$4IB1^c^LuXW"P{!?t"j]PLS0okfJb~uwZ=O*==6cz%>l9ZsQ/iI&&Z#{Q:!DA+yWaQd0(!F/US"DAlBMMlBAAB5:marefp@>)JR@xnuGlZrMtKA5[7A&"4P.45CT|!7ETSTJVn?_3F!j8>oRC&/@/Z?lS3ges;@QVFkLYhP[f~JHzY6RhM*7|].Nv{POMg9i_.),;F.aK#YPwP@PCJfHcpjMFqfZL99*e/vg*C@Ef=|&vOc8$g[!yg|}8Fne^c:cY1^SyR.d+$tGY?hvi[(M_U|(d0St[vTw/2.1K4L^GO^tk+*`&g6FF,p~_>buT]#YHnx0mp9stj%DKy>:%q/(v/Qj!V<yX8/hKXiQ+dB`LMIp{*O,MXPajoPq}g]UWn3"ri3}Z.F[7S3];15r%Z(qauZsea=#ROig?tw;?T9B~u+8eMA2rbQY,X)5FCv*[JG,!SZGRI1b9~c3&B;sa/&aN`c#Soupc9FBvzZ)/S=vD=g165N+(Y8cXA;=Of*6iExt`.N(o|57lYIxgL#drS>AVd}Dt01YGw76~V(T:{&nIY9N:^cV=6.sN0b7d_>EGl7n4wpEb8~DAS"Raf|PA*B_E>d8Om_gtsBAA<sCO.Fruyc6K5aML/I);+|at2Xo_I(H~SyT;iUTGF8_*N5x7QVDE(blrG;=vzjO|IXP&DaKg]u^+T#h<5RTrUhZ}gugNngkH)O=tTwKe(<5$SVZwypg#2QO#0!lS{,WkMDPDHLf<5=UwXJcwG7h]&Fd+6yZo7.A7:wu3#44)R|_7?s$#ti#7wo|GF{F9Ve[wNak?vCThz8?i3)K2CC~W~F66jrE05KRT*(C*3Y&engPvQG1_/9,jsc&31O~NIr"~*F02WeC(4:(d<%;Ayl[{dBlLmdV8&X/(TQ3u!`zJs?oBG;v`TOuAniL)=3"CjnAf..7`8`6O,,iw<aAdP2#:S(.R2xT)^Ii=sDu8dDadA1@Bqb)I"Omq{=,?xZc7U5PY8x.OJoM3w*k]25Yi9/>7pZ{Lb@y:U5Er5s!7,knLJtN/rJr"4w=3CZZ2#9NMq*}_2PE&Gq!]z|/o=#fJNO{gjCINUyPDn~[^W"3J*U)Vz6/qf^`t,LWwc#m$o}p?8)WOrLe)nFWEpi6kKSN4gi.F!T%!prfWa>tLY[f+5ir:R$"s@h]{iW>YSt$,KJdJztXr^tRl*x,7$QkiQEUN<C7fAAmFJ9jR^9w1HmldQN_wpGcc$~37.v?4Pu`a>Kx:{~]^&#oYjEV4u1{o![#HD$$}zh~lAW^Uk[k5%EO_fdfK2}Pkc&`:jIiA@(buUZJIU<lM>#_JsJB=|L,g;~nY*ml,5<vZCeRjur+t"r_KlBeDo>EP>)$*xmQqo<7>X@{{6c~0W#c)xko*+]<4Cn48];^(jR,yXQ+0INb~0AREcrRl5EU|(Y5!7d29o5n1Kld>p5{?hv^h"j&L.ecYJ,;Qb:zN%Z2U2i3|%|,Fq}X^IT[o2tDULOOcrrK*{JF&OmZtAJY4WofC,#FyE(]f=KAE>yB2vlSws5^J.c]Guo>r`Jy|r"]a6[2|N,P2=X~)to4G&,zSIg7TdMoT(u`Mr{]@n@qhrlJ@:#6jQ_Fkn&^gptC+a6Ng:?ojYPaYf|@q)GH"uY<!J/F0[^+#DV4(8["HPAPAy:e9ZM27xCkD|^&1Qu|nQ3GN+iI8j`L(w2tU]knWu39N!gV0N<t5]}nW*So9El}cPeK*pWOdpMC_8Z"|QtW@FYX}Mf.m_W~^5#?dfC`C25w=]9fKb@kNCrp8m<$@$]8)(5|umc%xRW{a*o_su|JAPA1[,VnAQO(>)Wt}l<5m^45b!:_JIlm?a?drD3$F`;=bp+@TcWJJvcb=|="lGid0%tq@gMmOvE|$<Rr0_lmsP}h~/RM0CMW02f?mFjd:6Zc=xbdWf>}h6sK6Zb.6IA/?~vrY%8+<D3h)Yt0>ymeAeAH7zo%IweNCY]z!aw,u6Nf3iqUzf3~ePOQMjzXR9SpDKxHq=P,KFvFJYbna<OFL"zC9oB[8sap.izgVBs?GQT{CO0nKN?9zM)d,LbHtEnIZ{*`A5~A9OI5>h]=6%vV8c3;F19L<I{Mbs0#Zj*k<H"HAa]hVr~#emFg/e>!od^+pOr$pO4HIa|IMkC+cOv#{~Dg%QTaP%N^8fhsVR2M?,jw+nSW.)8nz8m>/aiD_ywTm;g`>a?5kagCzwb,vud$.jm?HIin/n[?a,Q3&!C%|3y,bzzQl((Y6!36(k*WI8:DtHAa]V1j7Mk:.iVW?D"l]dkw1)cWUQp.3p/yt?jv@XpCRiao{cKtm2n@%}E#iy,&A|F`D19}&PaaIhg:JS`sCcz0C6NvGvzlzv]}E78b|j!OY8@Xlnv_R}5`&GUCx+dRHd}wS")Oz4g0.uy^Y1.T:+>BA1%GnNJ[fTBdy`gV70l66hu(X*B,=A_uiCLJJQ[(B,YR]ozGmBxQk/&m$0,l=#Z_H>7i=a65*EkOOt|eP"t]%c<}1/U6`L&EOLAT+W=BR^00j|u.x+E%rd]Kt+/_5w5Jm3/4Z37iS8zC(Tp{SU$k_AA$gZyftzYn?JFCrm3Cv}SD7[]E.z[W1xX<gFt[mmog`8yXXeprUy|JS]0eRTEtQXcLx15aOMSr^tgj8KVP_0xx"./XS{f?aHF:K$a^u@,RhURmFce~k#tgg>:yET:04H%$#=)fQ},QxeL?98OK"HA1[8y=(xNd`w(?3i?kk>6_X+k}T"Z!3?^<)kgHmL/Id:aHKs68z165]vA:q1{y$9>e^oI)$&KK6~={d"4g[Mz_FWq9.,h3PO`3ju$Kp/f~H(f=zg#i8`jd[<h:!E_vR/zfcM2zE)g^1:U3v#*xA8AMcmj$}V[X6GVyp__EYRC[s{)3<Ml/QnYgf,L9?zHOdrFpP`TLM]u&Bohu]Ah_?Ws~PwBjEmKm~"}vUYEK/x0Lpvc/RycwYm]_gDybz9EXx<$>0SyU6E3j:uTS/=3P~jDBsAF|U9[R51GqNs4p@WAeAH7F&lPpCPFZrloP%P./<^8(UvL~S9*W,fW*(]:26,&&8*TGdkyL9i|ga(4xpL+x>My=`xE6:!hrQlB;wyrjI3}:u$()[|$HhUgDmD;U:>U+{/P$U`@_6]HdKcv,``zS@~+T{z=Ca&}0^~FX`f0TAPA(,w3]~:8H0kkM*||l!eHs65ihpr~Q>oRX)wy&`G7o)QA7S3kBK=NGe*LVRGn|Gmj|U<6uG$}5Jr(}5pExTI#5S9!B$&b3m)~5>YYaf9Jy;vp5G^/2wEHR#nY?OS~DGG!/K}RaXuWN#+E7&8j6yGABV"BYYE9keUZ###;{aDr1@xN1i6]{m{[I1oC_y5_Y%O6Lg}u,yA^9u8u$Ae9wqVyE/lwv3/]NZP3ENM^OVBU}xZkcV;k@TA_w3xOCm}:~XmG2F5Y5l1IFQB5EIP.O&m_Z&c]h3G4W2,gM|7b/<}t/9(ZrC6:piwD#8]9N{GlQIc1S5![?OC|Q#R=e4EGzwv*h_fn)~%tQHNA#@V:?}MZq`?u#_c!ViQE~|ecL4{Y*>CTn.5>3zsG3s3N]!qMze3Z,3EiX%&}k,CW!IxqMw6<Z:mQ9pj6AXo7l8qO,1~9KmTA3(TINt?A*BA%Y/pF[hkD4}.9JJ9qBO~WA;BP.iIU7])$f^+n6%)nL!s=1QLP[Q`/j2MD0S<^xu]+BV`*u8H(Cw(rdHs|eDF`*O9aez`zK|D~NALw0YPE&C[.J8}yM*@w;Yve@YRq@J#@kPcXw`rkb@XiGskTNUIiD"K:iC_X?&&~*7Q;oIz,22],y[Qo2HXI4D*K4ObqQ?Z!.tMhSduW*ME"8i%_bdtZf)jkawHeEXegfxcFZfUnG/x6JI$EDu|xr.g0$FnTxsc;C>4oCc&@vE~Gjt>nSVU%$?"RIn3Xx2R8w{vsD7V:fYSFx;)8W+@c~mMiQ!Y^}^iJ#Y^TdZ.v<1,:rT1=ru3/BOV}BhK`J8B4YCuP<zUza]]oJi+C=rOZmS_!AQ&$nh77cSm^Zu}mR*E=o^~&{`FD2H/<XxYuC8C68mZyXy@eGAXhT=LbK3!&<sz.&2b$}P*sg1ggXn/9H,pG{$Jh2MGg(6$:H}=x8K9bi)eoW@:~$?qN#x!<cx9M31+uXClVQC&D0^S/Tq3+N<FgiUn<.&wAQApJ6MBt{):[*n|Q"CDAM/0`j:cZt0rup2^PHh5mMW^wo8@v.Dy,3a|67xQh355!&mg*cqV8m(`yMUyV|*jak<PwKhGN1FNu!O3~c5y.LJH%L.+V4m.KYFTQit3NjYE~?(C!;Y,pfYN){mosGMPVg?!<Hb3N76>helMaFEBB}S9}BwT+FZc,xY84mYu;GX7rS$gAV(],"2=d:>{1V,SuU|Ji{7D(FOj?o2i^HJT|BLL_q53+A;G5W16K|DiJzta"oUo<^Evq]UfrW&U+IkwDqqP+Z)_%q6E&<GN]bC|axXKdF&$SKb%l1G:rYi8?1{D46+`Q;l#~D,K_tKJ"@9EKWj:CK}"M]@c|ban$41wKMt&Un|.M(.Ga}3>F+sB^>?w"rFk4>Tk,aH]&nW3tQ,1:KIuMyd5!B.vmyPt(sM*Ws+`3Pk?F4BZ]s9|>niDFJne/y2lH<s1EnX18b2Qh8_E=kpER@;okkM10"XhuphW9IXDN*jo{=R5yF%PRpo_jkS;/a)4m%DzI,<u<lwp#qq>(wcB]TE|59Tn_xA5XKE)ca@lPZ3U;},vxE3F=Ufh+>~fgOHRMnw.G{B,iO.4y<U5=Ced?,.^Ou3^T}s[Efs<+XvIhC=B_ezG>QGuh*ch)95H%]DiaV@*ew8GtG7TJx[``IT1>iH68J:I"v*[n>!(_XwBx|DgI8n[rd8W:b9od`<v2xI_rQO=X,n)mkOh)k.x}2w::5p[v:?I;;T)Kt1(}|Nj+vVzNB=BTz.w^QDg~N+/a{mQIv7mqw6%Vlg8eMUq.D}CLBho2=/5]nEy@a|k0x]=0PF<)9?[b!h4tuIac=cm|"bY<[Ye4aoM{<e2#5aP]lI4{{_p&bmZ57pDa^m5,{hYQMD|$z{9"?c0W]t@Qe<[hd>VUuZb1<zMMdi`~vsd@8cU*#m<>5$%y~L~_A*Tymm*T{J=Df.(:0an9K_iI/|J#6(5!@WN"/r:nJ%B(ZO&/=08~P8$T>ZTuD"wY_X.LPDlzu+Rxh;QUFov!BGF"{<$*>)xO?JiMD&#A:F_}uqD?RLEiG@Nh!^HDgt<5"?DAEAoC3WBt)UD3(I%MgA`~;_NKnm:u=~VUZ$T(<a42:[zqLem$VBLac%#1/?RlASBW^Y|0?q{3+pH:]~V/r,F">8n)p8n_O=eX[P0qxZF[.>r%?yW}BDX4Mmx>WDHc#p$c2*7pS%{VBW@t$D&(qTA/RMQ;Kb6:+owa2$Rcktt[U$?fyzo/=Vt_F_"knleZu?T/J:M^qlSiI:K+;5[DFtycij@A~_%|hE4Tns7bi6Q))J"N$+66azsWY^msvc]O4lDq,rs:Z%k)+gt^Bx64>QRToE>9PuIui/bI/yrBP=&+|]EB@]lmfbKlbEIR:Cy3@_Eq_i!roJqHU]i!"AmWPD#B&j~jLwV/XuDrQV1!GD;a*M])UJs1V9,0VGb&Z,#j?!Xjs/?z#nJLv21{su*/)ayuUX5gn+NitO@+&FsY5[juAE[$^X/A?I0"Rx4=H6S|3o)E#(}5kEwT}%#SEHYx;cs[R%Fj{^1eYI4>n*{8`;U:Q6GRymH8"R0PrUyG)6{}Cm_9`":/{S9u(UU7Hypse9osK*K<8s;gQO:?`FOlOzIT%"#6ri?D6DGBfx"b47hLDr|Ra@##x3#6SXfALxT}T+/RC(LRPt4nXHH,lG)}M}5F3r0(wxQ>p#g@].gCOV6)FcTF)._MD3[%AA+S)zjBB^|h@W3~!W]Zby|;}2AO~*z=>S#b">PkUvNvt5/D}YV)ftMS<HRcSHec,9"mHP)rWdDHlxDFG>eRUR%hHV&>+rkyuK^8%cqV*5:]hBFGJVAAWeRc{iyw9yu?X1vVJd7f2<5&:1zJI${8`f,qeSK(l$RdsZt7,4vN>e#%qr4^KKnzXgn+tgtf?:mPcu7#2>)nT?]1@FH&%v#}:@t}xXpGly5yx)$u{5wi/$^PY}AA/tOy_bb~o(#Qjx65U~O77]7tk_AA%=!%+_1%9M02yyfPR7hJk:{Yyk;<)lI0=GSo,Y9s7eu~h3b~eQKyf0<B9vtIp#RAahsfXW5|t/JAY)k0+F@l3H|`aKm@1?G}$GZZs?<RKUNhfioT!M)1UN>q<a~+4@y#Nwv_c$lVX?[I#F!TEtHAa]l*Nmnz:f:?<;B,{[Ri:@38.ecKQ$(`@I[F[OS{Od^3tyvlj7Ux~DQgw,cMO]]d:H=$E_rro*up|:|qiY>I6Y{KO2QTvTB|Eu!cz%|8[G@IzGuw+`F9WCT^k3x#cH?1I:sL}{kmh|BV/SThZsMtHAo.usbu:MInk*LYUS[>O6IUHq:YU/jHG@$VdfPR)H+tBSC{c||?+*$<$4V[1n&6m`y8l2!^X9?|54kQ..%p![0n?v[]<8l)|K^jZvJzgbm(.^*2##M#CjUxFY!W)~9b2NTB?VCtv8&kd5h7G5k_AA%=q9@h7DTY,Gq0`;(bj9^&h)aGaBvi?Gy],0.J*eZxPS6.Ihi4p(<umc2IPQ5p;z[DM;eX2T7U2gA=7T$.81V?~wJPJgF:@vmh<o:Nrk7+H$DUn/e~Ffgv*~FZ~[`J##8.e8VltZ0:LUF+l6bAeA(,mJU)s_r|vn8rNHjqMeY!h3gmy,O;0QXn^=ZfZB.<1iGH2X`F0DNr85~dtuiJR%}HB&DJ?wPv`v+v(TZ/`s^PwDgx#}we6[F0VEd3;oT<VgkO[3Ybq![6JV4ez0V?~Pp&>){.J{yVOQpv!w+>BA0U[=e6~vw6)Kj8Hv_Y^I]t?"<WEN**$dx*8)}@jl/iQj4kT[y,KRDEeGIHFe2)}4_>q"tg=K$P5&fCZ<7"n2Kqj=:|Q?Y8vGw+1X*M>g,+%_pzdt~5|J/n##StQ4NOHzx|R8g.{`VI6(1eZ2VNJVAA:6DA+a:(U~3s|a_0+CK+)8@rt[914jB8@bkY@!)N(UFkiS~DIodNnBnRo(uka47c<fDo4).}6HJ]<DJMXn;W*PB^l`Y#$y6|x(cb7*wH.Q:GY>jUD00_o69j@spv.N5jG6d>GR&fnZz2svW3EtHAooS%iX{NkiB~:t5=aN"H`HxmUo%{D)Imm:hr~3*WneW{xo6Inf:(v2hcwO=7n}qV;XTy]rK|Nys&G]1zR%*N^[*E+Jc[?Ci?652v5GH!,S~O{CRG:t.QT(+vZ=R"&j(QrwI*m#V>G|fRo;wIJVAApTj~AzjNt!WpMZ{$TB]>{rlej*>m&V[uG/Q>*ZJE=Cx7q_G~H&#$XokqUNvI>^.+el!|4hB?PrtR>d~ZGM`kb|o&2T=wLh<b;O=4jCmG5FQ<6~l]Ue96Zk.SakLwLGW31E4e+EBLvG.g}}xu*GJVAAHZ!I&W?i_lAlHF!MQ;@^E^F:_3OI}`!C|#qz5Jme$lZJSeG(^Pg7xu~,@YOW*9cRf.uJd_8#aiq"z*>FgcY90!].kqW10j,Yb2K,6K?n_<=v9K>VvQTV?9@SH7gWHXc;R1U|TX6{Pq(+RqK|!FyKAA2CiGuAZSIzXvpq@qkE,YwqUQCaA6A%xPq&wExw$+A:*{@NQx>,4:WN>&|8oe[=xBhJR?>TdLIj|3ShlF*Q@4Ml@<x{_F}BvP_@tTWS5F7aRRW@Y4QkxS9EfuR~aZ4e$e#*83)zNX/ID%@2rP<?~:gk#Cw|zmd"]T^(T30@~g3H*pOr/K]O~U"T?J|CC9R{mUQxD6rv5`"8_OQ:mC"Y0z%cIWf|@t@!YKKJ5:TcG<Ur<!><6T$q5m<R!@NB@+*J8s+C_2A7LGWh!r`4SHIr|@uQSkwP5.b1hbv_gJJVAAWyBv;WSuvx[3QI[l#8ERnx[kwFGJb>&!QkFC7vm4Q^|+NTH0AI&CT^k"a/nB,J7^;no_*$AFVkjq5RDN<9Q_*y);y7qncteuh4s@}r_}]K%01iqItd5p$32NbR5t,2=gQgYgSx=de<>TL({h^G@&;N,+O@5C#WzmF6)`Mj}*D)qp/(e@!h3x#Y<aaO(oi:wF.hhQDi0.xS.s{Y>Mb$Mc`oUjz?%SZK7XYR<zFp;=Zqn#j,]:?,)E>EWC#9Z=##D)%RC.SHL1L*3YvT]UBhl0@i#mO9zPaIr,,h}9!u+v*B:C,^bEUcuW%$Q;C|2W&WBA%Op!@<6w9Wc[YHh61P|M/3X%6cN5R9nxW;#C1Tlb#<*$]`/Fz2KY)[@|A95&dzkpC90:<>|{dR%b/#(Ns6BrIi)~q;L,p*Fp&Dc09Y:O?ta50PVfp&"gyh__z$^U~K:%ZsG$men|?zaA")R/6x]QvGy:NAc!j7?>*9|1q6f2,B:=ha[e@a!.BWYJYX%Fw{V=8m2elXYsOqYzg[2EG=Fsrppmt}`S<#Hl{@~tWrjB1cJIyk6qQVDa@SIP@@B1$"^P_9[,g?8mj~BDy+()v?%lCJB<dx>ac3m`I%9aNzK/U|vD8<72gkJd_p+lm[e@bv$s#{oG9E(n%[#uhsD[+G@TcArmajm#4DluWvArM3`T$X`i][*R})GNhmCUbzBp}Z[t>;c<LTS(F0H]3Z)[ExQr2$^noDBM)"SZ<Dgv=OS5pvY`N0s{xBj?f.s!H{6#S=,>F29J.q:vog]/t@Is*_K(Nq,MG2iDZa[o^06/CXzZgHz)1u]gT>%s3lQca;o!x*Q>@M?>v:WGVp@Fq*o2Ptv{!T0$sfcd)^o&w~@mFwk^VNDanb28}M4mvnG3:|PFxJK2~*Z^)tenKZM3U6~C#N1RhA3jrwDF_Oo$x*x}^SkBu4M,.6w+X<T>,g{{==#f,4ZZXDO`=1.jU74DtBBA(<v?5Lo:S5I=?q|VHqLZZo:1|o?Ov]n8d.R}1adti1l?:sfG.OF%$K9{;B4b=<2D8%n0vN=8`6"6DkI0)`3%c4bwp"AYMc%iOGVYR^zP6[bfu]{[G75?"saS^e;kmEh*a[Xq]J4,nF]aiCh2L6r)yY[[Q[$0@^DSClp[:&:#%<#%x[Mc?DDH5F]aLe=M%d~bV!{2;e5f#ByJM|rMp~{qPiJ*fwx||1r[/0vhLkFF)J#0Rqm"9XuWP}nV2"N.nI0I5qfQcm+JVu`2p3uUwr<+hI05,(p2fD:Vp}1&G_sn|kZvJ?Bc|E0pwPuk3BLh(je`$H0KGi58Aey;sKYW7uI?,jl.Bdf9R>X&7~!.>{ZqRP|!n`($g=M^;F?*)dn:h`Oey,jEJVAAOSW4`ujaW64A:WpSxuD1]@[=(($zD[UMaQwUWCfhE!"L"A?GIfeZ:$5a9zO)A^QXSr7HnSPMChoEYfMp3>`LiHx9]0^N01KHxJ+h|PGLr}Dy2~]AYY#Q;8wy[CY1D}>f,ou8u91Lq_q0DI;m~l/A/=6>,B%+)EHVaImEn:ZKx#.R/P7x"PhKXF`3euXO~ym*sn|zb9WwvBb];d~QN._y,?7tave/1az563AYzPUP>,WSObVdsv|hdPv}BC}0]XI;wY,}<ZfBf4?){|@<eCiNP_6XGJkO,8hPW9WtXY3r.A[=E@,bt$%~cVgw;CuC1`NtP+*p{)YWd32W2l,Z7<J4Dd7~yx9~>#tyBRG$g!?2nhS4P;>7t#bHIn2n3,U~vcV&j}I3j34!X9$80=_KP@qf[?sIDz{M)!MdgVC3"KQ~0~%Zuc+p5r5_$^Fb&t1,KB6CBt}+U*qc{IdZw;?%}kg!GZZpuumTh&WC(0l+MzVjvU,?P|.T?J}7eqQ}M&5iF4W;Ou~:,9ZX4|ZU;)?Ws#GH($b]>Lk;uSpfJu0^fuJYHQ8@.olRh7Ul:34aQp[c%^{+TX,YVR#iPf$fj2jWv.0BZFC"`#n:w^6853=,H)Ql2Yi,4e>yw*zm`wN1w=6LuNo[#1q<%;|D:L_n*ag}X8a(Dt$9kK/a+b4N?@KsOu:!J5ag]LJxwbFV&t7873sT}|VRVrZMD/YVMj@z&Wiwl#[}d(IcTB1_o6*ea*|+qi?XIDyiEA|C%>X`E;zOvWLC{|Hu7%p`+y;lqnAOm?,CM.D"{PVyR.wY_7ON?HKUc]!Q6kjn`s:.o#7Tsu+O2hl?eEr2Kz+PAk|YCsQ*VPl5Gy;gWMb.~HX^oD2[1xya3CY/=SPV,jFP@b|Yl{p<;v&rm#k#EtHAa]G&Y`_h!uA&crGc,duk(O+W`h,j.~t,k;Q1QD[f=N*|M>GGJpdwDwd`&U8?2a2*yQLKS~wc*Jr%o3fWc=c:f<XA.Axnd},^3aFr_)QZfJ]B/h+{(`zjdOeBtJog1Fk/EQ@rfEw$VlKal%XS*z+>BAl%i87R?}o~cb9B[2!VN[,;M^2FF!r]yAS8Zk1~wkUEd^5s.+B#tPe^{nKGari64$]#6w8.>kF|((6j>(]qq.@aV{^UaU5D(#(AV2AsEs:0dm!f[9yi#i7sIB>/ke|TeF>fX?j^dZO[zSJ^S;;>mPjn6#sp9g~qmisGUKZMhUP?};PXp&gn!kk@|W;Ze^gwVg_/;|p*2c"U2iCM3CuFOt8_S/5{+9{0r8&/0.Q@Z*dH>se!,&|Oz4Nj:vkj1}GbyB3fx749`ZFe_3TWYTR^Mb=/uk!=ANVfJyZ*V,EnW^)_{P7I"7P999{/PWUIb0s8aq$VjkA(cN[F1yWWH(FfmNbrqlTJ,YpHY&}38T$71t}@_C}An{S49n/)wwjiPd2&{*vEh[/#|QKMH%Q>#Syny=U03PWVe{RKv4ox2%/oWpeXb?)9//u~+z{2K6OoA{DQJAIO)GnURAwAza7g]B+MCABt`_/k.dDyz;{;|)T=a(P?Vro@^#ADqMv(lmn+V6lUWf2K4$`.n4V_Aa7",:@^ME&J%l@g$oX$X+(=.>8.xmoLn;P?6`j2N9WMpJz({rp0%={c5y/o,JU^t$l`mR}k=<+|(lRsNP1xVuOxn@k1|~rd:&pWllr*OQg&XRZ7xls1bH6uWv{8?mHU=,Jw|j|]#n$3?~sciAD_V.;]9HzN+44PjU(LSILxt9EK,,<^%o8w(nh:R%c|nvO<GAFAd~;s<o{K}N"/zi[It,9Y^OOR"W;;bGrx>kN^3`]D"e%jr;?vrB}.+;svtbV8vyiVjb~Cn9_,U!Hf8]aWh9RXP+$^L9x?IIzHi#Pt;s>;).WQeSuK0LQL_M]cv6R[^B19V2(6lTW]ydG4xjt*dN:e3rb+ol]xbD7SL)!iuq(NJDopS)e*2O{ofWm#R3$q^;^]vA6:*AX}wkQwTaII(R83l``OC%MI>*k)d5H97{)R_OJl".JH3}hZI+T|AO(c3UGjaI:ob6&(;F(y<=)rV9VPAoq5j%bNa|bNVSYpBX0D!>UB)?M+%m.m@jH^dtUAOWg#660#M4yR_PPX/te?8ln+0,<+xOi"bs*uI3dI#IUWuPV@}/f(kKmu+G3(m:Q]/vod;B`!l/<y1R,KDHAAKcrD16tT(4$G#s_aDl>`cg`3_;*/7K{3`K1]Q#`{.68p_#oGf(.*dV5GAU4O4^?uyy;d;SWw_Hi]v:|7r%bq98<MipvkjgO;Hts~w4Da5YM8p8odS[0:]{|kOCN~0]2jsy,bAxg6$cG#@Ev`Tm4}yk({cF<T|<#g[0fp?IK`D[`7lwkI2acD0u|VRod~Z2[SP9(BP|?Q=$&^n%Tb<H8hde!;)#I29&Iz*YI)X,,FXvxq/0L+%uW{/>9>u^U6FrgE?Z0g=[vEu`sR@b9nt%+p4j:ZT^QI{%~?VElcZRm>FOiRJ)1,S@]C()Cup$$ByyQ!kjKK<EBKr")fb=%#@z1Iv=xtUDo81,y<g1AhV"s$QL6|ZV@x0[ATE;9T|@Q>e+>AK<U3|[4?lc7jw@BtN/R)P^BAX/Y!Qto"4}XAma"T_qcUGBeB;qv:8N>=?foeaEU~.u&gYY:qxeZ6/#)DfwD/lI=pty7TTEqi;(6v)?L:aRq!gA#,mYdur1@wR/C]D%_$)/B>gLsBuYt:=f8w:+u#qg`%qU>f)3QD2CrY{g.j6CD+D*Nh!a;FB3IAV!n/FsyIB6Q;Wq9_3$)]_i>jbf83:%gnWnDZaxUa;4$3@3co}4[7e[yG0;98+z1y#+O/Q<+)EtHAIo*[qcS=0+9xB2}gJ!qVY^dGP/oCZ_(e9beRZ,2Dg<Q[J{0QU>GjFzL5/zrdww~(~?">@0_`HtHAQ@>C+yk)KaenS[bD81[go|RU{p")~|163k=4FwMtFxG=e7[jOM[.%0`xA(!tuW=zz|0_f|{IO"HAQ@4c&^(CnKiUg5TcHq5EPl>/K[+>#Ge"O:yyY]/mpdZW{BXvZsqFk!IDI(~2#h>DbB2,6g`YItHAe+lv+_+86{#Ap_Aft[^^$+{YM?n!A^(W#EOPN,^92bp{qL3;=s+|"N6EcOGWg0*=mkbk,=4VD"r<x][IL.X,x|G).XK7tn$z:W@nk7cXbs/>!Ll#AOx<w1p41;$uyU$*rO0ZbWux]S<&YvrF1jw(A9a>@d!wzPI$"ONGzdkO>iydjG$(:G71Q1rc0156E=_%cOg>PhWjzL[9t|GBJFdZ&XDq+o^?O{{/AA`)ktG%CARtqBwpfAUPdZ4>OeqT>Qy+8LL2%1~4V/@.}7Wes{KnT1j]Y?lnTO!9zXBfr=VG93BJd^kgfd[h9jjn3@H@TMnUUs+N>@X})`EC$tx]:>SCT|AF}w%XF9(SK^rR!hl<sn<Qt];Z_4tl524E8BWGIEB~I29eeQ<%$HZvu(g>q`;Vw;ta0STvMvm$!I]=X^:RM;tSp0_(Dnf52~QF:mA]##H.xy7?38o&j4j}lq$G,L_=$d=_Fl~N,H^*Le*yEpaUt9O#(2^iJv>y{z)3bZI;>6&g2_n11U5]g~xUcyN6zdJJxT:OylR+}/z?b_jPv8_;CBe;cn&&]Q1~:BZu`9|[K3#;L[~ii/qN1;4Bj<;6wb,N0O6mft#`c*`gyO7G%]2qW%mXFkutnm"9.^ss5g3}GU<D"mn7Jk.Oyp/eoZb|BtSjvu5krE}:#3KwWk3Pu(y4]gjP,beKeoTwY]|sAAa4]Fg~DA{W@L^lRw,TiA=~,V^[(nx=o&qrKLU?IjU0Darlu/}hM/B:#,WINq2~c~^;?4JpG&ibxI,Dq,w6%{.G$9R5g%_{"N0zpV$&im5_}Emk[%^}J[hg,>Ahx6=TFAKJ24M)Kc@:f`gb:6?WKd]#IETW6d()!`d%W7BVxCpFRaV$UP|G`;Mo}EY]k;FLWm])%=HKwr2.pE0$qkuZLC#8vRKt={7)YI@eqz`*~(t8ArveVdPZ@]GB93Y|61o1>]w1KvzY~jDq4}@]^c$m@^I<e_e]u(~Cm>WB0~FGnLMB&oW3+!TQp#W*TslwXCG&_FYhw=@A`O5?=n0?WB@wr?1`w>+q&sV5{2J?m[3L*_lv1<OB@ABtV_>*D7lmaz{|"3%1aXIA=nW&|O`P(0H|4WF?mq,[(o`2xkyjU|uk;G5rK^Q#a4x%dFn&mcVoetD#F]:)B(6{Q{/]ak{01]JLdG?;WrKm{505kq.#b#,*pW,]x"<8cj0Zr$zvwcWMT85XMzkKog;>wh,&<H(lA@hdTqib&X&]Z*9Mjw0#fI`1P5u!GR)ogo1hkObD8s$t/.@Qf(oQ}oPeCm"Y8S)0rbf"L#H/aVlEI3tZ(ne]dK@n,hwBy:k|xc8I%L{M@*YlNzLkI$g9GJ&(xw3ta@k=kL/v#3Y=k~sg=>e(s)JFWw9<)I|=igq.&og=7r/6IYYfn9U6a9j7leSB/UNANH2>{79[Xu{FBFw;llNT|hQp?AwB<5SOW}0$d.w0y6"7({v}jOl_%Atp:2/1KPBU1$`ko(BLY|Q1hjlke3};vZhL~54XuE3)/>KN]dU|/vGu0Fst1C`+i=+=3}xHv&*F"eV60}L4+31zRqEbLJOTNCBCL|<B(Rx;p7$CmPyzZ2cP6@"1TELShs7^6s*c?t/w1k3zFs`H9[_=AA6FTB0VuW372<Dtu8eAr(}avqUOpIr}+ox]S=qV;WAK/TpvD%D,XdP=2iUH1D636XMmP%ah1+!`@3h!~F*+(%P0${x7b+c/({mq16Chn;.b5L$WR,.>VDXr^B1l$=<l/+C:<]dbkcW_=aBp$H7W/LyZ3SZT25bEjV#Vy*1)bn%)J.~^|Y:1n;BU~bjom7l5(25}^)q%_dc5PmMz8yAnaj79`#Y1URu}Lb?`s6H{qGQ4_:OD>*.v5&fn:?t}/.);JlcakLGuc;T)]$VZ{u!Tt!@OKNQFXSQRTj@9V(<[#s~$Oa>(dIF<WWJWVKmLoivS[(A(EC#fM+>xaLhDGOmW/TDO4+|T49?_U`tL0.y;^D<OgK=@B}(ccXBL{ss(;q(qr}a(mn19n0/YWhJ,3]vZK*EvXe<}/!C%5N!.4(IKKB`.`powpIP{ItzDT|FGS4Qq1p0GV<*I>+QKK>mZ|yrB#~$?6j(jqW?_4%o.RGxJyjmG(.jRiY(^fp^f)CFbYEV2+PJ.gE7d[mvQ]2X4+Q*!fanccF+%$BAk$T,(:;+35,0>hSD3?(G|A[g>egdeK9X(E&.yBt0*,!,xT#Sd$~~?Z|d@3;.jzCO&.kNW{UztW+XSa&UmN$quGue1H`hu0q5j5:Z6zz7b]3vj2vW;$wzjxj2MmHu}>M7rA>a[K42}Dq*)=g&o`NjS{4_eL)3TYYTxzR8vY5.HSe`o/{|p0`)q@P^Twu!sOFb6A.8(W+fVMx!}zpfr|HB_a4JP@zf|cBV_$%/p"m.]O7rsd+34Zk]/UJq>fmkEYXRdkNs]eec.F).=5zX~FOp8x0}*cJ3o!VwfhqfH+xcwKhW5=U/`J#1`6Bd32g(VLQYVmnQ4"mhZ/plokZL3l&;cPq5Rz54^d&)%5{E`rcDkiO<|C1eT;Wg_2QUjjmIj9!U4)s~yvDG<`}r/$ZyN/J:E!#[mstW=kVloUR<m}N[f4@M4.i)b"x=]Msc#a[dF*Vu1A4#[8MCb}NWn.`J#"})Ub1Ik4C63GyVk_0ajjFD=0+MKKb}aC#1zE5Y;]tn5RYFc"uzVEAPAh={/[F@Ou:;_}DsKXYY7ivj:tzS_NUl_7FOkje&Fdz_[%YiKQ%%XYN!Sm>^+4OmE?}4+wgf>.BqKD4j4Z^;^R83ViJSC1ZZ!`B"]R`O7+F,zjdtZj||px`N1c];r_5oj2jH}<Elt3P<FG{^<}]nu1>~X,tc_vqoq,1gn[sD+5yj{4U+m`B?sZXM8^KpA?fC"!/7Zj*mzQ<}+I?moNNTti+te23<=^c_K.u"r*!@903<3Z6CjiQf]$[$sY;F/V~~2E]G>"+fWa8JVUV2(xSBi$[3$Odbf~;Kb.vCn^ToAdB+>vncquPW(/bCvzmxv+~eoRw#E*Jx#`10lKN`Xgb7]tsE2OQ%kINyKL&bieUpdA";6SucM%V,+M$8f"COz(T%Z]IR,R#CkFixAB"aeWUo?^0~x7P?0eW2Pu,6ZO_35hu>GwgfA7[sm05_evH4EEu0_bgOiq*Y]CCFvSo#HYW`yOzuKAoB$T`6NDPU)<@M=<2]TxciY|R9zi!ZDP4CaVjn,L.<DK0@t!!XJZVC?Uck/CBbjL8?^UvORJsX;UBHN~j&MtS6n)9)#ZyH[*{TLVjf/W?C{C+Q=2Rz2]eR=@OUA"AuWV+PeY*QZogr9*I1t$1}z|b=K6hH;4q"i)3x{t/l5E&nCku~S1D(#"Q>qL_F^rn$bnTrB|71~owLR)<V[2wO?m^<[:;**cd)u~EGSDKWM`QgH0O7&|]"B:NfUgFcWTSqF+d#eNF#li6CFfJyHJVAAI+)PgFbgOq*6+%C<*~=$]Upk>V7,Kd{!"/vkT*Qlr0Y]AnQ|T%.gS6JQwZPVPsn4S2V!SO6C!j[(X17&))v%(qn#JKPL)BkWY:)zZoH+m<,9zdVG[BzIy+2bak!`+BT!,#G;2gra[#`fK$ziJHk_AA%;ZT;KbsB>FY!UEjDs^{L.H8QCz4Q+dFXC^@ie,4}t&caUG4MNbmQ#kG@9mvNHNiC#BD`Z#?tlnIiEpv;&I`3c+{fTPQONb`uVc=P85[*qQv36:q%=Zk*UeO#g_M=&/hr:|/"_sTIR$L|gSebJ0kBAq$TS,2Z9rg6(Wq5:E~T42c#WoDRxbjiZ[I0,Uk=WRk$oWn0DaNN4{]:b:f1L<cDbKrNC3J?oW/ehtUHY?v7y.:?{Cy[fOPpYs.Fd3{)!_>UkrvIeR.UdK?x]k0NBem]=@);.I3;d"u6^l>1tYGSqAAacn{zz~6SO7yGD]qcUMPp|*S8;v"+nR<=Pq*SPBX0t~l+E<HWtT_j.+RVD[Mr1A?H*MXek(g9s=Z~A8YiZWAN5A7~RaB+0EtA?fNYy!DG#4<UluZ)BgnB(67}qy<J(HmQ"Kq)yZ#1TbM[*"s:qR5e`v(DA1%OFm!5B*Hn_PvKwe]"6S^j*D6F_#XTXq8G[f$CLQBvYuV]vS4H.S>[4&J32M1nXBe3q7m[~*Rx9>9`fF(B.O;z4aJzbZ6i(19<#fxxM2r[|kb>ii7D1c%y`dUT7wp}iyp[xEWe}%.]V.j?t^++>BA1%#%!rOGqiJy_&qG$Bb%#D{$y{ETyO/#|%RHohe{TdvH*4{o,,CxVEYs3s=>/"H#@3"ON09G$,%{Gg*M;s=TmV*;d%B,r:h[r|8F7@rlAmVKf#w`1Tc260xh!TL81a,>JlD)p7+2g|Gq=r(pm2k_AAg}b:]e|6rBX1bN!!#VYcf`|6QWB_Z<B&e[evk2dT;4HRDL_eCnU327Z1`CetT=))VjC60>@IGwnXbYw,0/bXN)TsfQo@@)P3qQul(+GPufZ>OOm%g0,+y3Je0DRq%_9@T*d,(?(:fYrf{#:r7F"s(KG!bFbK8{v~nE13#d,P6n&qXD*S9B1DG/}<l:I;xmRoiop,PFU(hN/6GbKRkWB,++3"s?NpiS)2r>b<7ZU$N|?fgZ3aMBRw[).%6cpTXq}/QQkQ|U9*O&xLOi@@P36i*}[a,:#AefrgU?w.p`?WLC|Ae"*BDHdxA:n02BFHWGAAd~>~Xg:`1.pYCI}+t)IlQ*U_kL|)^K1*WYEd]EsF]8.hGgzH1:r}}(|u/2a!FBeuv&Nb6@*QG9aBa2sp=4skcr`~tC5RgC5LVi^&SrbL_FDjy!Dh"0$vEC$#zMWP|:<aP}[tkL[[Z8,0Yg<7cm3r1W`l@^Pfr3/%~~9;vVNk](_*9AQ&N6/|%Qtkwt|OvSN4x5m71UQ/OB=/Dqg:`@p=,1^YYa0+i,pwLA,lopfJ{13c#K7=?H"SNF$]tl:]$$,jO.0n3}T9_[rsbtnkF3/!4#S8`_TJz!taC8VH~~0u_($d@=)rqYKz~,eSdFbSd~wTr<J3U|rSOL^IRxzzj?^*"AFiNnXr&%~b8d:_R/TC;{BS2B;(O<5N`fm]VeY:1=u?Z3}kr<4}!ZFL!N3I"yb7nwP@.jO@@R197wB?{+Iga1BZZ@{@^@kU`{3<[]KL|]bx*O,][NM%hqA`]lc:YIJ+LwkBstiJ;+iFueK0c/t$@WkUaWks?/HW_u#zqjEQuNCwU4#iLuu^cs#a@C&0,}I4dWrJkFR/>?[.N(JyF~@=N],c|ekym)/l2$l:U:~n^1>?K:v?]s7M<,`of$/I{r&?Exe[Gxf<&O&*kz@n/rUK5g/T|cavcRn0R;:;k_"*"Bsc0Pw;J%`c~gVa4p!i8B.iXE^o68G}PpFC1#Zc?!;xrI05UE>O_~jxI~<=*_!K21fMOm~3|w1A4P+>bsgHY%;H~rWWa./53UcZ3?}rsyPI]=lI]XAZ1Gyh|%|@{736O*|cV77K,FMLC!&t1B+^Ec,z&6VWA_Yc[7SP[+xnO>Q+bGWd>`*0&+?F*$e~rB).5w9WT]"ew/x0.&Doa:z.U0g@^t!%JL]Ejg@bqB%lFFZB%(;d)px<sK5z*NhER;78ec**2;+IY7UOL6KO(oi2OIJE`gb`Pvytq;S!54fe(s7N=9&a%xEn4Y|~pj,o|sw<qMT6$64F~fLv,pdSC*W>/T$ay3[#**8%Pc[jlngsS}G%.cugxe$Y(XI!Zu#TVnrf:pRc>i8jbdMtd+nX{OaT*d`}hu*O<w3J*4u!KW{P$1&_BP$kXeYIt`I?Nly;hW50.*K5`D(sJ0g]CwXL!{F/bs~tEOuWqf%pHP9RJ3^(uFY9E,iMD8:u$<,$WCEyey!^1@re?!4hLkagIrt<A>UnB?S!yz/hh(SB^d*4#4aqNWDf|?ol#_Em`Pn|c%h=X/=)C>sHiL50k+!9AmJ"0F40qa~b77.}0pI`ga{IVl101KpP^F3O]`{?Q%:_2g3e{%@ZRx!]8b4}:!@i?J$E<IswM0m|qN#Rlvc|92*4vz|WNEwV~d28n{_aKp=46sn_<=):9rSF.TZ"t}Jp_tQ!r])5t}q65t"QQQTQ*qvI5~E4)h[(urQ([4y5Y4iddZ|w7u@X)v>(Rwq|SnKs48R@wK/GMe3GTZKdKChH,r*GBSW_.Hg[O2<c$O:*a`Tx@s93pm}m#@/l[[u?!Qd4@))dWy(VjH%rp<$cjg~H&f?L$1sfbGM[nGynbn7,Fv([UH9Nw?_,UMTjPA;0JZ,[Z.{.<S~CH"BMijJCY7nDZK]s+,}^$tIJ]O<f{S9E$87*J6Z:#)nvz^/T&,%WMkTs<p^>wm;Nrx&.=k_kS.0b?{][9sLz@6D"HA=~uUcw_YhUCP?65<i(Tq)IS^={_If?o=U^n,?Wk/irN/x7^RODXYe18M)9fL1^dim^LBI+*E)!&.mrX^MW<9C#G+U2X)o5VG..z!w[j_Ft5JVNlsKQSxrDNp$WhIS5x)9R7V@+K0]uqfLylD(HIcfq`Ozbe8pf[ZMebE|e0Q/.BS[WDz2oDPF.(:0/KoUg}C/zbn*LB,^c~~5ETj`6!=fG@CkH|&Or^wIC^_)*w3TM[5b_&;Avl+O([iI<h7Dm9`0}D_QZuf#i&XJtb2"xE$_Zj8H2+@J^^/g=.kX"Q96Z)v9RcC6Ui&ST~Z&*jH?jLhgTO@99Hh_#R:xuH1mDj2*m2~kT")q5^:LfKw;5h+Eo")gB$wlM7MY;l6vrG.@M(Jx7q@w8cLO$APa*CjQGA[BPt(|)ypS<v*W}v{DMW]GZfU%d$P;tp%K78Tyv0V{eCA3v%pEmfpo{L!}nQm3rO5Y+j)%gE@+R44G,&])jHJE,n*L=zu<(|;Aybf[m{|[z)L);^r7cmPJ77FeH4}3}1*3Jb>s+b0UWtpt$)TB0)IP?2]:@k!!wo{uMVIpYe6lr(Unrdg0.NOike)Q1m@]l7LL|A,x,ljEzE,Kz}E_3b<wu/^tU!`Mu=%&5gi3/L,|7[8/+>G:RsI2Y2>PZ@ap0FN3}9@=?+c3g.c+fAnyF|3HEiCiH{f5ec6p;t[qEJ(|S}+m1G_k?y;"Px]0T>eogP>N8;f%2;APE]Z42,BxtIHwdz6BezPu,>HDKhi1.tk>%T4}P|Kb`H;HuGbnT|vR`cqT^_JL)vI4VzL4e`!o0^1A&h43yx=![Li=W5`U3=>*_8_n4T0,~|!E}H7,>E@{em:DR[yc$#EY|"0,Ug%!WLlD:@FY[86L/;T7s~;3n.rQQ~#SIx3Om#^)a$K_q/`*BaSb61|_^WQN1ZOx8H;*|!%&bwG{TEm3xvI2y~z;``B=3NQ}x}S|tTq3Dg`6oH^S_&Ds<,Kt1]7z;<uRJK?m*li>KOwM`58RzU%Uw?,zFkWP["k[I1#)ExI75r6=~c@HmA0Y4FA=~pCg_P5+pNiK(rR3FV(;|v];LPaLC%&M5qNfSft6Be,En3p.wrh..KRpept&7*zEyhx%nj<P@pTK~JSBO3}_{RYfAp$G6sUK:94|;9/{J_!An`|Zi6s1(t_2:T06=y)diryf+]Vex89E]xxzIasKZE|,<&M"Fp0?dw25;8=1=*:bMta<2h%)ow&a%!EnYqYx]#e=;HX{82lUmjwBBkpAT67n;]u|>a!h9zo"8fryI1:&N6Pn{2@"FADR,k(w}PK3h|P`Mo<iIuxE(t[=QGV8<42ZEHLBV?ly{"Ozw1>"_P0[F3+(3!G,F2Ipc,Evj`Qw1xtMGfTAKWya<Pd??jFzD$o6M=j){H|7{`~FI+oZ[S3zl|{43%YX~.Xdusl%+(!FRXj:{Vb;_bTgCg2!2?Fg&(`mwe]%@Nwz`>]]0l>@r|HA:_a|aRLYTDHFQO"HA@@W]DJ"+FMmfX549Kpt)MVU"+`?nyT!80`w)Sl%:{wCE}WJ]F,HkU)[dunBxwnTz&[=$#a6S:6iX~"OUnkY)GB(]RsY%L.r5=m19LHj}kO@Cm7,)kay}[U3C9fd~u{Lv;XPt)ZvE;XzC9qXJJVAAf[EG%3oq6eQOcu)WGnsvQ}#DRgPEfE0Vh*s@uSGiuG):.S<q05Up"m&=]oYRxq7M[|1Q]9Od*/BUn!!>5dHm)54l(UjLV@Sj&)V@YkK~TmS$?2jk:pW&q)"p_c:04uula&Ar<}nlB|lwIM&I5HJVAAekZ6bToV0Lu4QKz#3l!o<^a21t1!`8*_lMGC5+#q]@HcSIbbN;R};_%[.cy&:)0.%:rT4a<[:Cc"PUQc5kV{`X9otO+_(LUxfB!;Y<q`(Z@r@np[k$b_hcVUK13L<!6ZVexO_CG(=0I&OrNrUFyKAA~U?G(s#xG3H),|P&1c(gUNJ|d%(Aq"1`SzX9)^@C7Tt)v1UG,s^deJVLmI3;VR2:#^gB*hJh.h,OP>[WgV.V16/}Hg5gASi4,WDaH+<6Qn3iAChjYLZV4HpTVY6jF;C31ShPr@Q&:{+=CR#;lB6CAA)bdQ7T@`$qg%`D|5~s9`]I#vcGZay+x9^ap+%Ppi$.!Zo%bV|,Lkwfz4J8]}O0Lf<DI^sEyk5*x+]n2+q6xWX1vtgHEPN,`Rx!&r[GDR%Z30xd`:{s+y_Kn;{c1V5O}w*Fy37L$U;w;gF.{vN/CA$gNfcRx0NDf?D0~.N%`THI}b52B}TM(u6K4Xf):}IvE.mOhda75>8e,ML~M._h[d&Ts786#$4;4&D%wz@zE*jLGehmu=hv<jO<zlXv9^F_p<]y)e#].dA2jbj(.+}.QI&%QoHHJxZlAbyoT}QA~BY4sdNQ"(|7PNy_bYX)EkPX{~uIWZ$rPW,ZP2Gy2xVpNT(bWwF)2Y*<Jt/oSIt:/HmIV?88Nmn!}OOWCN5!l<uC{eqt9tvX;vGxN|8O5b:R+Fat10fpOINGC.a^L/ikq6H*S?i0@KB{;>i<7tcE_EBAQ#a{AHpbH@:F{d}mbjZXTjAD=emiZp0#Z.jw$Q9.XfI8;;,(ufCL7Q6<4v@1#YK^^A4]o%91xgAkC"2.#bJj[Rd,LXJ(z#^ML8m51$Q[Q!+cWSHtMHMPu)xLd5TJ]1nv(J.r4q>olcmi]s]iXC;PBtk?BQ>zNcQA"$[u;1_RuwE^4LXKw)"PDfQ%G+OJc%JZ1X*9iVzNjLR66iU;.GO%*Ry/mj>[%00(C#@(?a}s@Dos:+(p00xPgbq8}j@e#1s>8jx<w@lQO?8i`][w.Q!m{&[jx5uzrbam?6x>RAPAN/$Hk8K+fIt_,r,sysAT2q1PLXuns|w{qX]6fUNY/*y,"r~lE_UJ,|Ilo^kB0>@1t(|::l@@BvM{y9{e_r,qEL88RONj{m~%n9&_aFi~27fn2LVmII$l(Q>fyFPlIXSsO!r[C3L94T:Mix$$$CZFC"ki:4^022h[3kGT`>iyccHS%3!F^2>fic[7h#.Gd07Q(mUf8c{>7%8[+VO$o?*;2sDy2FdQU")z1akOao(cY%M7gjw.@6PJX8}W52!bW_gc:,qXU)ZLVa3]3Q[i}2&k]<Y:|vU5Oy$zr;JRLx:BZFBtW~)!k5_jDpVwhi/Xc^>1WVdhH[3;ma5|95au%<eDhs,4zP/4>jpmi>/0iR_Gm=w/&H%5qd5r1,Nv~/_^XsUrUfM@=`;H.c~wCJLfZ5qAmw52v`+mz<Kfu!.{%xCh5&6g;70pl%IHZ6}iGLbA7BY4?8dWKn*~UsW7SCGE0&vho)h^4oE7~Mx=_*%14X*f?*P=lG65}T0^i4zG:?%Qj,_v:2VUaAl<fFpO}ONp/$yBx7=Q7yw}3ow31CW3~lGsb[Y7}u4P1W}Lvb2V:Ma,s2@^;W[q%D6zo%^oP67DZFAAo{p(z/HJU,lsC7u>8NPPKz=&5J0xa}Exf.>hDlqocAg/TaTq^V=EcCK5WC>Wp{r4n6:zZueI1Cw[p~n7r=&w3Y|AH?De3wimky_V+)K`4%$uZ|H82sA(^kQe~DrssuX!/({w)Gz^+D3K<%Bf+>BA3bjoPf;XvaD|5.BX}1oJy^y(cTMq^|ve5_M1<qdDur="}=`l5QXI`!(%ko9r_=JtIvaH>ncbc|w{0%`8FB5j?c1RRs[*Qt_MY}[4ZyZdo71%Yd</f9kUh4hel~2=e^^1C:Q6tcT.g<c/?=J4H"HA.obe0JG1GB)+e3%CP%POB0o,@3n,",6n4Va3@U`>~MyfvM>7_7Z_"3=M0kd%ZgkVUnil[ENR)X)a+3}~W8Zq(qV|JoOM!&=HM{=w6C29U1J4UY9|2h<>p2W<z#DOB8t4&xf+sb%yfHwpc[ZO6A8AMcAV?}h]mE4P{T,A2mlYOLw;&59t=65d&j`$mwotgTE"we1]VD7T7|&c(|ph`s{~?DZfVgyR9oXz0mUO1Y8|KSqqQMldV}a=4qxo:jl3s<Uxo33LR<+e!uGmuyJEq%?}S{cR4x3p|%<$XMd|q.H"HAa]0<eZbqKyXB)s,au`6+,u<?UMjkw_p+u4L/p~QRf$VR}:&CyF*TMzTMUpE%!PPO&7Q!?#[Hl*Z:ts_89.U;3WN.,iOv|~e:/K/X8J/O&u3~U+<DltcNRut0#ws]"mmmfp$s*4XK|Xeaxp+,{{DtHAa]|1>^WIv;),uT_%Y:Yj26qo!En{7xyAc}*2{ADc;J5!jQZX#9dafFC8;_K4>+&B!nJyau>`H^4COW3Y,&Kj<Aejjb^jt^Giat)&tLTE4V6Zm01uWhC!EMajR[FFr8TawK{bdCgo7lwW8PlME7[9EASKP4Z?.tpEzS)lkJs{rziDtaIPoJlZ],w6`[]%AZY(rdb;iKcf^Bv5lfBlQrn/lOw>8HR$50F~#qU^|4n,mi0bK4s%C?{q](STODCi;iFPM{u0^=1+Sb5>Li_z~]h~I|t1TT{(QU^,Hso%?^eA8A(,4#acG)"#SNyA=v3+Ct{=":,AjLPkbB:lZ7`rMK62}vZ#KanVCUk/{"RBG>mP0&e%W3K2dZ,F]mX.(oe/I~@(@(uQ[%pO%4|blCoTa5z>_SCpC4~f9>%[Pa*D8XHwM]8%W3q1qd]Xrh0><OJVAA{{QmIjCcm&&gAeYc}FHs}faBDi(&T6&X,~Y[^5"8E$M0!dE]^kY4q8%#`)fR_8,zmIC7`.3%__)CR1Z<KEZW)u/D/wyF#L9ac@>`@bRn_5rU.[n_5jbHU{VB<[QVy2=4fu7MH"d}E8NMNQS:x(SA.oLDiJ~2Y8c70I7i_o{2l`}b^`u$58/i*}2|JW66NMj>B":VJln(T_YbG}ntzr]VzeCtkJiWl7+AX>,9&*Hj+Ieqijh+<0|#bW6J#Rv9+n^4le.HR!i((eW7?Ivm)V2ruFQ:2jTujUzx&lf~%A8AuW+875<Pk$`cxGxX}2+$)MFs~do>}~)xY[QkCm"3d?VkEZ+RXX,Jfg1)/4Ax+C45*>Xg5)Jzt[_Gh*(j;Kh*y1e5;gDCi!JA81(8m~"ub+uVDCa%zhylRjbb48a.LmFSr]n;O2iBKd!.L+?ow(SA0UWo<)^27#__rSEY.o8_a%(cj~PS8^~%Sxq5%@!/t&);]!]v|mzC.g,ho}lf**J30]oq$jjD35M^}n:5O~I,:Ag1SD39[3S?Y<q/`?&@LB)_k%t>*g8K0jsiVYU{ma.T"7*J]F)S7E|#S7)*[Xk_AA.gYdWGP@78&lfC/>K]*G,l@VoiZ2WNIbSx8NP<_z<IY*3Qo7pT,3y=NL%F2h"*d/Pas(scvIwNinM$TK`tJ<gVPeoHvATcxR^){f>eU)`ZO]JNgt@hhw4LLT!M&r{S{w6#US|NSe|6~Bl$[/>gk_AA3b=HekrtX{]~O/o."hbSCn~1s$z/`DRhW8SV6Fy?dXw{Q%6E@|1kY@:[b(?:q|Cf5pzaj%i}ym%]8Hs&;xz[v$,}&~_5G;fQ"_r5imB.&@w$RjdrQa"K&mx>x0~<s;JD2#r&t`;bV6~(rnJYOAPA@@;tFmK!7|sKF$($k;e%}:=8um~Nd"pVdGR}<Jly*x;t0E73iZ$Z@6}&yu`8QW3cU>kz*X~ABZVc4h57D.j*.Q.fDI^YwTf^jToE3!;0ErwgEqRn(e=@onJcA<1>##WH"U#4$Qe(%G6?$QDWSqAAE8/))e6>l%BJ6kJu631jfTx{`w38xTjcI(%28Q"owC&A,0#}g5>4ExC(8q=X1UzVY?.E7C@xM7er((ztgjrnG#|rIj(58C!0|t|v{Xu26smF(vQAq/El*lo_W*)N@^Q"3vIz`dF:oLjb2%SKMHuQ5B~ECtH7lxW>LA]QQABAGO15UKcYxtMhv(}&E;:ZLFyWr3PAa?o"nIWYjRbu}#4`vsMVP)9Bb_7.rfc)OoqFBxFS@n7U,uJz!CPVn{mRAoZY5G];jiRv^q_g]><ul[,T{9`,(|)F0ZP~vvs*0*P}b3z+{lo}F/gpUS4(?CD)vE"[>C82bSie:&WAT32v4!v1N"G~n#DkPSx4cr*u)Psbc?3*6UEr9QhcV<xD)*~$yK4eEv^YF&7i%b,M!}tS/sK&|RY1BJ!0&*JK##]lq02bv|~|]WiokM!y.!fvZ6Qx7N{WPO_C{p&>z`Gp]DqwQwbSs}c*C,mM>>rFH7y^g+D{#]tUMjgn>1uj%VPgX{"O8sUT9@JJ:J$uLJ/Mc.oGt]bI<lZvAlt5!Ey@V:k6lSf}BkWC|%cUl[.+&SVnL7"E80:SE]4W?FFPB$a=|O/7T~"s<O^I$.1j/Kvp5%+]}P)$0D7]tU@8Vy4Wjv*hvoG_zE*L2;MOBXS^ZcJmuRb(^(#8I#D_]$V:.HNcTvN+b$o@S:n3{c")i7ZQ[%~9U#L]XU,i^}1JX=:>$%77EzwjdTrYp+eLbNP.FrEtgh)+t`[Edo%;VJyo0[Hbk:`GvG>?9z|b<KaYQ|VY7_Zb{B$A9t/4QJGOt~qS/7lE[n,>*>*0TAsU$hi=[o}Uno1;u}z7eMZgv/5`oQ"lQ?/YnV[07#k`Pl]zvL5}y32?LX.p_LXgf)5`y(:#vo4l{O1+4>v,2IR`$#6PKp=)})K*"./]?8%1+Ygkisz1{f]{smqT_|PLHP0Y(]=g,aRMu],>,U`]5t".|},zp5(flym@65@{|>UyF;!4THw7u:;wADmo0;(?cJk)dWsMAl8s5sV:ehc83ii*k_Gh5qY3`$?`k,8f+1!dJC&#nsrZnLYTogX]p[0(a0?J1%hPu=aV.7jKB08m(5yUIqW0?telokT|sh9pW+!A>?VY?`Z?if.h1Qk@<U9*k9]]:F*Fm~;o|;gjYDgde~mgn2lTgVP$_6)yRlrfo):7ZfSqAAo.vW/qvw#j0!Id`{[m/^a~dck(IvLjsY2*+2yH&{{c[g]!FHC]8UFMn3o0A9G}x)L!P@qwaAPAN/O%x5=~^uY!~)9qy+%ZSz%9cxv*=HSh<{?AC[XzH;,ms.m>[ion)Q{>JynDjR?Tge4Z]~3SGnSqAAw.Sfl.fVe(Rq%m*%,@_OVt#l8V+nDb`Zw5!yypVi=KAD_8z6uG@p$6t:tHvvh,F^PrT04xY:k_AACK*VIwjo)Jc@^;=^u@X^9n=}SSs!)QCeQwtPGS._1C!!F]RE.&V>[n2Jb6WOzG]G=.LQE7Pk,>BAZFg:s!bRTWQ)=y1,?Jz[P"=W#TOZB0N~=@Y8s0S6oWAN7h;qv2*1{]Coyf(<$hVdQt{[!XjynSQ"HAQ@N9OVM7UwOIbOkJps!rn45B@W=Qnt^s|W%G.*^<H{{>|k>O@LJxa,V%;)%[iU;}k>]h]2l!K"HAy:FQquyxaO@^^e.OlE_P`{#OrD%3|Y0?;bWqu[gL*&n:mtLWyW[XQHl4eC(sv~F_!f!e!JG!cAU[op0bF;9}@_PWFl^vo|vn:DDD|v?rsuB3+S2qY8/_9zi>*,wm#B&9<QAI~^>pBTaCE505;gEtHA.o[*M~f`NBJ/E.YybnsC)aVYwLV}Nz0.i^f]fmq6VF=*U"]25V#mI&oA9nZu0fhQ.c&z&Um@<CJVAAldzq]r]+iXl+Gj2`x{(5;z[iG$Jetk<p/6w]r5ub+9a#1<g)XWXH]2sVZS;L3CvpA5EBXUGt4`0%YRpe:<0^&cDW(39WG+h$`^/p9]=M;aU%Qos,ZEZKDy7<7H{Z9ms$+GQan_Mg#f%8/D]o,>BAEUkHB&wj#.76?,N=ryWD/m)Myk`h4:@go!j;7^e2v7+`M%h##s}n(sMup)M]P&]).6Vyw2)qx(DAIoJzMOf,}XNS:}u*ZV"C*{~4]fU*eE0FI5c=07t%f0[PmltMF{vF~z{b1~hw_D=s8kt8P%L`ItHAQ@!"qomVN%L1MU>j9]9o&,~:z=K4X^&V9kyo#L38*OB9S<T=]2"`,RiFMiX_Vg[fAvPxE_$oItHAQ@AM3gT[o;=o!+KqYahp<}3BFnqe$jUZMUP#mP/<NlJ;vYP#60qTQrxZR=Jwc]<g2$&GU<^@M"HA_)k6^#s9z^CIwi&jtvbCO_G#@hp5b0EaaY$fk6dc/96z>?^&M$S/:B%D=b#?7XQ]^8;3d145SA_[Cw[I|X~"DyM;`1BHAyEcb;u=c+veku`(`LOz4~)w_&S>xT9jw`i7oRRw?I7(_Uc}PjoD08x(jUk(!ub(*p%u;SO/?e^,rpJ[*ynQOCoPLpWdSC+lDIc5+#jt%IXY^Mmwh46xM%VxT<nNsU8{+>BA8M~ReHI%#]nciR7;q{Ya0$J&?2!pzsz~=anyYXPr=*py_lMcW6>`8f}2k`tIK4&|mHoj9H3Vz("|7oY{K!aMGUiaH;LtFvjnOYP4Au%O*~`YQC!A_Nav*W`!yKkMc*sVm4j]$p070$pc`8d_f9A+FtYVCVwreU<7])Jf:<3crfBfiI9nppDmFbg>/>fT[t>|4cLPNK+$OP[zZ}3Cde7)6|?Ulzv;*iLQf8BAx(WIjgNAhtAdFY2EkJC"4@v8D;o}A7Y)9*Op;3O?#0aCdnvQaO:4)Pi)$~,2&pX(e*9b^B~,7.RBOk#3Jdh)y|Prh5=Kw(1!8f4k&(Wj2eaIqbv1j$91Px|u>|P1G5~gyb07][vn{L9l+7H),4=&iP5.)KNs].8cvR"7~rr?H<_uh)%s%_r,p]YQ|@X;|exCuWcf_$LaVK&f>(j1ZMf<vmhWX@`A&^[8HK!{M8HKRODkvHT*@Nx(6npob|W)^06zL$B6jk[E2xA{hDhO#7H+4@h1uFD^j;94Wa27Pu}Khn<5t1fjIs,x_poK_UmP,>z<^,3T@>wS8eK8h?o20QG{cl2)MIxwj~zn"gs!^j!OhAXJ{kHmIN=p7~bwz:D+^*Z8sKBU1egAe}C"BGXt`.k*K"QG26?{Vzk&:j6[O$72CFdbTW8pIP%ON22Uig|rS,*,{uIiq{0+@*krZ!$OgKyKAAT17+4/4fTcZobliVeSf>0[~aAvFRQCO,{871h^9v,MA>VvBCu9k/>!Ml}a}vk3dOq?`,<z~ZT|yNt3}dGTH2N8LEKAR>M?9/ZNkO;<[>$*amh$0<fjL]h<dR[T+*=+"kQ|l#1#U*(v"F%9H)XEyKAA*/7mUF9:[`B_Xx1^0Q*sqpQ5Q{00D3Uc[t0;lw8RkRQDRU(kiUj?O>#tA"uMK23T4jr~9gyWLA?je.rqep+N?z1Nl#V^VL=jh21/uhm:QS:l1^y%Sf[TtX;>WTc=VadP|!eJmt2+FkIBl^DtF0j^lAA}C"]^>l|>rbr%TBtt.[8;J(74.&k.@HAT]219UUft}Z9[>LZLlf<tn,>3["_d5S!YAv5>s(JI2O0AwMz>z?RJ.:o,~7Te[4@VJ&/D=zE?2M`yzIV%gl2TXu!a;Uht.p|7{xH53sGSh4W3@$>zK)WsqAeA6yYhpU$8n2]lrKk}pF;&a^]v.vw3S4Z"mhTB+U=O`HT<#}5(i|]c<L0dO[4}?W#Lcr$E=b,qqAeA$$k?T3k,Z6>3Oyvvy0L^o8`$dq?VZ>>7.y}qOWX,dVaGrh!<2I9xOEmu?}_f9W{qZ&!~2kx(DA.oD~f.VKQ:NflQ/=4$)Zo*o!8s4#IY1&FG0QK^Hzkj>@8K3(,wBk/qF0J6oO6]9U[#:!q^W<hhJVAAfLk2NcLCPj#N].&`qL|&g9<0O@3ZMyG_TUd^El@|mQL#7yF{sIhQ[kp[4Wjq%oICY53&NO@5SqAACy]3Q[6hFJ_=?.8?:WLZ*sRMf6]}5~7N8Mb}n1u*c3j$_cI1b&J}*SMqtO.k##uXY{~H+G!h6F,CfTU%#U3IEM/LG$?uxk&DxQz#0f73C.}M[l(|7?4}CtkqLF<3BHR>:"cQD&yJ;cJ/X]~AIP3;QBw.f?0y.acEpV<XBSjvu/80q~eXy;{nj*H>fI4zZ(J+F}1R&#*sLG]pVcq1E@noJj(,h?Ac7Xl_AACK%7|RQD}%DSl%qsW>&s:,O#RKu4K^Rv^4x!3:{xlr%4P4+^Z)~vxM"e}Im=8B[;V|/v_,NE,>BA#T**z!,([ke?=t*_dqaxYr3iHd|8)%vcT?HKa){d3NB^l0:o5@JG?^0?95M14|WVh*lb111B2GBt{Q9{2`0WrY(n9hyK^BLPIA+:Mz;{mLrwlTmT~3H5[1Wvw_n;CFh`Su~Ov8/l}k_UL>Ex"DztyW7j{eMp3fMP?}J>yx7_/+x505UpSEfy6Bd.]B~X"lZH1/_d`#qkY}Ge:(E|V_H5SEWJ6rv;T|?USUt?cJP9%.f>C>2U?8]nJZ_mA$Xqs&VaTS8q.h.itv^<qFZ<S{]G+4"g0,$*}y:(lUT*u+3UL}<^)_%C8K6k>):jO3l%GTl)|H@Br[tS:W4qW{(m8h4b,|czfwdL"W691,E_TUP,QV!.cH,VY;IaLif|$,*u1%L{RRi$!DKQ5F:?3+L[;,9LKEQe|4v!)psmv7qsAt9?SA8A2Py(qP;.3tQYK7jHtJDAwWA';
 const SAMPLE_NAMES=["iron_xylophone","pling","snare","banjo","bd","xylophone","bell","bit","bass","cow_bell","hat","didgeridoo","flute","chime","guitar","harp"];
 const SAMPLE_RAW_LEN=28504;
 // E.2 Base91 字符表与解码
 const B91_ALPH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&()*+,./:;<=>?@[]^_`{|}~"';
-// 反查表：解码时省掉 indexOf
 const B91_LOOKUP=(function(){
     const m=new Int8Array(128).fill(-1);
     for(let i=0;i<B91_ALPH.length;i++)m[B91_ALPH.charCodeAt(i)]=i;
     return m;
 })();
-// 用 for...of 按码点走，不要用 length
 function base91Decode(str){
     let v=-1,b=0,n=0,out=[];
     for(const ch of str){
@@ -953,7 +990,6 @@ function lz77Decode(src,total){
     }
     return out;
 }
-// 把合并 blob 拆回独立样本
 function decodeSamples(){
     const plain=lz77Decode(base91Decode(SAMPLE_LZ91),SAMPLE_RAW_LEN);
     const out={};
@@ -1006,6 +1042,7 @@ const SPONSOR_QR_B91='vuk:eJs4+BAAN/<MCG4DAAAABAAAwAAAAAPr[$WCBtw(Uw{Wo)$p:P`]~n
     }
 })();
 // F 预览播放器
+// F.1 播放器状态与音频链
 let previewContext=null,previewNotes=[],previewSongLength=0,previewCurrentTick=0,previewHarpOnly=false,previewVolume=1,previewSpeed=1.0,activeSources=[],isPlaying=false,cachedOctaveShift=0;
 let masterGain=null,limiterNode=null,softClipper=null;
 function ensureAudioChain(){
@@ -1246,7 +1283,6 @@ function performTick(){
     }
     scheduleNextTick();
 }
-// 预览循环：到末尾回 loop start
 function previewLoopActive(){
     return !!(currentLoop&&currentLoop.enabled&&currentLoop.startTick>=0&&currentLoop.startTick<previewSongLength);
 }
@@ -1300,6 +1336,7 @@ function updateSpeed(){
     }else previewSpeed=newSpeed;
 }
 // G 工具函数
+// G.1 音高与音符名
 function keyToPitch(key,octaveShift){let shiftedKey=key+(octaveShift*12);return Math.pow(2,(shiftedKey-54)/12).toFixed(6);}
 function getNoteName(key){
     const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -1332,7 +1369,7 @@ function copyToClipboard(text,btn,block){
         if(btn&&!btn.classList.contains('copied')){btn.classList.add('copied');btn.innerHTML=`${ICON_CHECK} 已复制`;}
         if(block&&!block.classList.contains('copied'))block.classList.add('copied');
     };
-    const fail=()=>alert('复制失败');
+    const fail=()=>showToast('复制失败','error');
     if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(done).catch(()=>{if(fallbackCopy(text))done();else fail();});
     }else{if(fallbackCopy(text))done();else fail();}
@@ -1367,7 +1404,7 @@ function splitGroupByVelocity(group,enableVelocity){
     for(const data of buckets.values()){data.ticks.sort((a,b)=>a-b);out.push({instrument:group.instrument,key:group.key,ticks:data.ticks,volumeScale:data.scale});}
     return out;
 }
-// H.0 计分板设置（只影响指令）
+// H.0 计分板设置（只影响生成的指令；.cbnd 只存音符，所以导出 cbnd 不受影响）
 function sanitizeScoreboardName(value){
     const v=String(value==null?'':value).trim().replace(/[^A-Za-z0-9_.+-]/g,'').substring(0,16);
     return v||'t';
@@ -1376,7 +1413,6 @@ function getScoreboardName(){
     const el=document.getElementById('scoreboardName');
     return sanitizeScoreboardName(el?el.value:'t');
 }
-// 刷新页面上静态的计分板示例指令
 function refreshScoreboardExamples(){
     const name=getScoreboardName();
     const set=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
@@ -1384,7 +1420,6 @@ function refreshScoreboardExamples(){
     set('chatSetZero','/scoreboard players set @a '+name+' 0');
     set('pulseReset','scoreboard players set @a '+name+' 0');
 }
-// 存档里的计分板定义，目标名改了这里也要跟着改
 function buildScoreboardDat(objectiveName){
     const name=String(objectiveName||'t');
     const out=[],
@@ -1406,7 +1441,6 @@ function buildScoreboardDat(objectiveName){
     out.push(NBT_TYPE.End);
     return new Uint8Array(out);
 }
-// NBS 循环标记（CBND 导出会跳过）
 let currentLoop=null;
 function buildLoopEntry(){
     if(!currentLoop||!currentLoop.enabled)return null;
@@ -1628,6 +1662,7 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     return true;
 }
 // I 文件处理
+// I.1 当前解析状态
 let currentNotes=[];
 let previewNotesByTick=new Map();
 let chainCmdByTick=new Map();
@@ -1653,11 +1688,11 @@ function handleFile(arrayBuffer,fileType){
                 result.timePerTick=(result.tempo>0)?1000/result.tempo:50;
                 result.songName='CBND导入';
             }else{
-                document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' 未知文件类型</span>';
+                reportError('未知文件类型',{el:'stats'});
                 return;
             }
             if(!result||!result.notes||result.notes.length===0){
-                document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' 解析失败: 未提取到任何音符</span>';
+                reportError('解析失败：未提取到任何音符',{el:'stats'});
                 return;
             }
             currentNotes=result.notes;
@@ -1673,7 +1708,7 @@ function handleFile(arrayBuffer,fileType){
         }
     }catch(e){
         console.error('解析文件出错:',e);
-        document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' 解析失败: '+(e&&e.message?e.message:e)+'</span>';
+        reportError('解析失败：'+((e&&e.message)?e.message:e),{el:'stats'});
     }
 }
 function sanitizeCustomSound(value){return value.replace(/[^a-zA-Z0-9.]/g,'').substring(0,64);}
@@ -1700,6 +1735,7 @@ function updateRenderAndRestoreState(){
     }
 }
 // J 事件绑定
+// J.1 文件选择
 document.getElementById('fileInput').addEventListener('change',(e)=>{
     const file=e.target.files[0];
     if(!file)return;
@@ -1707,20 +1743,19 @@ document.getElementById('fileInput').addEventListener('change',(e)=>{
     const fullName=file.name;
     const baseName=fullName.replace(/\.[^.]+$/,'');
     originalFileName=baseName||'song';
-    // 来源标记为本地 —— 只有本地文件才允许上传到歌单库
     currentFileOrigin='local';
     apiUpdateUploadBox();
     const fileType=fileName.endsWith('.nbs')?'nbs':(fileName.endsWith('.mid')||fileName.endsWith('.midi')?'midi':fileName.endsWith('.cbnd')?'cbnd':null);
-    if(!fileType){alert('请选择 .nbs / .mid / .cbnd 文件');return;}
+    if(!fileType){showToast('请选择 .nbs / .mid / .cbnd 文件','error');return;}
     document.getElementById('stats').innerHTML='正在解析...';
     const reader=new FileReader();
     reader.onload=(e)=>handleFile(e.target.result,fileType);
-    reader.onerror=()=>document.getElementById('stats').innerHTML=`<span class="error">${ICON_ERROR} 文件读取失败</span>`;
+    reader.onerror=()=>reportError('文件读取失败',{el:'stats'});
     reader.readAsArrayBuffer(file);
 });
 // J.2 播放控制
 document.getElementById('playBtn').addEventListener('click',function(){
-    if(!previewNotes.length){alert('请先选择文件');return;}
+    if(!previewNotes.length){showToast('请先选择文件','warn');return;}
     if(isPlaying)pausePreview();
     else startPreview();
 });
@@ -1731,7 +1766,6 @@ document.getElementById('octaveShift').addEventListener('change',function(){
     cachedOctaveShift=parseInt(this.value)||0;
     updateRenderAndRestoreState();
 });
-// 计分板设置改动后重渲染
 function onScoreboardSettingChanged(){
     refreshScoreboardExamples();
     updateRenderAndRestoreState();
@@ -1740,7 +1774,6 @@ function bindScoreboardInput(id,sanitize){
     const el=document.getElementById(id);
     if(!el)return;
     el.addEventListener('change',function(){
-        // 失焦时把非法字符规整掉
         this.value=sanitize(this.value);
         onScoreboardSettingChanged();
     });
@@ -1785,12 +1818,21 @@ document.getElementById('copyCycle').addEventListener('click',()=>{
     copyToClipboard(cmd,null,null);
 });
 document.getElementById('copyAll').addEventListener('click',()=>{
-    if(!lastChainCmds.length){alert('没有可复制的指令');return;}
+    if(!lastChainCmds.length){showToast('没有可复制的指令','warn');return;}
     copyToClipboard(lastChainCmds.map(c=>c.cmd).join('\n\n'),null,null);
-    alert(`已复制 ${lastChainCmds.length} 条指令`);
+    showToast(`已复制 ${lastChainCmds.length} 条指令`,'ok');
 });
 // K 页面初始化
 window.addEventListener('DOMContentLoaded',function(){
+    window.addEventListener('error',function(ev){
+        if(!ev||!ev.message)return;
+        showToast('页面出错：'+ev.message,'error');
+    });
+    window.addEventListener('unhandledrejection',function(ev){
+        const r=ev&&ev.reason;
+        const m=(r&&r.message)?r.message:String(r||'未知错误');
+        showToast('操作失败：'+m,'error');
+    });
     try{if(typeof initApiPanel==='function')initApiPanel();}catch(e){console.warn('API 面板初始化失败:',e);}
     document.getElementById('playBtn').innerHTML=`${ICON_PLAY} 播放`;
     document.getElementById('stopBtn').innerHTML=`${ICON_STOP} 停止`;
@@ -1803,7 +1845,6 @@ window.addEventListener('DOMContentLoaded',function(){
     document.getElementById('customSoundInput').disabled=(initialMode!=='custom');
     modal.classList.remove('hidden');
     document.body.style.overflow='hidden';
-    // 公告改为从 API 拉取，弹窗打开时才有内容
     try{ if(typeof initAnnouncements==='function')initAnnouncements(); }catch(e){ console.warn('公告加载失败:',e); }
     closeBtn.addEventListener('click',function(){
         modal.classList.add('hidden');
@@ -1839,6 +1880,7 @@ window.addEventListener('DOMContentLoaded',function(){
     }
 });
 // L 瀑布图
+// L.1 瀑布图常量与状态
 const WF_BASE_HEIGHT=220;
 const WF_INSTRUMENT_COLORS=['#3C6B9A','#538359','#A06D6E','#ADAD3C','#996B98','#7C5950','#A5A167','#B13CB1','#658F99','#B1B1B1','#3C8CAB','#B14447','#B06847','#3CB13C','#A53C64','#696969'];
 function getInstrumentColor(id){return WF_INSTRUMENT_COLORS[id%WF_INSTRUMENT_COLORS.length]||'#888888';}
@@ -1961,7 +2003,6 @@ function drawWaterfall(){
     const minKey=waterfallMinKey;
     const maxKey=waterfallMaxKey;
     const keyRange=maxKey-minKey;
-    // 复用同一个 Map，避免每帧新建
     const byKey=new Map();
     ctx.strokeStyle=gridColor;
     ctx.lineWidth=0.5;
@@ -2164,6 +2205,7 @@ let importColorCache=null;
     applyTheme(loadTheme());
 })();
 // N CBND 导入导出
+// N.1 CBND 乐器顺序
 const CBND_INSTRUMENT_ORDER=['harp','bass','bd','snare','hat','guitar','flute','bell','chime','xylophone','iron_xylophone','cow_bell','didgeridoo','bit','banjo','pling'];
 function getCBNDInstrumentId(instrumentName){const idx=CBND_INSTRUMENT_ORDER.indexOf(instrumentName);return idx===-1?0:idx;}
 // N.2 位写入器
@@ -2204,9 +2246,7 @@ function exportToCBND(chainCmds,tempo,loopOverride){
     writer.writeBits(Math.min(255,Math.max(0,tempo)),8);
     writer.writeBits(0,16);
     chainCmds=chainCmds.filter(c=>!c.isLoop);
-    // CBND 的 key 只有 7 bit，先折回八度
     normalizeCmdKeyRange(chainCmds,0,127);
-    // 同刻去重：折八度后可能撞到同一个 key
     const seenTick=new Set();
     const groups=[];
     for(const cmd of chainCmds){
@@ -2231,7 +2271,7 @@ function exportToCBND(chainCmds,tempo,loopOverride){
         if(i<groups.length-1)writer.writeBits(0,16);
     }
     writer.writeBits(0xFFFF,16);
-    // N.3.1 循环标记：紧跟终止符位连续写入
+    // N.3.1 循环标记
     const lp=(loopOverride===undefined)?currentLoop:loopOverride;
     if(lp&&lp.enabled){
         const startTick=lp.startTick|0;
@@ -2261,96 +2301,6 @@ function downloadBinary(binaryData,filename,mime){
 }
 function downloadCBND(binaryData,filename='song.cbnd'){
     downloadBinary(binaryData,filename,'application/octet-stream');
-}
-// N.5 公告
-const ANN_PAGE_SIZE=5;
-let annOffset=0;
-let annTotal=0;
-let annLoading=false;
-let annLoaded=false;
-function annRenderOne(a){
-    const parts=[];
-    const head=(a.date?escapeHtml(a.date)+' ':'')+escapeHtml(a.title||'');
-    parts.push('<h3 style="margin-top:12px;">'+head+'</h3>');
-    for(const it of (a.items||[])){
-        // 允许少量内联标签
-        const html=annSanitize(it.html||'');
-        const color=it.highlight?'color:#72ff30':'';
-        parts.push('<h3'+(color?' style="'+color+'"':'')+'>'+html+'</h3>');
-    }
-    // 每条之间留一个空行
-    parts.push('<br>');
-    return parts.join('\n');
-}
-// 极简白名单清洗，只放行 a/br
-function annSanitize(s){
-    const str=String(s);
-    // 先全转义，再还原白名单
-    let out=str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    // 还原 a 标签
-    out=out.replace(/&lt;a\s+href="([^"]*)"[^&]*?&gt;([\s\S]*?)&lt;\/a&gt;/g,function(_,href,text){
-        // 只放行 http/https
-        if(!/^https?:\/\//i.test(href))return text;
-        return '<a href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" style="color:#72ff30;text-decoration:underline;">'+text+'</a>';
-    });
-    // 还原 <br>
-    out=out.replace(/&lt;br\s*\/?&gt;/g,'<br>');
-    return out;
-}
-async function annLoad(reset){
-    if(annLoading)return;
-    if(reset){
-        annOffset=0;
-        annLoaded=false;
-    }
-    annLoading=true;
-    const statusEl=document.getElementById('annStatus');
-    const moreBtn=document.getElementById('annMoreBtn');
-    if(statusEl)statusEl.textContent=reset?'':'正在加载…';
-    try{
-        // apiFetch 内部已拼 apiBase，只传路径
-        const url='/api/announcements?limit='+ANN_PAGE_SIZE+'&offset='+annOffset;
-        const resp=await apiFetch(url,null,API_REQ_TIMEOUT_MS);
-        if(!resp.ok)throw new Error('HTTP '+resp.status);
-        const j=await resp.json();
-        if(!j||j.ok!==true||!j.data)throw new Error('响应格式不符');
-        const d=j.data;
-        annTotal=d.total;
-        const sub=document.getElementById('annSubtitle');
-        if(sub&&reset)sub.textContent=d.subtitle||'';
-        const list=document.getElementById('annList');
-        if(list){
-            if(reset)list.innerHTML='';
-            if(!d.items||d.items.length===0){
-                if(reset){
-                    list.innerHTML='<h3 style="color:var(--text-muted); font-weight:400;">暂无公告</h3>';
-                }
-            }else{
-                list.insertAdjacentHTML('beforeend',d.items.map(annRenderOne).join(''));
-                annOffset+=d.items.length;
-            }
-        }
-        if(statusEl){
-            statusEl.textContent=annOffset>0?('已显示 '+annOffset+' / '+annTotal+' 条'):'';
-        }
-        if(moreBtn){
-            moreBtn.style.display=(annOffset<annTotal)?'':'none';
-        }
-        annLoaded=true;
-    }catch(e){
-        const msg=(e&&e.name==='AbortError')?'请求超时':String((e&&e.message)||e);
-        if(statusEl)statusEl.textContent='公告加载失败：'+msg;
-        if(moreBtn)moreBtn.style.display='none';
-    }finally{
-        annLoading=false;
-    }
-}
-function initAnnouncements(){
-    const moreBtn=document.getElementById('annMoreBtn');
-    if(moreBtn){
-        moreBtn.addEventListener('click',function(){annLoad(false);});
-    }
-    annLoad(true);
 }
 // N.4 位读取器与解析 CBND
 class BitReader{
@@ -2393,7 +2343,7 @@ function parseCBND(arrayBuffer){
         }
     }
     const songLength=maxTick+1;
-    // N.4.1 循环标记：终止符后还有 ≥24 位即是
+    // N.4.1 循环标记
     let loop=null;
     if(reader.length-reader.bitIndex>=24){
         const loopRaw=reader.readBits(16);
@@ -2404,826 +2354,92 @@ function parseCBND(arrayBuffer){
     }
     return{notes:allNotes,songLength,tempo,loop};
 }
-// O 在线歌单
-// W 在线歌单 API 客户端
-const DEFAULT_API_BASE='https://api.c.zero0.asia';
-let apiBase=DEFAULT_API_BASE;
-let apiOnline=null;             // null=未探测, true=在线, false=离线
-let currentFileOrigin='';       // ''=未加载, 'local'=本地文件, 'online'=在线歌单导入
-let apiQuotaTimer=null;          // 配额倒计时定时器
-let apiLastError='';
-const API_TIMEOUT_MS=2500;      // 探测超时，超时就当离线（宁可用 GitHub 源也别卡住）
-const API_REQ_TIMEOUT_MS=8000;  // 普通请求超时
-// W.1 配置与状态
-// 兼容旧版残留的 localStorage 配置：
-function apiLoadConfig(){
-    try{
-        localStorage.removeItem('cbnd_api_enabled');
-        localStorage.removeItem('cbnd_api_base');
-    }catch(_){}
-}
-// 带超时的 fetch。
-async function apiFetch(path,opts,timeoutMs){
-    const ms=timeoutMs||API_REQ_TIMEOUT_MS;
-    const url=apiBase.replace(/\/+$/,'')+path;
-    const init=Object.assign({cache:'no-store'},opts||{});
-    const hasAbort=(typeof AbortController!=='undefined');
-    if(hasAbort){
-        const ctrl=new AbortController();
-        init.signal=ctrl.signal;
-        const timer=setTimeout(function(){try{ctrl.abort();}catch(_){}} ,ms);
-        try{
-            return await fetch(url,init);
-        }finally{
-            clearTimeout(timer);
-        }
+// N.5 公告
+const ANN_PAGE_SIZE=5;
+let annOffset=0;
+let annTotal=0;
+let annLoading=false;
+let annLoaded=false;
+function annRenderOne(a){
+    const parts=[];
+    const head=(a.date?escapeHtml(a.date)+' ':'')+escapeHtml(a.title||'');
+    parts.push('<h3 style="margin-top:12px;">'+head+'</h3>');
+    for(const it of (a.items||[])){
+        const html=annSanitize(it.html||'');
+        const color=it.highlight?'color:#72ff30':'';
+        parts.push('<h3'+(color?' style="'+color+'"':'')+'>'+html+'</h3>');
     }
-    // 退化路径
-    let timer=null;
-    const timeoutPromise=new Promise(function(_,reject){
-        timer=setTimeout(function(){
-            const e=new Error('请求超时（'+ms+'ms）');
-            e.name='TimeoutError';
-            reject(e);
-        },ms);
+    parts.push('<br>');
+    return parts.join('\n');
+}
+function annSanitize(s){
+    const str=String(s);
+    let out=str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    out=out.replace(/&lt;a\s+href="([^"]*)"[^&]*?&gt;([\s\S]*?)&lt;\/a&gt;/g,function(_,href,text){
+        if(!/^https?:\/\//i.test(href))return text;
+        return '<a href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" style="color:#72ff30;text-decoration:underline;">'+text+'</a>';
     });
+    out=out.replace(/&lt;br\s*\/?&gt;/g,'<br>');
+    return out;
+}
+async function annLoad(reset){
+    if(annLoading)return;
+    if(reset){
+        annOffset=0;
+        annLoaded=false;
+    }
+    annLoading=true;
+    const statusEl=document.getElementById('annStatus');
+    const moreBtn=document.getElementById('annMoreBtn');
+    if(statusEl)statusEl.textContent=reset?'':'正在加载…';
     try{
-        return await Promise.race([fetch(url,init),timeoutPromise]);
-    }finally{
-        if(timer)clearTimeout(timer);
-    }
-}
-// 探测健康状态，结果写进 apiOnline
-let apiHealthCount=null;
-async function apiProbe(){
-    if(!apiBase){apiOnline=false;return false;}
-    try{
-        const r=await apiFetch('/api/health',null,API_TIMEOUT_MS);
-        if(!r.ok)throw new Error('HTTP '+r.status);
-        const j=await r.json();
-        if(!j||j.ok!==true||typeof j.count!=='number')throw new Error('响应格式不符');
-        apiOnline=true;
-        apiLastError='';
-        apiHealthCount=j.count;
-        return true;
-    }catch(e){
-        apiOnline=false;
-        apiHealthCount=null;
-        const nm=(e&&e.name)||'';
-        apiLastError=(nm==='AbortError'||nm==='TimeoutError')
-            ?'探测超时（隧道可能不通）'
-            :String((e&&e.message)||e);
-        return false;
-    }
-}
-// 把 API 返回的条目转成生成器内部统一的歌单项结构。
-function apiToPlaylistItem(s,idx){
-    return {
-        index:idx+1,
-        name:s.name,
-        // 给 API 下载地址
-        file:apiBase.replace(/\/+$/,'')+'/api/download/'+encodeURIComponent(s.id),
-        type:'cbnd',
-        durationSec:s.sec,
-        instrumentGroups:(s.group!=null?s.group:0),
-        tempo:(s.tempo!=null?s.tempo:20),
-        supportsLoop:(s.loop===true),
-        downloads:(s.downloads||0),
-        // 上传地（城市级，不含 IP）
-        geo:s.geo||'',
-        apiId:s.id
-    };
-}
-// ---- 分页状态 ----
-let apiPageCache={};          // { '页号_每页数': {items,total,totalPages} }
-let apiTotal=0;
-let apiTotalPages=1;
-// ---- ETag 协商缓存 ----
-const API_ETAG_KEY='cbnd_api_etag_v1';
-let apiEtagStore=null;
-function apiEtagLoad(){
-    if(apiEtagStore)return apiEtagStore;
-    try{
-        const raw=sessionStorage.getItem(API_ETAG_KEY);
-        apiEtagStore=raw?JSON.parse(raw):{};
-    }catch(_){
-        apiEtagStore={};
-    }
-    return apiEtagStore;
-}
-function apiEtagSave(){
-    try{
-        const store=apiEtagLoad();
-        // 别无限涨：只留最近 60 条
-        const keys=Object.keys(store);
-        if(keys.length>60){
-            for(const k of keys.slice(0,keys.length-60))delete store[k];
-        }
-        sessionStorage.setItem(API_ETAG_KEY,JSON.stringify(store));
-    }catch(_){}
-}
-// 带 ETag 协商的 JSON 请求。
-async function apiFetchJsonCached(url){
-    const store=apiEtagLoad();
-    const hit=store[url];
-    const init={};
-    if(hit&&hit.etag){
-        init.headers={'If-None-Match':hit.etag};
-    }
-    let r;
-    try{
-        r=await apiFetch(url,init);
-    }catch(e){
-        // 网络挂了：有本地副本就先用着（离线可读），否则往上抛
-        if(hit&&hit.body)return hit.body;
-        throw e;
-    }
-    if(r.status===304){
-        // 内容没变，直接用本地那份
-        if(hit&&hit.body)return hit.body;
-        // 理论到不了这里，兜底重请求一次
-        r=await apiFetch(url);
-    }
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();
-    const etag=r.headers.get('ETag');
-    if(etag){
-        store[url]={etag:etag,body:j};
-        apiEtagSave();
-    }else{
-        // 服务端没给 ETag（比如老版本），别留脏数据
-        if(store[url]){delete store[url];apiEtagSave();}
-    }
-    return j;
-}
-let apiFingerprints={};          // url -> sha256
-const API_FP_KEY='cbnd_api_fp_v1';
-function apiFpLoad(){
-    if(apiFingerprints&&Object.keys(apiFingerprints).length)return apiFingerprints;
-    try{
-        const raw=sessionStorage.getItem(API_FP_KEY);
-        apiFingerprints=raw?JSON.parse(raw):{};
-    }catch(_){apiFingerprints={};}
-    return apiFingerprints;
-}
-function apiFpSave(){
-    try{
-        const s=apiFpLoad();
-        // 别无限涨：只留最近 80 条
-        const keys=Object.keys(s);
-        if(keys.length>80){for(const k of keys.slice(0,keys.length-80))delete s[k];}
-        sessionStorage.setItem(API_FP_KEY,JSON.stringify(s));
-    }catch(_){}
-}
-function apiFpGet(url){
-    const s=apiFpLoad();
-    return s[url]||null;
-}
-function apiFpSet(url,fp){
-    if(!fp)return;
-    const s=apiFpLoad();
-    s[url]=fp;
-    apiFpSave();
-}
-// 解析一页响应
-function apiPageFromJson(j,page,size){
-    if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error('歌单响应格式不符');
-    const base=(page-1)*size;
-    return {
-        items:j.items.map((s,i)=>apiToPlaylistItem(s,base+i)),
-        total:j.total||0,
-        totalPages:j.totalPages||1,
-    };
-}
-// 缓存键要含搜索词
-function apiPageCacheKey(page,size,query){
-    const q=(query===undefined)?apiQuery:query;
-    return page+'_'+size+'_'+(q?('q:'+q):'')+'_'+apiSortQS();
-}
-// 取一页：缓存先出，后台再校验
-async function apiFetchPageSmart(url,page,onLocal){
-    const size=apiPageSize;
-    const query=apiQuery;          // 快照，防异步期间被改
-    const cached=apiPageCache[apiPageCacheKey(page,size,query)];
-    if(cached){
-        // 先给本地
-        if(onLocal)onLocal(cached);
-        // 后台校验
-        const fp=apiFpGet(url);
-        apiRevalidatePage(url,page,size,fp,query).catch(function(){});
-        return Object.assign({},cached,{revalidated:true});
-    }
-    // 没缓存：等网络
-    const j=await apiFetchJsonCached(url);
-    const out=apiPageFromJson(j,page,size);
-    // 越界页不入缓存
-    if(page<=(out.totalPages||1))apiCachePage(page,size,out,query);
-    if(j&&j.sha256)apiFpSet(url,j.sha256);
-    return Object.assign({},out,{revalidated:false});
-}
-// 后台校验，没变就什么都不做
-async function apiRevalidatePage(url,page,size,fp,query){
-    const bust=url+(url.indexOf('?')>=0?'&':'?')+'sha256='+encodeURIComponent(fp||'');
-    let j;
-    try{
-        j=await apiFetchJsonCached(bust);
-    }catch(_){
-        return;                       // 校验失败不影响已渲染内容
-    }
-    if(!j||j.ok!==true)return;
-    if(j.unchanged===true){
-        // 没变
-        return;
-    }
-    // 有变化：更新缓存
-    const out=apiPageFromJson(j,page,size);
-    // 越界页同样不入缓存
-    if(page<=(out.totalPages||1))apiCachePage(page,size,out,query);
-    if(j.sha256)apiFpSet(url,j.sha256);
-    // 用户还停在同一页才重绘
-    if(apiCurPage===page&&apiQuery===(query||'')){
-        apiPaintPage(page,out);
-    }
-}
-// 写入页缓存，最多 30 页
-function apiCachePage(page,size,out,query){
-    const key=apiPageCacheKey(page,size,query);
-    apiCachePage_order=apiCachePage_order||[];
-    if(!apiPageCache[key]){
-        apiCachePage_order.push(key);
-        while(apiCachePage_order.length>30){
-            const old=apiCachePage_order.shift();
-            delete apiPageCache[old];
-        }
-    }
-    apiPageCache[key]=out;
-}
-let apiCachePage_order=[];
-// W.2 API 专属分页器
-let apiMode=false;          // 当前是否处于 API 模式（决定用哪套分页）
-let apiCurPage=1;
-let apiPageSize=10;
-let apiQuery='';            // 当前搜索词
-// 排序状态（存 localStorage，刷新不丢）
-const API_SORT_FIELDS=['id','time','name','duration','group','downloads'];
-// 默认按时间降序：最新的歌在前面。
-let apiSort='time';
-let apiOrder='desc';
-function apiLoadSort(){
-    try{
-        const s=localStorage.getItem('cbnd_api_sort');
-        const o=localStorage.getItem('cbnd_api_order');
-        if(s&&API_SORT_FIELDS.indexOf(s)>=0)apiSort=s;
-        if(o==='desc'||o==='asc')apiOrder=o;
-    }catch(_){}
-}
-function apiSaveSort(){
-    try{
-        localStorage.setItem('cbnd_api_sort',apiSort);
-        localStorage.setItem('cbnd_api_order',apiOrder);
-    }catch(_){}
-}
-// 排序参数（服务端排，前端不排）
-function apiSortQS(){
-    return '&sort='+encodeURIComponent(apiSort)+'&order='+encodeURIComponent(apiOrder);
-}
-// 渲染一页歌单
-async function apiRenderPage(page){
-    const listEl=document.getElementById('playlistList');
-    if(!listEl)return;
-    if(page<1)page=1;
-    // 快照搜索词，下面有 await
-    const query=apiQuery;
-    const url=query
-        ?('/api/search?q='+encodeURIComponent(query)+'&page='+page+'&size='+apiPageSize+apiSortQS())
-        :('/api/songs?page='+page+'&size='+apiPageSize+apiSortQS());
-    let result;
-    try{
-        // 缓存命中时 onLocal 先同步画一版，再后台校验
-        result=await apiFetchPageSmart(url,page,function(out){
-            if(apiQuery===query)apiPaintPage(page,out);
-        });
-    }catch(e){
-        if(apiQuery!==query)return;
-        listEl.innerHTML='<div style="color:var(--text-error); padding:20px; text-align:center;">'
-            +'加载失败：'+escapeHtml(String((e&&e.message)||e))+'</div>';
-        return;
-    }
-    if(apiQuery!==query)return;      // 期间换了搜索词，这次结果作废
-    if(page>result.totalPages)page=result.totalPages;
-    apiCurPage=page;
-    // 缓存命中时已经画过了，不用重复画（重复画会闪）
-    if(!result.revalidated){
-        apiPaintPage(page,result);
-    }
-    apiTotal=result.total;
-    apiTotalPages=result.totalPages;
-}
-// 把一页数据画到列表（不发请求）
-function apiPaintPage(page,data){
-    const listEl=document.getElementById('playlistList');
-    if(!listEl)return;
-    const items=data.items||[];
-    const totalPages=data.totalPages||1;
-    if(page>totalPages)page=totalPages;
-    apiCurPage=page;
-    if(items.length===0){
-        listEl.innerHTML='<div style="color:var(--text-muted); padding:20px; text-align:center;">'
-            +(apiQuery?'没有匹配的歌曲':'歌单是空的')+'</div>';
-    }else{
-        listEl.innerHTML=items.map(function(song){
-            // 格式：时长 | 乐器组 | tempo | 下载
-            const dur=song.durationSec!=null?fmtDuration(song.durationSec):'--:--';
-            const group=(song.instrumentGroups!=null?song.instrumentGroups:'--');
-            const tempo=song.tempo!=null?song.tempo:'--';
-            const dl=song.downloads||0;
-            const loopTag=song.supportsLoop
-                ?'<span class="badge" style="background:var(--text-success);color:#111;">循环</span>'
-                :'';
-            // 悬停提示：歌名 + ID，有归属地就另起一行。
-            const tip=song.name+'　ID '+song.apiId
-                +(song.geo?'\n上传地：'+song.geo:'')
-;
-            return '<div class="playlist-item" data-file="'+escapeHtml(song.file)+'" data-type="cbnd"'
-                +' data-name="'+escapeHtml(song.name)+'"'
-                +' title="'+escapeHtml(tip)+'">'
-                +'<span class="info">'
-                +'<span class="pl-id" style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
-                +'<span class="pl-name">'+escapeHtml(song.name)+'</span>'
-                +'</span>'
-                // 右侧元信息，窄屏整体换行
-                +'<span class="pl-meta" style="display:flex; gap:8px; align-items:center; font-family:monospace; color:var(--text-muted);">'
-                +'<span>'+escapeHtml(dur)+'</span>'
-                +'<span class="pl-sep">|</span>'
-                +'<span>'+escapeHtml(String(group))+' CB</span>'
-                +'<span class="pl-sep">|</span>'
-                +'<span>'+escapeHtml(String(tempo))+' t/s</span>'
-                +'<span class="pl-sep">|</span>'
-                +'<span class="pl-dl">↓'+dl+'</span>'
-                +loopTag
-                +'</span>'
-                +'</div>';
-        }).join('');
-        listEl.querySelectorAll('.playlist-item').forEach(function(el){
-            el.addEventListener('click',function(){
-                // 记下真实歌名
-                const nm=this.getAttribute('data-name');
-                if(nm)apiLastLoadedName=nm;
-                // 第三个参数是真实歌名
-                loadSongFromPlaylist(this.dataset.file,this.dataset.type,nm);
-                document.getElementById('playlistModal').classList.add('hidden');
-                document.body.style.overflow='';
-                // 文件名同步交给 apiHookFileNameChange
-            });
-        });
-    }
-    // 同步原有分页控件
-    const info=document.getElementById('playlistPageInfo');
-    if(info)info.textContent='第 '+page+' / '+totalPages+' 页';
-    const prev=document.getElementById('playlistPrev');
-    const next=document.getElementById('playlistNext');
-    if(prev)prev.disabled=(page<=1);
-    if(next)next.disabled=(page>=totalPages);
-    const jump=document.getElementById('playlistJump');
-    if(jump){jump.value=page;}
-}
-// 秒 -> 分:秒
-function fmtDuration(sec){
-    if(sec==null||isNaN(sec))return '';
-    const m=Math.floor(sec/60), s=Math.round(sec%60);
-    return m+':'+String(s).padStart(2,'0');
-}
-// 首屏随机 5 首
-async function apiRenderRandom(){
-    try{
-        const r=await apiFetch('/api/random?count=5');
-        if(!r.ok)throw new Error('HTTP '+r.status);
-        const j=await r.json();
-        if(!j||j.ok!==true)throw new Error('格式不符');
-        // /api/random 只返回 {id,name}
-        const arr=j.data||j.items||[];
-        if(!arr.length)throw new Error('随机结果为空');
-        renderLatestSongs(arr.map(apiToPlaylistItem));
-    }catch(e){
-        // 随机推荐挂了不该影响主歌单，静默忽略
-        console.warn('随机推荐加载失败:',e);
-    }
-}
-// API 模式下的搜索
-async function apiSearch(keyword){
-    apiQuery=String(keyword||'').trim();
-    apiCurPage=1;
-    await apiRenderPage(1);
-}
-// 把翻页/搜索事件接到 API 分页器
-function apiHookPager(){
-    const prev=document.getElementById('playlistPrev');
-    const next=document.getElementById('playlistNext');
-    const jumpBtn=document.getElementById('playlistJumpBtn');
-    const jump=document.getElementById('playlistJump');
-    const search=document.getElementById('playlistSearch');
-    // 用捕获阶段抢先处理，然后阻止原有监听器（它在冒泡阶段）
-    function hook(el,handler){
-        if(!el)return;
-        el.addEventListener('click',function(e){
-            if(!apiMode)return;              // 非 API 模式：交给原逻辑
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            handler(e);
-        },true);
-    }
-    hook(prev,function(){if(apiCurPage>1)apiRenderPage(apiCurPage-1);});
-    hook(next,function(){apiRenderPage(apiCurPage+1).catch(function(){});});
-    hook(jumpBtn,function(){
-        const v=parseInt(jump&&jump.value);
-        if(v>=1)apiRenderPage(v).catch(function(){});
-    });
-    // 「查看全部」：列表改为按需加载，点开时才拉第一页。
-    const openBtn=document.getElementById('openPlaylistBtn');
-    if(openBtn){
-        openBtn.addEventListener('click',function(e){
-            if(!apiMode)return;
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            // 恢复上次的搜索词
-            const searchEl=document.getElementById('playlistSearch');
-            if(searchEl)searchEl.value=apiQuery;
-            // 弹窗该显示还得显示
-            const modal=document.getElementById('playlistModal');
-            if(modal)modal.classList.remove('hidden');
-            document.body.style.overflow='hidden';
-            // 按上次浏览的页码重新渲染（数据是新的，但位置保留）
-            apiRenderPage(apiCurPage||1).catch(function(err){
-                console.warn('加载歌单失败:',err);
-            });
-        },true);
-    }
-    if(search){
-        search.addEventListener('input',function(e){
-            if(!apiMode)return;
-            e.stopImmediatePropagation();
-            const kw=this.value;
-            // 防抖，别每敲一个字就发请求
-            clearTimeout(apiSearchTimer);
-            apiSearchTimer=setTimeout(function(){apiSearch(kw).catch(function(){});},250);
-        },true);
-        search.addEventListener('keydown',function(e){
-            if(!apiMode)return;
-            if(e.key==='Enter'){e.stopImmediatePropagation();}
-        },true);
-    }
-}
-let apiSearchTimer=null;
-// 排序栏：字段下拉 + 升降序按钮。
-function apiInitSortBar(){
-    const bar=document.getElementById('apiSortBar');
-    const sel=document.getElementById('apiSortField');
-    const dirBtn=document.getElementById('apiSortDir');
-    if(!bar||!sel||!dirBtn)return;
-    apiLoadSort();
-    function syncUI(){
-        // 下拉里没有 id 这个选项（默认顺序不暴露给用户），
-        sel.value=(API_SORT_FIELDS.indexOf(apiSort)>=0)?apiSort:API_SORT_FIELDS[0];
-        dirBtn.textContent=(apiOrder==='desc'?'↓ 降序':'↑ 升序');
-    }
-    syncUI();
-    sel.addEventListener('change',function(){
-        if(!apiMode)return;
-        apiSort=this.value;
-        apiSaveSort();
-        syncUI();
-        apiCurPage=1;
-        apiRenderPage(1).catch(function(){});
-    });
-    dirBtn.addEventListener('click',function(){
-        if(!apiMode)return;
-        apiOrder=(apiOrder==='desc'?'asc':'desc');
-        apiSaveSort();
-        syncUI();
-        apiCurPage=1;
-        apiRenderPage(1).catch(function(){});
-    });
-}
-// 排序栏只在 API 模式显示
-function apiToggleSortBar(){
-    const bar=document.getElementById('apiSortBar');
-    if(!bar)return;
-    bar.style.display=apiMode?'flex':'none';
-}
-// 把当前打开的文件名填进上传输入框。
-let apiUploadNameDirty=false;
-let apiLastLoadedName='';   // 最近一次从歌单加载的歌名
-function apiSyncUploadName(){
-    const el=document.getElementById('apiUploadName');
-    if(!el)return;
-    if(apiUploadNameDirty)return;
-    // 优先用歌单里的真实歌名
-    const src=String(apiLastLoadedName||originalFileName||'').trim();
-    if(!src)return;
-    // 去掉扩展名，去掉可能残留的纯数字 ID
-    let clean=src.replace(/\.(cbnd|nbs|mid|midi)$/i,'');
-    if(!clean||/^\d+$/.test(clean))return;
-    el.value=clean;
-}
-// 让上传输入框跟随"当前打开的文件"自动更新。
-let apiRawHandleFile=null;
-function apiHookFileNameChange(){
-    // 1) 包装 handleFile：解析完同步
-    if(typeof handleFile==='function'&&!apiRawHandleFile){
-        apiRawHandleFile=handleFile;
-        handleFile=function(arrayBuffer,fileType){
-            // 这里不清 apiLastLoadedName
-            apiSyncUploadName();
-            const ret=apiRawHandleFile.apply(this,arguments);
-            // 返回前已写好 originalFileName
-            apiSyncUploadName();
-            // 来源可能在解析中被改写，刷新显隐
-            apiUpdateUploadBox();
-            return ret;
-        };
-    }
-    // 2) 本地选文件时解析前就赋了名
-    const fileInput=document.getElementById('fileInput');
-    if(fileInput&&!fileInput.__apiNameHooked){
-        fileInput.__apiNameHooked=true;
-        fileInput.addEventListener('change',function(){
-            // 上次从歌单记的歌名已无关，清掉
-            apiLastLoadedName='';
-            // 只有本地文件才允许上传
-            currentFileOrigin='local';
-            apiUpdateUploadBox();
-            // 等原始监听器先赋值
-            Promise.resolve().then(apiSyncUploadName);
-        });
-    }
-}
-// W.3 分页/搜索接管
-// 统一入口：API 优先，失败回退
-async function apiOrFallbackLoad(){
-    const online=await apiProbe();
-    if(online){
-        try{
-            // 用 health 返回的 count
-            const total=apiHealthCount;
-            if(total===null){
-                throw new Error('健康检查未返回歌曲总数');
-            }
-            if(total>0){
-                apiMode=true;               // 切到 API 分页器
-                apiToggleSortBar();
-                apiCurPage=1;
-                apiQuery='';
-                const search=document.getElementById('playlistSearch');
-                if(search)search.value='';
-                // 首屏随机由服务端挑
-                await apiRenderRandom();
-                // 弹窗还关着，点开时再调 apiRenderPage(1)
-                updatePlaylistSource('api.c.zero0.asia');
-                apiRenderStatus(true);
-                return true;
-            }
-            apiLastError='歌单为空';
-        }catch(e){
-            apiLastError=String((e&&e.message)||e);
-            console.warn('歌单加载失败:',e);
-        }
-    }
-    // 无回退源：API 不可用时就是不可用，如实反映状态
-    apiMode=false;
-    apiToggleSortBar();
-    apiRenderStatus(false);
-    return false;
-}
-// 状态条：正常时不显示（用自建源是常态，不该打扰用户），
-function apiUpdateUploadBox(){
-    const box=document.getElementById('apiUploadBox');
-    if(!box)return;
-    const show=(currentFileOrigin==='local') && (apiOnline===true);
-    box.style.display=show?'':'none';
-    if(show){
-        apiStartQuotaCountdown();
-    }else{
-        apiStopQuotaCountdown();
-    }
-}
-// 配额倒计时：按本地时间算到整点
-function apiQuotaResetMs(){
-    const now=new Date();
-    const next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()+1,0,0,0);
-    return Math.max(0,next.getTime()-now.getTime());
-}
-function apiFormatCountdown(ms){
-    const total=Math.floor(ms/1000);
-    const mm=Math.floor(total/60);
-    const ss=total%60;
-    return (mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
-}
-function apiRenderQuotaCountdown(){
-    const el=document.getElementById('apiQuotaCountdown');
-    if(!el)return;
-    const left=apiQuotaResetMs();
-    el.textContent=apiFormatCountdown(left);
-    el.title='距配额重置还有 '+apiFormatCountdown(left);
-}
-function apiStartQuotaCountdown(){
-    apiRenderQuotaCountdown();
-    if(apiQuotaTimer!==null)return;
-    apiQuotaTimer=setInterval(apiRenderQuotaCountdown,1000);
-}
-function apiStopQuotaCountdown(){
-    if(apiQuotaTimer!==null){
-        clearInterval(apiQuotaTimer);
-        apiQuotaTimer=null;
-    }
-}
-function apiRenderStatus(online){
-    // 上传区显隐由 apiUpdateUploadBox 负责
-    apiUpdateUploadBox();
-    const el=document.getElementById('apiStatus');
-    if(!el)return;
-    if(online){
-        // 在线：不占地方，什么都不显示
-        el.innerHTML='';
-        el.style.display='none';
-        return;
-    }
-    const why=apiLastError?'（'+escapeHtml(apiLastError)+'）':'';
-    el.style.display='';
-    el.innerHTML='<span style="color:var(--text-muted);">在线歌单服务当前不可用'+why+'</span>';
-}
-// 与 doExportCBND 同一构建路径，只返回字节
-function apiBuildCBNDBytes(){
-    const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
-    const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
-    if(!cmds||cmds.length===0)throw new TypeError('没有可导出的指令数据，请先解析文件');
-    const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
-    // 走标准导出路径：按 (乐器,key) 归并后写出。
-    const binary=exportToCBND(cmds,tempo);
-    if(!binary||binary.length===0)throw new TypeError('构建 CBND 失败：产物为空');
-    return binary;
-}
-// W.4 上传：先构建 CBND，再上传
-// 把当前歌曲导出为 CBND 字节，然后上传
-// 对字节算 sha256（小写十六进制）。
-async function apiSha256Hex(bytes){
-    const subtle=(typeof crypto!=='undefined'&&crypto.subtle)?crypto.subtle:null;
-    if(subtle){
-        const buf=await subtle.digest('SHA-256',bytes);
-        return Array.from(new Uint8Array(buf))
-            .map(b=>b.toString(16).padStart(2,'0')).join('');
-    }
-    // 兜底：纯 JS 实现，慢但正确
-    return apiSha256HexFallback(bytes);
-}
-// 纯 JS 的 SHA-256 兜底
-function apiSha256HexFallback(bytes){
-    const K=[
-        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-    ];
-    let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-    const len=bytes.length;
-    // 补位：0x80 + 若干 0 + 64 位长度
-    const withOne=len+1;
-    const blocks=Math.ceil((withOne+8)/64);
-    const total=blocks*64;
-    const msg=new Uint8Array(total);
-    msg.set(bytes);
-    msg[len]=0x80;
-    const dv=new DataView(msg.buffer);
-    // 长度按 bit 存，32 位高位 + 低位
-    const bitLenHi=Math.floor(len*8/0x100000000);
-    const bitLenLo=(len*8)>>>0;
-    dv.setUint32(total-8,bitLenHi);
-    dv.setUint32(total-4,bitLenLo);
-    const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
-    for(let i=0;i<total;i+=64){
-        const w=new Array(64);
-        for(let t=0;t<16;t++)w[t]=dv.getUint32(i+t*4);
-        for(let t=16;t<64;t++){
-            const s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
-            const s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
-            w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0;
-        }
-        let [a,b,c,d,e,f,g,h]=H;
-        for(let t=0;t<64;t++){
-            const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
-            const ch=(e&f)^((~e)&g);
-            const temp1=(h+S1+ch+K[t]+w[t])>>>0;
-            const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
-            const maj=(a&b)^(a&c)^(b&c);
-            const temp2=(S0+maj)>>>0;
-            h=g;g=f;f=e;e=(d+temp1)>>>0;
-            d=c;c=b;b=a;a=(temp1+temp2)>>>0;
-        }
-        H=[(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,
-           (H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
-    }
-    return H.map(x=>x.toString(16).padStart(8,'0')).join('');
-}
-async function apiUploadCurrentSong(){
-    const statusEl=document.getElementById('apiUploadStatus');
-    const setStatus=(html)=>{if(statusEl)statusEl.innerHTML=html;};
-    try{
-        if(!currentNotes||currentNotes.length===0){throw new Error('还没有加载任何歌曲');}
-        setStatus('<span style="color:var(--text-muted);">正在构建 CBND…</span>');
-        // 构建与"导出 CBND"完全相同的字节
-        let binary;
-        try{
-            binary=apiBuildCBNDBytes();
-        }catch(be){
-            throw new TypeError('构建 CBND 失败：'+String((be&&be.message)||be));
-        }
-        const maxBytes=512*1024;
-        if(binary.length>maxBytes){
-            throw new Error('CBND 有 '+Math.round(binary.length/1024)+' KB，超过服务器 512 KB 上限');
-        }
-        // 歌名优先级：输入框优先
-        const nameInput=document.getElementById('apiUploadName');
-        const typedName=nameInput?String(nameInput.value||'').trim():'';
-        const rawName=typedName
-            || String(originalFileName||'').trim()
-            || String(currentSongName||'').trim()
-            || 'upload';
-        const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
-        // W.4 上传前预检：本地算 sha256 先问服务端
-        setStatus('<span style="color:var(--text-muted);">正在检查是否重复…</span>');
-        let digest=null;
-        try{
-            digest=await apiSha256Hex(binary);
-            const qr=await apiFetch('/api/upload/check?sha256='+digest,null,8000);
-            if(qr.ok){
-                const qj=await qr.json();
-                if(qj&&qj.ok&&qj.exists){
-                    // 直接告诉用户重复了，一个字节都不发
-                    setStatus('<span style="color:var(--text-warning,#e0a80d);">'
-                        +escapeHtml(qj.message||'重复文件，请勿重复上传')
-                        +'</span>');
-                    return;
+        const url='/api/announcements?limit='+ANN_PAGE_SIZE+'&offset='+annOffset;
+        const resp=await apiFetch(url,null,API_REQ_TIMEOUT_MS);
+        if(!resp.ok)throw new Error('HTTP '+resp.status);
+        const j=await resp.json();
+        if(!j||j.ok!==true||!j.data)throw new Error('响应格式不符');
+        const d=j.data;
+        annTotal=d.total;
+        const sub=document.getElementById('annSubtitle');
+        if(sub&&reset)sub.textContent=d.subtitle||'';
+        const list=document.getElementById('annList');
+        if(list){
+            if(reset)list.innerHTML='';
+            if(!d.items||d.items.length===0){
+                if(reset){
+                    list.innerHTML='<h3 style="color:var(--text-muted); font-weight:400;">暂无公告</h3>';
                 }
+            }else{
+                list.insertAdjacentHTML('beforeend',d.items.map(annRenderOne).join(''));
+                annOffset+=d.items.length;
             }
-            // 查重出错不阻断上传，把关在 /api/upload
-        }catch(_e){
-            // 算不出哈希或网络抖动：照常上传，让服务端兜底
-            digest=null;
         }
-        setStatus('<span style="color:var(--text-muted);">正在上传（'+Math.round(binary.length/1024)+' KB）…</span>');
-        let r;
-        try{
-            // 带上哈希头：服务端读到它就先查库，命中就不收文件体了
-            const upHeaders={'Content-Type':'application/octet-stream'};
-            if(digest)upHeaders['X-Content-Sha256']=digest;
-            r=await apiFetch('/api/upload?name='+encodeURIComponent(songName+'.cbnd'),{
-                method:'POST',
-                headers:upHeaders,
-                body:binary
-            },30000);
-        }catch(e){
-            const m=(e&&e.name==='AbortError')?'上传超时':String((e&&e.message)||e);
-            throw new Error('无法连接服务器：'+m);
+        if(statusEl){
+            statusEl.textContent=annOffset>0?('已显示 '+annOffset+' / '+annTotal+' 条'):'';
         }
-        let j=null;
-        try{j=await r.json();}catch(_){}
-        if(!r.ok||!j||j.ok!==true){
-            // 把服务端给的原因原样展示 —— 这是需求明确要求的
-            const code=j&&j.error?j.error.code:'HTTP_'+r.status;
-            const msg=j&&j.error&&j.error.message?j.error.message:('服务器返回 HTTP '+r.status);
-            const detail=(j&&j.error&&j.error.detail)?(' '+JSON.stringify(j.error.detail)):'';
-            throw new Error(msg+(detail?'（'+code+'）':''));
+        if(moreBtn){
+            moreBtn.style.display=(annOffset<annTotal)?'':'none';
         }
-        // 服务端返回 status/item/quota
-        const pending = (j.status==='pending');
-        const it = j.item || j.data || {};
-        const songName2 = it.name || songName;
-        if(pending){
-            setStatus('<span style="color:var(--text-warning,#e0a80d);">已提交审核：《'+
-                escapeHtml(songName2)+'》 '+
-                Math.round(it.durationSec||0)+'s · '+(it.instrumentGroups||0)+' 乐器组'+
-                (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+
-                '<br><span style="color:var(--text-muted);font-size:.9em;">'+
-                '管理员审核通过后才会出现在歌单里。待审核编号 '+
-                escapeHtml(it.id||'-')+'</span></span>');
-            // 这里不刷新歌单，还没过审
-        }else{
-            setStatus('<span style="color:var(--text-success);">上传成功：《'+escapeHtml(songName2)+'》 '+
-                Math.round(it.durationSec||0)+'s · '+ (it.instrumentGroups||0) +' 乐器组'+
-                (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+'</span>');
-            // 只有真的发布了才刷新歌单
-            try{
-                await apiRenderPage(1);
-            }catch(_){}
-        }
+        annLoaded=true;
     }catch(e){
-        setStatus('<span style="color:var(--text-error);">上传失败：'+escapeHtml(String((e&&e.message)||e))+'</span>');
+        const raw=String((e&&e.message)||e);
+        const dead=isApiUnreachable(e);
+        if(statusEl)statusEl.textContent='公告加载失败:'+raw;
+        if(moreBtn)moreBtn.style.display='none';
+        showToast(dead?API_DEAD_MSG:('公告加载失败：'+raw),'error');
+    }finally{
+        annLoading=false;
     }
 }
-// ===== END API CLIENT =====
+function initAnnouncements(){
+    const moreBtn=document.getElementById('annMoreBtn');
+    if(moreBtn){
+        moreBtn.addEventListener('click',function(){annLoad(false);});
+    }
+    annLoad(true);
+}
+// O 在线歌单
+// O.1 加载歌单
 async function loadPlaylist(){
     return await apiOrFallbackLoad();
 }
@@ -3238,7 +2454,7 @@ function updatePlaylistSource(label){
         el.style.display='none';
     }
 }
-// O.3 渲染快捷歌曲
+// O.2 渲染快捷歌曲
 function renderLatestSongs(songs){
     const container=document.getElementById('latestSongs');
     if(!container)return;
@@ -3260,7 +2476,7 @@ function renderLatestSongs(songs){
         });
     });
 }
-// O.5 加载在线歌曲
+// O.3 加载在线歌曲
 async function loadSongFromPlaylist(filePath,type,displayName){
     document.getElementById('fileInput').value='';
     const statsEl=document.getElementById('stats');
@@ -3272,19 +2488,21 @@ async function loadSongFromPlaylist(filePath,type,displayName){
         let buffer;
         try{buffer=await resp.arrayBuffer();}catch(readErr){const msg=readErr&&readErr.message?readErr.message:String(readErr);throw new Error(`读取歌曲数据失败\n地址: ${filePath}\n原因: ${msg}`);}
         if(!buffer||buffer.byteLength===0)throw new Error(`歌曲文件为空\n地址: ${filePath}`);
-        // 用真实歌名，URL 末段是 ID
         const nameForFile=(displayName&&String(displayName).trim())?String(displayName).trim():filePath;
         loadAndParseBuffer(buffer,type,nameForFile,'online');
     }catch(e){
         const fullMsg=(e&&e.message)?e.message:String(e);
         console.error(`加载失败 (${filePath}):`,e);
-        if(statsEl)statsEl.innerHTML='<span class="error">'+ICON_ERROR+' 在线歌曲加载失败<br>'+'文件: '+escapeHtml(shortName)+'<br>'+'错误: '+escapeHtml(fullMsg).replace(/\n/g,'<br>')+'</span>';
+        const dead=isApiUnreachable(e);
+        if(statsEl)statsEl.innerHTML='<span class="error">'+ICON_ERROR+' 在线歌曲加载失败<br>'
+            +'文件: '+escapeHtml(shortName)+'<br>'
+            +'错误: '+escapeHtml(fullMsg).replace(/\n/g,'<br>')+'</span>';
+        showToast(dead?API_DEAD_MSG:('在线歌曲加载失败：'+fullMsg),'error');
     }
 }
 function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin){
     try{
         if(isPlaying)stopPreview();
-        // 来源：online = 在线歌单导入
         currentFileOrigin=(origin==='online')?'online':'local';
         apiUpdateUploadBox();
         currentFileArrayBuffer=arrayBuffer;
@@ -3307,11 +2525,11 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin){
                 result.timePerTick=(result.tempo>0)?1000/result.tempo:50;
                 result.songName='CBND导入';
             }else{
-                document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' 未知文件类型</span>';
+                reportError('未知文件类型',{el:'stats'});
                 return;
             }
             if(!result||!result.notes||result.notes.length===0){
-                document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' 解析失败: 未提取到任何音符</span>';
+                reportError('解析失败：未提取到任何音符',{el:'stats'});
                 return;
             }
             currentNotes=result.notes;
@@ -3331,41 +2549,33 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin){
         const msg=(e&&e.message)?e.message:String(e);
         console.error(`解析失败 (${fileName}):`,e);
         document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' 解析失败<br>'+'文件: '+escapeHtml(shortName)+'<br>'+'错误: '+escapeHtml(msg)+'</span>';
+        showToast('解析失败：'+msg,'error');
     }
 }
-// O.6 歌单弹窗事件
+// O.4 歌单弹窗事件
 function initApiPanel(){
-    // 绑定上传按钮（页面最底部的独立区块）
     apiLoadConfig();
     const btnUp=document.getElementById('apiUploadBtn');
     if(btnUp)btnUp.addEventListener('click',function(){apiUploadCurrentSong();});
-    // 文件名输入框：用户手动改过之后，就不再自动覆盖
     const nameEl=document.getElementById('apiUploadName');
     if(nameEl){
         nameEl.addEventListener('input',function(){apiUploadNameDirty=true;});
-        // 初始填一次（如果已经有歌加载好了）
         apiSyncUploadName();
     }
-    // 让输入框跟随"当前打开的文件"。
     apiHookFileNameChange();
-    // 别处改了文件名也能同步
     const statsEl=document.getElementById('stats');
     if(statsEl&&typeof MutationObserver!=='undefined'){
         new MutationObserver(function(){apiSyncUploadName();})
             .observe(statsEl,{childList:true,subtree:true,characterData:true});
     }
-    // 打开歌单时也同步一次
     const openBtnEl=document.getElementById('openPlaylistBtn');
     if(openBtnEl)openBtnEl.addEventListener('click',function(){
         setTimeout(apiSyncUploadName,60);
     });
-    // 把翻页/搜索接到 API 分页器上
     apiHookPager();
-    // 排序栏
     apiInitSortBar();
 }
 function initPlaylistEvents(){
-    // 打开歌单：按需加载第一页（保留搜索词，不重置浏览位置）
     document.getElementById('openPlaylistBtn').addEventListener('click',function(){
         const modal=document.getElementById('playlistModal');
         modal.classList.remove('hidden');
@@ -3518,7 +2728,7 @@ function updateImportNav(){
     drawImportCanvas();
 }
 document.getElementById('importToGameBtn').addEventListener('click',()=>{
-    if(!lastChainCmds||lastChainCmds.length===0){alert('未生成指令，请先上传文件');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast('未生成指令，请先上传文件','warn');return;}
     const modal=document.getElementById('importModal');
     modal.classList.remove('hidden');
     document.body.style.overflow='hidden';
@@ -3619,7 +2829,7 @@ function buildStructureNBT(size,palette,blocks){
 }
 // Q.1 Java 版结构生成
 async function exportJavaNBTStructure(){
-    if(!lastChainCmds||lastChainCmds.length===0){alert('没有可导出的指令，请先解析文件');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast('没有可导出的指令，请先解析文件','warn');return;}
     const LAYER_W=8,LAYER_D=8;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
@@ -3737,7 +2947,7 @@ function bPutVal(a,type,val){
 function bSerializeBE(root){const a=[];bPutTag(a,10,'',root);return new Uint8Array(a);}
 // Q.3 基岩版结构生成
 async function exportBedrockNBTStructure(){
-    if(!lastChainCmds||lastChainCmds.length===0){alert('没有可导出的指令，请先解析文件');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast('没有可导出的指令，请先解析文件','warn');return;}
     const LAYER_W=8,LAYER_D=8;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
@@ -3878,6 +3088,7 @@ async function exportBedrockNBTStructure(){
     URL.revokeObjectURL(url);
 }
 // R 导出为基岩版存档
+// R.1 deflate-raw 压缩
 async function deflateRaw(data){
     if(typeof CompressionStream==='undefined')return null;
     try{
@@ -4062,7 +3273,7 @@ function mcwBuildLevelDat(worldName){
     result.set(nbtBytes,8);
     return result;
 }
-// R.8 子区块 Version 9
+// R.7 子区块 Version 9
 function mcwBuildSubChunk(paletteEntries,subChunkBlocks,subY){
     const pc=paletteEntries.length;
     let BITS;
@@ -4086,7 +3297,7 @@ function mcwBuildSubChunk(paletteEntries,subChunkBlocks,subY){
     for(const entry of paletteEntries){for(let i=0;i<entry.length;i++)buf.push(entry[i]);}
     return {bytes:new Uint8Array(buf),bits:BITS,paletteSize:pc,indexBytes:indexByteCount};
 }
-// R.9 命令方块 NBT
+// R.8 命令方块 NBT
 function mcwBuildCommandBlockNbt(cmd,x,y,z,auto){
     return bSerializeBE([
         {name:'BlockEntityVersion',type:3,value:0},
@@ -4112,7 +3323,7 @@ function mcwBuildCommandBlockNbt(cmd,x,y,z,auto){
         {name:'z',type:3,value:z},
     ]);
 }
-// R.10 告示牌 BlockEntity NBT
+// R.9 告示牌 BlockEntity NBT
 function mcwSignBlockEntityTags(frontText,x,y,z){
     const makeTextBlock=(text,ignoreLighting)=>[
         {name:'FilteredText',type:8,value:''},
@@ -4137,7 +3348,7 @@ function mcwSignBlockEntityTags(frontText,x,y,z){
 function mcwBuildSignBlockEntityNbt(frontText,x,y,z){
     return bSerializeBE(mcwSignBlockEntityTags(frontText,x,y,z));
 }
-// R.11 world_icon.jpeg
+// R.10 world_icon.jpeg
 function generateWorldIcon(songName,durationStr,instrumentCount){
     const canvas=document.createElement('canvas');
     canvas.width=800;
@@ -4170,7 +3381,7 @@ function generateWorldIcon(songName,durationStr,instrumentCount){
     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
     return bytes;
 }
-// R.13 LevelDB 日志记录
+// R.11 LevelDB 日志记录
 function mcwBuildLogRecord(data,type){
     if(type===undefined)type=1;
     const header=new Uint8Array(7);
@@ -4186,7 +3397,7 @@ function mcwBuildLogRecord(data,type){
     result.set(data,7);
     return result;
 }
-// R.14 SSTable 构建
+// R.12 SSTable 构建
 function mcwBuildSSTable(entries){
     const sorted=[...entries].sort((a,b)=>{
         const n=Math.min(a.key.length,b.key.length);
@@ -4281,7 +3492,7 @@ function mcwBuildSSTable(entries){
     for(const p of pieces){result.set(p,off);off+=p.length;}
     return result;
 }
-// R.15 MANIFEST
+// R.13 MANIFEST
 function mcwBuildManifestWithLdb(logNumber,fileNumber,fileSize,smallestKey,largestKey){
     const m=[];
     mcwWriteVarInt(m,1);
@@ -4304,15 +3515,14 @@ function mcwBuildManifestWithLdb(logNumber,fileNumber,fileSize,smallestKey,large
     mcwWriteVarInt(m,fileNumber+1);
     return mcwBuildLogRecord(new Uint8Array(m),1);
 }
-// R.16 主流程
+// R.14 主流程
 async function exportMcWorld(){
-    if(!lastChainCmds||lastChainCmds.length===0){alert('没有可导出的指令，请先解析文件');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast('没有可导出的指令，请先解析文件','warn');return;}
     const worldName=(originalFileName||currentSongName||'CommandBlockMusic').trim()||'CommandBlockMusic';
     const now=new Date();
     const pad=(n)=>String(n).padStart(2,'0');
     const dateStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
     const timeStr=`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-    // 告示牌文字由 getRedstoneSignLines() 给
     const signText=getRedstoneSignText();
     let maxTick=0;
     for(const c of lastChainCmds){for(const t of c.ticks)if(t>maxTick)maxTick=t;}
@@ -4328,7 +3538,7 @@ async function exportMcWorld(){
     const MAX_WORLD_Y=319;
     const maxWorldY=START_Y+layers-1;
     if(maxWorldY>MAX_WORLD_Y){
-        alert(`命令方块过多（${total} 个，${layers} 层）\n最高方块到达 Y=${maxWorldY}，超过世界高度上限 Y=${MAX_WORLD_Y}。\n\n请减少音符数量，或改用结构文件形式导入。`);
+        showToast(`命令方块过多（${total} 个，${layers} 层）。最高方块到达 Y=${maxWorldY}，超过世界高度上限 Y=${MAX_WORLD_Y}。请减少音符数量，或改用结构文件形式导入。`,'error',15000);
         return;
     }
     function posOf(idx){
@@ -4536,6 +3746,7 @@ async function exportMcWorld(){
     URL.revokeObjectURL(url);
 }
 // S 交互反馈与弹窗保护
+// S.1 按钮按压反馈
 document.addEventListener('pointerdown',function(e){
     const btn=e.target.closest('button,.playlist-item');
     if(!btn)return;
@@ -4573,6 +3784,7 @@ document.addEventListener('pointerdown',function(e){
     window.prompt=wrap(nativePrompt);
 })();
 // T 导出下拉框与按钮
+// T.1 按目标平台在后台生成指令（不影响页面已渲染数据）
 function generateChainCmdsForPlatform(targetPlatform){
     if(!currentNotes||currentNotes.length===0)return[];
     const octaveShift=parseInt(document.getElementById('octaveShift').value)||0,mode=document.querySelector('input[name="soundMode"]:checked').value,harpOnly=(mode==='harp'||mode==='custom');
@@ -4588,7 +3800,7 @@ function generateChainCmdsForPlatform(targetPlatform){
     if(targetPlatform==='java')return generateJavaCommands(groups,effectiveOctaveShift,harpOnly,enableVelocity).chainCmds;
     return generateCommands(groups,effectiveOctaveShift,harpOnly,effectiveCustomKey,enableVelocity).chainCmds;
 }
-// T.2 平台感知导出包装，用完立刻还原
+// T.2 平台感知导出包装：仅当平台不匹配时临时替换，用完立刻还原
 async function withExportData(targetPlatform,fn){
     const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
     if(currentPlatform===targetPlatform)return await fn();
@@ -4599,27 +3811,27 @@ async function withExportData(targetPlatform,fn){
 }
 // T.3 各导出的具体实现
 async function doExportCBND(){
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的指令数据，请先解析文件。');return;}
+    if(!currentNotes||currentNotes.length===0){showToast('没有可导出的指令数据，请先解析文件','warn');return;}
     const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
     const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
-    if(!cmds||cmds.length===0){alert('没有可导出的指令数据，请先解析文件。');return;}
+    if(!cmds||cmds.length===0){showToast('没有可导出的指令数据，请先解析文件','warn');return;}
     const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
     const binary=exportToCBND(cmds,tempo);
     downloadCBND(binary,`${originalFileName||'song'}.cbnd`);
 }
 async function doExportStructure(targetPlatform){
-    if(!lastChainCmds||lastChainCmds.length===0){alert('没有可导出的指令，请先解析文件');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast('没有可导出的指令，请先解析文件','warn');return;}
     await withExportData(targetPlatform,async()=>{
         if(targetPlatform==='java')await exportJavaNBTStructure();
         else await exportBedrockNBTStructure();
     });
 }
 async function doExportMcWorld(){
-    if(!lastChainCmds||lastChainCmds.length===0){alert('没有可导出的指令，请先解析文件');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast('没有可导出的指令，请先解析文件','warn');return;}
     await withExportData('bedrock',async()=>{await exportMcWorld();});
 }
 function doExportText(){
-    if(!lastChainCmds.length){alert('没有可导出的内容');return;}
+    if(!lastChainCmds.length){showToast('没有可导出的内容','warn');return;}
     const platform=document.querySelector('input[name="targetPlatform"]:checked').value;
     const harpOnly=document.querySelector('input[name="soundMode"]:checked').value==='harp';
     const sbName=getScoreboardName();
@@ -4647,7 +3859,6 @@ const NBS_SOUND_TO_INSTRUMENT=(function(){
     for(const[id,name]of Object.entries(INSTRUMENT_SOUND_MAP))m[name]=+id;
     return m;
 })();
-// 把 key 折进 NBS 音域
 function normalizeNbsKeyRange(notes,loByte,hiByte){
     if(!notes||notes.length===0)return notes;
     const lo=(loByte|0)+9;
@@ -4660,7 +3871,6 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     const i16=v=>{v=Math.max(-32768,Math.min(32767,v|0));bytes.push(v&0xFF,(v>>8)&0xFF);};
     const i32=v=>{v=v|0;bytes.push(v&0xFF,(v>>8)&0xFF,(v>>16)&0xFF,(v>>24)&0xFF);};
     const str=s=>{const b=new TextEncoder().encode(s||'');i32(b.length);for(let i=0;i<b.length;i++)bytes.push(b[i]);};
-    // NBS 每 tick 每层只能放一个音符，按乐器分层
     normalizeNbsKeyRange(notes,0,88);
     const byTick=new Map();
     let dropped=0;
@@ -4678,7 +3888,6 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     }
     if(byTick.size===0)throw new Error('没有可写入 NBS 的音符');
     const ticks=[...byTick.keys()].sort((a,b)=>a-b);
-    // 乐器顺序按编号升序，保证同样输入总是产出同样的文件
     const instrSet=new Set();
     for(const arr of byTick.values())for(const x of arr)instrSet.add(x.instr);
     const instrOrder=[...instrSet].sort((a,b)=>a-b);
@@ -4693,28 +3902,25 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     let layerCount=0;
     for(const id of instrOrder){layerStart.set(id,layerCount);layerCount+=maxPoly.get(id);}
     const songLen=Math.max(1,Math.min(32767,Math.round(songLength||1)));
-    // 速度存每秒 tick 数 * 100
     const tempoField=Math.max(1,Math.min(32767,Math.round((tempoValue||20)*100)));
     const lp=loopInfo&&loopInfo.enabled?loopInfo:null;
     const loopOn=!!(lp&&(lp.startTick|0)>=0&&(lp.startTick|0)<songLen);
-    // ---- 文件头 ----
-    i16(0);                       // 现代格式标记
-    u8(5);                        // 版本 5
-    u8(16);                       // 原版乐器数量
-    i16(songLen);                 // 歌曲长度（v>=3）
+    i16(0);
+    u8(5);
+    u8(16);
+    i16(songLen);
     i16(layerCount);
     str(songName||'');
     str(songAuthor||'');
     str('');
     str('');
-    i16(tempoField);              // 速度：每秒 tick 数 * 100
-    u8(0);u8(10);u8(4);           // 自动保存开关 / 间隔 / 拍号
-    i32(0);i32(0);i32(0);i32(0);i32(0);   // 分钟数 / 左键 / 右键 / 加块 / 删块
+    i16(tempoField);
+    u8(0);u8(10);u8(4);
+    i32(0);i32(0);i32(0);i32(0);i32(0);
     str('');
     u8(loopOn?1:0);
     u8(loopOn?Math.max(0,Math.min(255,lp.totalLoops|0)):0);
     i16(loopOn?(lp.startTick|0):0);
-    // 音符：按 tick 递增，写差值
     let prevTick=-1;
     for(const t of ticks){
         i16(t-prevTick);
@@ -4730,40 +3936,39 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
         for(const id of instrOrder){
             const list=byInstr.get(id);
             if(!list)continue;
-            list.sort((a,b)=>b.keyByte-a.keyByte);   // 高音在前 -> 落在更靠上的层
+            list.sort((a,b)=>b.keyByte-a.keyByte);
             const base=layerStart.get(id);
             for(let i=0;i<list.length;i++)slots.push({layer:base+i,note:list[i]});
         }
         slots.sort((a,b)=>a.layer-b.layer);
         let prevLayer=-1;
         for(const s of slots){
-            i16(s.layer-prevLayer);   // 层差值，恒为正
+            i16(s.layer-prevLayer);
             prevLayer=s.layer;
             u8(s.note.instr);
             u8(s.note.keyByte);
             u8(s.note.vel);
-            u8(100);                  // 声像 0 -> 100
-            i16(0);                   // 音高微调
+            u8(100);
+            i16(0);
         }
-        i16(0);                   // 本 tick 结束
+        i16(0);
     }
-    i16(0);                       // 全曲结束
-    // ---- 层信息：每层名字就是它所属的乐器 ----
+    i16(0);
     for(const id of instrOrder){
         const cnt=maxPoly.get(id);
         const nm=INSTRUMENT_SOUND_MAP[id]||('inst'+id);
         for(let i=0;i<cnt;i++){
             str(cnt>1?(nm+' '+(i+1)):nm);
-            u8(0);                    // 锁定/独奏标志
-            u8(100);                  // 音量
-            u8(100);                  // 声像 0 -> 100
+            u8(0);
+            u8(100);
+            u8(100);
         }
     }
-    u8(0);                        // 自定义乐器数量
+    u8(0);
     return{dropped:dropped,bytes:new Uint8Array(bytes)};
 }
 function doExportNBS(){
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
+    if(!currentNotes||currentNotes.length===0){showToast('没有可导出的数据，请先解析文件','warn');return;}
     const src=(previewNotes&&previewNotes.length)?previewNotes:currentNotes;
     const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
     const notes=src.map(n=>({tick:n.tick,key:(n.key|0)+shift*12,instrument:n.instrument,velocity:n.velocity}));
@@ -4834,7 +4039,7 @@ async function renderWAVBytes(){
     return ab;
 }
 async function doExportWAV(){
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
+    if(!currentNotes||currentNotes.length===0){showToast('没有可导出的数据，请先解析文件','warn');return;}
     const btn=document.getElementById('exportBtn');
     const oldText=btn?btn.textContent:'导出';
     if(btn){btn.disabled=true;btn.textContent='渲染中…';}
@@ -4855,7 +4060,7 @@ document.getElementById('exportTypeSelect').addEventListener('change',function()
 document.getElementById('exportBtn').addEventListener('click',async function(){
     const type=document.getElementById('exportTypeSelect').value;
     if(!type)return;
-    if(!currentNotes||currentNotes.length===0){alert('没有可导出的数据，请先解析文件。');return;}
+    if(!currentNotes||currentNotes.length===0){showToast('没有可导出的数据，请先解析文件','warn');return;}
     try{
         switch(type){
             case 'cbnd':await doExportCBND();break;
@@ -4871,10 +4076,13 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
         }
     }catch(e){
         console.error(e);
-        alert('导出失败：'+(e&&e.message?e.message:e));
+        showToast('导出失败：'+(e&&e.message?e.message:e),'error');
     }
 });
+// U 控制台签名
+console.warn(`\n  _____ _____  ____    ___  \n |__  /| ____||  _ \\  / _ \\ \n   / / |  _|  | |_) || | | |\n  / /_ | |___ |  _ < | |_| |\n /____||_____||_| \\_\\ \\___/ \n  ____         _  _          _ \n |  _ \\  __ _ | || |_  __ _ | |\n | |_) |/ _' || || __|/ _' || |\n |  _ < ||_| || || |_ ||_| || |\n |_| \\_\\\\__,_||_| \\__|\\__,_||_|\n\n`);
 // V 红石音乐导出
+// V.1 乐器映射到音符盒下方方块
 const RS_INS_BLOCKS=[
     {java:'minecraft:dirt',         be:'minecraft:dirt'},
     {java:'minecraft:oak_planks',   be:'minecraft:oak_planks'},
@@ -4894,35 +4102,24 @@ const RS_INS_BLOCKS=[
     {java:'minecraft:glowstone',    be:'minecraft:glowstone'}
 ];
 const RS_INS_JAVA_NAMES=['harp','bass','basedrum','snare','hat','guitar','flute','bell','chime','xylophone','iron_xylophone','cow_bell','didgeridoo','bit','banjo','pling'];
-// 音符盒两八度：note 0..24
 const RS_KEY_MIN=42,RS_KEY_MAX=66;
-// 中继器最大延迟（红石 tick）
 const RS_MAX_DELAY=4;
-// 车道间距 X0+RS_ROW_STRIDE
 const RS_ROW_STRIDE=3;
-// 层高：0 底座 1 音符盒 2 红石线
 const RS_BASE_Y=0,RS_POWER_Y=1,RS_CIRCUIT_Y=2;
-// 单步红石线最长格数。
 const RS_MAX_CHAIN=11;
-// 行跨度：必须是 16 的倍数，最大 256
 const RS_ROW_SPAN_MIN=16,RS_ROW_SPAN_MAX=256,RS_ROW_SPAN_STEP=16;
-// 告示牌朝向：0 朝南 4 朝西
 const RS_SIGN_ROTATION=4;
-// 红石粉链的长度上限（用于把每行补齐到「每行跨度」）。
 const RS_CHAIN_MAX_MID=15;
 const RS_CHAIN_MAX_TAIL=15-1-RS_ROW_STRIDE;
-// 石头默认 ID 与自定义 ID 清洗
 const RS_DEFAULT_SUPPORT_BLOCK='minecraft:stone';
 function rsNormalizeBlockId(raw){
     var s=String(raw==null?'':raw).trim().toLowerCase();
     if(!s)return RS_DEFAULT_SUPPORT_BLOCK;
-    // 去掉可能的方块状态部分（本工具只支持纯方块 ID）
     var br=s.indexOf('[');
     if(br!==-1)s=s.slice(0,br);
     s=s.replace(/[^a-z0-9_:./-]/g,'');
     if(!s)return RS_DEFAULT_SUPPORT_BLOCK;
     if(s.indexOf(':')===-1)s='minecraft:'+s;
-    // 命名空间与路径都不能为空
     var parts=s.split(':');
     if(parts.length!==2||!parts[0]||!parts[1])return RS_DEFAULT_SUPPORT_BLOCK;
     return s;
@@ -4935,7 +4132,6 @@ function rsNormalizeRowSpan(v){
     if(n>RS_ROW_SPAN_MAX)n=RS_ROW_SPAN_MAX;
     return n;
 }
-// ---- 电路样式 ----
 const RS_NBS_NOTES_PER_ROW_MIN=2,RS_NBS_NOTES_PER_ROW_MAX=64,RS_NBS_NOTES_PER_ROW_DEFAULT=20;
 function rsNormalizeNotesPerRow(v){
     var n=parseInt(v,10);
@@ -4949,13 +4145,10 @@ const RS_STYLE_DEFAULT='default',RS_STYLE_NBS='nbs';
 function rsNormalizeStyle(v){
     return String(v)==='nbs'?RS_STYLE_NBS:RS_STYLE_DEFAULT;
 }
-// NBS 经典布局，对应 layout>=2
 const RS_NBS_LAYER_H=3;
 const RS_NBS_BASE_H=4;
 const RS_NBS_REPEATER_DIR=['south','west','north','east'];
-// 基岩 facing_direction 2..5 = 北南西东
 const RS_FD_NUM={north:2,south:3,west:4,east:5};
-// legacy data(2..5) -> 方向
 function buildNbsClassicLayout(notes,opt){
     const msPerTick=opt.msPerTick||50;
     const supportBlock=rsNormalizeBlockId(opt.supportBlock);
@@ -4994,7 +4187,7 @@ function buildNbsClassicLayout(notes,opt){
     const SLOTS_PER_LAYER=4;
     let maxSim=1;
     for(const c of cols)maxSim=Math.max(maxSim,c.list.length);
-    const GRAVITY_INS=new Set(['snare']);   // 音色表里唯一的重力方块是 snare(sand)
+    const GRAVITY_INS=new Set(['snare']);
     const isGravityNote=(n)=>n&&GRAVITY_INS.has(RS_INS_JAVA_NAMES[n.ins|0]);
     let layers=Math.max(1,Math.ceil(maxSim/SLOTS_PER_LAYER));
     {
@@ -5037,7 +4230,7 @@ function buildNbsClassicLayout(notes,opt){
             for(const s of slots)perCol[s.ci].list[s.L*SLOTS_PER_LAYER+s.k]=s.note;
         }
     }
-    // V.1.6 尺寸
+    // V.1.6 尺寸（照搬 schematicLength/Width/Height）
     const wid=notesPerRow*2+3;
     const hei=RS_NBS_BASE_H+layers*RS_NBS_LAYER_H;
     const len=Math.max(6,Math.ceil((perCol.length+2)/notesPerRow)*RS_NBS_LAYER_H+1);
@@ -5085,7 +4278,7 @@ function buildNbsClassicLayout(notes,opt){
         walk(0,wid-2,cc);
         nb(0,wid-1,cc,'ladder',{facing:'west'});
     }
-    // V.1.8 主循环
+    // V.1.8 主循环（照搬源码 layout>=2 分支）
     let xx=1, yy=wid-7, dir=-1;
     let noteCount=0;
     const stepTime=[];
@@ -5155,7 +4348,7 @@ function buildNbsClassicLayout(notes,opt){
         ];
         for(const b of blocks){
             if(b.t!=='button')continue;
-            if(b.face)continue;          // 已显式指定就不动（默认布局不带 face，走这里）
+            if(b.face)continue;
             let done=false;
             for(const [f,dx,dy,dz] of WALLS){
                 if(solidAt(b.x+dx,b.y+dy,b.z+dz)){b.face='wall';b.facing=f;done=true;break;}
@@ -5196,7 +4389,7 @@ function buildNbsClassicLayout(notes,opt){
         ];
         for(const b of blocks){
             if(b.t!=='button')continue;
-            if(b.face)continue;          // 上一遍已判定过，保持原结果
+            if(b.face)continue;
             let done=false;
             for(const [f,dx,dy,dz] of WALLS){
                 if(solidAt(b.x+dx,b.y+dy,b.z+dz)){b.face='wall';b.facing=f;done=true;break;}
@@ -5496,29 +4689,25 @@ function rsJavaBlock(b){
                             :{name:'minecraft:oak_sign',props:{rotation:String(b.rot||0),waterlogged:'false'}};
         case 'glass':    return{name:'minecraft:glass',props:{}};
         case 'wool':     return{name:'minecraft:'+(b.color||'white')+'_wool',props:{}};
-        // 红石火把：att = 所附着的那面
         case 'torch':    return (b.att==='top'||!b.att)
                             ?{name:'minecraft:redstone_torch',props:{lit:String(b.lit!==false)}}
                             :{name:'minecraft:redstone_wall_torch',
                               props:{facing:b.att,lit:String(b.lit!==false)}};
-        // 梯子：Java 的 facing 是支撑块指向梯子
         case 'ladder':   return{name:'minecraft:ladder',props:{facing:b.facing||'west',waterlogged:'false'}};
-        // 石按钮：默认布局不带 face，缺省 floor/north
         case 'button':   return{name:'minecraft:stone_button',props:{
                             face:b.face||'floor',facing:b.facing||'north',powered:'false'}};
         case 'solid':    return{name:b.block||'minecraft:stone',props:{}};
         default:         return{name:'minecraft:air',props:{}};
     }
 }
-// V.5 Java 版红石结构导出 (.nbt)
-const RS_JAVA_TILE=48;   // 仅保留给 rsTileLayout()（备用/测试），导出路径不再使用
+// V.4 Java 版红石结构导出 (.nbt)
+const RS_JAVA_TILE=48;
 function rsJavaPaletteEntry(block){
     const j=rsJavaBlock(block);
     const props=Object.entries(j.props);
     return props.length?{Name:j.name,Properties:props}:{Name:j.name};
 }
 function rsJavaStructureNBT(size,blocks){
-    // blocks: [{x,y,z,state}]
     const palette=[];
     const palMap=new Map();
     function palIdx(block){
@@ -5551,9 +4740,7 @@ function rsJavaStructureNBT(size,blocks){
     root.push({name:'entities',type:NBT_TYPE.List,value:{itemType:NBT_TYPE.Compound,items:[]}});
     return root;
 }
-// 告示牌用 1.13 旧式 Text1~Text4
 function rsJavaSignLineJson(lineText){
-    // § 颜色/样式代码转成 1.13 的 JSON 文本组件
     const segs=rsSignLegacyToSegments(lineText);
     const real=segs.filter(s=>s&&s.text!=null&&String(s.text).length>0);
     const segToJson=(s)=>{
@@ -5582,7 +4769,6 @@ function rsJavaBlockNbt(b){
     for(let i=0;i<4;i++)out.push({name:'Text'+(i+1),type:NBT_TYPE.String,value:rsJavaSignLineJson(lines[i])});
     return out;
 }
-// 把布局切成 <=48^3 的瓦片
 function rsTileLayout(layout,tileSize){
     const T=tileSize||RS_JAVA_TILE;
     const [sx,sy,sz]=layout.size;
@@ -5602,7 +4788,7 @@ function rsTileLayout(layout,tileSize){
     }
     return{tiles,nx,ny,nz};
 }
-// V.6 基岩版导出
+// V.5 基岩版导出
 const RS_BE_BLOCK_VERSION=17825808;
 function rsBedrockPaletteInfo(b){
     switch(b.t){
@@ -5622,15 +4808,12 @@ function rsBedrockPaletteInfo(b){
                               sign:rsSignTextToBedrockLines(b.text)};
         case 'glass':    return{name:'minecraft:glass',states:[]};
         case 'wool':     return{name:'minecraft:'+(b.color||'white')+'_wool',states:[]};
-        // 火把：torch_facing_direction
         case 'torch':    return{name:(b.lit===false?'minecraft:unlit_redstone_torch'
                                                   :'minecraft:redstone_torch'),states:[
                             {name:'torch_facing_direction',type:8,
                              value:(b.att==='top'||!b.att)?'top':b.att}]};
-        // 梯子 facing_direction 2..5 = 北南西东
         case 'ladder':   return{name:'minecraft:ladder',states:[
                             {name:'facing_direction',type:3,value:(RS_FD_NUM[b.facing||'west']||4)}]};
-        // 按钮 facing_direction 0..5
         case 'button':   return{name:'minecraft:stone_button',states:[
                             {name:'button_pressed_bit',type:1,value:0},
                             {name:'facing_direction',type:3,
@@ -5712,7 +4895,7 @@ function rsBuildBedrockStructure(layout){
     ];
     return{bytes:bSerializeBE(root),paletteSize:palette.length,noteEntities:bpData.size,total};
 }
-// V.7 基岩版存档导出
+// V.6 基岩版存档导出
 const RS_WORLD_BASE_Y=-60;
 function rsChunkKey(cx,cz,tag,subY){
     const len=subY!==undefined?10:9;
@@ -5857,7 +5040,7 @@ async function rsBuildRedstoneMcWorld(layout,worldName,meta){
     await zip.addFile('world_icon.jpeg',iconBytes,false);
     return{bytes:zip.build(),chunkCount,entryCount:entries.length};
 }
-// V.8 红石导出入口
+// V.7 红石导出入口
 function getRedstoneOptions(){
     var el=document.getElementById('rsRowLen');
     var rowSpan=el?rsNormalizeRowSpan(el.value):64;
@@ -5955,7 +5138,6 @@ function updateRedstoneInfo(){
         if(!L){el.textContent='无可用音符';return;}
         var s=L.stats;
         if(s.nbsClassic){
-            // NBS 经典布局：报告层数与并发
             el.textContent='音符 '+s.noteCount+' | 中继器 '+s.repeaters+' | 红石粉 '+s.dustCells+
                 ' | 层数 '+s.layers+' | 尺寸 '+L.size.join('x')+
                 ' | 同刻最大 '+s.maxSim+'（容量 '+s.slotsPerStep+'）'+
@@ -5973,7 +5155,6 @@ function updateRedstoneInfo(){
 function checkRedstoneFeasibility(L){
     if(!L)return null;
     var s=L.stats;
-    // NBS 经典布局没有同刻丢弃和行宽概念
     if(!s.nbsClassic&&s.dropped>0){
         return '有 '+s.dropped+' 个音符因「同一时刻音符过多」被丢弃。\n\n'+
             '原因：一条红石延时线每步最多挂 '+s.slotsPerStep+' 个音符盒'+
@@ -5994,7 +5175,6 @@ function checkRedstoneFeasibility(L){
 }
 document.getElementById('rsRowLen').addEventListener('change',updateRedstoneInfo);
 document.getElementById('rsSupportBlock').addEventListener('input',updateRedstoneInfo);
-// 电路样式切换：NBS 经典时显示每行音符数
 function syncRedstoneStyleUI(){
     var stEl=document.getElementById('rsStyle');
     var isNbs=rsNormalizeStyle(stEl?stEl.value:'')===RS_STYLE_NBS;
@@ -6021,7 +5201,7 @@ function downloadBlobBytes(bytes,filename,mime){
 }
 async function doExportRedstone(kind){
     var L=buildCurrentRedstoneLayout();
-    if(!L){alert('没有可用于红石导出的音符。');return;}
+    if(!L){showToast('没有可用于红石导出的音符','warn');return;}
     var base=(originalFileName||currentSongName||'redstone').trim()||'redstone';
     var s=L.stats;
     var warn=checkRedstoneFeasibility(L);
@@ -6042,7 +5222,741 @@ async function doExportRedstone(kind){
         downloadBlobBytes(w.bytes,base+'_redstone.mcworld');
     }
 }
-// U 控制台签名
-console.warn(`\n  _____ _____  ____    ___  \n |__  /| ____||  _ \\  / _ \\ \n   / / |  _|  | |_) || | | |\n  / /_ | |___ |  _ < | |_| |\n /____||_____||_| \\_\\ \\___/ \n  ____         _  _          _ \n |  _ \\  __ _ | || |_  __ _ | |\n | |_) |/ _' || || __|/ _' || |\n |  _ < ||_| || || |_ ||_| || |\n |_| \\_\\\\__,_||_| \\__|\\__,_||_|\n\n`);
+// W 在线歌单 API 客户端
+const DEFAULT_API_BASE='https://api.c.zero0.asia';
+let apiBase=DEFAULT_API_BASE;
+let apiOnline=null;
+let currentFileOrigin='';
+let apiQuotaTimer=null;
+let apiLastError='';
+const API_TIMEOUT_MS=2500;
+const API_REQ_TIMEOUT_MS=8000;
+// W.1 配置与状态
+function apiLoadConfig(){
+    try{
+        localStorage.removeItem('cbnd_api_enabled');
+        localStorage.removeItem('cbnd_api_base');
+    }catch(_){}
+}
+async function apiFetch(path,opts,timeoutMs){
+    const ms=timeoutMs||API_REQ_TIMEOUT_MS;
+    const url=apiBase.replace(/\/+$/,'')+path;
+    const init=Object.assign({cache:'no-store'},opts||{});
+    const hasAbort=(typeof AbortController!=='undefined');
+    if(hasAbort){
+        const ctrl=new AbortController();
+        init.signal=ctrl.signal;
+        const timer=setTimeout(function(){try{ctrl.abort();}catch(_){}} ,ms);
+        try{
+            return await fetch(url,init);
+        }finally{
+            clearTimeout(timer);
+        }
+    }
+    let timer=null;
+    const timeoutPromise=new Promise(function(_,reject){
+        timer=setTimeout(function(){
+            const e=new Error('请求超时（'+ms+'ms）');
+            e.name='TimeoutError';
+            reject(e);
+        },ms);
+    });
+    try{
+        return await Promise.race([fetch(url,init),timeoutPromise]);
+    }finally{
+        if(timer)clearTimeout(timer);
+    }
+}
+let apiHealthCount=null;
+async function apiProbe(){
+    if(!apiBase){apiOnline=false;return false;}
+    try{
+        const r=await apiFetch('/api/health',null,API_TIMEOUT_MS);
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();
+        if(!j||j.ok!==true||typeof j.count!=='number')throw new Error('响应格式不符');
+        apiOnline=true;
+        apiLastError='';
+        apiHealthCount=j.count;
+        return true;
+    }catch(e){
+        apiOnline=false;
+        apiHealthCount=null;
+        const nm=(e&&e.name)||'';
+        apiLastError=(nm==='AbortError'||nm==='TimeoutError')
+            ?'探测超时（隧道可能不通）'
+            :String((e&&e.message)||e);
+        return false;
+    }
+}
+function apiToPlaylistItem(s,idx){
+    return {
+        index:idx+1,
+        name:s.name,
+        file:apiBase.replace(/\/+$/,'')+'/api/download/'+encodeURIComponent(s.id),
+        type:'cbnd',
+        durationSec:s.sec,
+        instrumentGroups:(s.group!=null?s.group:0),
+        tempo:(s.tempo!=null?s.tempo:20),
+        supportsLoop:(s.loop===true),
+        downloads:(s.downloads||0),
+        geo:s.geo||'',
+        apiId:s.id
+    };
+}
+let apiPageCache={};
+let apiTotal=0;
+let apiTotalPages=1;
+const API_ETAG_KEY='cbnd_api_etag_v1';
+let apiEtagStore=null;
+function apiEtagLoad(){
+    if(apiEtagStore)return apiEtagStore;
+    try{
+        const raw=sessionStorage.getItem(API_ETAG_KEY);
+        apiEtagStore=raw?JSON.parse(raw):{};
+    }catch(_){
+        apiEtagStore={};
+    }
+    return apiEtagStore;
+}
+function apiEtagSave(){
+    try{
+        const store=apiEtagLoad();
+        const keys=Object.keys(store);
+        if(keys.length>60){
+            for(const k of keys.slice(0,keys.length-60))delete store[k];
+        }
+        sessionStorage.setItem(API_ETAG_KEY,JSON.stringify(store));
+    }catch(_){}
+}
+/**
+ * 带 ETag 协商的 JSON 请求。
+ *
+ * 返回解析后的 JSON。命中 304 时返回本地缓存的那份对象（原样，不重新解析）。
+ * 注意：/api/health 这种每次都该拿最新值的接口不要用这个，直接用 apiFetch。
+ */
+async function apiFetchJsonCached(url){
+    const store=apiEtagLoad();
+    const hit=store[url];
+    const init={};
+    if(hit&&hit.etag){
+        init.headers={'If-None-Match':hit.etag};
+    }
+    let r;
+    try{
+        r=await apiFetch(url,init);
+    }catch(e){
+        if(hit&&hit.body)return hit.body;
+        throw e;
+    }
+    if(r.status===304){
+        if(hit&&hit.body)return hit.body;
+        r=await apiFetch(url);
+    }
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    const etag=r.headers.get('ETag');
+    if(etag){
+        store[url]={etag:etag,body:j};
+        apiEtagSave();
+    }else{
+        if(store[url]){delete store[url];apiEtagSave();}
+    }
+    return j;
+}
+let apiFingerprints={};
+const API_FP_KEY='cbnd_api_fp_v1';
+function apiFpLoad(){
+    if(apiFingerprints&&Object.keys(apiFingerprints).length)return apiFingerprints;
+    try{
+        const raw=sessionStorage.getItem(API_FP_KEY);
+        apiFingerprints=raw?JSON.parse(raw):{};
+    }catch(_){apiFingerprints={};}
+    return apiFingerprints;
+}
+function apiFpSave(){
+    try{
+        const s=apiFpLoad();
+        const keys=Object.keys(s);
+        if(keys.length>80){for(const k of keys.slice(0,keys.length-80))delete s[k];}
+        sessionStorage.setItem(API_FP_KEY,JSON.stringify(s));
+    }catch(_){}
+}
+function apiFpGet(url){
+    const s=apiFpLoad();
+    return s[url]||null;
+}
+function apiFpSet(url,fp){
+    if(!fp)return;
+    const s=apiFpLoad();
+    s[url]=fp;
+    apiFpSave();
+}
+function apiPageFromJson(j,page,size){
+    if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error('歌单响应格式不符');
+    const base=(page-1)*size;
+    return {
+        items:j.items.map((s,i)=>apiToPlaylistItem(s,base+i)),
+        total:j.total||0,
+        totalPages:j.totalPages||1,
+    };
+}
+function apiPageCacheKey(page,size,query){
+    const q=(query===undefined)?apiQuery:query;
+    return page+'_'+size+'_'+(q?('q:'+q):'')+'_'+apiSortQS();
+}
+async function apiFetchPageSmart(url,page,onLocal){
+    const size=apiPageSize;
+    const query=apiQuery;
+    const cached=apiPageCache[apiPageCacheKey(page,size,query)];
+    if(cached){
+        if(onLocal)onLocal(cached);
+        const fp=apiFpGet(url);
+        apiRevalidatePage(url,page,size,fp,query).catch(function(){});
+        return Object.assign({},cached,{revalidated:true});
+    }
+    const j=await apiFetchJsonCached(url);
+    const out=apiPageFromJson(j,page,size);
+    if(page<=(out.totalPages||1))apiCachePage(page,size,out,query);
+    if(j&&j.sha256)apiFpSet(url,j.sha256);
+    return Object.assign({},out,{revalidated:false});
+}
+async function apiRevalidatePage(url,page,size,fp,query){
+    const bust=url+(url.indexOf('?')>=0?'&':'?')+'sha256='+encodeURIComponent(fp||'');
+    let j;
+    try{
+        j=await apiFetchJsonCached(bust);
+    }catch(_){
+        return;
+    }
+    if(!j||j.ok!==true)return;
+    if(j.unchanged===true){
+        return;
+    }
+    const out=apiPageFromJson(j,page,size);
+    if(page<=(out.totalPages||1))apiCachePage(page,size,out,query);
+    if(j.sha256)apiFpSet(url,j.sha256);
+    if(apiCurPage===page&&apiQuery===(query||'')){
+        apiPaintPage(page,out);
+    }
+}
+function apiCachePage(page,size,out,query){
+    const key=apiPageCacheKey(page,size,query);
+    apiCachePage_order=apiCachePage_order||[];
+    if(!apiPageCache[key]){
+        apiCachePage_order.push(key);
+        while(apiCachePage_order.length>30){
+            const old=apiCachePage_order.shift();
+            delete apiPageCache[old];
+        }
+    }
+    apiPageCache[key]=out;
+}
+let apiCachePage_order=[];
+// W.2 API 专属分页器
+let apiMode=false;
+let apiCurPage=1;
+let apiPageSize=10;
+let apiQuery='';
+const API_SORT_FIELDS=['id','time','name','duration','group','downloads'];
+let apiSort='time';
+let apiOrder='desc';
+function apiLoadSort(){
+    try{
+        const s=localStorage.getItem('cbnd_api_sort');
+        const o=localStorage.getItem('cbnd_api_order');
+        if(s&&API_SORT_FIELDS.indexOf(s)>=0)apiSort=s;
+        if(o==='desc'||o==='asc')apiOrder=o;
+    }catch(_){}
+}
+function apiSaveSort(){
+    try{
+        localStorage.setItem('cbnd_api_sort',apiSort);
+        localStorage.setItem('cbnd_api_order',apiOrder);
+    }catch(_){}
+}
+function apiSortQS(){
+    return '&sort='+encodeURIComponent(apiSort)+'&order='+encodeURIComponent(apiOrder);
+}
+async function apiRenderPage(page){
+    const listEl=document.getElementById('playlistList');
+    if(!listEl)return;
+    if(page<1)page=1;
+    const query=apiQuery;
+    const url=query
+        ?('/api/search?q='+encodeURIComponent(query)+'&page='+page+'&size='+apiPageSize+apiSortQS())
+        :('/api/songs?page='+page+'&size='+apiPageSize+apiSortQS());
+    let result;
+    try{
+        result=await apiFetchPageSmart(url,page,function(out){
+            if(apiQuery===query)apiPaintPage(page,out);
+        });
+    }catch(e){
+        if(apiQuery!==query)return;
+        const raw=String((e&&e.message)||e);
+        const dead=isApiUnreachable(e);
+        listEl.innerHTML='<div style="color:var(--text-error); padding:20px; text-align:center;">'
+            +'加载失败：'+escapeHtml(raw)+'</div>';
+        showToast(dead?API_DEAD_MSG:('加载失败：'+raw),'error');
+        return;
+    }
+    if(apiQuery!==query)return;
+    if(page>result.totalPages)page=result.totalPages;
+    apiCurPage=page;
+    if(!result.revalidated){
+        apiPaintPage(page,result);
+    }
+    apiTotal=result.total;
+    apiTotalPages=result.totalPages;
+}
+function apiPaintPage(page,data){
+    const listEl=document.getElementById('playlistList');
+    if(!listEl)return;
+    const items=data.items||[];
+    const totalPages=data.totalPages||1;
+    if(page>totalPages)page=totalPages;
+    apiCurPage=page;
+    if(items.length===0){
+        listEl.innerHTML='<div style="color:var(--text-muted); padding:20px; text-align:center;">'
+            +(apiQuery?'没有匹配的歌曲':'歌单是空的')+'</div>';
+    }else{
+        listEl.innerHTML=items.map(function(song){
+            const dur=song.durationSec!=null?fmtDuration(song.durationSec):'--:--';
+            const group=(song.instrumentGroups!=null?song.instrumentGroups:'--');
+            const tempo=song.tempo!=null?song.tempo:'--';
+            const dl=song.downloads||0;
+            const loopTag=song.supportsLoop
+                ?'<span class="badge" style="background:var(--text-success);color:var(--badge-loop-text);">循环</span>'
+                :'';
+            const tip=song.name+'　ID '+song.apiId
+                +(song.geo?'\n上传地：'+song.geo:'')
+;
+            return '<div class="playlist-item" data-file="'+escapeHtml(song.file)+'" data-type="cbnd"'
+                +' data-name="'+escapeHtml(song.name)+'"'
+                +' title="'+escapeHtml(tip)+'">'
+                +'<span class="info">'
+                +'<span class="pl-id" style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
+                +'<span class="pl-name">'+escapeHtml(song.name)+'</span>'
+                +'</span>'
+                +'<span class="pl-meta" style="display:flex; gap:8px; align-items:center; font-family:monospace; color:var(--text-muted);">'
+                +'<span>'+escapeHtml(dur)+'</span>'
+                +'<span class="pl-sep">|</span>'
+                +'<span>'+escapeHtml(String(group))+' CB</span>'
+                +'<span class="pl-sep">|</span>'
+                +'<span>'+escapeHtml(String(tempo))+' t/s</span>'
+                +'<span class="pl-sep">|</span>'
+                +'<span class="pl-dl">↓'+dl+'</span>'
+                +loopTag
+                +'</span>'
+                +'</div>';
+        }).join('');
+        listEl.querySelectorAll('.playlist-item').forEach(function(el){
+            el.addEventListener('click',function(){
+                const nm=this.getAttribute('data-name');
+                if(nm)apiLastLoadedName=nm;
+                loadSongFromPlaylist(this.dataset.file,this.dataset.type,nm);
+                document.getElementById('playlistModal').classList.add('hidden');
+                document.body.style.overflow='';
+            });
+        });
+    }
+    const info=document.getElementById('playlistPageInfo');
+    if(info)info.textContent='第 '+page+' / '+totalPages+' 页';
+    const prev=document.getElementById('playlistPrev');
+    const next=document.getElementById('playlistNext');
+    if(prev)prev.disabled=(page<=1);
+    if(next)next.disabled=(page>=totalPages);
+    const jump=document.getElementById('playlistJump');
+    if(jump){jump.value=page;}
+}
+function fmtDuration(sec){
+    if(sec==null||isNaN(sec))return '';
+    const m=Math.floor(sec/60), s=Math.round(sec%60);
+    return m+':'+String(s).padStart(2,'0');
+}
+async function apiRenderRandom(){
+    try{
+        const r=await apiFetch('/api/random?count=5');
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();
+        if(!j||j.ok!==true)throw new Error('格式不符');
+        const arr=j.data||j.items||[];
+        if(!arr.length)throw new Error('随机结果为空');
+        renderLatestSongs(arr.map(apiToPlaylistItem));
+    }catch(e){
+        console.warn('随机推荐加载失败:',e);
+    }
+}
+async function apiSearch(keyword){
+    apiQuery=String(keyword||'').trim();
+    apiCurPage=1;
+    await apiRenderPage(1);
+}
+function apiHookPager(){
+    const prev=document.getElementById('playlistPrev');
+    const next=document.getElementById('playlistNext');
+    const jumpBtn=document.getElementById('playlistJumpBtn');
+    const jump=document.getElementById('playlistJump');
+    const search=document.getElementById('playlistSearch');
+    function hook(el,handler){
+        if(!el)return;
+        el.addEventListener('click',function(e){
+            if(!apiMode)return;
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            handler(e);
+        },true);
+    }
+    hook(prev,function(){if(apiCurPage>1)apiRenderPage(apiCurPage-1);});
+    hook(next,function(){apiRenderPage(apiCurPage+1).catch(function(){});});
+    hook(jumpBtn,function(){
+        const v=parseInt(jump&&jump.value);
+        if(v>=1)apiRenderPage(v).catch(function(){});
+    });
+    const openBtn=document.getElementById('openPlaylistBtn');
+    if(openBtn){
+        openBtn.addEventListener('click',function(e){
+            if(!apiMode)return;
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            const searchEl=document.getElementById('playlistSearch');
+            if(searchEl)searchEl.value=apiQuery;
+            const modal=document.getElementById('playlistModal');
+            if(modal)modal.classList.remove('hidden');
+            document.body.style.overflow='hidden';
+            apiRenderPage(apiCurPage||1).catch(function(err){
+                console.warn('加载歌单失败:',err);
+            });
+        },true);
+    }
+    if(search){
+        search.addEventListener('input',function(e){
+            if(!apiMode)return;
+            e.stopImmediatePropagation();
+            const kw=this.value;
+            clearTimeout(apiSearchTimer);
+            apiSearchTimer=setTimeout(function(){apiSearch(kw).catch(function(){});},250);
+        },true);
+        search.addEventListener('keydown',function(e){
+            if(!apiMode)return;
+            if(e.key==='Enter'){e.stopImmediatePropagation();}
+        },true);
+    }
+}
+let apiSearchTimer=null;
+function apiInitSortBar(){
+    const bar=document.getElementById('apiSortBar');
+    const sel=document.getElementById('apiSortField');
+    const dirBtn=document.getElementById('apiSortDir');
+    if(!bar||!sel||!dirBtn)return;
+    apiLoadSort();
+    function syncUI(){
+        sel.value=(API_SORT_FIELDS.indexOf(apiSort)>=0)?apiSort:API_SORT_FIELDS[0];
+        dirBtn.textContent=(apiOrder==='desc'?'↓ 降序':'↑ 升序');
+    }
+    syncUI();
+    sel.addEventListener('change',function(){
+        if(!apiMode)return;
+        apiSort=this.value;
+        apiSaveSort();
+        syncUI();
+        apiCurPage=1;
+        apiRenderPage(1).catch(function(){});
+    });
+    dirBtn.addEventListener('click',function(){
+        if(!apiMode)return;
+        apiOrder=(apiOrder==='desc'?'asc':'desc');
+        apiSaveSort();
+        syncUI();
+        apiCurPage=1;
+        apiRenderPage(1).catch(function(){});
+    });
+}
+function apiToggleSortBar(){
+    const bar=document.getElementById('apiSortBar');
+    if(!bar)return;
+    bar.style.display=apiMode?'flex':'none';
+}
+let apiUploadNameDirty=false;
+let apiLastLoadedName='';
+function apiSyncUploadName(){
+    const el=document.getElementById('apiUploadName');
+    if(!el)return;
+    if(apiUploadNameDirty)return;
+    const src=String(apiLastLoadedName||originalFileName||'').trim();
+    if(!src)return;
+    let clean=src.replace(/\.(cbnd|nbs|mid|midi)$/i,'');
+    if(!clean||/^\d+$/.test(clean))return;
+    el.value=clean;
+}
+let apiRawHandleFile=null;
+function apiHookFileNameChange(){
+    if(typeof handleFile==='function'&&!apiRawHandleFile){
+        apiRawHandleFile=handleFile;
+        handleFile=function(arrayBuffer,fileType){
+            apiSyncUploadName();
+            const ret=apiRawHandleFile.apply(this,arguments);
+            apiSyncUploadName();
+            apiUpdateUploadBox();
+            return ret;
+        };
+    }
+    const fileInput=document.getElementById('fileInput');
+    if(fileInput&&!fileInput.__apiNameHooked){
+        fileInput.__apiNameHooked=true;
+        fileInput.addEventListener('change',function(){
+            apiLastLoadedName='';
+            currentFileOrigin='local';
+            apiUpdateUploadBox();
+            Promise.resolve().then(apiSyncUploadName);
+        });
+    }
+}
+// W.3 分页/搜索接管
+async function apiOrFallbackLoad(){
+    const online=await apiProbe();
+    if(online){
+        try{
+            const total=apiHealthCount;
+            if(total===null){
+                throw new Error('健康检查未返回歌曲总数');
+            }
+            if(total>0){
+                apiMode=true;
+                apiToggleSortBar();
+                apiCurPage=1;
+                apiQuery='';
+                const search=document.getElementById('playlistSearch');
+                if(search)search.value='';
+                await apiRenderRandom();
+                updatePlaylistSource('api.c.zero0.asia');
+                apiRenderStatus(true);
+                return true;
+            }
+            apiLastError='歌单为空';
+        }catch(e){
+            apiLastError=String((e&&e.message)||e);
+            console.warn('歌单加载失败:',e);
+        }
+    }
+    apiMode=false;
+    apiToggleSortBar();
+    apiRenderStatus(false);
+    showToast(isApiUnreachable(apiLastError)?API_DEAD_MSG
+        :(apiLastError?('在线歌单服务不可用：'+apiLastError):API_DEAD_MSG),'error');
+    return false;
+}
+function apiUpdateUploadBox(){
+    const box=document.getElementById('apiUploadBox');
+    if(!box)return;
+    const show=(currentFileOrigin==='local') && (apiOnline===true);
+    box.style.display=show?'':'none';
+    if(show){
+        apiStartQuotaCountdown();
+    }else{
+        apiStopQuotaCountdown();
+    }
+}
+function apiQuotaResetMs(){
+    const now=new Date();
+    const next=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()+1,0,0,0);
+    return Math.max(0,next.getTime()-now.getTime());
+}
+function apiFormatCountdown(ms){
+    const total=Math.floor(ms/1000);
+    const mm=Math.floor(total/60);
+    const ss=total%60;
+    return (mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
+}
+function apiRenderQuotaCountdown(){
+    const el=document.getElementById('apiQuotaCountdown');
+    if(!el)return;
+    const left=apiQuotaResetMs();
+    el.textContent=apiFormatCountdown(left);
+    el.title='距配额重置还有 '+apiFormatCountdown(left);
+}
+function apiStartQuotaCountdown(){
+    apiRenderQuotaCountdown();
+    if(apiQuotaTimer!==null)return;
+    apiQuotaTimer=setInterval(apiRenderQuotaCountdown,1000);
+}
+function apiStopQuotaCountdown(){
+    if(apiQuotaTimer!==null){
+        clearInterval(apiQuotaTimer);
+        apiQuotaTimer=null;
+    }
+}
+function apiRenderStatus(online){
+    apiUpdateUploadBox();
+    const el=document.getElementById('apiStatus');
+    if(!el)return;
+    if(online){
+        el.innerHTML='';
+        el.style.display='none';
+        return;
+    }
+    const why=apiLastError?'（'+escapeHtml(apiLastError)+'）':'';
+    el.style.display='';
+    el.innerHTML='<span style="color:var(--text-muted);">在线歌单服务当前不可用'+why+'</span>';
+}
+function apiBuildCBNDBytes(){
+    const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
+    const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
+    if(!cmds||cmds.length===0)throw new TypeError('没有可导出的指令数据，请先解析文件');
+    const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
+    const binary=exportToCBND(cmds,tempo);
+    if(!binary||binary.length===0)throw new TypeError('构建 CBND 失败：产物为空');
+    return binary;
+}
+// W.4 上传：先构建 CBND，再上传
+async function apiSha256Hex(bytes){
+    const subtle=(typeof crypto!=='undefined'&&crypto.subtle)?crypto.subtle:null;
+    if(subtle){
+        const buf=await subtle.digest('SHA-256',bytes);
+        return Array.from(new Uint8Array(buf))
+            .map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    return apiSha256HexFallback(bytes);
+}
+function apiSha256HexFallback(bytes){
+    const K=[
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const len=bytes.length;
+    const withOne=len+1;
+    const blocks=Math.ceil((withOne+8)/64);
+    const total=blocks*64;
+    const msg=new Uint8Array(total);
+    msg.set(bytes);
+    msg[len]=0x80;
+    const dv=new DataView(msg.buffer);
+    const bitLenHi=Math.floor(len*8/0x100000000);
+    const bitLenLo=(len*8)>>>0;
+    dv.setUint32(total-8,bitLenHi);
+    dv.setUint32(total-4,bitLenLo);
+    const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+    for(let i=0;i<total;i+=64){
+        const w=new Array(64);
+        for(let t=0;t<16;t++)w[t]=dv.getUint32(i+t*4);
+        for(let t=16;t<64;t++){
+            const s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
+            const s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
+            w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0;
+        }
+        let [a,b,c,d,e,f,g,h]=H;
+        for(let t=0;t<64;t++){
+            const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+            const ch=(e&f)^((~e)&g);
+            const temp1=(h+S1+ch+K[t]+w[t])>>>0;
+            const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+            const maj=(a&b)^(a&c)^(b&c);
+            const temp2=(S0+maj)>>>0;
+            h=g;g=f;f=e;e=(d+temp1)>>>0;
+            d=c;c=b;b=a;a=(temp1+temp2)>>>0;
+        }
+        H=[(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,
+           (H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+    }
+    return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function apiUploadCurrentSong(){
+    const statusEl=document.getElementById('apiUploadStatus');
+    const setStatus=(html)=>{if(statusEl)statusEl.innerHTML=html;};
+    try{
+        if(!currentNotes||currentNotes.length===0){throw new Error('还没有加载任何歌曲');}
+        setStatus('<span style="color:var(--text-muted);">正在构建 CBND…</span>');
+        let binary;
+        try{
+            binary=apiBuildCBNDBytes();
+        }catch(be){
+            throw new TypeError('构建 CBND 失败：'+String((be&&be.message)||be));
+        }
+        const maxBytes=512*1024;
+        if(binary.length>maxBytes){
+            throw new Error('CBND 有 '+Math.round(binary.length/1024)+' KB，超过服务器 512 KB 上限');
+        }
+        const nameInput=document.getElementById('apiUploadName');
+        const typedName=nameInput?String(nameInput.value||'').trim():'';
+        const rawName=typedName
+            || String(originalFileName||'').trim()
+            || String(currentSongName||'').trim()
+            || 'upload';
+        const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
+        // W.5 上传前预检：本地算 sha256 先问服务端
+        setStatus('<span style="color:var(--text-muted);">正在检查是否重复…</span>');
+        let digest=null;
+        try{
+            digest=await apiSha256Hex(binary);
+            const qr=await apiFetch('/api/upload/check?sha256='+digest,null,8000);
+            if(qr.ok){
+                const qj=await qr.json();
+                if(qj&&qj.ok&&qj.exists){
+                    setStatus('<span style="color:var(--text-warning,#e0a80d);">'
+                        +escapeHtml(qj.message||'重复文件，请勿重复上传')
+                        +'</span>');
+                    return;
+                }
+            }
+        }catch(_e){
+            digest=null;
+        }
+        setStatus('<span style="color:var(--text-muted);">正在上传（'+Math.round(binary.length/1024)+' KB）…</span>');
+        let r;
+        try{
+            const upHeaders={'Content-Type':'application/octet-stream'};
+            if(digest)upHeaders['X-Content-Sha256']=digest;
+            r=await apiFetch('/api/upload?name='+encodeURIComponent(songName+'.cbnd'),{
+                method:'POST',
+                headers:upHeaders,
+                body:binary
+            },30000);
+        }catch(e){
+            const m=(e&&e.name==='AbortError')?'上传超时':String((e&&e.message)||e);
+            throw new Error('无法连接服务器：'+m);
+        }
+        let j=null;
+        try{j=await r.json();}catch(_){}
+        if(!r.ok||!j||j.ok!==true){
+            const code=j&&j.error?j.error.code:'HTTP_'+r.status;
+            const msg=j&&j.error&&j.error.message?j.error.message:('服务器返回 HTTP '+r.status);
+            const detail=(j&&j.error&&j.error.detail)?(' '+JSON.stringify(j.error.detail)):'';
+            throw new Error(msg+(detail?'（'+code+'）':''));
+        }
+        const pending = (j.status==='pending');
+        const it = j.item || j.data || {};
+        const songName2 = it.name || songName;
+        if(pending){
+            setStatus('<span style="color:var(--text-warning,#e0a80d);">已提交审核：《'+
+                escapeHtml(songName2)+'》 '+
+                Math.round(it.durationSec||0)+'s · '+(it.instrumentGroups||0)+' 乐器组'+
+                (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+
+                '<br><span style="color:var(--text-muted);font-size:.9em;">'+
+                '管理员审核通过后才会出现在歌单里。待审核编号 '+
+                escapeHtml(it.id||'-')+'</span></span>');
+            showToast('已提交审核：《'+songName2+'》，通过后才会出现在歌单里','ok');
+        }else{
+            setStatus('<span style="color:var(--text-success);">上传成功：《'+escapeHtml(songName2)+'》 '+
+                Math.round(it.durationSec||0)+'s · '+ (it.instrumentGroups||0) +' 乐器组'+
+                (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+'</span>');
+            showToast('上传成功：《'+songName2+'》','ok');
+            try{
+                await apiRenderPage(1);
+            }catch(_){}
+        }
+    }catch(e){
+        const raw=String((e&&e.message)||e);
+        const dead=isApiUnreachable(e);
+        setStatus('<span style="color:var(--text-error);">上传失败：'+escapeHtml(raw)+'</span>');
+        showToast(dead?API_DEAD_MSG:('上传失败：'+raw),'error');
+    }
+}
 </script>
 </html>
