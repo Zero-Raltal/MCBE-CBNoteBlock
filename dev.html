@@ -529,6 +529,120 @@ function isApiUnreachable(e){
     if(/Failed to fetch|NetworkError|Load failed|请求超时|net::ERR/i.test(m))return true;
     return false;
 }
+const API_ERR_TEXT={
+    PAYLOAD_TOO_LARGE:'文件太大了，超过服务器允许的上传大小',
+    TOO_LARGE:'文件太大了，超过服务器允许的上传大小',
+    TOO_SHORT:'文件太小，不像是一个有效的 CBND 文件',
+    BAD_MAGIC:'文件格式不对，不是 CBND（可能下到了网页错误页而不是曲谱）',
+    NOT_CBND:'不是有效的 CBND 文件',
+    BAD_VERSION:'这个 CBND 版本太新，服务器还不支持',
+    BAD_TEMPO:'文件里的速度值异常，可能已损坏',
+    BAD_MARKER:'文件结构异常，起始标志不对',
+    BAD_TYPE:'文件内容类型不对',
+    BAD_INSTRUMENT:'文件里有非法的乐器编号',
+    BAD_KEY:'文件里有非法的音高值',
+    BAD_CONTENT:'文件内容不合法',
+    TICK_TOO_LARGE:'文件里的时间刻度超出上限',
+    TOO_COMPLEX:'文件过于复杂，可能已损坏',
+    TOO_MANY_NOTES:'音符数量超过上限',
+    EMPTY_NOTES:'文件里没有任何音符',
+    NO_NOTES:'文件里没有任何音符',
+    TRUNCATED:'文件不完整，可能在下载或上传时被截断了',
+    LENGTH_MISMATCH:'文件长度和声明的不一致，可能已损坏',
+    BAD_EXTENSION:'只接受 .cbnd 文件',
+    EMPTY_BODY:'没有收到文件内容',
+    CLIENT_ABORTED:'上传过程中连接断开了，请重试',
+    UPLOAD_FAILED:'服务器保存文件失败，请稍后再试',
+    MISSING_NAME:'没有提供文件名',
+    BAD_NAME:'歌名不合法',
+    BAD_SHA256:'文件指纹格式不对',
+    WRITE_FAILED:'服务器写入文件失败',
+    FILE_EXISTS:'服务器上已有同名文件，拒绝覆盖',
+    REPLACE_FAILED:'替换源文件失败',
+    DUPLICATE_IN_LIBRARY:'这首歌已经在歌单里了，不用重复上传',
+    DUPLICATE_IN_REVIEW:'这个文件已经有人提交过了，正在等管理员审核',
+    DUPLICATE:'这首歌刚刚已被其他人上传',
+    NOT_DUPLICATE:'没有重复',
+    RATE_LIMITED:'操作太频繁了，请过一会儿再试',
+    QUOTA_EXCEEDED:'本小时的上传次数用完了，请稍后再来',
+    LOGIN_RATE_LIMITED:'尝试次数用完了，请稍后再试',
+    NOT_FOUND:'找不到请求的内容',
+    SONG_NOT_FOUND:'找不到这首歌',
+    FILE_MISSING:'服务器上没有这个文件',
+    READ_FAILED:'服务器读取文件失败',
+    MISSING_ID:'请求缺少必要参数',
+    MISSING_QUERY:'缺少搜索关键词',
+    BAD_ID:'请求参数不对',
+    BAD_DATE:'日期格式不对',
+    MISSING_DATE:'缺少日期',
+    INTERNAL:'服务器出了点问题，请稍后再试',
+    UNAUTHORIZED:'没有权限执行这个操作',
+    ADMIN_DISABLED:'服务器未开放管理接口',
+    ADMIN_IP_FORBIDDEN:'当前网络不在允许范围内',
+    HTTPS_REQUIRED:'这个接口必须通过 HTTPS 访问',
+    NO_SUCH_ADMIN_API:'没有这个管理接口',
+    NOT_DELETED:'这首歌不在回收站里',
+    TRASH_FAILED:'移入回收站失败',
+    ARCHIVE_FAILED:'归档失败',
+    RESTORE_FAILED:'恢复失败',
+    PURGE_FAILED:'彻底删除失败',
+    TITLE_TOO_LONG:'标题太长了',
+    TOO_MANY_ITEMS:'条目太多了',
+    ITEM_TOO_LONG:'单条内容太长了',
+    EMPTY_ITEMS:'至少要有一条内容',
+    UNKNOWN_CONFIG_KEY:'未知的配置项',
+    CONFIG_NOT_A_NUMBER:'配置值必须是数字',
+    CONFIG_OUT_OF_RANGE:'配置值超出允许范围',
+    MISSING_CONFIG_PATCH:'没有要修改的配置项',
+    NO_CHANGE:'没有变化'
+};
+function apiStatusText(status){
+    switch(Number(status)){
+        case 400:return '请求格式不对';
+        case 401:return '没有权限执行这个操作';
+        case 403:return '服务器拒绝了这个请求';
+        case 404:return '找不到请求的内容';
+        case 405:return '不支持这种请求方式';
+        case 408:return '请求超时了，请重试';
+        case 409:return '这个内容已经存在了';
+        case 413:return '内容太大了，超过服务器上限';
+        case 415:return '不支持这种文件格式';
+        case 429:return '操作太频繁了，请过一会儿再试';
+        case 500:return '服务器出了点问题，请稍后再试';
+        case 502:case 503:case 504:return '服务器暂时不可用，请稍后再试';
+        default:return status?('请求失败（HTTP '+status+'）'):'请求失败';
+    }
+}
+function apiErrText(err,status){
+    if(!err)return apiStatusText(status);
+    const rawMsg=err.message;
+    if(rawMsg&&API_ERR_TEXT[rawMsg])return API_ERR_TEXT[rawMsg];
+    const rawCode=err.code;
+    if(rawCode&&API_ERR_TEXT[rawCode])return API_ERR_TEXT[rawCode];
+    const st=(status!=null)?status:(/^\d+$/.test(String(rawCode||''))?rawCode:null);
+    const base=apiStatusText(st);
+    if(rawMsg&&!/^\d+$/.test(String(rawMsg)))return base+'（'+rawMsg+'）';
+    return base;
+}
+function apiErrDescribe(err,status){
+    let text=apiErrText(err,status);
+    const detail=err&&err.detail;
+    if(detail&&typeof detail==='object'){
+        if(typeof detail.remainingAttempts==='number'){
+            text+='（本小时还剩 '+detail.remainingAttempts+' 次）';
+        }else if(typeof detail.retryAfterMs==='number'&&detail.retryAfterMs>0){
+            text+='（约 '+Math.ceil(detail.retryAfterMs/1000)+' 秒后可再试）';
+        }else if(typeof detail.maxBytes==='number'){
+            text+='（上限 '+Math.round(detail.maxBytes/1024)+' KB）';
+        }
+    }
+    return text;
+}
+async function apiThrowForResponse(r){
+    let body=null;
+    try{body=await r.json();}catch(_){}
+    throw new Error(apiErrDescribe(body&&body.error,r.status));
+}
 function reportError(msg,opts){
     const o=opts||{};
     const text=String(msg==null?'':msg);
@@ -2395,9 +2509,9 @@ async function annLoad(reset){
     try{
         const url='/api/announcements?limit='+ANN_PAGE_SIZE+'&offset='+annOffset;
         const resp=await apiFetch(url,null,API_REQ_TIMEOUT_MS);
-        if(!resp.ok)throw new Error('HTTP '+resp.status);
+        if(!resp.ok)await apiThrowForResponse(resp);
         const j=await resp.json();
-        if(!j||j.ok!==true||!j.data)throw new Error('响应格式不符');
+        if(!j||j.ok!==true||!j.data)throw new Error(apiErrText(j&&j.error,resp.status));
         const d=j.data;
         annTotal=d.total;
         const sub=document.getElementById('annSubtitle');
@@ -2484,7 +2598,16 @@ async function loadSongFromPlaylist(filePath,type,displayName){
     try{
         let resp;
         try{resp=await fetch(filePath);}catch(netErr){const msg=netErr&&netErr.message?netErr.message:String(netErr);throw new Error(`无法访问歌曲地址（网络错误）\n地址: ${filePath}\n原因: ${msg}`);}
-        if(!resp.ok)throw new Error(`服务器返回错误\n地址: ${filePath}\n状态: ${resp.status} ${resp.statusText||''}`);
+        if(!resp.ok){
+            let why='';
+            try{
+                const ej=await resp.json();
+                why=apiErrDescribe(ej&&ej.error,resp.status);
+            }catch(_){
+                why='服务器返回 HTTP '+resp.status+(resp.statusText?(' '+resp.statusText):'');
+            }
+            throw new Error(`服务器返回错误\n地址: ${filePath}\n原因: ${why}`);
+        }
         let buffer;
         try{buffer=await resp.arrayBuffer();}catch(readErr){const msg=readErr&&readErr.message?readErr.message:String(readErr);throw new Error(`读取歌曲数据失败\n地址: ${filePath}\n原因: ${msg}`);}
         if(!buffer||buffer.byteLength===0)throw new Error(`歌曲文件为空\n地址: ${filePath}`);
@@ -5229,6 +5352,7 @@ let apiOnline=null;
 let currentFileOrigin='';
 let apiQuotaTimer=null;
 let apiLastError='';
+let apiLastErrorRaw=null;
 const API_TIMEOUT_MS=2500;
 const API_REQ_TIMEOUT_MS=8000;
 // W.1 配置与状态
@@ -5272,16 +5396,18 @@ async function apiProbe(){
     if(!apiBase){apiOnline=false;return false;}
     try{
         const r=await apiFetch('/api/health',null,API_TIMEOUT_MS);
-        if(!r.ok)throw new Error('HTTP '+r.status);
+        if(!r.ok)await apiThrowForResponse(r);
         const j=await r.json();
-        if(!j||j.ok!==true||typeof j.count!=='number')throw new Error('响应格式不符');
+        if(!j||j.ok!==true||typeof j.count!=='number')throw new Error(apiErrText(j&&j.error,r.status));
         apiOnline=true;
         apiLastError='';
+        apiLastErrorRaw=null;
         apiHealthCount=j.count;
         return true;
     }catch(e){
         apiOnline=false;
         apiHealthCount=null;
+        apiLastErrorRaw=e;
         const nm=(e&&e.name)||'';
         apiLastError=(nm==='AbortError'||nm==='TimeoutError')
             ?'探测超时（隧道可能不通）'
@@ -5353,7 +5479,7 @@ async function apiFetchJsonCached(url){
         if(hit&&hit.body)return hit.body;
         r=await apiFetch(url);
     }
-    if(!r.ok)throw new Error('HTTP '+r.status);
+    if(!r.ok)await apiThrowForResponse(r);
     const j=await r.json();
     const etag=r.headers.get('ETag');
     if(etag){
@@ -5393,7 +5519,7 @@ function apiFpSet(url,fp){
     apiFpSave();
 }
 function apiPageFromJson(j,page,size){
-    if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error('歌单响应格式不符');
+    if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error(apiErrText(j&&j.error));
     const base=(page-1)*size;
     return {
         items:j.items.map((s,i)=>apiToPlaylistItem(s,base+i)),
@@ -5577,9 +5703,9 @@ function fmtDuration(sec){
 async function apiRenderRandom(){
     try{
         const r=await apiFetch('/api/random?count=5');
-        if(!r.ok)throw new Error('HTTP '+r.status);
+        if(!r.ok)await apiThrowForResponse(r);
         const j=await r.json();
-        if(!j||j.ok!==true)throw new Error('格式不符');
+        if(!j||j.ok!==true)throw new Error(apiErrText(j&&j.error,r.status));
         const arr=j.data||j.items||[];
         if(!arr.length)throw new Error('随机结果为空');
         renderLatestSongs(arr.map(apiToPlaylistItem));
@@ -5736,13 +5862,14 @@ async function apiOrFallbackLoad(){
             apiLastError='歌单为空';
         }catch(e){
             apiLastError=String((e&&e.message)||e);
+            apiLastErrorRaw=e;
             console.warn('歌单加载失败:',e);
         }
     }
     apiMode=false;
     apiToggleSortBar();
     apiRenderStatus(false);
-    showToast(isApiUnreachable(apiLastError)?API_DEAD_MSG
+    showToast(isApiUnreachable(apiLastErrorRaw||apiLastError)?API_DEAD_MSG
         :(apiLastError?('在线歌单服务不可用：'+apiLastError):API_DEAD_MSG),'error');
     return false;
 }
@@ -5899,9 +6026,13 @@ async function apiUploadCurrentSong(){
             if(qr.ok){
                 const qj=await qr.json();
                 if(qj&&qj.ok&&qj.exists){
+                    const dupMsg = qj.where === 'review'
+                        ? '这个文件已经有人提交过了，正在等管理员审核'
+                        : (API_ERR_TEXT[qj.message] || '这首歌已经在歌单里了，不用重复上传');
                     setStatus('<span style="color:var(--text-warning,#e0a80d);">'
-                        +escapeHtml(qj.message||'重复文件，请勿重复上传')
+                        +escapeHtml(dupMsg)
                         +'</span>');
+                    showToast(dupMsg,'warn');
                     return;
                 }
             }
@@ -5925,26 +6056,20 @@ async function apiUploadCurrentSong(){
         let j=null;
         try{j=await r.json();}catch(_){}
         if(!r.ok||!j||j.ok!==true){
-            const code=j&&j.error?j.error.code:'HTTP_'+r.status;
-            const msg=j&&j.error&&j.error.message?j.error.message:('服务器返回 HTTP '+r.status);
-            const detail=(j&&j.error&&j.error.detail)?(' '+JSON.stringify(j.error.detail)):'';
-            throw new Error(msg+(detail?'（'+code+'）':''));
+            throw new Error(apiErrDescribe(j&&j.error,r.status));
         }
         const pending = (j.status==='pending');
-        const it = j.item || j.data || {};
-        const songName2 = it.name || songName;
+        const songName2 = j.name || songName;
         if(pending){
             setStatus('<span style="color:var(--text-warning,#e0a80d);">已提交审核：《'+
-                escapeHtml(songName2)+'》 '+
-                Math.round(it.durationSec||0)+'s · '+(it.instrumentGroups||0)+' 乐器组'+
+                escapeHtml(songName2)+'》'+
                 (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+
                 '<br><span style="color:var(--text-muted);font-size:.9em;">'+
                 '管理员审核通过后才会出现在歌单里。待审核编号 '+
-                escapeHtml(it.id||'-')+'</span></span>');
+                escapeHtml(j.id||'-')+'</span></span>');
             showToast('已提交审核：《'+songName2+'》，通过后才会出现在歌单里','ok');
         }else{
-            setStatus('<span style="color:var(--text-success);">上传成功：《'+escapeHtml(songName2)+'》 '+
-                Math.round(it.durationSec||0)+'s · '+ (it.instrumentGroups||0) +' 乐器组'+
+            setStatus('<span style="color:var(--text-success);">上传成功：《'+escapeHtml(songName2)+'》'+
                 (j.quota?('　剩余配额 '+j.quota.remaining+'/'+j.quota.maxPerHour):'')+'</span>');
             showToast('上传成功：《'+songName2+'》','ok');
             try{
