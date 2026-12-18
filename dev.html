@@ -3891,32 +3891,18 @@ let annLoading=false;
 let annLoaded=false;
 function annRenderOne(a){
     const parts=[];
-    const head=(a.date?escapeHtml(a.date)+' ':'')+escapeHtml(a.title||'');
+    // 公告由服务端下发，内容按原样作为 HTML 渲染：标签直接生效，不转义
+    const head=(a.date?a.date+' ':'')+(a.title||'');
     parts.push('<h3 style="margin-top:12px;">'+head+'</h3>');
     for(const it of (a.items||[])){
-
-        const html=annSanitize(it.html||'');
+        const html=String(it.html||'');
         const color=it.highlight?'color:#72ff30':'';
         parts.push('<h3'+(color?' style="'+color+'"':'')+'>'+html+'</h3>');
     }
-
+    // 每条公告之间留一个空行：原版 HTML 里每条末尾都有 <br>，
+    // 没有它几十条公告会挤成一整块，读起来很累。
     parts.push('<br>');
     return parts.join('\n');
-}
-
-function annSanitize(s){
-    const str=String(s);
-
-    let out=str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-    out=out.replace(/&lt;a\s+href="([^"]*)"[^&]*?&gt;([\s\S]*?)&lt;\/a&gt;/g,function(_,href,text){
-
-        if(!/^https?:\/\//i.test(href))return text;
-        return '<a href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" style="color:#72ff30;text-decoration:underline;">'+text+'</a>';
-    });
-
-    out=out.replace(/&lt;br\s*\/?&gt;/g,'<br>');
-    return out;
 }
 async function annLoad(reset){
     if(annLoading)return;
@@ -3938,7 +3924,7 @@ async function annLoad(reset){
         const d=j.data;
         annTotal=d.total;
         const sub=document.getElementById('annSubtitle');
-        if(sub&&reset)sub.textContent=d.subtitle||'';
+        if(sub&&reset)sub.innerHTML=d.subtitle||'';
         const list=document.getElementById('annList');
         if(list){
             if(reset)list.innerHTML='';
