@@ -182,6 +182,78 @@
             #toastStack{top:8px;right:8px;left:8px;max-width:none}
             .toast{font-size:12.5px;padding:9px 10px}
         }
+        /* 曲库投稿与文件署名 */
+        .credits{font:14px/1.55 system-ui,sans-serif;overflow-wrap:anywhere;--credit-muted:color-mix(in srgb,var(--text-primary) 58%,var(--text-muted))}
+        .credits [hidden],.credits[hidden]{display:none}
+        #apiUploadBox{padding:clamp(16px,2.4vw,32px)}
+        .credit-head,.credit-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+        .credit-head{justify-content:space-between;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--border-playlist)}
+        .credit-head h3{font-size:19px;margin:0}
+        .credit-help,#creditFileSize{font-size:13px;color:var(--credit-muted)}
+        #exportTypeSelect{max-width:100%}
+        .credit-layout,.credit-grid,.credit-end{display:grid;gap:18px 24px;align-items:start;min-width:0}
+        .credit-layout{grid-template-columns:minmax(240px,1fr) minmax(0,2.8fr);grid-template-rows:auto 1fr auto;grid-template-areas:"file fields" "preview fields" "preview actions";margin:0;border:0;padding:0}
+        .credit-file{grid-area:file}
+        .credit-end{grid-area:actions;grid-template-columns:minmax(0,1fr)}
+        .credit-summary{grid-area:preview;position:sticky;top:12px}
+        .credit-grid{grid-area:fields;grid-template-columns:repeat(2,minmax(0,1fr))}
+        .credit-wide{grid-column:1/-1;min-width:0}
+        .credit-grid label[for]{display:inline-block;font-weight:600;margin-bottom:6px}
+        .credit-grid label[title]{text-decoration:underline dotted var(--text-muted);text-underline-offset:4px;cursor:help}
+        .credit-grid label[for]:has(+ [required])::after,.credit-confirm span::after{content:"\00a0*";color:var(--text-error)}
+        .credits .required{color:var(--text-error)}
+        .credits button{font:inherit;font-weight:600;margin:0;padding:10px 18px;border-radius:6px}
+        .credits a,.credit-link{color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px}
+        .credits .credit-secondary,.credits #changeFile{background:transparent;border:1px solid var(--border-input);color:var(--text-secondary)}
+        .credits #changeFile{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;border:1px dashed var(--border-input);padding:28px 12px;background:var(--bg-mode)}
+        #creditFileName{color:var(--text-primary);max-width:100%;margin-top:6px}
+        .credits .credit-secondary:hover,.credits #changeFile:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
+        .credit-file p{margin:12px 0}
+        .credit-file p:last-child{margin-bottom:0}
+        .credit-grid input:not([type=checkbox]),.credit-grid select,.credit-grid textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:42px;padding:9px 12px;font:inherit;color:var(--text-primary);background:var(--bg-input);border:1px solid var(--border-input);border-radius:6px;box-shadow:none;resize:vertical}
+        .credit-grid ::placeholder{color:var(--credit-muted);opacity:.83}
+        .credits :is(button,input,textarea,select,a):focus-visible{outline:2px solid var(--border-input-focus);outline-offset:2px}
+        .credit-grid [aria-invalid=true]:not(#creditConsent){border-color:var(--text-error)}
+        .credit-grid textarea{field-sizing:content;min-height:74px;max-height:15em}
+        .credit-grid small:not(:empty):not([hidden]){display:block;margin-top:6px}
+        .credit-summary,#songCredits{background:var(--bg-mode);padding:14px 16px;border-radius:6px}
+        .credit-summary strong,#songCredits strong{color:var(--text-secondary);font-size:13px}
+        .credit-title{font-weight:650;font-size:16px;margin:6px 0 10px}
+        .credit-facts{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+        .credit-facts div{display:flex;gap:4px 10px;flex-wrap:wrap;min-width:0}
+        .credit-facts dt{color:var(--credit-muted);font-size:13px}
+        .credit-facts dd{margin:0;white-space:pre-line;max-height:10em;overflow:auto}
+        #creditPreview .credit-facts div,.credit-facts .credit-long{width:100%;display:block}
+        #creditPreview .credit-facts dt{margin-bottom:1px}
+        #creditPreview{overflow:auto;max-height:60vh}
+        .credit-facts a{text-decoration-thickness:1px}
+        .credit-confirm{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+        #creditConsent{margin:3px 0 0;width:16px;height:16px;flex-shrink:0;accent-color:var(--bg-btn-primary)}
+        #quotaLine,#creditOffline{margin:0 auto 0 0;font-variant-numeric:tabular-nums}
+        #apiUploadStatus{white-space:pre-line}
+        #apiUploadStatus:empty{display:none}
+        #songCredits{margin-top:10px}
+        #songCredits .credit-head{margin:0;padding:0;border:0}
+        #songCredits button{padding:4px 10px;font-size:13px}
+        #songCreditText{max-height:24em;overflow:auto}
+        #openCreditForm{margin:10px 0 0}
+        [data-theme="dark-yellow"] .credits button:not(.credit-secondary):not(#changeFile){color:#161400}
+        @media (max-width:850px){
+            .credit-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"file" "fields" "preview" "actions";gap:16px}
+            .credit-summary{position:static}
+            #creditPreview{max-height:none}
+            #creditPreview .credit-facts div:not(.credit-long){width:auto;display:flex}
+            .credits #changeFile{flex-direction:row;flex-wrap:wrap;padding:12px;gap:10px}
+            .credits #changeFile svg{width:24px;height:26px}
+            #creditFileName{margin:0}
+        }
+        @media (max-width:620px){
+            .credit-grid{grid-template-columns:minmax(0,1fr);gap:14px;font-size:15px}
+            .credit-grid input:not([type=checkbox]),.credit-grid select,.credit-grid textarea{font-size:16px}
+            .credit-grid select{padding-inline:7px}
+            .credit-actions>*{width:100%}
+            .credit-head{gap:6px;margin-bottom:16px}
+        }
 </style>
 </head>
 <body class="loading">
@@ -258,7 +330,7 @@
 </div>
 <div style="max-width:1400px;margin:0 auto">
     <h1 data-i18n="6852">Minecraft Music Generator by-ZeroRaltal</h1>
-	<h3 style="color:#ff3030" data-i18n="2d6c">Please keep the MIT notice when reposting or modifying. Thank you!</h3>
+	<h3 style="color:#ff3030" data-i18n="2d6c">Please keep the MIT notice when sharing or modifying this software. Check each song’s license separately.</h3>
     <div class="theme-control">
         <label data-i18n="8641">Theme: </label>
         <select id="themeSelect">
@@ -289,11 +361,11 @@
         </div>
     </div>
     <div class="box">
-		<label data-i18n="c579">Upload file (.mid/.midi/.nbs/.cbnd): </label>
+		<label for="fileInput" data-i18n="c579">Upload file (.mid/.midi/.nbs/.cbnd): </label>
         <a href="https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;margin-left:8px;" data-i18n="f058">Convert audio to MIDI here</a>
         <br>
         <br>
-        <input type="file" id="fileInput">
+        <input type="file" id="fileInput" accept=".mid,.midi,.nbs,.cbnd">
         <br>
         <div class="waterfall-wrapper" id="waterfallWrapper">
             <canvas id="waterfallCanvas" height="220"></canvas>
@@ -363,6 +435,14 @@
             </div>
         </div>
         <div class="stats" id="stats" data-i18n="3115">Waiting for a file...</div>
+        <section class="credits" id="songCredits" hidden aria-labelledby="songCreditHeading">
+            <div class="credit-head">
+                <strong id="songCreditHeading" data-i18n="9479">Credits and license</strong>
+                <button type="button" class="credit-secondary" id="copyCredits" data-i18n="6ac8">Copy credits</button>
+            </div>
+            <div id="songCreditText" dir="auto"></div>
+        </section>
+        <button type="button" id="openCreditForm" hidden data-i18n="8840">Add credits and submit</button>
     </div>
     <div class="box">
         <h4 data-i18n="b4ab">1. Chat input</h4>
@@ -444,19 +524,123 @@
             <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;" data-i18n="b58a">⚠ An invalid ID may make the game fail to recognize this block</span>
         </div>
     </div>
-<div class="box" id="apiUploadBox" style="display:none">
-    <h4 data-i18n="2756">Upload to playlist</h4>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="9e98">Song name</span>
-        <input type="text" id="apiUploadName" placeholder="Enter song name" data-i18n-placeholder="aa5e" maxlength="120"
-               style="flex:1; min-width:220px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-family:monospace; font-size:13px; box-sizing:border-box;">
-        <button id="apiUploadBtn" data-i18n="2756">Upload to playlist</button>
-    </div>
-    <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-        <span data-i18n="aa87">Quota resets in </span><span id="apiQuotaCountdown" style="font-family:monospace; color:var(--text-secondary);">--:--</span>
-    </div>
-    <div id="apiUploadStatus" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></div>
-</div>
+<section class="box credits" id="apiUploadBox" hidden aria-labelledby="submissionTitle">
+    <header class="credit-head">
+        <h3 id="submissionTitle" data-i18n="2756">Upload to playlist</h3>
+        <span class="credit-help"><b class="required">*</b> <span data-i18n="bbd2">Required fields</span></span>
+    </header>
+    <form id="creditForm" autocomplete="off" novalidate>
+        <fieldset class="credit-layout" id="creditFields">
+            <div class="credit-file">
+                <button type="button" id="changeFile">
+                    <svg width="52" height="56" viewBox="0 0 52 56" fill="none" aria-hidden="true">
+                        <path d="M11 3h19l12 12v33a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z" fill="currentColor" opacity=".1"/>
+                        <path d="M11 3h19l12 12v33a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM30 3v12h12M21 38V25l12-3v13" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <g fill="currentColor"><ellipse cx="17" cy="39" rx="5" ry="3.5"/><ellipse cx="29" cy="36" rx="5" ry="3.5"/></g>
+                    </svg>
+                    <strong id="creditFileName" dir="auto"></strong>
+                    <span id="creditFileSize"></span>
+                    <span class="credit-link" data-i18n="1a67">Change file</span>
+                </button>
+                <p class="credit-help" data-i18n="1148">Only the converted CBND and the information you enter here will be shared.</p>
+                <p class="credit-help" id="creditOriginal" hidden></p>
+            </div>
+            <div class="credit-grid">
+                <div class="credit-wide">
+                    <label for="apiUploadName" data-i18n="9e98">Song name</label>
+                    <input id="apiUploadName" name="title" maxlength="120" required data-i18n-placeholder="aa5e" dir="auto">
+                </div>
+                <div>
+                    <label for="creditAuthor" data-i18n="5ed1" data-i18n-title="a185">Project author</label>
+                    <input id="creditAuthor" name="author" maxlength="100" required data-i18n-placeholder="c39a" dir="auto">
+                </div>
+                <div>
+                    <label for="creditComposer" data-i18n="e63a">Original composer</label>
+                    <input id="creditComposer" name="composer" maxlength="100" data-i18n-placeholder="863b" dir="auto">
+                </div>
+                <div>
+                    <label for="creditUploader" data-i18n="1c84" data-i18n-title="b21a">Submitted by</label>
+                    <input id="creditUploader" name="uploader" maxlength="100" required data-i18n-placeholder="b995" dir="auto">
+                </div>
+                <div>
+                    <label for="creditGenre" data-i18n="6da7">Genre</label>
+                    <select id="creditGenre" name="genre" required>
+                        <option value="" data-i18n="731f">Select…</option>
+                        <option value="pop" data-i18n="4d61">Pop</option>
+                        <option value="classical" data-i18n="5550">Classical</option>
+                        <option value="game" data-i18n="42b1">Game</option>
+                        <option value="soundtrack" data-i18n="993b">Film &amp; animation</option>
+                        <option value="electronic" data-i18n="a284">Electronic</option>
+                        <option value="rock" data-i18n="f302">Rock</option>
+                        <option value="folk" data-i18n="5e99">Folk</option>
+                        <option value="jazz" data-i18n="3e28">Jazz</option>
+                        <option value="other" data-i18n="f97e">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="creditSource" data-i18n="0e57" data-i18n-title="2394">Source</label>
+                    <select id="creditSource" name="source" required aria-describedby="sourceHint">
+                        <option value="" data-i18n="731f">Select…</option>
+                        <option value="original" data-i18n="d48c">Original (manual review)</option>
+                        <option value="adaptation" data-i18n="760f">Adaptation</option>
+                        <option value="public-domain" data-i18n="204c">Based on a public domain work</option>
+                        <option value="repost" data-i18n="f4fd">Repost</option>
+                    </select>
+                    <small id="sourceHint" class="credit-help"></small>
+                </div>
+                <div>
+                    <label for="creditLicense" data-i18n="069d" data-i18n-title="8d32">Project license</label>
+                    <select id="creditLicense" name="license" required aria-describedby="licenseHint">
+                        <option value="" data-i18n="731f">Select…</option>
+                        <option value="site-only" data-i18n="035a">All rights reserved · library use only</option>
+                        <option value="CC-BY-4.0">CC BY 4.0</option>
+                        <option value="CC-BY-SA-4.0">CC BY-SA 4.0</option>
+                        <option value="CC-BY-ND-4.0">CC BY-ND 4.0</option>
+                        <option value="CC-BY-NC-4.0">CC BY-NC 4.0</option>
+                        <option value="CC-BY-NC-SA-4.0">CC BY-NC-SA 4.0</option>
+                        <option value="CC-BY-NC-ND-4.0">CC BY-NC-ND 4.0</option>
+                        <option value="CC0-1.0">CC0 1.0</option>
+                        <option value="custom" data-i18n="aab3">Other terms</option>
+                    </select>
+                    <small id="licenseHint" class="credit-help"></small>
+                </div>
+                <div class="credit-wide">
+                    <label for="creditUrl" data-i18n="ef54">Source link</label>
+                    <input id="creditUrl" name="url" type="url" inputmode="url" maxlength="500" placeholder="https://" dir="ltr">
+                </div>
+                <div class="credit-wide" id="basisRow" hidden>
+                    <label for="creditBasis" data-i18n="9054">Permission or license details</label>
+                    <textarea id="creditBasis" name="basis" maxlength="500" rows="2" dir="auto" data-i18n-placeholder="566d"></textarea>
+                </div>
+                <div class="credit-wide">
+                    <label for="creditDescription" data-i18n="526e">Description</label>
+                    <textarea id="creditDescription" name="description" rows="3" maxlength="1000" dir="auto" data-i18n-placeholder="cffc"></textarea>
+                </div>
+                <div class="credit-wide">
+                    <label for="creditTags" data-i18n="1331">Tags</label>
+                    <input id="creditTags" name="tags" maxlength="120" data-i18n-placeholder="1cba" dir="auto">
+                </div>
+            </div>
+            <aside class="credit-summary">
+                <strong data-i18n="f108">Credit preview</strong>
+                <div id="creditPreview" dir="auto"></div>
+            </aside>
+            <div class="credit-end">
+                <label class="credit-wide credit-confirm">
+                    <input type="checkbox" id="creditConsent" required>
+                    <span data-i18n="fd1a">I have verified the credits and have permission to submit this work for conversion, public playback and download under the stated terms.</span>
+                </label>
+                <div class="credit-wide credit-actions">
+                    <small class="credit-help" id="creditOffline" data-i18n="15f5">Library unavailable. You can still save a local copy.</small>
+                    <small class="credit-help" id="quotaLine"><span data-i18n="aa87">Quota resets in </span><span id="apiQuotaCountdown">--:--</span></small>
+                    <button type="button" class="credit-secondary" id="saveCredits" data-i18n="bb0e">Save credited CBND</button>
+                    <button type="submit" id="apiUploadBtn" data-i18n="4044">Submit for review</button>
+                </div>
+                <div class="credit-wide" id="apiUploadStatus" role="status"></div>
+            </div>
+        </fieldset>
+    </form>
+</section>
 </div>
 <footer style="max-width:1400px;margin:0 auto 20px;text-align:center;font-size:12px;color:var(--text-muted);">
     GitHub: <a href="https://github.com/Zero-Raltal/MCBE-CBNoteBlock/" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;">https://github.com/Zero-Raltal/MCBE-CBNoteBlock/</a>
@@ -467,7 +651,7 @@
 // A.1 文件与播放状态
 var currentFileArrayBuffer=null;
 var currentFileType=null;
-let originalFileName='',currentSongName='',currentSongAuthor='',previewTimePerTick=50,previewTimer=null,playbackStartTime=0,isDragging=false,dragTargetTick=0,isDraggingProgress=false,wasPlayingBeforeDrag=false,importSeq=0,importCopiedSet=new Set(),importCanvas=null,importCtx=null,importFlashUntil=0;
+let originalFileName='',currentSongName='',previewTimePerTick=50,previewTimer=null,playbackStartTime=0,isDragging=false,dragTargetTick=0,isDraggingProgress=false,wasPlayingBeforeDrag=false,importSeq=0,importCopiedSet=new Set(),importCanvas=null,importCtx=null,importFlashUntil=0;
 let elProgressFill=null,elTickDisplay=null;
 // A.2 SVG 图标常量
 const ICON_PLAY=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><polygon points="5,3 19,12 5,21"/></svg>`;
@@ -483,6 +667,80 @@ const ICON_CHECK=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentC
 const I18N_SUPPORTED=['en','zh-CN','zh-TW','ja'];
 const I18N={
   'en':{
+"bbd2":"Required fields",
+"1a67":"Change file",
+"1148":"Your original file stays on this device. Only the converted CBND and the public details on this form are submitted.",
+"5ed1":"Project author",
+"a185":"Credit whoever created the NBS, MIDI or CBND project.",
+"c39a":"Public name of the arranger or transcriber",
+"e63a":"Original composer",
+"863b":"Separate multiple names with commas",
+"1c84":"Submitted by",
+"b21a":"Enter your public name. Keep the project author's credit when reposting.",
+"b995":"Your public name",
+"6da7":"Genre",
+"731f":"Select…",
+"4d61":"Pop",
+"5550":"Classical",
+"42b1":"Game music",
+"993b":"Film and animation",
+"a284":"Electronic",
+"f302":"Rock",
+"5e99":"Folk and traditional",
+"3e28":"Jazz",
+"f97e":"Other",
+"0e57":"Source",
+"2394":"Consider both the project and the underlying music.",
+"d48c":"Original work (manual review)",
+"760f":"Adaptation",
+"204c":"Based on a public domain work",
+"f4fd":"Repost",
+"f2e0":"You and your co-authors created both the music and the project.",
+"06d9":"Credit the original, describe changes and explain why you may share them.",
+"3eee":"Explain the public domain status of the original and credit this arrangement.",
+"df23":"Keep the author's credit and terms. Link to the original and explain the permission to repost.",
+"069d":"Project license",
+"8d32":"Choose only terms you can grant. The software’s MIT license does not grant rights to music.",
+"035a":"All rights reserved · library use only",
+"a5b8":"The library may list, play and offer downloads. Other uses require separate permission.",
+"aab3":"Other terms (specify below)",
+"aab0":"Specify permitted uses, restrictions and attribution requirements.",
+"ef54":"Source or project URL",
+"9054":"Permission and scope of use",
+"566d":"Give a public reference or explain the permission. Omit private messages and contact details.",
+"526e":"Description",
+"cffc":"Version, changes or additional credits (public)",
+"1331":"Tags",
+"1cba":"Use Enter or commas, e.g. piano, ensemble",
+"f108":"Public credit preview",
+"fd1a":"I have verified the credits and have permission to submit this work for conversion, listing, playback and download under the terms above.",
+"bb0e":"Save credited CBND",
+"4044":"Submit for review",
+"ae35":"Credits exceed 32 KB. Shorten them before saving.",
+"895a":"Invalid or unsupported CBND credit data.",
+"3c97":"Original file credit",
+"ee64":"Original composer credit",
+"d959":"Unspecified. Check permissions before reuse.",
+"6ac8":"Copy credits",
+"c2cc":"No project author is credited in this file.",
+"2692":"Read license",
+"a902":"Attribution",
+"86f3":"NonCommercial",
+"6b55":"NoDerivatives",
+"ec28":"ShareAlike",
+"dfca":"Public domain dedication for rights you control.",
+"4cc6":"Confirm the credits and permission before submitting.",
+"79a7":"Please complete this required field.",
+"8223":"Limit this field to {n} characters.",
+"600d":"Enter a public HTTP or HTTPS URL.",
+"89fe":"Keep the embedded project author when reposting.",
+"9ae9":"Keep the license declared in the file when reposting.",
+"7876":"Local copy created. Nothing was uploaded.",
+"4ec2":"Duplicate check failed. Nothing was uploaded. Try again later.",
+"9479":"Credits and license",
+"8840":"Add credits and submit",
+"15f5":"Library unavailable. You can still save a local copy.",
+"b942":"Web Audio is unavailable. Conversion and credits are still available.",
 "f0d9":"File is too large; exceeds the server's upload limit",
 "2e54":"File is too small to be a valid CBND file",
 "1d41":"Invalid format: not a CBND file (you may have downloaded an error page instead of a song)",
@@ -647,7 +905,7 @@ const I18N={
 "e75c":"« Previous",
 "a451":"Next »",
 "41d0":"Go",
-"2d6c":"Please keep the MIT notice when reposting or modifying. Thank you!",
+"2d6c":"Please keep the MIT notice when sharing or modifying this software. Check each song’s license separately.",
 "8641":"Theme:",
 "126b":"Auto",
 "3d4c":"Classic Green",
@@ -808,6 +1066,80 @@ const I18N={
 "0362":"If you can't find the song you want, try translating it into Simplified Chinese and search again."
   },
   'zh-CN':{
+"bbd2":"为必填项",
+"1a67":"更换文件",
+"1148":"原工程留在本地。投稿时只上传转换后的 CBND 和本页所填的公开信息。",
+"5ed1":"工程作者",
+"a185":"填写实际制作 NBS、MIDI 或 CBND 工程的人。",
+"c39a":"制谱人或编曲者的公开署名",
+"e63a":"原曲作曲人",
+"863b":"如有多位，用逗号分隔",
+"1c84":"投稿人",
+"b21a":"填写你的公开昵称，转载时请保留工程作者署名。",
+"b995":"你的公开昵称",
+"6da7":"流派分类",
+"731f":"请选择",
+"4d61":"流行",
+"5550":"古典",
+"42b1":"游戏音乐",
+"993b":"影视与动漫",
+"a284":"电子",
+"f302":"摇滚",
+"5e99":"民谣与传统音乐",
+"3e28":"爵士",
+"f97e":"其他",
+"0e57":"来源属性",
+"2394":"请按工程和原曲的实际来源选择。",
+"d48c":"纯原创作品（人工审核）",
+"760f":"二次创作",
+"204c":"基于公共领域作品的创作",
+"f4fd":"转载",
+"f2e0":"原曲与工程均为本人或共同作者创作。",
+"06d9":"注明原作、改编内容和允许分享的依据。",
+"3eee":"说明原作的公共领域依据，并保留本版本制谱人署名。",
+"df23":"保留工程作者的署名和许可，提供原发布页和转载依据。",
+"069d":"工程许可协议",
+"8d32":"只选择有权授予的许可。项目的 MIT 协议不替代作品授权。",
+"035a":"保留权利 · 仅授权本站收录",
+"a5b8":"授权本站展示、播放并提供下载。其他使用请另行取得许可。",
+"aab3":"其他许可（请说明）",
+"aab0":"请写明许可的范围、限制和署名要求。",
+"ef54":"原作或工程链接",
+"9054":"授权依据与使用范围",
+"566d":"填写可公开的许可说明或条款出处。请勿粘贴私信、联系方式等隐私信息。",
+"526e":"作品说明",
+"cffc":"版本、改编内容或需要保留的署名说明（公开）",
+"1331":"标签",
+"1cba":"输入后按回车或用逗号分隔，如 钢琴、合奏",
+"f108":"公开署名预览",
+"fd1a":"我已核对署名，并有权按上述许可投稿，允许本站转换、展示、播放并提供下载。",
+"bb0e":"保存署名版 CBND",
+"4044":"提交审核",
+"ae35":"署名信息超过 32 KB，请精简后再保存。",
+"895a":"CBND 署名信息损坏或版本不受支持。",
+"3c97":"文件原署名",
+"ee64":"文件原作曲署名",
+"d959":"未声明，请先核实使用权限",
+"6ac8":"复制署名",
+"c2cc":"文件未注明工程作者。",
+"2692":"查看许可条款",
+"a902":"署名",
+"86f3":"非商业性使用",
+"6b55":"禁止演绎",
+"ec28":"相同方式共享",
+"dfca":"将有权处置的部分贡献至公共领域。",
+"4cc6":"投稿前请确认署名和授权。",
+"79a7":"请填写此必填项。",
+"8223":"请将此项缩短至 {n} 个字符以内。",
+"600d":"请填写有效的公开 HTTP 或 HTTPS 链接。",
+"89fe":"转载时请保留文件中的工程作者署名。",
+"9ae9":"转载时请保留文件中声明的许可。",
+"7876":"已生成本地副本，未上传。",
+"4ec2":"无法确认查重结果，未上传。请稍后重试。",
+"9479":"作品署名与许可",
+"8840":"填写署名与投稿",
+"15f5":"曲库暂不可用，可先保存本地副本。",
+"b942":"浏览器缺少 Web Audio，仍可转换文件和填写署名。",
 "f0d9":"文件太大了，超过服务器允许的上传大小",
 "2e54":"文件太小，不像是一个有效的 CBND 文件",
 "1d41":"文件格式不对，不是 CBND（可能下到了网页错误页而不是曲谱）",
@@ -972,7 +1304,7 @@ const I18N={
 "e75c":"《 上一页",
 "a451":"下一页 》",
 "41d0":"跳转",
-"2d6c":"转载/二改请保留MIT声明，感谢理解!",
+"2d6c":"转载或修改本工具时请保留 MIT 声明。乐曲和工程文件请按各自的许可使用。",
 "8641":"主题配色: ",
 "126b":"自动",
 "3d4c":"经典绿",
@@ -1133,6 +1465,80 @@ const I18N={
 "0362":"如果你没找到想要的歌曲，请尝试翻译为简体中文再搜索"
   },
   'zh-TW':{
+"bbd2":"為必填項",
+"1a67":"更換檔案",
+"1148":"原始專案留在本機。投稿只會上傳轉換後的 CBND 與本頁填寫的公開資訊。",
+"5ed1":"專案作者",
+"a185":"請填寫實際製作 NBS、MIDI 或 CBND 專案的人。",
+"c39a":"製譜者或編曲者的公開署名",
+"e63a":"原曲作曲者",
+"863b":"如有多位，以逗號分隔",
+"1c84":"投稿者",
+"b21a":"請填寫公開暱稱，轉載時請保留專案作者署名。",
+"b995":"你的公開暱稱",
+"6da7":"曲風分類",
+"731f":"請選擇",
+"4d61":"流行",
+"5550":"古典",
+"42b1":"遊戲音樂",
+"993b":"影視與動漫",
+"a284":"電子",
+"f302":"搖滾",
+"5e99":"民謠與傳統音樂",
+"3e28":"爵士",
+"f97e":"其他",
+"0e57":"來源類型",
+"2394":"請依專案和原曲的實際來源選擇。",
+"d48c":"純原創作品（人工審核）",
+"760f":"二次創作",
+"204c":"以公眾領域作品為基礎的創作",
+"f4fd":"轉載",
+"f2e0":"原曲與專案均由本人或共同作者創作。",
+"06d9":"請註明原作、改編內容與允許分享的依據。",
+"3eee":"請說明原作屬公眾領域的依據，並保留此版本的製譜者署名。",
+"df23":"請保留專案作者的署名和授權，提供原發布頁與轉載依據。",
+"069d":"專案授權條款",
+"8d32":"僅選擇有權授予的授權。程式的 MIT 授權不取代作品授權。",
+"035a":"保留權利 · 僅授權本站收錄",
+"a5b8":"授權本站展示、播放並提供下載。其他用途請另行取得許可。",
+"aab3":"其他授權（請說明）",
+"aab0":"請寫明授權範圍、限制與署名要求。",
+"ef54":"原作或專案連結",
+"9054":"授權依據與使用範圍",
+"566d":"請填寫可公開的授權說明或條款出處。請勿貼上私訊、聯絡方式等個資。",
+"526e":"作品說明",
+"cffc":"版本、改編內容或需保留的署名說明（公開）",
+"1331":"標籤",
+"1cba":"輸入後按 Enter 或以逗號分隔，如 鋼琴、合奏",
+"f108":"公開署名預覽",
+"fd1a":"我已核對署名，並有權依上述條款投稿，允許本站轉換、展示、播放並提供下載。",
+"bb0e":"儲存署名版 CBND",
+"4044":"送出審核",
+"ae35":"署名資訊超過 32 KB，請精簡後再儲存。",
+"895a":"CBND 署名資訊損毀或版本不受支援。",
+"3c97":"檔案原署名",
+"ee64":"檔案原作曲署名",
+"d959":"未聲明，請先確認使用權限",
+"6ac8":"複製署名",
+"c2cc":"檔案未註明專案作者。",
+"2692":"查看授權條款",
+"a902":"姓名標示",
+"86f3":"非商業性",
+"6b55":"禁止改作",
+"ec28":"相同方式分享",
+"dfca":"將有權處分的部分貢獻至公眾領域。",
+"4cc6":"投稿前請確認署名與授權。",
+"79a7":"請填寫此必填欄位。",
+"8223":"請將此欄位縮短至 {n} 個字元以內。",
+"600d":"請填寫有效的公開 HTTP 或 HTTPS 連結。",
+"89fe":"轉載時請保留檔案中的專案作者署名。",
+"9ae9":"轉載時請保留檔案中聲明的授權。",
+"7876":"已產生本機副本，未上傳。",
+"4ec2":"無法確認重複檢查結果，未上傳。請稍後再試。",
+"9479":"作品署名與授權",
+"8840":"填寫署名與投稿",
+"15f5":"曲庫暫時無法使用，可先儲存本機副本。",
+"b942":"瀏覽器不支援 Web Audio，仍可轉換檔案及填寫署名。",
 "f0d9":"檔案太大，超過伺服器允許的上傳大小",
 "2e54":"檔案太小，不像有效的 CBND 檔案",
 "1d41":"檔案格式不對，不是 CBND（可能下載到了網頁錯誤頁面而不是樂譜）",
@@ -1297,7 +1703,7 @@ const I18N={
 "e75c":"《 上一頁",
 "a451":"下一頁 》",
 "41d0":"跳轉",
-"2d6c":"轉載/二改請保留 MIT 聲明，感謝理解!",
+"2d6c":"轉載或修改本工具時請保留 MIT 聲明。樂曲及專案檔案請依各自的授權條款使用。",
 "8641":"主題配色: ",
 "126b":"自動",
 "3d4c":"經典綠",
@@ -1458,6 +1864,80 @@ const I18N={
 "0362":"如果你沒找到想要的歌曲，請嘗試翻譯為簡體中文再搜尋"
   },
   'ja':{
+"bbd2":"は必須項目",
+"1a67":"ファイルを変更",
+"1148":"元ファイルは端末に残ります。送信されるのは変換後の CBND とここに記入した公開情報だけです。",
+"5ed1":"譜面制作者",
+"a185":"NBS、MIDI、CBND の譜面を制作した方の名前を入力します。",
+"c39a":"編曲者・採譜者の公開名",
+"e63a":"原曲の作曲者",
+"863b":"複数の場合はカンマで区切ります",
+"1c84":"投稿者",
+"b21a":"公開名を入力し、転載時は制作者の表記を残してください。",
+"b995":"公開用のニックネーム",
+"6da7":"ジャンル",
+"731f":"選択してください",
+"4d61":"ポップ",
+"5550":"クラシック",
+"42b1":"ゲーム音楽",
+"993b":"映画・アニメ",
+"a284":"エレクトロニック",
+"f302":"ロック",
+"5e99":"民謡・伝統音楽",
+"3e28":"ジャズ",
+"f97e":"その他",
+"0e57":"作品の種類",
+"2394":"譜面と原曲の両方の出所に基づいて選んでください。",
+"d48c":"完全オリジナル（手動審査）",
+"760f":"二次創作",
+"204c":"パブリックドメイン作品に基づく創作",
+"f4fd":"転載",
+"f2e0":"原曲も譜面も本人または共同制作者による作品です。",
+"06d9":"原作、変更内容、共有できる根拠を明記してください。",
+"3eee":"原作がパブリックドメインである根拠とこの譜面の制作者を記載してください。",
+"df23":"制作者の表記と利用条件を保ち、元の公開ページと転載許可の根拠を示してください。",
+"069d":"譜面のライセンス",
+"8d32":"設定する権限がある条件だけを選択してください。ソフトの MIT ライセンスは楽曲の利用許諾を兼ねません。",
+"035a":"権利留保・当サイトへの掲載のみ許可",
+"a5b8":"このサイトでの掲載、再生、ダウンロード提供を許可します。他の利用は別途許可が必要です。",
+"aab3":"その他の条件（詳細を記入）",
+"aab0":"利用範囲、制限、クレジットの条件を記載してください。",
+"ef54":"原作・譜面のリンク",
+"9054":"許諾の根拠と利用範囲",
+"566d":"公開できる許諾条件や出典を記入し、個人情報や私信は記載しないでください。",
+"526e":"作品の説明",
+"cffc":"バージョン、変更点、クレジットなど（公開）",
+"1331":"タグ",
+"1cba":"改行キーまたはカンマ区切り（例 ピアノ, 合奏）",
+"f108":"公開クレジットのプレビュー",
+"fd1a":"表記を確認し、上記の条件で投稿し、当サイトで変換・掲載・再生・ダウンロード提供する許可を得ています。",
+"bb0e":"クレジット付き CBND を保存",
+"4044":"審査に提出",
+"ae35":"クレジットが 32 KB を超えています。内容を短くしてください。",
+"895a":"CBND のクレジットが破損しているか未対応の形式です。",
+"3c97":"ファイル内の制作者",
+"ee64":"ファイル内の作曲者",
+"d959":"記載なし。利用の前に許諾を確認してください。",
+"6ac8":"クレジットをコピー",
+"c2cc":"ファイルに譜面制作者の記載がありません。",
+"2692":"条件を見る",
+"a902":"表示",
+"86f3":"非営利",
+"6b55":"改変禁止",
+"ec28":"継承",
+"dfca":"自分が権利を持つ部分をパブリックドメインに提供します。",
+"4cc6":"投稿前に表記と許諾を確認してください。",
+"79a7":"この必須項目を入力してください。",
+"8223":"この項目は {n} 文字以内にしてください。",
+"600d":"有効な公開 HTTP または HTTPS リンクを入力してください。",
+"89fe":"転載時はファイル内の制作者名を変更できません。",
+"9ae9":"転載時はファイル内のライセンスを変更できません。",
+"7876":"端末にコピーを作成しました。アップロードはしていません。",
+"4ec2":"重複を確認できなかったため、送信していません。後ほどお試しください。",
+"9479":"クレジットと利用条件",
+"8840":"クレジットの記入・投稿",
+"15f5":"ライブラリに接続できません。端末への保存は可能です。",
+"b942":"Web Audio は使えませんが、変換とクレジットの入力は可能です。",
 "f0d9":"ファイルが大きすぎます。サーバーのアップロード上限を超えています",
 "2e54":"ファイルが小さすぎます。有効な CBND ファイルではないようです",
 "1d41":"ファイル形式が正しくありません。CBND ではありません（楽譜ではなくエラーページをダウンロードした可能性があります）",
@@ -1622,7 +2102,7 @@ const I18N={
 "e75c":"« 前へ",
 "a451":"次へ »",
 "41d0":"移動",
-"2d6c":"転載・改変時は MIT 表記を残してください。ご理解ありがとうございます!",
+"2d6c":"本ツールの転載・改変時は MIT 表記を残してください。楽曲・譜面ごとの利用条件もご確認ください。",
 "8641":"テーマ:",
 "126b":"自動",
 "3d4c":"クラシックグリーン",
@@ -2431,8 +2911,8 @@ function parseNBS(arrayBuffer){
             for(const t of layer.notes.getTicks()){if(t>maxTick)maxTick=t;}
             if(maxTick>songLength)songLength=maxTick;
         }
-        if(notes.length===0)return{notes:[],songLength:0,tempo:10,songName:"",songAuthor:"",version:0,loop:{enabled:false,startTick:0,totalLoops:0}};
-        return{notes,songLength:songLength+1,tempo:song.getTempo(),timePerTick:20/song.getTempo()*50,songName:song.name||"",songAuthor:song.author||"",version:song.version,loop:{enabled:!!song.loop.enabled,startTick:song.loop.startTick|0,totalLoops:song.loop.totalLoops|0}};
+        const credits=readNBSCredits(song);
+        return{notes,songLength:songLength+1,tempo:song.getTempo(),timePerTick:20/song.getTempo()*50,credits,version:song.version,loop:{enabled:!!song.loop.enabled,startTick:song.loop.startTick|0,totalLoops:song.loop.totalLoops|0}};
     }catch(e){
         console.error(t("e258"),e);
         throw new Error(t("ec58")+e.message);
@@ -2513,6 +2993,7 @@ function decodeSamples(){
     return out;
 }
 // E.4 音色样本加载
+const hasWebAudio=!!(window.AudioContext||window.webkitAudioContext);
 const sampleBuffers={};
 let samplesPreloaded=false;
 async function preloadAllSamples(){
@@ -3160,7 +3641,7 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     previewCurrentTick=0;
     if(timePerTick!==undefined)previewTimePerTick=timePerTick;
     else previewTimePerTick=50;
-    document.getElementById('playBtn').disabled=false;
+    document.getElementById('playBtn').disabled=!hasWebAudio;
     document.getElementById('stopBtn').disabled=true;
     document.getElementById('tickDisplay').innerText=`Tick: 0 / ${songLength}`;
     document.getElementById('progressFill').style.width='0%';
@@ -3168,8 +3649,8 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     cachedOctaveShift=effectiveOctaveShift;
     const platformTag=platform==='java'?t("7009"):t("dc3e"),octaveNote=platform==='java'?t("bdf5"):'';
     const groupCount=chainCmds.filter(c=>!c.isLoop).length,loopTag=previewLoopActive()?t("ef33",{tick:currentLoop.startTick}):'';
-    document.getElementById('stats').innerHTML=`<span class="success">${ICON_SUCCESS} ${t("38d0")} ${platformTag} | ${songName||''} | ${t("0cee",{n:renderNotes.length})} | ${t("bc5d",{s:durationSec})} | ${t("1eb8",{n:groupCount})} | ${t("0eb1",{list:instrumentNames})} | ${t("91ef",{n:displayOctaveShift})}${octaveNote}${loopTag}</span>`;
-    ensureAudioChain();
+    document.getElementById('stats').innerHTML=`<span class="success">${ICON_SUCCESS} ${t("38d0")} ${platformTag} | ${escapeHtml(songName||'')} | ${t("0cee",{n:renderNotes.length})} | ${t("bc5d",{s:durationSec})} | ${t("1eb8",{n:groupCount})} | ${t("0eb1",{list:instrumentNames})} | ${t("91ef",{n:displayOctaveShift})}${octaveNote}${loopTag}</span>`;
+    if(hasWebAudio)ensureAudioChain();
     if(typeof initWaterfall==='function'){initWaterfall(renderNotes,songLength);requestWaterfallDraw();}
     importSeq=0;
     importCopiedSet.clear();
@@ -3182,49 +3663,69 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
 let currentNotes=[];
 let previewNotesByTick=new Map();
 let chainCmdByTick=new Map();
-// I.2 文件入口
-function handleFile(arrayBuffer,fileType){
+// I.2 文件入口。开始读取即作废旧文件的投稿信息和仍在等待的预检。
+let fileGeneration=0;
+let currentCredits={};
+function beginSongLoad(){
+    ++fileGeneration;
+    stopPreview();
+    currentFileOrigin='';
+    currentFileType=null;
+    currentFileArrayBuffer=null;
+    originalFileName=currentSongName='';
+    currentCredits={};
+    currentLoop=null;
+    currentNotes=[];
+    previewNotes=[];
+    lastChainCmds=[];
+    ++chainRenderToken;
+    document.getElementById('chainList').textContent=t("9c11");
+    document.getElementById('playBtn').disabled=true;
+    document.getElementById('stats').textContent=t("6ba1");
+    document.getElementById('songCredits').hidden=true;
+    document.getElementById('creditFields').disabled=false;
+    creditForm.reset();
+    creditForm.querySelectorAll('[aria-invalid]').forEach(el=>{
+        el.removeAttribute('aria-invalid');
+        el.setCustomValidity('');
+    });
+    setUploadStatus('');
+    apiUpdateUploadBox();
+    return fileGeneration;
+}
+
+function handleFile(arrayBuffer,fileType,fileName,origin){
     try{
-        if(isPlaying)stopPreview();
+        const snap=document.getElementById('enableSnap');
+        snap.disabled=fileType!=='midi';
+        let result;
+        if(fileType==='midi'){
+            result=parseMIDI(arrayBuffer,snap.checked);
+            result.timePerTick=50;
+        }else{
+            if(fileType==='nbs')result=parseNBS(arrayBuffer);
+            else if(fileType==='cbnd')result=parseCBND(arrayBuffer);
+            else throw new Error(t("119c"));
+            result.timePerTick=result.tempo>0?1000/result.tempo:50;
+        }
+        if(!result.notes.length)throw new Error(t("08f4"));
+        originalFileName=fileName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'song';
+        currentCredits=result.credits||{};
+        currentSongName=currentCredits.title||(origin==='online'?originalFileName:result.songName||originalFileName);
+        currentNotes=result.notes;
+        currentLoop=result.loop&&result.loop.enabled?{...result.loop,songLength:result.songLength}:null;
+        const shift=parseInt(document.getElementById('octaveShift').value);
+        const mode=document.querySelector('input[name="soundMode"]:checked').value;
+        const custom=mode==='custom'?sanitizeCustomSound(document.getElementById('customSoundInput').value):null;
+        renderResults(currentNotes,result.songLength,currentSongName,shift,mode==='harp'||mode==='custom',result.timePerTick,custom);
         currentFileArrayBuffer=arrayBuffer;
         currentFileType=fileType;
-        var enableSnap=document.getElementById('enableSnap');
-        if(fileType==='midi'){
-            enableSnap.disabled=false;
-            processMidi(arrayBuffer,enableSnap.checked);
-        }else{
-            enableSnap.disabled=true;
-            var result;
-            if(fileType==='nbs'){
-                result=parseNBS(arrayBuffer);
-                result.timePerTick=(result.tempo>0)?1000/result.tempo:50;
-                result.songName=result.songName||'';
-            }else if(fileType==='cbnd'){
-                result=parseCBND(arrayBuffer);
-                result.timePerTick=(result.tempo>0)?1000/result.tempo:50;
-                result.songName=t("7e63");
-            }else{
-                reportError(t("119c"),{el:'stats'});
-                return;
-            }
-            if(!result||!result.notes||result.notes.length===0){
-                reportError(t("08f4"),{el:'stats'});
-                return;
-            }
-            currentNotes=result.notes;
-            currentSongName=result.songName||'';
-            currentSongAuthor=result.songAuthor||'';
-            currentLoop=(result.loop&&result.loop.enabled)?{enabled:true,startTick:result.loop.startTick|0,totalLoops:result.loop.totalLoops|0,songLength:result.songLength|0}:null;
-            var octaveShift=parseInt(document.getElementById('octaveShift').value);
-            var mode=document.querySelector('input[name="soundMode"]:checked').value;
-            var isHarpOrCustom=(mode==='harp'||mode==='custom');
-            var customSoundKey=null;
-            if(mode==='custom')customSoundKey=sanitizeCustomSound(document.getElementById('customSoundInput').value);
-            renderResults(result.notes,result.songLength,currentSongName,octaveShift,isHarpOrCustom,result.timePerTick,customSoundKey);
-        }
+        currentFileOrigin=origin;
+        loadSongCredits(fileName);
+        apiUpdateUploadBox();
     }catch(e){
-        console.error(t("245a"),e);
-        reportError(t("88fc")+((e&&e.message)?e.message:e),{el:'stats'});
+        beginSongLoad();
+        reportError(t("88fc")+e.message,{el:'stats'});
     }
 }
 function sanitizeCustomSound(value){return value.replace(/[^a-zA-Z0-9.]/g,'').substring(0,64);}
@@ -3252,23 +3753,20 @@ function updateRenderAndRestoreState(){
 }
 // J 事件绑定
 // J.1 文件选择
-document.getElementById('fileInput').addEventListener('change',(e)=>{
+document.getElementById('fileInput').addEventListener('change',async e=>{
     const file=e.target.files[0];
     if(!file)return;
-    const fileName=file.name.toLowerCase();
-    const fullName=file.name;
-    const baseName=fullName.replace(/\.[^.]+$/,'');
-    originalFileName=baseName||'song';
-
-    currentFileOrigin='local';
-    apiUpdateUploadBox();
-    const fileType=fileName.endsWith('.nbs')?'nbs':(fileName.endsWith('.mid')||fileName.endsWith('.midi')?'midi':fileName.endsWith('.cbnd')?'cbnd':null);
-    if(!fileType){showToast(t("ad78"),'error');return;}
-    document.getElementById('stats').innerHTML=t("6ba1");
-    const reader=new FileReader();
-    reader.onload=(e)=>handleFile(e.target.result,fileType);
-    reader.onerror=()=>reportError(t("b65c"),{el:'stats'});
-    reader.readAsArrayBuffer(file);
+    const generation=beginSongLoad();
+    const name=file.name.toLowerCase();
+    const type=name.endsWith('.nbs')?'nbs':name.endsWith('.mid')||name.endsWith('.midi')?'midi':name.endsWith('.cbnd')?'cbnd':null;
+    if(!type){reportError(t("ad78"),{el:'stats'});return;}
+    let buffer;
+    try{buffer=await file.arrayBuffer();}
+    catch(_){
+        if(generation===fileGeneration)reportError(t("b65c"),{el:'stats'});
+        return;
+    }
+    if(generation===fileGeneration)handleFile(buffer,type,file.name,'local');
 });
 // J.2 播放控制
 document.getElementById('playBtn').addEventListener('click',function(){
@@ -3386,7 +3884,11 @@ window.addEventListener('DOMContentLoaded',function(){
         const block=document.getElementById(`cmd-block-${idx}`);
         copyToClipboard(lastChainCmds[idx].cmd,btn,block);
     });
-    preloadAllSamples();
+    if(hasWebAudio)preloadAllSamples();
+    else{
+        document.querySelector('#exportTypeSelect [value="wav"]').disabled=true;
+        document.getElementById('playBtn').title=t("b942");
+    }
     initWaterfall(null,0);
     document.getElementById('waterfallCanvas').addEventListener('click',function(){
         if(lowPerformanceMode)exitLowPerformanceMode();
@@ -3766,7 +4268,7 @@ function normalizeCmdKeyRange(cmds,lo,hi){
     if(!cmds||cmds.length===0)return cmds;
     return foldKeysInPlace(cmds,lo,hi);
 }
-function exportToCBND(chainCmds,tempo,loopOverride){
+function buildCBNDStream(chainCmds,tempo,loopOverride){
     const writer=new BitWriter();
     writer.writeBits(Math.min(255,Math.max(0,tempo)),8);
     writer.writeBits(0,16);
@@ -3799,6 +4301,7 @@ function exportToCBND(chainCmds,tempo,loopOverride){
     }
     writer.writeBits(0xFFFF,16);
     // N.3.1 循环标记
+    let hasLoop=false;
     const lp=(loopOverride===undefined)?currentLoop:loopOverride;
     if(lp&&lp.enabled){
         const startTick=lp.startTick|0;
@@ -3809,11 +4312,12 @@ function exportToCBND(chainCmds,tempo,loopOverride){
             songLen=maxTick+1;
         }
         if(startTick>=0&&startTick<songLen&&(startTick+1)<=0xFFFE){
+            hasLoop=true;
             writer.writeBits(startTick+1,16);
             writer.writeBits(Math.min(255,Math.max(0,lp.totalLoops|0)),8);
         }
     }
-    return writer.toUint8Array();
+    return {music:writer.toUint8Array(),hasLoop};
 }
 function downloadBinary(binaryData,filename,mime){
     const blob=new Blob([binaryData],{type:mime||'application/octet-stream'});
@@ -3880,7 +4384,79 @@ function parseCBND(arrayBuffer){
             loop={enabled:true,startTick:loopRaw-1,totalLoops:loopCnt,songLength:songLength};
         }
     }
-    return{notes:allNotes,songLength,tempo,loop};
+    const credits=readCredits(bytes,Math.ceil(reader.bitIndex/8));
+    return{notes:allNotes,songLength,tempo,loop,credits};
+}
+// N.4.2 可选的文件署名。先保留完整的 24 位循环槽，再对齐到字节。
+// 没有署名时沿用原字节序列。旧版读取到循环槽即停止，不会把署名当音符。
+const CREDIT_MAGIC=[0x43,0x42,0x41,0x54]; // CBAT
+const CREDIT_VERSION=1;
+const CREDIT_LIMIT=32*1024;
+const EXTRA_CREDITS=['uploader','genre','source','license','url','basis','tags','fileAuthor','fileComposer'];
+const CREDIT_KEYS=['title','author','composer','description',...EXTRA_CREDITS];
+
+function appendCredits(music,hasLoop,credits){
+    if(!CREDIT_KEYS.some(k=>credits[k]))return music;
+    const json=new TextEncoder().encode(JSON.stringify(credits));
+    if(json.length>CREDIT_LIMIT)throw new Error(t("ae35"));
+    const offset=music.length+(hasLoop?0:3);
+    const file=new Uint8Array(offset+5+json.length);
+    file.set(music);
+    file.set(CREDIT_MAGIC,offset);
+    file[offset+4]=CREDIT_VERSION;
+    file.set(json,offset+5);
+    return file;
+}
+
+function readCredits(bytes,offset){
+    if(!CREDIT_MAGIC.every((v,i)=>bytes[offset+i]===v))return {};
+    const payload=bytes.subarray(offset+5);
+    if(bytes[offset+4]!==CREDIT_VERSION||payload.length>CREDIT_LIMIT)throw new Error(t("895a"));
+    let data;
+    try{
+        data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(payload));
+    }catch(_){throw new Error(t("895a"));}
+    if(!data||typeof data!=='object'||Array.isArray(data))throw new Error(t("895a"));
+    const credits={};
+    for(const key of CREDIT_KEYS){
+        if(!Object.hasOwn(data,key))continue;
+        if(typeof data[key]!=='string')throw new Error(t("895a"));
+        credits[key]=data[key];
+    }
+    return credits;
+}
+
+// NBS 的曲名、作者和原作者使用标准字段，其余信息放在说明末尾的可读文本块。
+// 仅识别完整的自有标记。普通说明按原文保留，不从自然语言推断许可。
+const NBS_CREDIT_MARKER='[CBND credits v1]\n';
+function describeNBSCredits(c){
+    const lines=[];
+    for(const key of EXTRA_CREDITS){
+        if(c[key])lines.push(key+' = '+c[key].replace(/\n/g,'\n  '));
+    }
+    if(!lines.length)return c.description||'';
+    const url=licenseUrl(c.license);
+    if(url)lines.push('terms = '+optionText('license',c.license)+'  '+url);
+    if(c.license==='site-only')lines.push('terms = '+t("a5b8"));
+    return (c.description?c.description+'\n\n':'')+NBS_CREDIT_MARKER+lines.join('\n');
+}
+
+function readNBSCredits(song){
+    const c={title:song.name||'',author:song.author||'',composer:song.originalAuthor||'',description:song.description||''};
+    const text=c.description.replace(/\r\n/g,'\n');
+    const start=text.lastIndexOf(NBS_CREDIT_MARKER);
+    if(start<0||(start>0&&!text.slice(0,start).endsWith('\n\n')))return c;
+    const extra={};
+    for(const line of text.slice(start+NBS_CREDIT_MARKER.length).split(/\n(?!  )/)){
+        const pos=line.indexOf(' = ');
+        if(pos<1)return c;
+        const key=line.slice(0,pos);
+        if(key==='terms')continue;
+        if(!EXTRA_CREDITS.includes(key)||Object.hasOwn(extra,key))return c;
+        extra[key]=line.slice(pos+3).replace(/\n  /g,'\n');
+    }
+    if(!extra.license)return c;
+    return {...c,...extra,description:start?text.slice(0,start-2):''};
 }
 // N.5 公告
 
@@ -3995,13 +4571,13 @@ function renderLatestSongs(songs){
     container.querySelectorAll('.playlist-item').forEach(el=>{
         el.addEventListener('click',function(){
             const nm=this.getAttribute('data-name');
-            if(nm)apiLastLoadedName=nm;
             loadSongFromPlaylist(this.dataset.file,this.dataset.type,nm);
         });
     });
 }
 // O.3 加载在线歌曲
 async function loadSongFromPlaylist(filePath,type,displayName){
+    const generation=beginSongLoad();
     document.getElementById('fileInput').value='';
     const statsEl=document.getElementById('stats');
     const shortName=String(filePath).split('/').pop();
@@ -4024,8 +4600,13 @@ async function loadSongFromPlaylist(filePath,type,displayName){
         if(!buffer||buffer.byteLength===0)throw new Error(t("bab6",{path:filePath}));
 
         const nameForFile=(displayName&&String(displayName).trim())?String(displayName).trim():filePath;
-        loadAndParseBuffer(buffer,type,nameForFile,'online');
+        if(generation!==fileGeneration)return;
+        handleFile(buffer,type,nameForFile,'online');
+        if(hasWebAudio&&currentFileOrigin==='online')setTimeout(()=>{
+            if(generation===fileGeneration)startPreview();
+        },100);
     }catch(e){
+        if(generation!==fileGeneration)return;
         const fullMsg=(e&&e.message)?e.message:String(e);
         console.error(t("d287",{path:filePath}),e);
         const dead=isApiUnreachable(e);
@@ -4036,87 +4617,10 @@ async function loadSongFromPlaylist(filePath,type,displayName){
         showToast(dead?API_DEAD_MSG:t("38d2",{reason:fullMsg}),'error');
     }
 }
-function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin){
-    try{
-        if(isPlaying)stopPreview();
-
-        currentFileOrigin=(origin==='online')?'online':'local';
-        apiUpdateUploadBox();
-        currentFileArrayBuffer=arrayBuffer;
-        currentFileType=fileType;
-        const pureName=String(fileName).split('/').pop().split('\\').pop();
-        originalFileName=pureName.replace(/\.[^.]+$/,'')||'song';
-        var enableSnap=document.getElementById('enableSnap');
-        if(fileType==='midi'){
-            enableSnap.disabled=false;
-            processMidi(arrayBuffer,enableSnap.checked);
-        }else{
-            enableSnap.disabled=true;
-            var result;
-            if(fileType==='nbs'){
-                result=parseNBS(arrayBuffer);
-                result.timePerTick=(result.tempo>0)?1000/result.tempo:50;
-                result.songName=result.songName||'';
-            }else if(fileType==='cbnd'){
-                result=parseCBND(arrayBuffer);
-                result.timePerTick=(result.tempo>0)?1000/result.tempo:50;
-                result.songName=t("7e63");
-            }else{
-                reportError(t("119c"),{el:'stats'});
-                return;
-            }
-            if(!result||!result.notes||result.notes.length===0){
-                reportError(t("08f4"),{el:'stats'});
-                return;
-            }
-            currentNotes=result.notes;
-            currentSongName=result.songName||'';
-            currentSongAuthor=result.songAuthor||'';
-            currentLoop=(result.loop&&result.loop.enabled)?{enabled:true,startTick:result.loop.startTick|0,totalLoops:result.loop.totalLoops|0,songLength:result.songLength|0}:null;
-            var octaveShift=parseInt(document.getElementById('octaveShift').value);
-            var mode=document.querySelector('input[name="soundMode"]:checked').value;
-            var isHarpOrCustom=(mode==='harp'||mode==='custom');
-            var customSoundKey=null;
-            if(mode==='custom')customSoundKey=sanitizeCustomSound(document.getElementById('customSoundInput').value);
-            renderResults(result.notes,result.songLength,currentSongName,octaveShift,isHarpOrCustom,result.timePerTick,customSoundKey);
-        }
-        if(previewNotes&&previewNotes.length>0)setTimeout(()=>{startPreview();},100);
-    }catch(e){
-        const shortName=String(fileName||'').split('/').pop().split('\\').pop();
-        const msg=(e&&e.message)?e.message:String(e);
-        console.error(t("395f",{name:fileName}),e);
-
-        document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' '+t("a983")+'<br>'+t("f986")+escapeHtml(shortName)+'<br>'+t("dd64")+escapeHtml(msg)+'</span>';
-        showToast(t("88fc")+msg,'error');
-    }
-}
 // O.4 歌单弹窗事件
 function initApiPanel(){
-
     apiLoadConfig();
-    const btnUp=document.getElementById('apiUploadBtn');
-    if(btnUp)btnUp.addEventListener('click',function(){apiUploadCurrentSong();});
-
-    const nameEl=document.getElementById('apiUploadName');
-    if(nameEl){
-        nameEl.addEventListener('input',function(){apiUploadNameDirty=true;});
-
-        apiSyncUploadName();
-    }
-
-    apiHookFileNameChange();
-
-    const statsEl=document.getElementById('stats');
-    if(statsEl&&typeof MutationObserver!=='undefined'){
-        new MutationObserver(function(){apiSyncUploadName();})
-            .observe(statsEl,{childList:true,subtree:true,characterData:true});
-    }
-
-    const openBtnEl=document.getElementById('openPlaylistBtn');
-    if(openBtnEl)openBtnEl.addEventListener('click',function(){
-        setTimeout(apiSyncUploadName,60);
-    });
-
+    initCreditForm();
     apiHookPager();
 
     apiInitSortBar();
@@ -5361,13 +5865,8 @@ async function withExportData(targetPlatform,fn){
 }
 // T.3 各导出的具体实现
 async function doExportCBND(){
-    if(!currentNotes||currentNotes.length===0){showToast(t("915d"),'warn');return;}
-    const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
-    const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
-    if(!cmds||cmds.length===0){showToast(t("915d"),'warn');return;}
-    const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
-    const binary=exportToCBND(cmds,tempo);
-    downloadCBND(binary,`${originalFileName||'song'}.cbnd`);
+    const {music,hasLoop}=buildCurrentCBND();
+    downloadCBND(appendCredits(music,hasLoop,currentCredits),originalFileName+'.cbnd');
 }
 async function doExportStructure(targetPlatform){
     if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
@@ -5396,6 +5895,7 @@ function doExportText(){
         if(c.isLoop)content+=t("cae2",{start:c.loopStart,end:c.loopEnd});
         content+=`${c.cmd}\n\n`;
     }
+    if(Object.values(currentCredits).some(Boolean))content=creditText(currentCredits)+'\n\n'+content;
     const blob=new Blob([content],{type:'text/plain'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -5417,7 +5917,7 @@ function normalizeNbsKeyRange(notes,loByte,hiByte){
     const hi=(hiByte|0)+9;
     return foldKeysInPlace(notes,lo,hi);
 }
-function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
+function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,composer,description){
     const bytes=[];
     const u8=v=>{bytes.push(v&0xFF);};
     const i16=v=>{v=Math.max(-32768,Math.min(32767,v|0));bytes.push(v&0xFF,(v>>8)&0xFF);};
@@ -5468,8 +5968,8 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor){
     i16(layerCount);
     str(songName||'');
     str(songAuthor||'');
-    str('');
-    str('');
+    str(composer||'');
+    str(description||'');
     i16(tempoField);
     u8(0);u8(10);u8(4);
     i32(0);i32(0);i32(0);i32(0);i32(0);
@@ -5531,7 +6031,9 @@ function doExportNBS(){
     const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
     const notes=src.map(n=>({tick:n.tick,key:(n.key|0)+shift*12,instrument:n.instrument,velocity:n.velocity}));
     const tempoValue=previewTimePerTick>0?1000/previewTimePerTick:20;
-    const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,currentSongName,currentSongAuthor);
+    const c=currentCredits;
+    const description=describeNBSCredits(c);
+    const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,currentSongName,c.author,c.composer,description);
     downloadBinary(built.bytes,`${originalFileName||'song'}.nbs`,'application/octet-stream');
 }
 // T.3.2 导出为 WAV（离线渲染，用内置音源）
@@ -7167,7 +7669,6 @@ function apiPaintPage(page,data){
             el.addEventListener('click',function(){
 
                 const nm=this.getAttribute('data-name');
-                if(nm)apiLastLoadedName=nm;
 
                 loadSongFromPlaylist(this.dataset.file,this.dataset.type,nm);
                 document.getElementById('playlistModal').classList.add('hidden');
@@ -7310,54 +7811,218 @@ function apiToggleSortBar(){
     bar.style.display=apiMode?'flex':'none';
 }
 
-let apiUploadNameDirty=false;
-let apiLastLoadedName='';
-function apiSyncUploadName(){
-    const el=document.getElementById('apiUploadName');
-    if(!el)return;
-    if(apiUploadNameDirty)return;
+// W.3 署名来自文件，投稿草稿仅在明确保存或提交时写入副本。
+const creditForm=document.getElementById('creditForm');
+const creditFields=creditForm.elements;
 
-    const src=String(apiLastLoadedName||originalFileName||'').trim();
-    if(!src)return;
-
-    let clean=src.replace(/\.(cbnd|nbs|mid|midi)$/i,'');
-    if(!clean||/^\d+$/.test(clean))return;
-    el.value=clean;
+function optionText(key,value){
+    const option=Array.from(creditFields[key].options).find(item=>item.value===value);
+    return option?option.textContent:value;
+}
+function licenseUrl(value){
+    if(value==='CC0-1.0')return 'https://creativecommons.org/publicdomain/zero/1.0/';
+    if(/^CC-BY(-NC)?(-ND|-SA)?-4\.0$/.test(value)){
+        return 'https://creativecommons.org/licenses/'+value.slice(3,-4).toLowerCase()+'/4.0/';
+    }
+    return '';
+}
+function licenseTerms(value){
+    if(value==='CC0-1.0')return t("dfca");
+    const names={BY:"a902",NC:"86f3",SA:"ec28",ND:"6b55"};
+    return value.split('-').slice(1,-1).map(code=>t(names[code])).join(' · ');
+}
+function sourceUrl(value){
+    if(!/^https?:\/\//i.test(value))return '';
+    try{
+        const url=new URL(value);
+        if((url.protocol==='https:'||url.protocol==='http:')&&!url.username&&!url.password)return url.href;
+    }catch(_){}
+    return '';
+}
+function creditLink(href,text){
+    const link=document.createElement('a');
+    link.href=href;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.textContent=text;
+    return link;
+}
+function creditRows(c){
+    const license=c.license?optionText('license',c.license):t("d959");
+    const url=sourceUrl(c.url);
+    return [
+        ["5ed1",c.author||t("c2cc")],
+        ["3c97",c.fileAuthor],
+        ["e63a",c.composer],
+        ["ee64",c.fileComposer],
+        ["1c84",c.uploader],
+        ["6da7",c.genre&&optionText('genre',c.genre)],
+        ["0e57",c.source&&optionText('source',c.source)],
+        ["069d",c.license==='site-only'?license+'\n'+t("a5b8"):license,licenseUrl(c.license)],
+        ["ef54",url?new URL(url).hostname:c.url,url],
+        ["1331",c.tags],
+        ["9054",c.basis],
+        ["526e",c.description]
+    ].filter(row=>row[1]);
+}
+function creditText(c){
+    const lines=creditRows(c).map(([key,value,url])=>t(key)+' · '+value+(url?'  '+url:''));
+    return [c.title,...lines].filter(Boolean).join('\n');
+}
+function renderCredits(target,c){
+    const title=document.createElement('div');
+    title.className='credit-title';
+    title.textContent=c.title||'';
+    const list=document.createElement('dl');
+    list.className='credit-facts';
+    for(const [key,value,url] of creditRows(c)){
+        const row=document.createElement('div');
+        if(key==="9054"||key==="526e")row.className='credit-long';
+        const label=document.createElement('dt');
+        label.textContent=t(key);
+        const detail=document.createElement('dd');
+        detail.append(url?creditLink(url,value+' ↗'):value);
+        row.append(label,detail);
+        list.append(row);
+    }
+    target.replaceChildren(title,list);
 }
 
-let apiRawHandleFile=null;
-function apiHookFileNameChange(){
-
-    if(typeof handleFile==='function'&&!apiRawHandleFile){
-        apiRawHandleFile=handleFile;
-        handleFile=function(arrayBuffer,fileType){
-
-            apiSyncUploadName();
-            const ret=apiRawHandleFile.apply(this,arguments);
-
-            apiSyncUploadName();
-
-            apiUpdateUploadBox();
-            return ret;
-        };
-    }
-
-    const fileInput=document.getElementById('fileInput');
-    if(fileInput&&!fileInput.__apiNameHooked){
-        fileInput.__apiNameHooked=true;
-        fileInput.addEventListener('change',function(){
-
-            apiLastLoadedName='';
-
-            currentFileOrigin='local';
-            apiUpdateUploadBox();
-
-            Promise.resolve().then(apiSyncUploadName);
-        });
-    }
+function loadSongCredits(fileName){
+    const c=currentCredits;
+    const online=currentFileOrigin==='online';
+    const info=document.getElementById('songCredits');
+    const copy=document.getElementById('copyCredits');
+    info.hidden=!online&&!Object.values(c).some(Boolean);
+    copy.classList.remove('copied');
+    copy.textContent=t("6ac8");
+    renderCredits(document.getElementById('songCreditText'),{...c,title:c.title||originalFileName});
+    if(online)return;
+    document.getElementById('creditFileName').textContent=fileName;
+    document.getElementById('creditFileSize').textContent=(currentFileArrayBuffer.byteLength/1024).toFixed(1)+' KB';
+    const original=document.getElementById('creditOriginal');
+    original.hidden=!c.author&&!c.license;
+    original.textContent=[c.author&&t("3c97")+' · '+c.author,c.license&&optionText('license',c.license)].filter(Boolean).join(' / ');
+    creditFields.title.value=c.title||originalFileName;
+    creditFields.author.value=c.author||'';
+    creditFields.composer.value=c.composer||'';
+    creditFields.genre.value=c.genre||'';
+    creditFields.url.value=c.url||'';
+    creditFields.tags.value=c.tags||'';
+    // 不从原文件推定投稿人、授权或同意，也不将本地工程备注自动公开。
+    refreshCreditForm();
 }
-// W.3 分页/搜索接管
 
+function readCreditForm(){
+    const c={};
+    for(const [key,value] of new FormData(creditForm)){
+        if(value.trim())c[key]=value.trim();
+    }
+    if(c.tags)c.tags=Array.from(new Set(c.tags.split(/[,，]/).map(s=>s.trim()).filter(Boolean))).join(', ');
+    const embedded=currentCredits.fileAuthor||currentCredits.author;
+    if(embedded&&embedded.trim()!==c.author)c.fileAuthor=embedded;
+    const composer=currentCredits.fileComposer||currentCredits.composer;
+    if(composer&&composer.trim()!==c.composer)c.fileComposer=composer;
+    return c;
+}
+
+function refreshCreditForm(){
+    const source=creditFields.source.value;
+    const license=creditFields.license.value;
+    const needsSource=!!source&&source!=='original';
+    const needsBasis=needsSource||license==='custom';
+    creditFields.url.required=needsSource;
+    creditFields.basis.disabled=!needsBasis;
+    creditFields.basis.required=needsBasis;
+    document.getElementById('basisRow').hidden=!needsBasis;
+    const hints={original:"f2e0",adaptation:"06d9","public-domain":"3eee",repost:"df23"};
+    document.getElementById('sourceHint').textContent=source?t(hints[source]):t("2394");
+    const hint=document.getElementById('licenseHint');
+    hint.textContent=license==='site-only'?t("a5b8"):license==='custom'?t("aab0"):t("8d32");
+    if(licenseUrl(license)){
+        hint.textContent=licenseTerms(license)+'  ';
+        hint.append(creditLink(licenseUrl(license),t("2692")));
+    }
+    renderCredits(document.getElementById('creditPreview'),readCreditForm());
+}
+
+function setUploadStatus(message,color='var(--text-secondary)'){
+    const el=document.getElementById('apiUploadStatus');
+    el.textContent=message;
+    el.style.color=color;
+}
+function validateSubmission(publish){
+    const c=readCreditForm();
+    const consent=document.getElementById('creditConsent');
+    const repost=c.source==='repost';
+    for(const field of creditFields){
+        if(!field.willValidate||field.type==='submit'||field.type==='button')continue;
+        field.removeAttribute('aria-invalid');
+        field.setCustomValidity('');
+        if(field===consent){
+            if(!publish)continue;
+            if(!field.checked)field.setCustomValidity(t("4cc6"));
+        }else if(field.required&&!field.value.trim()){
+            field.setCustomValidity(t("79a7"));
+        }else if(field.maxLength>0&&field.value.length>field.maxLength){
+            field.setCustomValidity(t("8223",{n:field.maxLength}));
+        }else if(field.name==='url'&&c.url&&!sourceUrl(c.url)){
+            field.setCustomValidity(t("600d"));
+        }else if(repost&&field.name==='author'&&currentCredits.author&&c.author!==currentCredits.author.trim()){
+            field.setCustomValidity(t("89fe"));
+        }else if(repost&&field.name==='license'&&currentCredits.license&&c.license!==currentCredits.license){
+            field.setCustomValidity(t("9ae9"));
+        }
+        if(!field.checkValidity()){
+            field.setAttribute('aria-invalid','true');
+            setUploadStatus(field.validationMessage,'var(--text-error)');
+            field.focus();
+            field.reportValidity();
+            return null;
+        }
+    }
+    return c;
+}
+
+function initCreditForm(){
+    document.getElementById('changeFile').addEventListener('click',()=>document.getElementById('fileInput').click());
+    document.getElementById('openCreditForm').addEventListener('click',()=>{
+        document.getElementById('apiUploadBox').scrollIntoView({block:'start'});
+        creditFields.title.focus({preventScroll:true});
+    });
+    document.getElementById('copyCredits').addEventListener('click',function(){
+        copyToClipboard(creditText({...currentCredits,title:currentCredits.title||originalFileName}),this);
+    });
+    creditForm.addEventListener('input',e=>{
+        e.target.removeAttribute('aria-invalid');
+        e.target.setCustomValidity('');
+        setUploadStatus('');
+        if(e.target.id!=='creditConsent'){
+            document.getElementById('creditConsent').checked=false;
+            refreshCreditForm();
+        }
+    });
+    creditFields.tags.addEventListener('keydown',function(e){
+        if(e.key==='Enter'&&!e.isComposing){
+            e.preventDefault();
+            if(this.value.trim()&&!/[,，]\s*$/.test(this.value)&&this.value.length+2<=this.maxLength)this.value+=', ';
+        }
+    });
+    document.getElementById('saveCredits').addEventListener('click',()=>{
+        const c=validateSubmission(false);
+        if(!c)return;
+        try{
+            const {music,hasLoop}=buildCurrentCBND();
+            downloadCBND(appendCredits(music,hasLoop,c),c.title+'.cbnd');
+            setUploadStatus(t("7876"));
+        }catch(e){setUploadStatus(e.message,'var(--text-error)');}
+    });
+    creditForm.addEventListener('submit',e=>{
+        e.preventDefault();
+        apiUploadCurrentSong();
+    });
+}
+// W.4 歌单状态和配额
 async function apiOrFallbackLoad(){
     const online=await apiProbe();
     if(online){
@@ -7400,15 +8065,14 @@ async function apiOrFallbackLoad(){
 }
 
 function apiUpdateUploadBox(){
-    const box=document.getElementById('apiUploadBox');
-    if(!box)return;
-    const show=(currentFileOrigin==='local') && (apiOnline===true);
-    box.style.display=show?'':'none';
-    if(show){
-        apiStartQuotaCountdown();
-    }else{
-        apiStopQuotaCountdown();
-    }
+    const show=currentFileOrigin==='local'&&currentNotes.length>0;
+    document.getElementById('apiUploadBox').hidden=!show;
+    document.getElementById('openCreditForm').hidden=!show;
+    document.getElementById('apiUploadBtn').disabled=!apiOnline;
+    document.getElementById('quotaLine').hidden=!apiOnline;
+    document.getElementById('creditOffline').hidden=!!apiOnline;
+    if(show&&apiOnline)apiStartQuotaCountdown();
+    else apiStopQuotaCountdown();
 }
 
 function apiQuotaResetMs(){
@@ -7457,17 +8121,14 @@ function apiRenderStatus(online){
     el.innerHTML='<span style="color:var(--text-muted);">'+t("82d8")+why+'</span>';
 }
 
-function apiBuildCBNDBytes(){
+function buildCurrentCBND(){
     const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
     const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
     if(!cmds||cmds.length===0)throw new TypeError(t("915d"));
     const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
 
-    const binary=exportToCBND(cmds,tempo);
-    if(!binary||binary.length===0)throw new TypeError(t("cc9b"));
-    return binary;
+    return buildCBNDStream(cmds,tempo);
 }
-// W.4 上传：先构建 CBND，再上传
 
 async function apiSha256Hex(bytes){
     const subtle=(typeof crypto!=='undefined'&&crypto.subtle)?crypto.subtle:null;
@@ -7531,103 +8192,66 @@ function apiSha256HexFallback(bytes){
     }
     return H.map(x=>x.toString(16).padStart(8,'0')).join('');
 }
+// W.5 兼顾旧曲库的纯音符文件与新版带署名文件。POST 的摘要始终对应完整请求体。
+async function checkDuplicate(bytes,generation){
+    const digest=await apiSha256Hex(bytes);
+    if(generation!==fileGeneration)return;
+    const r=await apiFetch('/api/upload/check?sha256='+digest,null,8000);
+    if(!r.ok)await apiThrowForResponse(r);
+    const data=await r.json();
+    if(!data||data.ok!==true||typeof data.exists!=='boolean')throw new Error(t("4ec2"));
+    if(generation!==fileGeneration)return;
+    if(data.exists){
+        const reason=data.where==='review'?t("0288"):API_ERR_TEXT[data.message]||t("0fd0");
+        setUploadStatus(reason);
+        showToast(reason,'warn');
+        return;
+    }
+    return digest;
+}
+
 async function apiUploadCurrentSong(){
-    const statusEl=document.getElementById('apiUploadStatus');
-    const setStatus=(html)=>{if(statusEl)statusEl.innerHTML=html;};
+    const fields=document.getElementById('creditFields');
+    if(fields.disabled||currentFileOrigin!=='local'||!apiOnline)return;
+    const c=validateSubmission(true);
+    if(!c)return;
+    const generation=fileGeneration;
+    fields.disabled=true;
     try{
-        if(!currentNotes||currentNotes.length===0){throw new Error(t("4704"));}
-        setStatus('<span style="color:var(--text-muted);">'+t("6b7b")+'</span>');
-
-        let binary;
-        try{
-            binary=apiBuildCBNDBytes();
-        }catch(be){
-            throw new TypeError(t("43c2")+String((be&&be.message)||be));
-        }
-        const maxBytes=512*1024;
-        if(binary.length>maxBytes){
-            throw new Error(t("d7f1",{kb:Math.round(binary.length/1024)}));
-        }
-
-        const nameInput=document.getElementById('apiUploadName');
-        const typedName=nameInput?String(nameInput.value||'').trim():'';
-        const rawName=typedName
-            || String(originalFileName||'').trim()
-            || String(currentSongName||'').trim()
-            || 'upload';
-        const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
-        // W.5 上传前预检：本地算 sha256 先问服务端
-
-        setStatus('<span style="color:var(--text-muted);">'+t("3324")+'</span>');
-        let digest=null;
-        try{
-            digest=await apiSha256Hex(binary);
-            const qr=await apiFetch('/api/upload/check?sha256='+digest,null,8000);
-            if(qr.ok){
-                const qj=await qr.json();
-                if(qj&&qj.ok&&qj.exists){
-
-                    const dupMsg = qj.where === 'review'
-                        ? t("0288")
-                        : (API_ERR_TEXT[qj.message] || t("0fd0"));
-                    setStatus('<span style="color:var(--text-warning,#e0a80d);">'
-                        +escapeHtml(dupMsg)
-                        +'</span>');
-                    showToast(dupMsg,'warn');
-                    return;
-                }
-            }
-
-        }catch(_e){
-
-            digest=null;
-        }
-        setStatus('<span style="color:var(--text-muted);">'+t("24c3",{kb:Math.round(binary.length/1024)})+'</span>');
-        let r;
-        try{
-
-            const upHeaders={'Content-Type':'application/octet-stream'};
-            if(digest)upHeaders['X-Content-Sha256']=digest;
-            r=await apiFetch('/api/upload?name='+encodeURIComponent(songName+'.cbnd'),{
-                method:'POST',
-                headers:upHeaders,
-                body:binary
-            },30000);
-        }catch(e){
-            const m=(e&&e.name==='AbortError')?t("d40b"):String((e&&e.message)||e);
-            throw new Error(t("1ea3")+m);
-        }
+        setUploadStatus(t("6b7b"));
+        const {music,hasLoop}=buildCurrentCBND();
+        const binary=appendCredits(music,hasLoop,c);
+        if(binary.length>512*1024)throw new Error(t("d7f1",{kb:Math.round(binary.length/1024)}));
+        setUploadStatus(t("3324"));
+        if(!await checkDuplicate(music,generation))return;
+        const digest=await checkDuplicate(binary,generation);
+        if(!digest||generation!==fileGeneration)return;
+        setUploadStatus(t("24c3",{kb:Math.round(binary.length/1024)}));
+        const r=await apiFetch('/api/upload?name='+encodeURIComponent(c.title+'.cbnd'),{
+            method:'POST',
+            headers:{'Content-Type':'application/octet-stream','X-Content-Sha256':digest},
+            body:binary
+        },30000);
         let j=null;
         try{j=await r.json();}catch(_){}
-        if(!r.ok||!j||j.ok!==true){
-
-            throw new Error(apiErrDescribe(j&&j.error,r.status));
-        }
-
-        const pending = (j.status==='pending');
-        const songName2 = j.name || songName;
-        if(pending){
-            setStatus('<span style="color:var(--text-warning,#e0a80d);">'+escapeHtml(t("0499",{name:songName2}))+
-                (j.quota?t("7188",{remaining:j.quota.remaining,max:j.quota.maxPerHour}):'')+
-                '<br><span style="color:var(--text-muted);font-size:.9em;">'+
-                escapeHtml(t("ba38",{id:j.id||'-'}))+'</span></span>');
-            showToast(t("82c9",{name:songName2}),'ok');
-
-        }else{
-            setStatus('<span style="color:var(--text-success);">'+escapeHtml(t("ff50",{name:songName2}))+
-                (j.quota?t("7188",{remaining:j.quota.remaining,max:j.quota.maxPerHour}):'')+'</span>');
-            showToast(t("ff50",{name:songName2}),'ok');
-
-            try{
-                await apiRenderPage(1);
-            }catch(_){}
-        }
+        if(generation!==fileGeneration)return;
+        if(!r.ok||!j||j.ok!==true)throw new Error(apiErrDescribe(j&&j.error,r.status));
+        const pending=j.status==='pending';
+        const name=j.name||c.title;
+        const quota=j.quota?t("7188",{remaining:j.quota.remaining,max:j.quota.maxPerHour}):'';
+        setUploadStatus(t(pending?"0499":"ff50",{name})+quota+(pending?'\n'+t("ba38",{id:j.id||'-'}):''));
+        document.getElementById('creditConsent').checked=false;
+        showToast(t(pending?"82c9":"ff50",{name}),'ok');
+        if(!pending)apiRenderPage(1);
     }catch(e){
-
-        const raw=String((e&&e.message)||e);
-        const dead=isApiUnreachable(e);
-        setStatus('<span style="color:var(--text-error);">'+escapeHtml(t("e9f8",{reason:raw}))+'</span>');
-        showToast(dead?API_DEAD_MSG:t("e9f8",{reason:raw}),'error');
+        if(generation!==fileGeneration)return;
+        const reason=e.name==='AbortError'?t("d40b"):e.message;
+        const message=t("e9f8",{reason});
+        setUploadStatus(message,'var(--text-error)');
+        showToast(isApiUnreachable(e)?API_DEAD_MSG:message,'error');
+    }finally{
+        if(generation===fileGeneration)fields.disabled=false;
     }
-}</script>
+}
+</script>
 </html>

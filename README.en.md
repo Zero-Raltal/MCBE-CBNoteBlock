@@ -26,7 +26,7 @@
 - **Redstone music export** – encodes timing into **repeater delay lines** instead of command blocks; same three output formats.
 - **NBS / WAV export** – round-trip back to `.nbs`, or offline-render a `.wav` with the built-in instrument samples.
 - **Online library** – search, paging, page jump, random picks; clear status messages when the service is unreachable.
-- **Community upload** – submit the current song to the library: local SHA-256 duplicate pre-check, per-IP hourly quota, visible only after admin approval.
+- **Submissions and credits** – keep project authors, composers and submitters distinct. CBND files carry source and license details through local saves and library submissions.
 - **Announcements** – startup announcement panel with "load more" paging.
 - **Multi-language** – 简体中文 / 繁體中文 / English / 日本語, auto-detected from the browser with a manual switcher.
 - **Themes** – Classic Green, Mystic Yellow, Sky Blue, plus follow-system dark mode.
@@ -153,14 +153,18 @@ Data comes from **`https://api.c.zero0.asia`**.
 - When a search returns nothing the page suggests translating the title into Simplified Chinese and retrying (the library is mostly Chinese titles).
 - When the service is down (tunnel closed, timeout) the status bar explains why instead of failing silently.
 
-### Community upload
+### Submissions and credits
 
-After a local file parses successfully, an **Upload to library** panel appears (only while the API is online):
+Local import, playback and ordinary exports do not require submission. Once a local file loads, choose **Add credits and submit** to preview the public details.
 
-- The page builds the `.cbnd` locally, computes SHA-256 and asks the server whether it already exists — **no bytes are sent when it is a duplicate**;
-- Remaining hourly quota and a quota reset countdown are shown before uploading;
-- Server limits: 512 KB per file, per-IP hourly quota;
-- Accepted uploads go to a **review queue** and appear in the library only after admin approval (the page shows the review ID).
+1. Check the title, **project author** and original composer. Enter the submitter’s public name separately. The form reads existing NBS credits and leaves the public description blank so local notes stay private.
+2. Select the genre, source and project license. Adaptations, arrangements of public domain works and reposts require a source link and the basis for sharing. Preserve the original credits and terms when reposting. Explain any custom terms. Omit private messages and personal contact details.
+3. **Save credited CBND** creates a local copy, even offline. **Submit for review** requires permission for conversion, listing, playback and download. The page checks for duplicates before sending the credited CBND. A duplicate or failed check stops the upload. The 512 KB limit includes credits. Hourly quotas still apply.
+4. After loading a credited file or library entry, view or copy its credits below the player. Ordinary exports retain the file’s existing credits. NBS exports include source and license details in the description. Missing information stays unspecified.
+
+Credits and terms are supplied by the submitter and need review. To report missing credits or an unauthorized upload, use [repository issues](https://github.com/Zero-Raltal/MCBE-CBNoteBlock/issues) with the song ID, a public source and the requested correction. Keep private proof out of public reports.
+
+See [credit format and integration notes](docs/credits.md) for the file layout, server expectations and offline tests.
 
 ---
 
@@ -242,7 +246,7 @@ Uploads go through admin review and appear only after approval; the page shows t
 
 ## License
 
-Released under the [MIT License](LICENSE). Free to use, modify and redistribute, provided the original copyright notice is kept.
+The [MIT License](LICENSE) covers the software and its documentation. Check permissions separately for music, arrangements and project files. An unspecified license does not grant permission to repost.
 
 ---
 
