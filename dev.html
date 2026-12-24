@@ -198,7 +198,8 @@
         .pl-dot{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px #80808055}
         .pl-rest{color:var(--soft)}
         .pl-side{justify-content:space-between;gap:3px 8px;color:var(--soft)}
-        .pl-meta{gap:4px 12px;font-size:13px}
+        .pl-meta{flex:1 1 0;gap:4px 12px;font-size:13px}
+        .pl-geo{max-width:100%;overflow-wrap:anywhere}
         .pl-duration,.pl-downloads{flex-wrap:nowrap;gap:4px}
         .pl-meta svg{flex:none}
         .playlist-item .pl-info{margin-left:auto;padding:4px 6px;min-height:32px;background:transparent;color:var(--text-secondary);white-space:nowrap;font-weight:600}
@@ -232,6 +233,8 @@
             #playlistList .pl-name{font-size:17px}
             #playlistList .pl-tags{grid-row:3;grid-column:2}
             #playlistList .pl-side{grid-row:3;grid-column:3;column-gap:16px}
+            #playlistList .pl-meta{flex:auto}
+            #playlistList .pl-geo{max-width:14em}
             #playlistList .pl-extra{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px}
             #playlistList .pl-details{border-left:1px solid var(--border-playlist);padding-left:20px}
         }
@@ -793,6 +796,7 @@
                     <input type="checkbox" id="shareImportName">
                     <span><span data-i18n="07db">Also publish the imported file name</span> · <bdi id="importNameValue"></bdi></span>
                 </label>
+                <small class="credit-wide credit-help" data-i18n="e915">The library shows the IP region at upload, down to the province in China or the country or region elsewhere. The public API may return more detail.</small>
                 <label class="credit-wide credit-confirm">
                     <input type="checkbox" id="creditConsent" required>
                     <span data-i18n="fd1a">I have verified the credits and have permission to submit this work for conversion, public playback and download under the stated terms.</span>
@@ -878,6 +882,9 @@ const I18N={
 "e911":"1 instrument",
 "e912":"Tags added",
 "e913":"1 song lacks this information. Choose All and View info to check it.",
+"cab1":"Upload IP region · {where}",
+"e914":"China,Beijing,Tianjin,Hebei,Shanxi,Inner Mongolia,Liaoning,Jilin,Heilongjiang,Shanghai,Jiangsu,Zhejiang,Anhui,Fujian,Jiangxi,Shandong,Henan,Hubei,Hunan,Guangdong,Guangxi,Hainan,Chongqing,Sichuan,Guizhou,Yunnan,Tibet,Shaanxi,Gansu,Qinghai,Ningxia,Xinjiang,Taiwan,Hong Kong,Macao",
+"e915":"The library shows the IP region at upload, down to the province in China or the country or region elsewhere. The public API may return more detail.",
 "377b":"Pitch range and compatibility",
 "1999":"Original pitch on all platforms",
 "7931":"JE needs pitch changes",
@@ -1331,6 +1338,9 @@ const I18N={
 "e911":"1 种乐器",
 "e912":"已添加的标签",
 "e913":"有 1 首缺少这项资料。切回「全部」，点「查看资料」即可确认。",
+"cab1":"投稿 IP 属地 · {where}",
+"e914":"中国,北京,天津,河北,山西,内蒙古,辽宁,吉林,黑龙江,上海,江苏,浙江,安徽,福建,江西,山东,河南,湖北,湖南,广东,广西,海南,重庆,四川,贵州,云南,西藏,陕西,甘肃,青海,宁夏,新疆,台湾,香港,澳门",
+"e915":"歌单会显示投稿时的 IP 属地，国内最多显示到省级，境外显示国家或地区。公开接口仍可能返回更详细的属地。",
 "377b":"音域与平台兼容性",
 "1999":"全平台原调",
 "7931":"JE 需移调",
@@ -1784,6 +1794,9 @@ const I18N={
 "e911":"1 種樂器",
 "e912":"已新增的標籤",
 "e913":"有 1 首缺少這項資料。切回「全部」，點「檢視資料」即可確認。",
+"cab1":"投稿 IP 屬地 · {where}",
+"e914":"中國,北京,天津,河北,山西,內蒙古,遼寧,吉林,黑龍江,上海,江蘇,浙江,安徽,福建,江西,山東,河南,湖北,湖南,廣東,廣西,海南,重慶,四川,貴州,雲南,西藏,陝西,甘肅,青海,寧夏,新疆,臺灣,香港,澳門",
+"e915":"歌單會顯示投稿時的 IP 屬地，國內最多顯示到省級，境外顯示國家或地區。公開介面仍可能傳回更詳細的屬地。",
 "377b":"音域與平台相容性",
 "1999":"全平台原調",
 "7931":"JE 需移調",
@@ -2237,6 +2250,9 @@ const I18N={
 "e911":"楽器 1 種",
 "e912":"追加したタグ",
 "e913":"1 曲の情報が未取得です。「すべて」に戻り、曲の情報を確認できます。",
+"cab1":"投稿時の IP 地域 · {where}",
+"e914":"中国,北京,天津,河北,山西,内モンゴル,遼寧,吉林,黒竜江,上海,江蘇,浙江,安徽,福建,江西,山東,河南,湖北,湖南,広東,広西,海南,重慶,四川,貴州,雲南,チベット,陝西,甘粛,青海,寧夏,新疆,台湾,香港,マカオ",
+"e915":"曲一覧には投稿時の IP 地域が表示されます。中国国内は省級まで、国外は国・地域名までです。公開 API はより詳しい地域を返す場合があります。",
 "377b":"音域と対応状況",
 "1999":"全環境で原音のまま",
 "7931":"JE は音高調整あり",
@@ -5069,12 +5085,14 @@ function songDetails(song,compact,names){
         +cardRow('pl-band',instruments.map(id=>instrumentChip(id,names)))
         +cardRow('pl-fields',fields.map(value=>cardSpan('',value)))+cardRow('pl-keywords',keywords)+'</section>';
 }
-function songMeta({id,sec,downloads}){
+function songMeta({id,sec,downloads,region}){
     const stat=(cls,icon,value,label)=>'<span class="'+cls+'" role="img" title="'+escapeHtml(label)
         +'" aria-label="'+escapeHtml(label)+'">'+icon+cardSpan('pl-number',value)+'</span>';
     let html=id==null?'':cardSpan('pl-id','#'+id);
     if(sec!=null)html+=stat('pl-duration',ICON_TIME,fmtDuration(sec),t("d4c7")+' '+fmtDuration(sec));
     if(downloads!=null)html+=stat('pl-downloads',ICON_DOWNLOAD,downloads,t("4da7",{n:downloads}));
+    const where=regionLabel(region);
+    if(where)html+=cardSpan('pl-geo',t("cab1",{where}));
     return html;
 }
 
@@ -7986,6 +8004,7 @@ const API_REQ_TIMEOUT_MS=8000;
 function apiLoadConfig(){
     try{
         sessionStorage.removeItem('cbnd_api_etag_v1');
+        sessionStorage.removeItem('cbnd_api_etag_v2');
         localStorage.removeItem('cbnd_api_enabled');
         localStorage.removeItem('cbnd_api_base');
     }catch(_){}
@@ -8047,10 +8066,66 @@ async function apiProbe(){
     }
 }
 
-// 歌单数据同时用于渲染和会话缓存。仅接收展示所需字段，不保留上传者的 IP 或属地。
+// geo 格式为「国家-省级地区-地市」。识别前两级，省份缺失时不把地市当作省份。
+const provinceNames=I18N['zh-CN'].e914.split(',');
+const provinceLabels=t("e914").split(',');
+const provinceAliases=new Map([
+    ['cn','中国'],['中国大陆','中国'],['中國大陸','中国'],['中华人民共和国','中国'],['中華人民共和國','中国'],
+    ['hk','香港'],['mo','澳门'],['tw','台湾'],['macau','澳门'],['台灣','台湾']
+]);
+for(const lang of I18N_SUPPORTED){
+    I18N[lang].e914.split(',').forEach((name,i)=>provinceAliases.set(name.toLowerCase(),provinceNames[i]));
+}
+function provinceName(part){
+    const name=part.replace(/^(?:中国|中國)(?=香港|澳门|澳門|台|臺)/,'')
+        .replace(/^(北京|天津|上海|重庆|重慶)市$/,'$1')
+        .replace(/(?:省|特别行政区|特別行政區|(?:壮族|壯族|回族|维吾尔|維吾爾)?自治[区區])$/,'');
+    return provinceAliases.get(name);
+}
+
+// 只用标准地区代码及其本地化名称识别境外属地，不回显任意字符串，也不请求定位服务。
+const countryCodes=('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ '
+    +'CA CC CD CF CG CH CI CK CL CM CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR '
+    +'GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP '
+    +'KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MP MQ MR MS MT MU MV MW MX MY MZ '
+    +'NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW '
+    +'SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TZ '
+    +'UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
+const countryAliases=new Map();
+const countryLabels=Intl.DisplayNames?new Intl.DisplayNames(LANG,{type:'region'}):null;
+function countryCode(first,second){
+    if(!countryLabels)return;
+    if(!countryAliases.size){
+        for(const code of countryCodes)countryAliases.set(code.toLowerCase(),code);
+        for(const lang of I18N_SUPPORTED){
+            const names=lang===LANG?countryLabels:new Intl.DisplayNames(lang,{type:'region'});
+            for(const code of countryCodes)countryAliases.set(names.of(code).toLowerCase(),code);
+        }
+    }
+    // 国家名也可能含连字符，例如 Guinea-Bissau。
+    return countryAliases.get(first+'-'+second)||countryAliases.get(first);
+}
+function publicRegion(geo){
+    if(typeof geo!=='string'||!geo.trim())return;
+    const [first,second='']=geo.trim().toLowerCase().split(/\s*[-,，/|·]\s*/,2);
+    const area=provinceName(first);
+    if(area==='中国')return provinceName(second)||area;
+    return area||countryCode(first,second);
+}
+function regionLabel(region){
+    if(!region)return '';
+    const i=provinceNames.indexOf(region);
+    if(i>=0)return provinceLabels[i];
+    if(countryLabels&&countryCodes.includes(region))return countryLabels.of(region);
+    return '';
+}
+
+// 同一份精简数据供歌单和会话缓存使用。原始 geo、IP 和市县不进入缓存或曲目文件。
 function apiToPlaylistItem(s){
     const {id,name,sec,group,downloads,tempo,loop,minKey,maxKey,noteCount,instruments}=s;
     const song={id,name,sec,group,downloads,tempo,loop,noteCount};
+    const region=publicRegion(s.geo);
+    if(region)song.region=region;
     if(s.credits){
         const c={};
         for(const key of ['title','author','composer','uploader','source','license','genre','tags']){
@@ -8072,7 +8147,7 @@ let apiPageCache={};
 let apiTotal=0;
 let apiTotalPages=1;
 
-const API_ETAG_KEY='cbnd_api_etag_v2';
+const API_ETAG_KEY='cbnd_api_etag_v3';
 let apiEtagStore=null;
 function apiEtagLoad(){
     if(apiEtagStore)return apiEtagStore;

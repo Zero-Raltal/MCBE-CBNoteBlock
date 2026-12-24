@@ -39,14 +39,20 @@ class Credits(unittest.TestCase):
         cls.browser.close()
         cls.playwright.stop()
 
-    def open_page(self, filename, loop=False, lang='en', **options):
+    def open_page(self, filename, loop=False, lang='en', region_items=None, **options):
+        self.region_items = region_items
+        self.revalidated = []
         self.checks, self.posts, self.errors = [], [], []
         self.downloads = []
         self.duplicate = False
         page = self.browser.new_page()
         self.addCleanup(page.close)
         page.on('pageerror', lambda error: self.errors.append(str(error)))
-        page.add_init_script("sessionStorage.setItem('cbnd_api_etag_v1','old-city')")
+        page.add_init_script("""
+            sessionStorage.setItem('cbnd_api_etag_v1', 'old-city')
+            sessionStorage.setItem('cbnd_api_etag_v2', '{}')
+            sessionStorage.setItem('unrelated', 'keep')
+        """)
         page.route('**/*', self.respond)
         page.goto((ROOT / filename).as_uri() + '?lang=' + lang)
         page.locator('#modalCloseBtn').click()
@@ -70,15 +76,19 @@ class Credits(unittest.TestCase):
         elif url.path == '/api/announcements':
             data['data'] = {'items': [], 'total': 0}
         elif url.path == '/api/random':
-            data['data'] = [{'id': 7, 'name': 'Test'}]
+            data['data'] = self.region_items or [dict(id=7, name='Test', geo='中国-四川省-成都市')]
         elif url.path in ('/api/songs', '/api/search'):
             headers.update({'ETag': '"demo"', 'Access-Control-Expose-Headers': 'ETag'})
-            data.update(total=2, totalPages=1, items=[
+            if self.region_items and req.headers.get('if-none-match') == '"demo"':
+                self.revalidated.append(url.path)
+                return route.fulfill(status=304, headers=headers)
+            songs = self.region_items or [
                 dict(id=7, name='Test (Piano)', sec=59.9, group=74, downloads=9, geo='private-city'),
                 dict(id=8, name='Listed', ip='192.0.2.1', downloads=0, instruments=[5, 1, 5], minKey=42,
                      maxKey=66, credits=dict(author='<b>Test</b>', license='CC-BY-4.0',
                                            geo='private-city', importName='/private/score.mid'))
-            ])
+            ]
+            data.update(total=len(songs), totalPages=1, items=songs)
         elif url.path == '/api/upload/check':
             self.checks.append(parse_qs(url.query)['sha256'][0])
             data['exists'] = self.duplicate
@@ -141,6 +151,10 @@ class Credits(unittest.TestCase):
                 with page.expect_download() as nbs:
                     page.click('#exportBtn')
                 result = nbs.value.path().read_bytes()
+                expect(page.locator('#latestSongs .pl-geo')).to_have_text('Upload IP region · Sichuan')
+                for value in ['四川', '成都', 'Sichuan']:
+                    self.assertNotIn(value.encode(), body)
+                    self.assertNotIn(value.encode(), result)
                 for value in ['制谱人', 'Composer', 'https://example.org/score', 'CC BY 4.0']:
                     self.assertIn(value.encode(), result)
                 self.assertFalse(self.errors)
@@ -219,10 +233,55 @@ class Credits(unittest.TestCase):
                 page.fill('#playlistSearch', 'Test')
                 page.wait_for_function("JSON.stringify(sessionStorage).includes('/api/search')")
                 cache = page.evaluate("JSON.stringify(sessionStorage)")
-                self.assertIn('cbnd_api_etag_v2', cache)
+                self.assertIn('cbnd_api_etag_v3', cache)
+                self.assertNotIn('cbnd_api_etag_v2', cache)
+                self.assertEqual(page.evaluate("sessionStorage.getItem('unrelated')"), 'keep')
+                expect(page.locator('#playlistList .pl-geo')).to_have_count(0)
                 for value in ('old-city', 'private-city', '192.0.2.1', '/private/'):
                     self.assertNotIn(value, cache)
                     self.assertNotIn(value, page.content())
+                self.assertFalse(self.errors)
+
+    def test_upload_region_and_cache(self):
+        cases = [
+            ('中国-广东-深圳', '广东'), ('中国-北京市-朝阳区', '北京'),
+            ('中国-广西壮族自治区-南宁市', '广西'), ('中國-臺灣省-臺北', '台湾'),
+            ('中国香港-九龙', '香港'), ('中国-澳门特别行政区-花地玛堂区', '澳门'),
+            ('中国-福州市', '中国'), ('福建省', '福建'), ('日本-东京都-新宿区', '日本'),
+            ('192.0.2.8', None), ('2001:db8::1', None), ('<b>private-city</b>', None),
+            ('福州市', None), (None, None), ({'city': 'private-city'}, None)
+        ]
+        rows = [dict(id=i, name='Test', geo=geo, ip='192.0.2.5', city='private-city',
+                     credits={'geo': 'private-city', 'region': 'private-city'})
+                for i, (geo, _) in enumerate(cases, 1)]
+        expected = ['投稿 IP 属地 · ' + label for _, label in cases if label]
+        for filename in ('dev.html', 'index.html'):
+            with self.subTest(filename=filename):
+                page = self.open_page(filename, lang='zh-CN', region_items=rows)
+                expect(page.locator('#latestSongs .pl-geo').first).to_have_text(expected[0])
+                expect(page.locator('#creditPreview .pl-geo')).to_have_count(0)
+                expect(page.locator('#creditFields')).to_contain_text('国内最多显示到省级')
+                page.click('#openPlaylistBtn')
+                regions = page.locator('#playlistList .pl-geo')
+                expect(regions).to_have_text(expected)
+                page.fill('#playlistSearch', 'Test')
+                page.wait_for_function("JSON.stringify(sessionStorage).includes('/api/search')")
+                expect(regions).to_have_text(expected)
+                cache = page.evaluate("JSON.stringify(sessionStorage)")
+                self.assertIn('广东', cache)
+                html = page.content()
+                for value in ('深圳', '朝阳区', '南宁市', '臺北', '九龙', '花地玛堂区', '福州市',
+                              '新宿区', 'private-city', '192.0.2.', '2001:db8::1'):
+                    self.assertNotIn(value, cache)
+                    self.assertNotIn(value, html, f'Sensitive geo value in page: {value}')
+
+                # A 304 must reuse only the coarse region and translate it for the current page.
+                page.goto((ROOT / filename).as_uri() + '?lang=en')
+                page.click('#modalCloseBtn')
+                page.click('#openPlaylistBtn')
+                expect(regions.first).to_have_text('Upload IP region · Guangdong')
+                expect(regions.last).to_have_text('Upload IP region · Japan')
+                self.assertIn('/api/songs', self.revalidated)
                 self.assertFalse(self.errors)
 
     def test_card_inspection_and_midi_name(self):
