@@ -17,10 +17,33 @@
 	<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR42n2TT0vDQBDF8z1EibFgkqZaaQIWShWVCnopBalYoTc/gRdvoh68Cnryw475jZ3tZvvnMLxMdt/svLezUdZK5KRIG1EdtzXKo7yRh3GYxBLx8XJ3Ke/TC/mYDBSJ53F/Jew/CIfiWuDzcSTj3r68TfsOZ6epfM+vZD4o5PfpVpF8VrU0h6MFep1cXidDGWV78vMwlOt8dy2y/nV/7pBuyyL774C2/NPtVHJD7ao+Xbuou0MG3Ig2KKCndWLdAEI8y3Zcbkgh/sNpeGAafc0NTxbabR2OdoAO9IQaQ0+2ekA1vzqn+V7YjYC2z92CeWDawJtusqIZpBvzpuEBjob3vmkuDOFoAXQwB+u0bpsHOBs9CO/fR5vG5S3UD8bmAO0QDdEK2hyYF+YBXPeY/EdDdSL8RrflcLSD9CBWLURVB2+DsG9bKxd5t73cg4l/FJHaEezZJsMAAAAASUVORK5CYII=">
     <title data-i18n="6852">Minecraft Music Generator by-ZeroRaltal</title>
     <style>
-        :root{--bg-body:#1a2a32;--bg-box:#1e2f38;--bg-pre:#021016;--bg-stats:#071016;--bg-mode:#0a151a;--bg-waterfall:#0a151a;--bg-waterfall-label:#071016;--bg-progress-track:#2a3d3f;--bg-input:#2a3d3f;--bg-select:#2a3d3f;--bg-option:#1a2a32;--bg-cmd-playing:#1a3a2a;--bg-cmd-copied:#555555;--bg-btn-copy:#2d5f55;--bg-btn-primary:#3e8e62;--bg-btn-primary-hover:#4fa573;--bg-btn-preview:#3e5f6b;--bg-btn-preview-running:#8a4f3c;--bg-btn-close:#3e8e62;--bg-btn-close-hover:#57b984;--bg-modal:#1e2f38;--bg-overlay:#000000b3;--bg-scrollbar-track:#0a151a;--bg-scrollbar-thumb:#3e8e62;--bg-scrollbar-thumb-hover:#57b984;--text-primary:#ffffff;--text-secondary:#8abf9a;--text-muted:#5f8b78;--text-error:#ff6655;--text-success:#57b984;--text-modal-title:#ffff30;--text-update-green:#72ff30;--text-warning-red:#ff3030;--text-tick:#8abf9a;--border-accent:#57b984;--border-cmd-playing:#ffaa44;--border-cmd-copied:#666666;--border-input:#5f8b78;--border-input-focus:#57b984;--border-select-hover:#57b984;--border-waterfall-grid:#1a2a32;--border-waterfall-current:#57b984;--btn-text:#ffffff;--progress-fill:#57b984;--seq-bg:#2e5f4b;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#3e8e62 #0a151a;--shadow-modal:0 10px 40px #00000099;--bg-playlist-item:#12222b;--border-playlist:#2d5f55;--bg-playlist-hover:#2e5f4b;--badge-loop-text:#111111;--toast-warn:#e8a54b}
-        [data-theme="dark-yellow"]{--bg-body:#0d0d0d;--bg-box:#1a1a1a;--bg-pre:#111111;--bg-stats:#0d0d0d;--bg-mode:#1a1a1a;--bg-waterfall:#0d0d0d;--bg-waterfall-label:#111111;--bg-progress-track:#2a2a2a;--bg-input:#2a2a2a;--bg-select:#2a2a2a;--bg-option:#1a1a1a;--bg-cmd-playing:#2a2a1a;--bg-cmd-copied:#666666;--bg-btn-copy:#d4a020;--bg-btn-primary:#d4a020;--bg-btn-primary-hover:#ffe100;--bg-btn-preview:#d4a020;--bg-btn-preview-running:#772a21;--bg-btn-close:#d4a020;--bg-btn-close-hover:#f0c040;--bg-modal:#1a1a1a;--bg-overlay:#000000cc;--bg-scrollbar-track:#1a1a1a;--bg-scrollbar-thumb:#d4a020;--bg-scrollbar-thumb-hover:#f0c040;--text-primary:#ffffff;--text-secondary:#f0d060;--text-muted:#a09050;--text-error:#ff6655;--text-success:#f0c040;--text-modal-title:#ffd700;--text-update-green:#b0ff50;--text-warning-red:#ff5050;--text-tick:#f0d060;--border-accent:#f0c040;--border-cmd-playing:#fffebd;--border-cmd-copied:#888888;--border-input:#8a7a40;--border-input-focus:#f0c040;--border-select-hover:#f0c040;--border-waterfall-grid:#2a2a2a;--border-waterfall-current:#f0c040;--btn-text:#ffffff;--progress-fill:#f0c040;--seq-bg:#d4a020;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#d4a020 #1a1a1a;--shadow-modal:0 10px 40px #000000cc;--bg-playlist-item:#222222;--border-playlist:#8a7a40;--bg-playlist-hover:#3a3a2a;--badge-loop-text:#111111;--toast-warn:#e8a54b}
-        [data-theme="light-blue"]{--bg-body:#eef3f7;--bg-box:#ffffff;--bg-pre:#f0f4f8;--bg-stats:#e8ecf0;--bg-mode:#e8ecf0;--bg-waterfall:#eef3f7;--bg-waterfall-label:#e0e4e8;--bg-progress-track:#d0d8e0;--bg-input:#ffffff;--bg-select:#ffffff;--bg-option:#ffffff;--bg-cmd-playing:#d4e8f0;--bg-cmd-copied:#d0d0d0;--bg-btn-copy:#2c6fb0;--bg-btn-primary:#2c6fb0;--bg-btn-primary-hover:#4a90d9;--bg-btn-preview:#2c6fb0;--bg-btn-preview-running:#c8a060;--bg-btn-close:#2c6fb0;--bg-btn-close-hover:#4a90d9;--bg-modal:#ffffff;--bg-overlay:#00000066;--bg-scrollbar-track:#d0d8e0;--bg-scrollbar-thumb:#2c6fb0;--bg-scrollbar-thumb-hover:#4a90d9;--text-primary:#1a2a3a;--text-secondary:#2c6fb0;--text-muted:#5a7a8a;--text-error:#cc3333;--text-success:#2c6fb0;--text-modal-title:#1a5a8a;--text-update-green:#2a8a3a;--text-warning-red:#cc3333;--text-tick:#2c6fb0;--border-accent:#2c6fb0;--border-cmd-playing:#8dddff;--border-cmd-copied:#999999;--border-input:#8a9aa8;--border-input-focus:#2c6fb0;--border-select-hover:#2c6fb0;--border-waterfall-grid:#d0d8e0;--border-waterfall-current:#2c6fb0;--btn-text:#ffffff;--progress-fill:#2c6fb0;--seq-bg:#2c6fb0;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#2c6fb0 #d0d8e0;--shadow-modal:0 10px 40px #00000044;--bg-playlist-item:#f0f4f8;--border-playlist:#c0d0e0;--bg-playlist-hover:#e0eaf5;--badge-loop-text:#ffffff;--toast-warn:#c07d18}
-        body{background:var(--bg-body);font-family:monospace;padding:20px;color:var(--text-primary);transition:background 0.3s ease,color 0.3s ease}
+        :root{--bg-body:#1a2a32;--bg-box:#1e2f38;--bg-pre:#021016;--bg-stats:#071016;--bg-mode:#0a151a;--bg-waterfall:#0a151a;--bg-waterfall-label:#071016;--bg-progress-track:#2a3d3f;--bg-input:#2a3d3f;--bg-select:#2a3d3f;--bg-option:#1a2a32;--bg-cmd-playing:#1a3a2a;--bg-cmd-copied:#555555;--bg-btn-copy:#2d5f55;--bg-btn-primary:#347c55;--bg-btn-primary-hover:#2b6948;--bg-btn-preview:#3e5f6b;--bg-btn-preview-running:#8a4f3c;--bg-btn-close:#347c55;--bg-btn-close-hover:#2b6948;--bg-modal:#1e2f38;--bg-overlay:#000000b3;--bg-scrollbar-track:#0a151a;--bg-scrollbar-thumb:#3e8e62;--bg-scrollbar-thumb-hover:#57b984;--text-primary:#ffffff;--text-secondary:#8abf9a;--text-muted:#9fbcb3;--text-error:#ff6655;--text-success:#57b984;--text-modal-title:#ffff30;--text-update-green:#72ff30;--text-warning-red:#ff3030;--text-tick:#8abf9a;--border-accent:#57b984;--border-cmd-playing:#ffaa44;--border-cmd-copied:#666666;--border-input:#5f8b78;--border-input-focus:#57b984;--border-select-hover:#57b984;--border-waterfall-grid:#1a2a32;--border-waterfall-current:#57b984;--btn-text:#ffffff;--progress-fill:#57b984;--seq-bg:#2e5f4b;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#3e8e62 #0a151a;--shadow-modal:0 10px 40px #00000099;--bg-playlist-item:#12222b;--border-playlist:#2d5f55;--bg-playlist-hover:#2e5f4b;--badge-loop-text:#111111;--toast-warn:#e8a54b}
+        [data-theme="dark-yellow"]{--bg-body:#0d0d0d;--bg-box:#1a1a1a;--bg-pre:#111111;--bg-stats:#0d0d0d;--bg-mode:#1a1a1a;--bg-waterfall:#0d0d0d;--bg-waterfall-label:#111111;--bg-progress-track:#2a2a2a;--bg-input:#2a2a2a;--bg-select:#2a2a2a;--bg-option:#1a1a1a;--bg-cmd-playing:#2a2a1a;--bg-cmd-copied:#666666;--bg-btn-copy:#d4a020;--bg-btn-primary:#d4a020;--bg-btn-primary-hover:#ffe100;--bg-btn-preview:#d4a020;--bg-btn-preview-running:#772a21;--bg-btn-close:#d4a020;--bg-btn-close-hover:#f0c040;--bg-modal:#1a1a1a;--bg-overlay:#000000cc;--bg-scrollbar-track:#1a1a1a;--bg-scrollbar-thumb:#d4a020;--bg-scrollbar-thumb-hover:#f0c040;--text-primary:#ffffff;--text-secondary:#f0d060;--text-muted:#bfb486;--text-error:#ff6655;--text-success:#f0c040;--text-modal-title:#ffd700;--text-update-green:#b0ff50;--text-warning-red:#ff5050;--text-tick:#f0d060;--border-accent:#f0c040;--border-cmd-playing:#fffebd;--border-cmd-copied:#888888;--border-input:#8a7a40;--border-input-focus:#f0c040;--border-select-hover:#f0c040;--border-waterfall-grid:#2a2a2a;--border-waterfall-current:#f0c040;--btn-text:#211800;--progress-fill:#f0c040;--seq-bg:#d4a020;--seq-text:#211800;--waterfall-note-stroke:#ffffff;--scrollbar-color:#d4a020 #1a1a1a;--shadow-modal:0 10px 40px #000000cc;--bg-playlist-item:#222222;--border-playlist:#8a7a40;--bg-playlist-hover:#3a3a2a;--badge-loop-text:#111111;--toast-warn:#e8a54b}
+        [data-theme="light-blue"]{--bg-body:#eef3f7;--bg-box:#ffffff;--bg-pre:#f0f4f8;--bg-stats:#e8ecf0;--bg-mode:#e8ecf0;--bg-waterfall:#eef3f7;--bg-waterfall-label:#e0e4e8;--bg-progress-track:#d0d8e0;--bg-input:#ffffff;--bg-select:#ffffff;--bg-option:#ffffff;--bg-cmd-playing:#d4e8f0;--bg-cmd-copied:#d0d0d0;--bg-btn-copy:#2c6fb0;--bg-btn-primary:#2c6fb0;--bg-btn-primary-hover:#245e98;--bg-btn-preview:#2c6fb0;--bg-btn-preview-running:#c8a060;--bg-btn-close:#2c6fb0;--bg-btn-close-hover:#245e98;--bg-modal:#ffffff;--bg-overlay:#00000066;--bg-scrollbar-track:#d0d8e0;--bg-scrollbar-thumb:#2c6fb0;--bg-scrollbar-thumb-hover:#4a90d9;--text-primary:#1a2a3a;--text-secondary:#245f97;--text-muted:#4b6478;--text-error:#cc3333;--text-success:#2c6fb0;--text-modal-title:#1a5a8a;--text-update-green:#2a8a3a;--text-warning-red:#cc3333;--text-tick:#2c6fb0;--border-accent:#2c6fb0;--border-cmd-playing:#8dddff;--border-cmd-copied:#999999;--border-input:#8a9aa8;--border-input-focus:#2c6fb0;--border-select-hover:#2c6fb0;--border-waterfall-grid:#d0d8e0;--border-waterfall-current:#2c6fb0;--btn-text:#ffffff;--progress-fill:#2c6fb0;--seq-bg:#2c6fb0;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#2c6fb0 #d0d8e0;--shadow-modal:0 10px 40px #00000044;--bg-playlist-item:#f0f4f8;--border-playlist:#c0d0e0;--bg-playlist-hover:#e0eaf5;--badge-loop-text:#ffffff;--toast-warn:#c07d18}
+        :root{
+            --ui-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+            --number-font:ui-monospace,"Cascadia Mono",Consolas,Menlo,"Microsoft YaHei",monospace;
+            --chip-bg:#233c40;--chip-ink:#b9dfc8;--subtle-bg:#20333d;--soft:#b1c7c3;
+            --fit-bg:#1a4035;--fit-ink:#9ae6b7;--fit-bar:#64c693;
+            --shift-bg:#483821;--shift-ink:#ffcd7c;--shift-bar:#e8aa52;
+            --running-text:#fff
+        }
+        [data-theme="dark-yellow"]{
+            --chip-bg:#3c3521;--chip-ink:#f6db88;--subtle-bg:#343434;--soft:#cfcbba;
+            --fit-bg:#1c402f;--fit-ink:#9eeab7;--fit-bar:#65cc90;
+            --shift-bg:#483515;--shift-ink:#ffda87;--shift-bar:#ffc460
+        }
+        [data-theme="light-blue"]{
+            --chip-bg:#dce9f6;--chip-ink:#21588d;--subtle-bg:#e0e8f0;--soft:#465f75;
+            --fit-bg:#d6f0e2;--fit-ink:#11643d;--fit-bar:#24885a;
+            --shift-bg:#f8e9ce;--shift-ink:#805000;--shift-bar:#b77613;
+            --running-text:#271e0e
+        }
+        body{font:15px/1.5 var(--ui-font);margin:0;background:var(--bg-body);padding:clamp(12px,2vw,28px);color:var(--text-primary);transition:background 0.3s ease,color 0.3s ease}
+        button,input,select,textarea{font-family:inherit}
+        input[type="file"]::file-selector-button{font-family:inherit}
+        pre,code,kbd,.seq-num,.tick-display,.speed-value,.pl-number,.pl-id,#playlistJump,#apiQuotaCountdown,#creditFileSize{font-family:var(--number-font);font-variant-numeric:tabular-nums}
+        .stats,.note-count,#playlistPageInfo,.pl-fields{font-variant-numeric:tabular-nums}
         .box{background:var(--bg-box);padding:15px;margin-bottom:20px;border:0;border-radius:4px;transition:background 0.3s ease}
         button{background:var(--bg-btn-primary);color:var(--btn-text);border:0;padding:8px 16px;margin:5px;cursor:pointer;border-radius:4px;transition:background 0.2s ease,color 0.2s ease}
         button.pressed:not(:disabled){background:var(--bg-btn-primary-hover)}
@@ -37,24 +60,24 @@
         .mode-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;border-radius:4px;transition:background 0.3s ease}
         .mode-control label{margin-right:20px}
         .seq-num{display:inline-block;background:var(--seq-bg);padding:2px 8px;margin-right:10px;font-size:11px;color:var(--seq-text);border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
-        .copy-btn{background:var(--bg-btn-copy);border:none;padding:4px 12px;cursor:pointer;border-radius:4px;transition:background 0.2s ease;color:#ffffff}
-        .copy-btn.copied{background:var(--bg-cmd-copied)}
+        .copy-btn{background:var(--bg-btn-copy);border:none;padding:4px 12px;cursor:pointer;border-radius:4px;transition:background 0.2s ease;color:var(--btn-text)}
+        .copy-btn.copied,.copy-btn.copied:hover:not(:disabled){background:var(--bg-cmd-copied);color:#fff}
         .cmd-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
         .preview-controls{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;flex-wrap:wrap;gap:15px;border-radius:4px;transition:background 0.3s ease}
-        .preview-controls button{background:var(--bg-btn-preview);color:#ffffff}
-        .preview-controls button.running{background:var(--bg-btn-preview-running)}
-        .preview-controls button.pressed{background:var(--bg-btn-preview-running)}
+        .preview-controls button{background:var(--bg-btn-preview);color:var(--btn-text)}
+        .preview-controls button.running,.preview-controls button.running:hover{background:var(--bg-btn-preview-running);color:var(--running-text)}
+        .preview-controls button.pressed{background:var(--bg-btn-preview-running);color:var(--running-text)}
         .progress-bar{flex:1;min-width:200px;height:8px;background:var(--bg-progress-track);overflow:hidden;cursor:pointer;position:relative;border-radius:4px;transition:background 0.3s ease}
         .progress-fill{width:0%;height:100%;background:var(--progress-fill);pointer-events:none;transition:background 0.3s ease}
         .tick-display{font-size:12px;color:var(--text-tick);min-width:100px;transition:color 0.3s ease}
         .speed-slider{width:150px;height:4px;-webkit-appearance:none;appearance:none;background:var(--bg-progress-track);outline:none;transition:background 0.3s ease}
         .speed-value{font-size:12px;min-width:45px;color:var(--text-secondary)}
         input[type="range"]{border:1px;padding:0px}
-        input[type="file"]{width:100%;max-width:100%;box-sizing:border-box;display:block;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:8px 36px;cursor:pointer;font-family:monospace;font-size:12px;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
-        input[type="file"]::file-selector-button{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg-btn-primary);border:none;color:var(--btn-text);padding:8px 18px;margin-right:12px;cursor:pointer;font-family:monospace;font-size:12px;border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
+        input[type="file"]{width:100%;max-width:100%;box-sizing:border-box;display:block;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:8px 36px;cursor:pointer;font-size:12px;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
+        input[type="file"]::file-selector-button{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg-btn-primary);border:none;color:var(--btn-text);padding:8px 18px;margin-right:12px;cursor:pointer;font-size:12px;border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
         .speed-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--progress-fill);cursor:pointer;border:none;transition:background 0.3s ease,transform 0.15s ease}
         .speed-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--progress-fill);cursor:pointer;border:none;transition:background 0.3s ease}
-        select{background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:8px 12px;cursor:pointer;font-family:monospace;font-size:12px;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
+        select{background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:8px 12px;cursor:pointer;font-size:12px;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
         select:focus{outline:none;border-color:var(--border-input-focus);box-shadow:0 0 0 1px var(--border-input-focus)}
         select option{background:var(--bg-option);color:var(--text-primary);transition:background 0.3s ease,color 0.3s ease}
         .mode-control input[type="radio"]{-webkit-appearance:none;appearance:none;width:16px;height:16px;border:1px solid var(--border-input);border-radius:50%;background:var(--bg-select);margin-right:4px;vertical-align:middle;cursor:pointer;position:relative;top:-1px;transition:background 0.3s ease,border-color 0.3s ease}
@@ -83,11 +106,33 @@
         h1,h3{color:var(--text-primary)}
         h3[style*="color:#ff3030"]{color:var(--text-warning-red)!important}
         h3[style*="color:#72ff30"]{color:var(--text-update-green)!important}
-        .theme-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-radius:4px;transition:background 0.3s ease}
-        .theme-control label{color:var(--text-primary);font-size:13px;transition:color 0.3s ease}
-        .theme-control select{background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:6px 12px;font-family:monospace;font-size:12px;cursor:pointer;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
-        .theme-control select:focus{outline:none;border-color:var(--border-input-focus);box-shadow:0 0 0 1px var(--border-input-focus)}
-        .theme-control select option{background:var(--bg-option);color:var(--text-primary)}
+        .app-header,.app-settings,.theme-control{display:flex;align-items:center}
+        .app-header{justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 18px}
+        .app-heading{flex:1 1 420px;min-width:0}
+        .app-heading h1{display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap;margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.3;font-weight:700}
+        .app-heading small{font-size:13px;color:var(--text-secondary);font-weight:550;white-space:nowrap}
+        .app-heading p{margin:5px 0 0;font-size:13px;color:var(--soft)}
+        .app-settings{gap:16px;max-width:100%}
+        .theme-control{gap:8px;font-size:13px;color:var(--soft);min-width:0}
+        .theme-control label{flex:none}
+        .theme-control select{padding:6px 8px;min-height:34px;min-width:0;font-size:13px}
+        @media(max-width:880px){
+            .app-heading{flex-basis:100%}
+            .app-header{margin-bottom:12px}
+            .app-settings{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+            .theme-control select{flex:1;width:0}
+        }
+        @media(max-width:460px){
+            .theme-control{gap:4px}
+            .theme-control select{padding:5px 3px}
+            .app-heading p{font-size:12px}
+            .app-settings{gap:8px}
+            .app-heading h1{font-size:19px}
+        }
+        @media(max-width:380px){
+            .theme-control{display:block}
+            .theme-control select{display:block;width:100%;margin-top:2px}
+        }
         .snap-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;gap:8px;border-radius:4px;transition:background 0.3s ease}
         .snap-control .snap-prefix{color:var(--text-primary);font-size:13px;cursor:default;user-select:none;transition:color 0.3s ease}
         .snap-control .snap-suffix{color:var(--text-primary);font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;transition:color 0.3s ease}
@@ -107,13 +152,110 @@
         .sb-row label{white-space:nowrap;flex:0 0 auto}
         .sb-row input{min-width:0}
         .playlist-quick{background:var(--bg-mode);padding:12px 16px;margin:12px 0;border:0;border-radius:4px;transition:background 0.3s ease}
-        .playlist-item{background:var(--bg-playlist-item);padding:6px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--border-playlist);font-size:13px;color:var(--text-primary);transition:background 0.2s,border-color 0.2s;display:inline-flex;align-items:center;gap:6px}
-        .playlist-item.pressed{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-        .playlist-item .badge{font-size:10px;background:var(--bg-btn-primary);color:#fff;padding:0 6px;border-radius:10px}
-        #playlistList .playlist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-radius:4px;background:var(--bg-playlist-item);border:1px solid var(--border-playlist);cursor:pointer;transition:background 0.2s}
-        #playlistList .playlist-item.pressed{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-        #playlistList .playlist-item .info{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-        .page-btn{background:var(--bg-btn-primary);color:var(--btn-text);border:none;padding:4px 14px;cursor:pointer;font-family:monospace;font-size:13px;border-radius:4px;transition:background 0.2s}
+        #playlistModal .modal-box{box-sizing:border-box;width:96vw;max-width:920px;max-height:92vh;max-height:92dvh;text-align:left;padding:20px;display:flex;flex-direction:column}
+        .pl-tools{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+        .pl-tools #playlistSearch{min-width:0;flex:1}
+        #playlistList{min-height:100px;max-height:62vh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+        #playlistModal .page-btn{margin:0;min-height:30px}
+        #playlistHeading{font-size:21px}
+        #playlistFilters,.pl-top,.pl-credit,.pl-tags,.pl-band,.pl-fields,.pl-keywords,.pl-side,.pl-meta,.pl-dots,.pl-count,.pl-badge,.pl-instrument,.pl-downloads,.pl-duration{display:flex;align-items:center;flex-wrap:wrap;min-width:0}
+        #playlistFilters{gap:6px;margin-bottom:12px;font-size:13px;color:var(--soft)}
+        #playlistFilterTitle{margin-right:5px}
+        #playlistFilters button{font-size:13px;margin:0;line-height:1.4;padding:5px 12px;border-radius:16px;background:var(--bg-playlist-item);color:var(--text-primary);border:1px solid var(--border-playlist)}
+        #playlistFilters button:hover,#playlistFilters button:focus-visible{border-color:var(--border-accent)}
+        #playlistFilters button[aria-pressed=true]{background:var(--bg-btn-primary);color:var(--btn-text);border-color:var(--bg-btn-primary);font-weight:600}
+        #playlistFilterStatus{color:var(--soft);font-size:13px;margin:0 0 10px}
+        #playlistFilterStatus:empty,.playlist-item[hidden],.pl-extra[hidden]{display:none}
+        #latestSongs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:3px;margin-top:8px}
+        #latestSongs:has(.is-expanded){align-items:start}
+        .playlist-item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 10px;flex:none;min-width:0;box-sizing:border-box;padding:13px 15px;border:1px solid var(--border-playlist);border-radius:7px;background:var(--bg-playlist-item);font:14px/1.45 var(--ui-font);color:var(--text-primary);transition:border-color .15s}
+        .playlist-item:focus-within{border-color:var(--border-accent)}
+        .playlist-item.is-current{border-color:var(--border-accent);box-shadow:inset 0 0 0 1px var(--border-accent)}
+        .playlist-item button{margin:0;font:inherit}
+        .playlist-item button:focus-visible{outline:2px solid var(--border-input-focus);outline-offset:2px}
+        .playlist-item .pl-play{display:grid;place-items:center;width:34px;height:34px;padding:0;background:var(--chip-bg);color:var(--chip-ink);border:1px solid var(--border-playlist);border-radius:50%}
+        .playlist-item.is-current .pl-play,.playlist-item .pl-play:is(:hover,:focus-visible,.pressed):not(:disabled){background:var(--bg-btn-primary);border-color:var(--bg-btn-primary);color:var(--btn-text)}
+        .pl-play svg{width:18px;height:18px}
+        .pl-play[aria-pressed=false] svg{margin-left:2px}
+        .pl-body{display:contents}
+        .pl-top{gap:7px;flex-wrap:nowrap}
+        .pl-name{min-width:0;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+        .playlist-item:not(.is-expanded) .pl-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .pl-credit,.pl-tags,.pl-side,.pl-extra{grid-column:1/-1}
+        .pl-credit{gap:4px 14px;color:var(--soft);overflow-wrap:anywhere}
+        .playlist-item:not(.is-expanded) .pl-credit>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .pl-author{color:var(--text-primary)}
+        .pl-license,.pl-count{color:var(--text-secondary);font-weight:600}
+        .pl-tags,.pl-band,.pl-keywords{gap:5px 7px}
+        .pl-badge,.pl-instrument,.pl-keyword,.credit-tag{padding:3px 8px;font-size:13px;line-height:1.45;border-radius:14px;font-weight:550;background:var(--chip-bg);color:var(--chip-ink);overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+        .pl-loop{flex:none}
+        .pl-badge.pl-fit{color:var(--fit-ink);background:var(--fit-bg)}
+        .pl-badge.pl-adjust{color:var(--shift-ink);background:var(--shift-bg)}
+        .pl-status,.pl-instrument{color:var(--soft);background:var(--subtle-bg);font-weight:500}
+        .pl-count,.pl-instrument{gap:6px;flex-wrap:nowrap}
+        .pl-count,.pl-rest{font-size:13px}
+        .pl-dots{gap:3px;flex-wrap:nowrap}
+        .pl-dot{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px #80808055}
+        .pl-rest{color:var(--soft)}
+        .pl-side{justify-content:space-between;gap:3px 8px;color:var(--soft)}
+        .pl-meta{gap:4px 12px;font-size:13px}
+        .pl-duration,.pl-downloads{flex-wrap:nowrap;gap:4px}
+        .pl-meta svg{flex:none}
+        .playlist-item .pl-info{margin-left:auto;padding:4px 6px;min-height:32px;background:transparent;color:var(--text-secondary);white-space:nowrap;font-weight:600}
+        .pl-info:after{content:"";display:inline-block;width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);margin:0 2px 0 7px}
+        .pl-info[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
+        .playlist-item .pl-info:is(:hover,.pressed):not(:disabled){background:var(--bg-playlist-hover);color:var(--text-primary)}
+        .pl-extra{display:grid;gap:14px 20px;padding-top:12px;border-top:1px solid var(--border-playlist);overflow-wrap:anywhere;line-height:1.55}
+        .pl-extra section{min-width:0;display:grid;align-content:start;gap:9px}
+        .pl-extra h4,.pl-extra p{margin:0}
+        .pl-extra h4{font-size:14px;font-weight:650}
+        .pl-range-labels,.pl-fields{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+        .pl-range-labels{justify-content:space-between}
+        .pl-range-labels b{font-weight:550;color:var(--text-primary);white-space:nowrap}
+        .pl-track{display:grid;align-items:center;overflow:hidden;background:var(--subtle-bg);height:10px;border-radius:5px}
+        .pl-track span{grid-row:1;height:100%;border-radius:2px}
+        .pl-track .pl-range-safe{background:var(--fit-bg);box-shadow:inset 0 0 0 1px var(--fit-bar)}
+        .pl-track .pl-range-inside{background:var(--fit-bar)}
+        .pl-track .pl-range-outside{background:var(--shift-bar)}
+        .pl-explanation{font-size:13px;color:var(--soft)}
+        .pl-instrument{color:var(--text-primary)}
+        .pl-compact .playlist-item{scroll-snap-align:start;padding:12px;grid-template-rows:auto auto 1fr auto;align-items:start;gap:7px 9px}
+        .pl-compact .pl-top{min-height:34px}
+        .pl-compact .pl-credit{gap:3px 10px}
+        .pl-compact .pl-side{grid-row:4;align-self:end;border-top:1px solid var(--border-playlist);padding-top:6px}
+        .pl-compact .pl-meta{gap:4px 10px}
+        .pl-compact .pl-tags{gap:5px 9px}
+        @media(min-width:761px){
+            #playlistList .playlist-item{grid-template-columns:auto minmax(0,1fr) auto;gap:5px 14px}
+            #playlistList .pl-play{width:38px;height:38px;grid-row:1/3}
+            #playlistList .pl-top,#playlistList .pl-credit{grid-column:2/-1}
+            #playlistList .pl-name{font-size:17px}
+            #playlistList .pl-tags{grid-row:3;grid-column:2}
+            #playlistList .pl-side{grid-row:3;grid-column:3;column-gap:16px}
+            #playlistList .pl-extra{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px}
+            #playlistList .pl-details{border-left:1px solid var(--border-playlist);padding-left:20px}
+        }
+        @media(max-width:1200px){#latestSongs{grid-auto-columns:calc((100% - 24px)/3)}}
+        @media(max-width:900px){#latestSongs{grid-auto-columns:calc((100% - 12px)/2)}}
+        @media(max-width:760px){
+            #playlistModal .modal-box{padding:14px;width:96vw;max-height:95vh;max-height:95dvh}
+            .pl-tools{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+            .pl-tools #playlistSearch{flex-basis:100%}
+            #playlistFilters{gap:5px;margin-bottom:10px}
+            #playlistFilterTitle{font-size:12px}
+            #playlistFilters button{font-size:12px;padding:5px 8px;min-height:32px}
+            #playlistList{padding-right:1px}
+            #playlistList .playlist-item{padding:11px}
+            .playlist-item .pl-info{min-height:36px}
+            #playlistModal .page-btn{padding:4px 8px}
+            .playlist-quick{padding:12px}
+        }
+        @media(max-width:600px){
+            #latestSongs{grid-auto-columns:min(94%,350px)}
+            .pl-credit{gap:4px 12px}
+            .pl-meta{gap:4px 9px}
+        }
+        .page-btn{background:var(--bg-btn-primary);color:var(--btn-text);border:none;padding:4px 14px;cursor:pointer;font-size:13px;border-radius:4px;transition:background 0.2s}
         .page-btn.pressed:not(:disabled){background:var(--bg-btn-primary-hover)}
         .page-btn:disabled{opacity:0.4;cursor:not-allowed}
         #playlistSearch{border-radius:4px}
@@ -137,8 +279,6 @@
             ::-webkit-scrollbar-thumb:hover{background:var(--bg-scrollbar-thumb-hover)}
             .modal-close-btn:hover{background:var(--bg-btn-close-hover)}
             .theme-control select:hover{border-color:var(--border-select-hover)}
-            .playlist-item:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-            #playlistList .playlist-item:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
             .page-btn:hover:not(:disabled){background:var(--bg-btn-primary-hover)}
             .mode-control input[type="radio"]:hover{border-color:var(--border-select-hover)}
             .copy-btn:hover{background:var(--bg-btn-primary-hover)}
@@ -148,22 +288,9 @@
         .import-close-btn:hover{background:var(--bg-btn-close-hover)}
         #importCanvas{display:block;width:min(70vw,280px);height:min(70vw,280px);margin:0 auto 20px;cursor:pointer;border-radius:4px;touch-action:manipulation}
         .import-nav{display:flex;gap:10px;justify-content:center}
-        .import-nav-btn{flex:0 0 auto;min-width:90px;padding:8px 20px;margin:0;font-size:14px;font-family:monospace;background:var(--bg-btn-preview);color:#fff;border:0;border-radius:4px;cursor:pointer}
-        .import-nav-btn:hover:not(:disabled){background:var(--bg-btn-preview-running)}
+        .import-nav-btn{flex:0 0 auto;min-width:90px;padding:8px 20px;margin:0;font-size:14px;background:var(--bg-btn-preview);color:var(--btn-text);border:0;border-radius:4px;cursor:pointer}
+        .import-nav-btn:hover:not(:disabled){background:var(--bg-btn-preview-running);color:var(--running-text)}
         .import-nav-btn:disabled{opacity:0.4;cursor:not-allowed}
-        #playlistList .playlist-item .pl-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        #playlistList .playlist-item .info{min-width:0;flex:1 1 auto}
-        #playlistList .playlist-item .pl-meta{font-size:12px;white-space:nowrap}
-        @media (max-width:640px){
-            #playlistList .playlist-item{flex-direction:column;align-items:stretch;gap:4px}
-            #playlistList .playlist-item .info{width:100%;flex-wrap:nowrap}
-            #playlistList .playlist-item .pl-name{flex:1 1 auto;min-width:0}
-            #playlistList .playlist-item .pl-meta{width:100%;box-sizing:border-box;flex-wrap:wrap;white-space:normal;font-size:11px;gap:6px;row-gap:2px;padding-left:calc(2.5em + 12px)}
-            #playlistList .playlist-item .pl-sep{display:none}
-        }
-        @media (max-width:380px){
-            #playlistList .playlist-item .pl-meta{font-size:10px;gap:5px;padding-left:0}
-        }
         #toastStack{position:fixed;top:14px;right:14px;z-index:99990;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 28px));pointer-events:none}
         .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:6px;background:var(--bg-box);color:var(--text-primary);border:1px solid var(--border-accent);border-left:3px solid var(--text-error);box-shadow:0 6px 20px #00000066;font-size:13px;line-height:1.5;opacity:0;transform:translateX(12px);transition:opacity 0.18s ease,transform 0.18s ease;word-break:break-word}
         .toast.show{opacity:1;transform:translateX(0)}
@@ -183,7 +310,7 @@
             .toast{font-size:12.5px;padding:9px 10px}
         }
         /* 曲库投稿与文件署名 */
-        .credits{font:14px/1.55 system-ui,sans-serif;overflow-wrap:anywhere;--credit-muted:color-mix(in srgb,var(--text-primary) 58%,var(--text-muted))}
+        .credits{font:14px/1.55 var(--ui-font);overflow-wrap:anywhere;--credit-muted:var(--soft)}
         .credits [hidden],.credits[hidden]{display:none}
         #apiUploadBox{padding:clamp(16px,2.4vw,32px)}
         .credit-head,.credit-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -192,22 +319,23 @@
         .credit-help,#creditFileSize{font-size:13px;color:var(--credit-muted)}
         #exportTypeSelect{max-width:100%}
         .credit-layout,.credit-grid,.credit-end{display:grid;gap:18px 24px;align-items:start;min-width:0}
-        .credit-layout{grid-template-columns:minmax(240px,1fr) minmax(0,2.8fr);grid-template-rows:auto 1fr auto;grid-template-areas:"file fields" "preview fields" "preview actions";margin:0;border:0;padding:0}
+        .credit-layout{grid-template-columns:minmax(295px,1fr) minmax(0,2.45fr);grid-template-rows:auto 1fr auto;grid-template-areas:"file fields" "preview fields" "preview actions";margin:0;border:0;padding:0}
         .credit-file{grid-area:file}
         .credit-end{grid-area:actions;grid-template-columns:minmax(0,1fr)}
-        .credit-summary{grid-area:preview;position:sticky;top:12px}
+        .credit-summary{grid-area:preview;position:sticky;top:12px;min-width:0;max-height:calc(100vh - 24px);overflow:auto}
         .credit-grid{grid-area:fields;grid-template-columns:repeat(2,minmax(0,1fr))}
         .credit-wide{grid-column:1/-1;min-width:0}
         .credit-grid label[for]{display:inline-block;font-weight:600;margin-bottom:6px}
         .credit-grid label[title]{text-decoration:underline dotted var(--text-muted);text-underline-offset:4px;cursor:help}
-        .credit-grid label[for]:has(+ [required])::after,.credit-confirm span::after{content:"\00a0*";color:var(--text-error)}
+        .credit-grid label[for]:has(+ [required])::after,.credit-confirm input[required]+span::after{content:"\00a0*";color:var(--text-error)}
         .credits .required{color:var(--text-error)}
-        .credits button{font:inherit;font-weight:600;margin:0;padding:10px 18px;border-radius:6px}
+        .credits .credit-actions button,.credits #changeFile,.credits #copyCredits{font:inherit;font-weight:600;margin:0;padding:10px 18px;border-radius:6px}
         .credits a,.credit-link{color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px}
         .credits .credit-secondary,.credits #changeFile{background:transparent;border:1px solid var(--border-input);color:var(--text-secondary)}
         .credits #changeFile{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;border:1px dashed var(--border-input);padding:28px 12px;background:var(--bg-mode)}
         #creditFileName{color:var(--text-primary);max-width:100%;margin-top:6px}
-        .credits .credit-secondary:hover,.credits #changeFile:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
+        .credits .credit-secondary:hover,.credits #changeFile:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent);color:var(--text-primary)}
+        .credits #changeFile:hover .credit-link{color:inherit}
         .credit-file p{margin:12px 0}
         .credit-file p:last-child{margin-bottom:0}
         .credit-grid input:not([type=checkbox]),.credit-grid select,.credit-grid textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:42px;padding:9px 12px;font:inherit;color:var(--text-primary);background:var(--bg-input);border:1px solid var(--border-input);border-radius:6px;box-shadow:none;resize:vertical}
@@ -216,19 +344,33 @@
         .credit-grid [aria-invalid=true]:not(#creditConsent){border-color:var(--text-error)}
         .credit-grid textarea{field-sizing:content;min-height:74px;max-height:15em}
         .credit-grid small:not(:empty):not([hidden]){display:block;margin-top:6px}
-        .credit-summary,#songCredits{background:var(--bg-mode);padding:14px 16px;border-radius:6px}
+        #songCredits{background:var(--bg-mode);padding:14px 16px;border-radius:6px}
         .credit-summary strong,#songCredits strong{color:var(--text-secondary);font-size:13px}
         .credit-title{font-weight:650;font-size:16px;margin:6px 0 10px}
         .credit-facts{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
         .credit-facts div{display:flex;gap:4px 10px;flex-wrap:wrap;min-width:0}
         .credit-facts dt{color:var(--credit-muted);font-size:13px}
         .credit-facts dd{margin:0;white-space:pre-line;max-height:10em;overflow:auto}
-        #creditPreview .credit-facts div,.credit-facts .credit-long{width:100%;display:block}
-        #creditPreview .credit-facts dt{margin-bottom:1px}
-        #creditPreview{overflow:auto;max-height:60vh}
+        .credit-facts .credit-long{width:100%;display:block}
+        .credit-section{display:flex;align-items:center;gap:9px;font-size:15px;margin:7px 0 -3px;padding-top:17px;border-top:1px solid var(--border-playlist)}
+        .credit-section:first-child{margin-top:0;border:0;padding-top:0}
+        .credit-section span:first-child{display:grid;place-items:center;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--chip-bg);color:var(--chip-ink)}
+        #creditPreview{margin-top:8px}
+        #creditSummary{margin-top:12px;padding:12px 14px;border-radius:6px;background:var(--bg-mode)}
+        #creditSummaryFields{margin-top:4px;font-size:13px;line-height:1.8;color:var(--soft)}
+        .credit-tag-editor,#creditTagList,.credit-tag{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+        .credit-tag-editor{background:var(--bg-input);padding:6px 9px;min-height:42px;box-sizing:border-box;border:1px solid var(--border-input);border-radius:6px}
+        .credit-tag-editor:focus-within{border-color:var(--border-input-focus);box-shadow:0 0 0 1px var(--border-input-focus)}
+        .credit-tag-editor:has([aria-invalid=true]){border-color:var(--text-error)}
+        #creditTagList:empty{display:none}
+        #creditTags{flex:1 1 170px;min-height:28px;min-width:0;padding:1px 3px;background:transparent;border:0;outline:0}
+        .credit-tag{padding:2px 3px 2px 10px;flex-wrap:nowrap}
+        .credit-tag bdi{min-width:0}
+        .credit-tag button{margin:0;background:transparent;padding:0;color:inherit;flex:none;border-radius:50%;width:25px;height:25px;font-size:17px;line-height:1}
+        .credit-tag button:is(:hover,:focus-visible,.pressed):not(:disabled){background:var(--bg-btn-primary);color:var(--btn-text)}
         .credit-facts a{text-decoration-thickness:1px}
         .credit-confirm{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-        #creditConsent{margin:3px 0 0;width:16px;height:16px;flex-shrink:0;accent-color:var(--bg-btn-primary)}
+        .credit-confirm input{margin:3px 0 0;width:16px;height:16px;flex-shrink:0;accent-color:var(--bg-btn-primary)}
         #quotaLine,#creditOffline{margin:0 auto 0 0;font-variant-numeric:tabular-nums}
         #apiUploadStatus{white-space:pre-line}
         #apiUploadStatus:empty{display:none}
@@ -237,12 +379,9 @@
         #songCredits button{padding:4px 10px;font-size:13px}
         #songCreditText{max-height:24em;overflow:auto}
         #openCreditForm{margin:10px 0 0}
-        [data-theme="dark-yellow"] .credits button:not(.credit-secondary):not(#changeFile){color:#161400}
         @media (max-width:850px){
             .credit-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"file" "fields" "preview" "actions";gap:16px}
-            .credit-summary{position:static}
-            #creditPreview{max-height:none}
-            #creditPreview .credit-facts div:not(.credit-long){width:auto;display:flex}
+            .credit-summary{position:static;max-height:none;overflow:visible}
             .credits #changeFile{flex-direction:row;flex-wrap:wrap;padding:12px;gap:10px}
             .credits #changeFile svg{width:24px;height:26px}
             #creditFileName{margin:0}
@@ -259,7 +398,7 @@
 <body class="loading">
 <div id="loadingOverlay">
     <svg viewBox="0 0 600 80" preserveAspectRatio="xMidYMid meet" aria-label="Loading Javascript..." data-i18n-aria="49a2">
-        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="#ffffff" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">Loading Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
+        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="system-ui, sans-serif" font-size="48" fill="#ffffff" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">Loading Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
     </svg>
 </div>
 <div id="updateModal" class="modal-overlay">
@@ -283,28 +422,35 @@
     </div>
 </div>
 <div id="playlistModal" class="modal-overlay hidden">
-    <div class="modal-box" style="max-width:800px; text-align:left; padding:20px;">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="playlistHeading">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <h2 style="margin:0; color:var(--text-modal-title);" data-i18n="a1fb">All songs</h2>
-            <button id="closePlaylistBtn" class="modal-close-btn" style="padding:6px 20px; font-size:14px;" data-i18n="abcd">✕ Close</button>
+            <h2 id="playlistHeading" style="margin:0; color:var(--text-modal-title);" data-i18n="a1fb">All songs</h2>
+            <button id="closePlaylistBtn" class="modal-close-btn" style="padding:6px 20px; font-size:14px;margin:0;" data-i18n="abcd">✕ Close</button>
         </div>
-        <div style="margin-bottom:12px;">
-            <input type="text" id="playlistSearch" placeholder="Search song name, or #ID for exact match..." data-i18n-placeholder="9162" style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
+        <div class="pl-tools">
+            <input type="text" id="playlistSearch" data-i18n-aria="9162" placeholder="Search song name, or #ID for exact match..." data-i18n-placeholder="9162" style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary);  font-size:14px; box-sizing:border-box;">
+            <div id="apiSortBar" style="display:none; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="color:var(--text-muted); font-size:13px;" data-i18n="8459">Sort</span>
+                <select id="apiSortField" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:5px 8px; font-size:13px; border-radius:4px;">
+                    <option value="id">ID</option>
+                    <option value="time" data-i18n="dfe4">Time</option>
+                    <option value="name" data-i18n="0fe0">Name</option>
+                    <option value="duration" data-i18n="d4c7">Duration</option>
+                    <option value="group" data-i18n="3eb5">Instrument groups</option>
+                    <option value="downloads" data-i18n="5393">Downloads</option>
+                </select>
+                <button id="apiSortDir" class="page-btn" style="padding:5px 12px; font-size:13px;" data-i18n="7171">↑ Ascending</button>
+            </div>
         </div>
-        <div id="apiSortBar" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-            <span style="color:var(--text-muted); font-size:13px;" data-i18n="8459">Sort</span>
-            <select id="apiSortField" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:5px 8px; font-size:13px; border-radius:4px;">
-                <option value="id">ID</option>
-                <option value="time" data-i18n="dfe4">Time</option>
-                <option value="name" data-i18n="0fe0">Name</option>
-                <option value="duration" data-i18n="d4c7">Duration</option>
-                <option value="group" data-i18n="3eb5">Instrument groups</option>
-                <option value="downloads" data-i18n="5393">Downloads</option>
-            </select>
-            <button id="apiSortDir" class="page-btn" style="padding:5px 12px; font-size:13px;" data-i18n="7171">↑ Ascending</button>
+        <div id="playlistFilters" role="group" aria-labelledby="playlistFilterTitle">
+            <span id="playlistFilterTitle" data-i18n="e901">Filter this page</span>
+            <button type="button" data-filter="all" aria-pressed="true" data-i18n="e902">All</button>
+            <button type="button" data-filter="pitch" aria-pressed="false" data-i18n="1999">Original pitch on all platforms</button>
+            <button type="button" data-filter="license" aria-pressed="false" data-i18n="e903">License listed</button>
+            <button type="button" data-filter="loop" aria-pressed="false" data-i18n="e904">Loop enabled</button>
         </div>
-        <div id="playlistList" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px;">
-        </div>
+        <p id="playlistFilterStatus" role="status"></p>
+        <div id="playlistList"></div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
             <span id="playlistPageInfo" style="color:var(--text-muted); font-size:13px;" data-i18n="b5ac">Page 1 / 1</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -329,34 +475,40 @@
     </div>
 </div>
 <div style="max-width:1400px;margin:0 auto">
-    <h1 data-i18n="6852">Minecraft Music Generator by-ZeroRaltal</h1>
-	<h3 style="color:#ff3030" data-i18n="2d6c">Please keep the MIT notice when sharing or modifying this software. Check each song’s license separately.</h3>
-    <div class="theme-control">
-        <label data-i18n="8641">Theme: </label>
-        <select id="themeSelect">
-            <option value="auto" data-i18n="126b">Auto</option>
-            <option value="classic" data-i18n="3d4c">Classic Green</option>
-            <option value="dark-yellow" data-i18n="784d">Mystic Yellow</option>
-            <option value="light-blue" data-i18n="3b00">Sky Blue</option>
-        </select>
-    </div>
-    <div class="theme-control">
-        <label data-i18n="c562">Language:</label>
-        <select id="langSelect">
-            <option value="auto" data-i18n="631a">Auto (browser)</option>
-            <option value="zh-CN">简体中文</option>
-            <option value="zh-TW">繁體中文</option>
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-        </select>
-    </div>
+    <header class="app-header">
+        <div class="app-heading">
+            <h1><span data-i18n="e900">Minecraft Music Generator</span> <small>by ZeroRaltal</small></h1>
+            <p data-i18n="2d6c">Keep the MIT notice when sharing this tool. Each song has its own license.</p>
+        </div>
+        <div class="app-settings">
+            <div class="theme-control">
+                <label for="themeSelect" data-i18n="8641">Theme</label>
+                <select id="themeSelect">
+                    <option value="auto" data-i18n="126b">Auto</option>
+                    <option value="classic" data-i18n="3d4c">Classic Green</option>
+                    <option value="dark-yellow" data-i18n="784d">Mystic Yellow</option>
+                    <option value="light-blue" data-i18n="3b00">Sky Blue</option>
+                </select>
+            </div>
+            <div class="theme-control">
+                <label for="langSelect" data-i18n="c562">Language</label>
+                <select id="langSelect">
+                    <option value="auto" data-i18n="631a">Auto (browser)</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
+        </div>
+    </header>
     <div class="playlist-quick" id="playlistQuick">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
             <span style="color:var(--text-secondary); font-size:14px;"><span data-i18n="81ce">Online Playlist</span><span id="playlistSource" style="color:var(--text-muted); font-size:12px;"></span>
                 <span id="apiStatus" style="font-size:12px; margin-left:8px; display:none;"></span></span>
             <button id="openPlaylistBtn" style="background:var(--bg-btn-primary); padding:4px 16px; font-size:13px;" data-i18n="4a4f">View all</button>
         </div>
-        <div id="latestSongs" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <div id="latestSongs" class="pl-compact">
             <span style="color:var(--text-muted); font-size:13px;" data-i18n="17b1">Loading...</span>
         </div>
     </div>
@@ -400,7 +552,7 @@
             <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="fc91">Instrument mapping</span> </label>
             <label><input type="radio" name="soundMode" value="harp"> Harp Only </label>
             <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">Custom sound</span> </label>
-            <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="width:150px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+            <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="width:150px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-size:12px;">
         </div>
         <div class="snap-control">
             <span class="snap-prefix" data-i18n="fcd8">Note velocity: </span>
@@ -431,7 +583,7 @@
         <div class="shift-control sb-control">
             <div class="sb-row">
                 <label data-i18n="4403">Scoreboard: </label>
-                <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="Scoreboard objective name. Only affects generated commands, not .cbnd export." data-i18n-title="72c0" style="width:90px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+                <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="Scoreboard objective name. Only affects generated commands, not .cbnd export." data-i18n-title="72c0" style="width:90px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-size:12px;">
             </div>
         </div>
         <div class="stats" id="stats" data-i18n="3115">Waiting for a file...</div>
@@ -475,14 +627,14 @@
             <span class="snap-prefix" data-i18n="02d2">Redstone settings:</span>
             <label class="snap-suffix" style="cursor:default;">
                 <span title="Redstone circuit layout.&#10;Default: splits the timeline into rows by &quot;Row length&quot;; at most 22 note blocks can sound at the same time.&#10;NBS Classic: ports the original NBS layout; simultaneous notes are stacked in layers with no limit on simultaneous sounds." data-i18n-title="c537" data-i18n="7a7e">Circuit style</span>
-                <select id="rsStyle" style="width:110px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+                <select id="rsStyle" style="width:110px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-size:12px;">
                     <option value="default" selected data-i18n="19dc">Default</option>
                     <option value="nbs" data-i18n="6c5f">NBS Classic</option>
                 </select>
             </label>
             <label class="snap-suffix" id="rsNotesPerRowWrap" style="cursor:default;display:none;">
                 <span title="Number of simultaneous notes per row in NBS Classic (even number). Larger values make the structure wider and fit more simultaneous notes per row." data-i18n-title="48ce" data-i18n="96b0">Notes per row</span>
-                <select id="rsNotesPerRow" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+                <select id="rsNotesPerRow" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-size:12px;">
                     <option value="8">8</option>
                     <option value="12">12</option>
                     <option value="16">16</option>
@@ -496,7 +648,7 @@
             </label>
             <label class="snap-suffix" id="rsRowLenWrap" style="cursor:default;">
                 <span title="Target length of each row along Z (in blocks). Must be a multiple of 16, max 256. Larger values make the structure flatter and longer with fewer rows; smaller values make it more square." data-i18n-title="125b" data-i18n="84b2">Row length</span>
-                <select id="rsRowLen" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+                <select id="rsRowLen" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-size:12px;">
                     <option value="16">16</option>
                     <option value="32">32</option>
                     <option value="48">48</option>
@@ -518,7 +670,7 @@
             <label class="snap-suffix" style="cursor:default;">
                 <span title="Block ID used to replace stone in the redstone circuit, e.g. minecraft:oak_planks.&#10;Leave empty to use default stone.&#10;Note: the layer directly below redstone dust must be a full conductive block, otherwise note blocks will not activate." data-i18n-title="4e2d" data-i18n="2d5c">Support block ID</span>
                 <input type="text" id="rsSupportBlock" placeholder="minecraft:stone" maxlength="64"
-                       style="width:170px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+                       style="width:170px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-size:12px;">
             </label>
             <span id="rsInfo" style="color:var(--text-muted);font-size:12px;"></span>
             <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;" data-i18n="b58a">⚠ An invalid ID may make the game fail to recognize this block</span>
@@ -546,6 +698,7 @@
                 <p class="credit-help" id="creditOriginal" hidden></p>
             </div>
             <div class="credit-grid">
+                <h4 class="credit-wide credit-section"><span>1</span><span data-i18n="e90b">Basic information</span></h4>
                 <div class="credit-wide">
                     <label for="apiUploadName" data-i18n="9e98">Song name</label>
                     <input id="apiUploadName" name="title" maxlength="120" required data-i18n-placeholder="aa5e" dir="auto">
@@ -577,6 +730,7 @@
                         <option value="other" data-i18n="f97e">Other</option>
                     </select>
                 </div>
+                <h4 class="credit-wide credit-section"><span>2</span><span data-i18n="e90c">Source and license</span></h4>
                 <div>
                     <label for="creditSource" data-i18n="0e57" data-i18n-title="2394">Source</label>
                     <select id="creditSource" name="source" required aria-describedby="sourceHint">
@@ -612,20 +766,33 @@
                     <label for="creditBasis" data-i18n="9054">Permission or license details</label>
                     <textarea id="creditBasis" name="basis" maxlength="500" rows="2" dir="auto" data-i18n-placeholder="566d"></textarea>
                 </div>
+                <h4 class="credit-wide credit-section"><span>3</span><span data-i18n="e90d">Description and tags</span></h4>
                 <div class="credit-wide">
                     <label for="creditDescription" data-i18n="526e">Description</label>
                     <textarea id="creditDescription" name="description" rows="3" maxlength="1000" dir="auto" data-i18n-placeholder="cffc"></textarea>
                 </div>
                 <div class="credit-wide">
                     <label for="creditTags" data-i18n="1331">Tags</label>
-                    <input id="creditTags" name="tags" maxlength="120" data-i18n-placeholder="1cba" dir="auto">
+                    <div class="credit-tag-editor">
+                        <div id="creditTagList" role="group" data-i18n-aria="e912"></div>
+                        <input id="creditTags" maxlength="120" data-i18n-placeholder="1cba" dir="auto" autocomplete="off" enterkeyhint="done">
+                        <input type="hidden" name="tags">
+                    </div>
                 </div>
             </div>
             <aside class="credit-summary">
-                <strong data-i18n="f108">Credit preview</strong>
-                <div id="creditPreview" dir="auto"></div>
+                <strong data-i18n="f108">Playlist preview</strong>
+                <div id="creditPreview" class="pl-compact"></div>
+                <div id="creditSummary">
+                    <strong data-i18n="e90f">Fields saved in the file</strong>
+                    <div id="creditSummaryFields"></div>
+                </div>
             </aside>
             <div class="credit-end">
+                <label id="importNameRow" class="credit-wide credit-confirm" hidden>
+                    <input type="checkbox" id="shareImportName">
+                    <span><span data-i18n="07db">Also publish the imported file name</span> · <bdi id="importNameValue"></bdi></span>
+                </label>
                 <label class="credit-wide credit-confirm">
                     <input type="checkbox" id="creditConsent" required>
                     <span data-i18n="fd1a">I have verified the credits and have permission to submit this work for conversion, public playback and download under the stated terms.</span>
@@ -653,8 +820,11 @@ var currentFileArrayBuffer=null;
 var currentFileType=null;
 let originalFileName='',currentSongName='',previewTimePerTick=50,previewTimer=null,playbackStartTime=0,isDragging=false,dragTargetTick=0,isDraggingProgress=false,wasPlayingBeforeDrag=false,importSeq=0,importCopiedSet=new Set(),importCanvas=null,importCtx=null,importFlashUntil=0;
 let elProgressFill=null,elTickDisplay=null;
+const CANVAS_UI_FONT=getComputedStyle(document.body).fontFamily;
 // A.2 SVG 图标常量
 const ICON_PLAY=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><polygon points="5,3 19,12 5,21"/></svg>`;
+const ICON_DOWNLOAD=`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>`;
+const ICON_TIME=`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>`;
 const ICON_PAUSE=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
 const ICON_STOP=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><rect x="4" y="4" width="16" height="16"/></svg>`;
 const ICON_COPY=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>`;
@@ -667,6 +837,61 @@ const ICON_CHECK=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentC
 const I18N_SUPPORTED=['en','zh-CN','zh-TW','ja'];
 const I18N={
   'en':{
+"5329":"View info",
+"b83c":"Read the song details without playing it",
+"4598":"Details",
+"be6e":"Collapse",
+"cfb7":"Read failed. Retry",
+"a4a1":"Preview {name}",
+"b9f7":"Score by",
+"90aa":"Music by",
+"427f":"No score author listed",
+"0888":"No license listed",
+"c143":"For this site only",
+"1d4a":"Custom terms",
+"88d7":"Original",
+"4efe":"Based on a public domain work",
+"5125":"Imported from",
+"c818":"MIDI import",
+"58c4":"Schematic import",
+"bf58":"Imported file",
+"07db":"Also share the imported file name",
+"31c6":"{n} instruments",
+"38ed":"Harp,Bass,Kick,Snare,Hi-hat,Guitar,Flute,Bell,Chime,Xylophone,Iron xylophone,Cowbell,Didgeridoo,Bit,Banjo,Pling",
+"e900":"Minecraft Music Generator",
+"e901":"Filter this page",
+"e902":"All",
+"e903":"License listed",
+"e904":"Loop enabled",
+"e905":"No matches on this page.",
+"e906":"{n} songs lack this information. Choose All and View info to check a song.",
+"e907":"Song",
+"e908":"Note blocks",
+"e909":"Pause {name}",
+"e90a":"Resume {name}",
+"e90b":"Basic information",
+"e90c":"Source and license",
+"e90d":"Description and tags",
+"e90e":"Remove tag {name}",
+"e90f":"Fields saved in the file",
+"e910":"Untitled song",
+"e911":"1 instrument",
+"e912":"Tags added",
+"e913":"1 song lacks this information. Choose All and View info to check it.",
+"377b":"Pitch range and compatibility",
+"1999":"Original pitch on all platforms",
+"7931":"JE needs pitch changes",
+"53a4":"Some notes are too low or too high.",
+"51fa":"Credits and license not shown in the playlist",
+"2c54":"Some notes are too low.",
+"bb43":"Some notes are too high.",
+"7629":"{n} more",
+"4da7":"Downloads: {n}",
+"1568":"Ticks per second: {n}",
+"b0d6":"Note groups: {n}",
+"91e7":"Instruments and song details",
+"761a":"Both editions and redstone note blocks can play every note at its original pitch.",
+"9fd7":"Java Edition (JE) commands and redstone note blocks shift these notes by octaves until they fit. Bedrock commands keep the original pitch.",
 "bbd2":"Required fields",
 "1a67":"Change file",
 "1148":"Your original file stays on this device. Only the converted CBND and the public details on this form are submitted.",
@@ -711,8 +936,8 @@ const I18N={
 "526e":"Description",
 "cffc":"Version, changes or additional credits (public)",
 "1331":"Tags",
-"1cba":"Use Enter or commas, e.g. piano, ensemble",
-"f108":"Public credit preview",
+"1cba":"Press Enter or type a comma to add a tag",
+"f108":"Playlist preview",
 "fd1a":"I have verified the credits and have permission to submit this work for conversion, listing, playback and download under the terms above.",
 "bb0e":"Save credited CBND",
 "4044":"Submit for review",
@@ -867,7 +1092,7 @@ const I18N={
 "faa3":"Infinite loop",
 "7009":"[Java]",
 "dc3e":"[Bedrock]",
-"bdf5":" (fixed)",
+"bdf5":" | Adjusted notes outside the playable range: {n}",
 "08f4":"Parse failed: no notes extracted",
 "245a":"File parse error:",
 "88fc":"Parse failed: ",
@@ -905,8 +1130,8 @@ const I18N={
 "e75c":"« Previous",
 "a451":"Next »",
 "41d0":"Go",
-"2d6c":"Please keep the MIT notice when sharing or modifying this software. Check each song’s license separately.",
-"8641":"Theme:",
+"2d6c":"Keep the MIT notice when sharing this tool. Each song has its own license.",
+"8641":"Theme",
 "126b":"Auto",
 "3d4c":"Classic Green",
 "784d":"Mystic Yellow",
@@ -1038,7 +1263,7 @@ const I18N={
 "d14c":" | Dropped (over simultaneous limit) {n}",
 "6dec":"{n} notes were dropped because \"too many notes at once\".\n\nReason: one redstone delay line can hold at most {slots} note blocks per step (one on each side of each redstone wire; chain length is limited by 15-block redstone signal decay). The maximum simultaneous notes in this song is {max}.\n\nYou can still export, but those notes will be missing. For a complete reproduction, switch \"Circuit style\" to NBS Classic (no simultaneous limit).",
 "d3f4":"{n} cells cannot be filled into \"Row length\": this song is too sparse; even with the finest repeaters and longest redstone dust, a row of {span} cells cannot be filled.\n\nThese rows will be shorter than the target (the structure still works, just with uneven edges).\nFor perfect alignment, reduce \"Row length\".",
-"bb97":"{n} notes are outside the note block range (F#3–F#5, two octaves) and have been folded into range automatically.",
+"bb97":"Adjusted {n} notes that were too high or too low for note blocks to play.",
 "1e90":"Cannot access song URL (network error)\nURL: {path}\nReason: {msg}",
 "7657":"Server returned an error\nURL: {path}\nReason: {why}",
 "0345":"Failed to read song data\nURL: {path}\nReason: {msg}",
@@ -1059,13 +1284,67 @@ const I18N={
 "ff50":"Uploaded: “{name}”",
 "e9f8":"Upload failed: {reason}",
 "a983":"Parse failed",
-"cab1":"\nUploaded from: {where}",
 "ca46":"Go to page",
-"c562":"Language:",
+"c562":"Language",
 "631a":"Auto (browser)",
 "0362":"If you can't find the song you want, try translating it into Simplified Chinese and search again."
   },
   'zh-CN':{
+"5329":"查看资料",
+"b83c":"只看歌曲资料，不播放",
+"4598":"详情",
+"be6e":"收起",
+"cfb7":"读取失败，重试",
+"a4a1":"试听《{name}》",
+"b9f7":"制谱人",
+"90aa":"作曲",
+"427f":"未注明制谱人",
+"0888":"未说明使用许可",
+"c143":"仅授权本站使用",
+"1d4a":"另有使用条件",
+"88d7":"原创",
+"4efe":"改编自公共领域作品",
+"5125":"导入方式",
+"c818":"从 MIDI 导入",
+"58c4":"从结构文件导入",
+"bf58":"导入的文件",
+"07db":"同时公开导入的文件名",
+"31c6":"{n} 种乐器",
+"38ed":"竖琴,贝斯,底鼓,小军鼓,击鼓沿,吉他,长笛,铃铛,管钟,木琴,铁木琴,牛铃,迪吉里杜管,芯片,班卓琴,扣弦",
+"e900":"Minecraft 音乐生成器",
+"e901":"本页筛选",
+"e902":"全部",
+"e903":"已标注许可",
+"e904":"支持循环",
+"e905":"本页没有符合条件的曲目。",
+"e906":"有 {n} 首缺少这项资料。切回「全部」，可逐首点「查看资料」。",
+"e907":"本曲音域",
+"e908":"音符盒音域",
+"e909":"暂停《{name}》",
+"e90a":"继续播放《{name}》",
+"e90b":"基本信息",
+"e90c":"来源与许可",
+"e90d":"补充说明与标签",
+"e90e":"删除标签「{name}」",
+"e90f":"将写入文件的资料",
+"e910":"未填写曲名",
+"e911":"1 种乐器",
+"e912":"已添加的标签",
+"e913":"有 1 首缺少这项资料。切回「全部」，点「查看资料」即可确认。",
+"377b":"音域与平台兼容性",
+"1999":"全平台原调",
+"7931":"JE 需移调",
+"53a4":"有些音太低，有些音太高。",
+"51fa":"歌单未列出署名和许可",
+"2c54":"有些音低于音符盒的范围。",
+"bb43":"有些音高于音符盒的范围。",
+"7629":"还有 {n} 种",
+"4da7":"下载 {n} 次",
+"1568":"每秒 {n} 刻",
+"b0d6":"音符分为 {n} 组",
+"91e7":"完整乐器与曲目参数",
+"761a":"Java 版、基岩版和红石音符盒都能按原来的音高播放。",
+"9fd7":"Java 版（JE）指令和红石音符盒会把这些音升高或降低一个或多个八度。基岩版用指令播放时，音高不变。",
 "bbd2":"为必填项",
 "1a67":"更换文件",
 "1148":"原工程留在本地。投稿时只上传转换后的 CBND 和本页所填的公开信息。",
@@ -1110,8 +1389,8 @@ const I18N={
 "526e":"作品说明",
 "cffc":"版本、改编内容或需要保留的署名说明（公开）",
 "1331":"标签",
-"1cba":"输入后按回车或用逗号分隔，如 钢琴、合奏",
-"f108":"公开署名预览",
+"1cba":"按回车或输入逗号添加标签",
+"f108":"歌单卡片预览",
 "fd1a":"我已核对署名，并有权按上述许可投稿，允许本站转换、展示、播放并提供下载。",
 "bb0e":"保存署名版 CBND",
 "4044":"提交审核",
@@ -1266,7 +1545,7 @@ const I18N={
 "faa3":"无限循环",
 "7009":"[Java版]",
 "dc3e":"[基岩版]",
-"bdf5":"（已修正）",
+"bdf5":" | 已调整 {n} 个超出范围的音",
 "08f4":"解析失败：未提取到任何音符",
 "245a":"解析文件出错:",
 "88fc":"解析失败：",
@@ -1304,8 +1583,8 @@ const I18N={
 "e75c":"《 上一页",
 "a451":"下一页 》",
 "41d0":"跳转",
-"2d6c":"转载或修改本工具时请保留 MIT 声明。乐曲和工程文件请按各自的许可使用。",
-"8641":"主题配色: ",
+"2d6c":"本工具按 MIT 协议开源，转载或修改请保留声明。曲目和工程按各自许可使用。",
+"8641":"主题",
 "126b":"自动",
 "3d4c":"经典绿",
 "784d":"神秘黄",
@@ -1437,7 +1716,7 @@ const I18N={
 "d14c":" | 同刻超限丢弃 {n}",
 "6dec":"有 {n} 个音符因「同一时刻音符过多」被丢弃。\n\n原因：一条红石延时线每步最多挂 {slots} 个音符盒（每格红石线左右各一个，链长受红石线 15 格信号衰减限制），本曲最大同时发音数为 {max}。\n\n仍可导出，但会缺少这部分音符。若需完整还原，请把「电路样式」切换为 NBS 经典（不限制同时发声数）。",
 "d3f4":"有 {n} 格无法补进「每行跨度」：本曲音符太稀疏，即使把中继器拆到最细、红石粉加到最长，也填不满 {span} 格的行。\n\n这些行会比目标短一截（结构仍可用，只是边缘不齐）。\n如需完全对齐，请把「每行跨度」调小。",
-"bb97":"有 {n} 个音符超出音符盒音域（F#3–F#5 两个八度），已自动折进音域。",
+"bb97":"有 {n} 个音超出了音符盒能播放的范围。已把太高的音调低、太低的音调高。",
 "1e90":"无法访问歌曲地址（网络错误）\n地址: {path}\n原因: {msg}",
 "7657":"服务器返回错误\n地址: {path}\n原因: {why}",
 "0345":"读取歌曲数据失败\n地址: {path}\n原因: {msg}",
@@ -1458,13 +1737,67 @@ const I18N={
 "ff50":"上传成功：《{name}》",
 "e9f8":"上传失败：{reason}",
 "a983":"解析失败",
-"cab1":"\n上传地：{where}",
 "ca46":"跳转到",
-"c562":"语言:",
+"c562":"语言",
 "631a":"跟随浏览器",
 "0362":"如果你没找到想要的歌曲，请尝试翻译为简体中文再搜索"
   },
   'zh-TW':{
+"5329":"檢視資料",
+"b83c":"只看歌曲資料，不播放",
+"4598":"詳情",
+"be6e":"收起",
+"cfb7":"讀取失敗，重試",
+"a4a1":"試聽《{name}》",
+"b9f7":"製譜人",
+"90aa":"作曲",
+"427f":"未註明製譜人",
+"0888":"未說明使用授權",
+"c143":"僅授權本站使用",
+"1d4a":"另有使用條件",
+"88d7":"原創",
+"4efe":"改編自公眾領域作品",
+"5125":"匯入方式",
+"c818":"從 MIDI 匯入",
+"58c4":"從結構檔案匯入",
+"bf58":"匯入的檔案",
+"07db":"同時公開匯入的檔名",
+"31c6":"{n} 種樂器",
+"38ed":"豎琴,貝斯,大鼓,小鼓,腳踏鈸,吉他,長笛,鐘,鐘琴,木琴,鐵木琴,牛鈴,迪吉里杜管,晶片,斑鳩琴,電子琴",
+"e900":"Minecraft 音樂產生器",
+"e901":"篩選本頁",
+"e902":"全部",
+"e903":"已標示授權",
+"e904":"支援循環",
+"e905":"本頁沒有符合條件的曲目。",
+"e906":"有 {n} 首缺少這項資料。切回「全部」，可逐首點「檢視資料」。",
+"e907":"本曲音域",
+"e908":"音符盒音域",
+"e909":"暫停《{name}》",
+"e90a":"繼續播放《{name}》",
+"e90b":"基本資訊",
+"e90c":"來源與授權",
+"e90d":"補充說明與標籤",
+"e90e":"刪除標籤「{name}」",
+"e90f":"將寫入檔案的資料",
+"e910":"尚未填寫曲名",
+"e911":"1 種樂器",
+"e912":"已新增的標籤",
+"e913":"有 1 首缺少這項資料。切回「全部」，點「檢視資料」即可確認。",
+"377b":"音域與平台相容性",
+"1999":"全平台原調",
+"7931":"JE 需移調",
+"53a4":"有些音太低，有些音太高。",
+"51fa":"歌單未列出署名和授權",
+"2c54":"有些音低於音符盒的範圍。",
+"bb43":"有些音高於音符盒的範圍。",
+"7629":"還有 {n} 種",
+"4da7":"下載 {n} 次",
+"1568":"每秒 {n} 刻",
+"b0d6":"音符分為 {n} 組",
+"91e7":"完整樂器與曲目參數",
+"761a":"Java 版、基岩版和紅石音符盒都能以原來的音高播放。",
+"9fd7":"Java 版（JE）指令和紅石音符盒會將這些音升高或降低一個或多個八度。基岩版用指令播放時，音高不變。",
 "bbd2":"為必填項",
 "1a67":"更換檔案",
 "1148":"原始專案留在本機。投稿只會上傳轉換後的 CBND 與本頁填寫的公開資訊。",
@@ -1509,8 +1842,8 @@ const I18N={
 "526e":"作品說明",
 "cffc":"版本、改編內容或需保留的署名說明（公開）",
 "1331":"標籤",
-"1cba":"輸入後按 Enter 或以逗號分隔，如 鋼琴、合奏",
-"f108":"公開署名預覽",
+"1cba":"按 Enter 或輸入逗號新增標籤",
+"f108":"播放清單卡片預覽",
 "fd1a":"我已核對署名，並有權依上述條款投稿，允許本站轉換、展示、播放並提供下載。",
 "bb0e":"儲存署名版 CBND",
 "4044":"送出審核",
@@ -1665,7 +1998,7 @@ const I18N={
 "faa3":"無限循環",
 "7009":"[Java 版]",
 "dc3e":"[基岩版]",
-"bdf5":"（已修正）",
+"bdf5":" | 已調整 {n} 個超出範圍的音",
 "08f4":"解析失敗：未擷取到任何音符",
 "245a":"解析檔案錯誤:",
 "88fc":"解析失敗：",
@@ -1703,8 +2036,8 @@ const I18N={
 "e75c":"《 上一頁",
 "a451":"下一頁 》",
 "41d0":"跳轉",
-"2d6c":"轉載或修改本工具時請保留 MIT 聲明。樂曲及專案檔案請依各自的授權條款使用。",
-"8641":"主題配色: ",
+"2d6c":"本工具依 MIT 授權開源，轉載或修改請保留聲明。曲目與專案依各自授權使用。",
+"8641":"主題",
 "126b":"自動",
 "3d4c":"經典綠",
 "784d":"神祕黃",
@@ -1836,7 +2169,7 @@ const I18N={
 "d14c":" | 同刻超限丟棄 {n}",
 "6dec":"有 {n} 個音符因「同一時刻音符過多」被丟棄。\n\n原因：一條紅石延時線每步最多掛 {slots} 個音符盒（每格紅石線左右各一個，鏈長受紅石線 15 格訊號衰減限制），本曲最大同時發音數為 {max}。\n\n仍可匯出，但會缺少這部分音符。若需完整還原，請把「電路樣式」切換為 NBS 經典（不限制同時發聲數）。",
 "d3f4":"有 {n} 格無法補進「每列跨度」：本曲音符太稀疏，即使把中繼器拆到最細、紅石粉加到最長，也填不滿 {span} 格的列。\n\n這些列會比目標短一截（結構仍可用，只是邊緣不齊）。\n如需完全對齊，請把「每列跨度」調小。",
-"bb97":"有 {n} 個音符超出音符盒音域（F#3–F#5 兩個八度），已自動折進音域。",
+"bb97":"有 {n} 個音超出了音符盒能播放的範圍。已把太高的音調低、太低的音調高。",
 "1e90":"無法存取歌曲網址（網路錯誤）\n網址: {path}\n原因: {msg}",
 "7657":"伺服器回傳錯誤\n網址: {path}\n原因: {why}",
 "0345":"讀取歌曲資料失敗\n網址: {path}\n原因: {msg}",
@@ -1857,13 +2190,67 @@ const I18N={
 "ff50":"上傳成功：《{name}》",
 "e9f8":"上傳失敗：{reason}",
 "a983":"解析失敗",
-"cab1":"\n上傳地：{where}",
 "ca46":"跳轉到",
-"c562":"語言:",
+"c562":"語言",
 "631a":"跟隨瀏覽器",
 "0362":"如果你沒找到想要的歌曲，請嘗試翻譯為簡體中文再搜尋"
   },
   'ja':{
+"5329":"情報を見る",
+"b83c":"再生せずに曲の情報を表示",
+"4598":"詳細",
+"be6e":"閉じる",
+"cfb7":"読込失敗・再試行",
+"a4a1":"「{name}」を試聴",
+"b9f7":"譜面作成",
+"90aa":"作曲",
+"427f":"譜面作者の記載なし",
+"0888":"利用条件の記載なし",
+"c143":"このサイトでのみ利用可",
+"1d4a":"個別の利用条件",
+"88d7":"オリジナル",
+"4efe":"パブリックドメイン曲の編曲",
+"5125":"インポート元",
+"c818":"MIDI から読み込み",
+"58c4":"構造ファイルから読み込み",
+"bf58":"読み込んだファイル",
+"07db":"読み込んだファイル名も公開する",
+"31c6":"楽器 {n} 種",
+"38ed":"ハープ,ベース,バスドラム,スネア,ハイハット,ギター,フルート,ベル,チャイム,木琴,鉄琴,カウベル,ディジュリドゥ,ビット,バンジョー,プリング",
+"e900":"Minecraft 音楽ジェネレーター",
+"e901":"このページを絞り込む",
+"e902":"すべて",
+"e903":"利用条件あり",
+"e904":"ループあり",
+"e905":"このページに該当する曲はありません。",
+"e906":"{n} 曲の情報が未取得です。「すべて」に戻り、曲ごとに情報を確認できます。",
+"e907":"曲の音域",
+"e908":"音符ブロック",
+"e909":"「{name}」を一時停止",
+"e90a":"「{name}」を再開",
+"e90b":"基本情報",
+"e90c":"出典とライセンス",
+"e90d":"補足説明とタグ",
+"e90e":"タグ「{name}」を削除",
+"e90f":"ファイルに保存する項目",
+"e910":"曲名未入力",
+"e911":"楽器 1 種",
+"e912":"追加したタグ",
+"e913":"1 曲の情報が未取得です。「すべて」に戻り、曲の情報を確認できます。",
+"377b":"音域と対応状況",
+"1999":"全環境で原音のまま",
+"7931":"JE は音高調整あり",
+"53a4":"音符ブロックで出せる範囲より低い音と高い音があります。",
+"51fa":"曲一覧に作者・利用条件の記載なし",
+"2c54":"音符ブロックで出せる最低音を下回る音があります。",
+"bb43":"音符ブロックで出せる最高音を上回る音があります。",
+"7629":"ほか {n} 種",
+"4da7":"ダウンロード {n} 回",
+"1568":"毎秒 {n} ティック",
+"b0d6":"音符グループ {n} 組",
+"91e7":"使用楽器と曲の情報",
+"761a":"Java 版、統合版、レッドストーン演奏のすべてで元の音の高さを保てます。",
+"9fd7":"Java 版（JE）のコマンドとレッドストーン演奏では、範囲に収まるまでオクターブ単位で調整します。統合版のコマンドでは元の音の高さを保てます。",
 "bbd2":"は必須項目",
 "1a67":"ファイルを変更",
 "1148":"元ファイルは端末に残ります。送信されるのは変換後の CBND とここに記入した公開情報だけです。",
@@ -1908,8 +2295,8 @@ const I18N={
 "526e":"作品の説明",
 "cffc":"バージョン、変更点、クレジットなど（公開）",
 "1331":"タグ",
-"1cba":"改行キーまたはカンマ区切り（例 ピアノ, 合奏）",
-"f108":"公開クレジットのプレビュー",
+"1cba":"Enter またはカンマでタグを追加",
+"f108":"プレイリストでの表示",
 "fd1a":"表記を確認し、上記の条件で投稿し、当サイトで変換・掲載・再生・ダウンロード提供する許可を得ています。",
 "bb0e":"クレジット付き CBND を保存",
 "4044":"審査に提出",
@@ -2064,7 +2451,7 @@ const I18N={
 "faa3":"無限ループ",
 "7009":"[Java 版]",
 "dc3e":"[Bedrock 版]",
-"bdf5":"（修正済み）",
+"bdf5":" | 範囲外の音を {n} 個調整しました",
 "08f4":"解析に失敗しました: 音符を抽出できませんでした",
 "245a":"ファイルの解析エラー:",
 "88fc":"解析に失敗しました: ",
@@ -2102,8 +2489,8 @@ const I18N={
 "e75c":"« 前へ",
 "a451":"次へ »",
 "41d0":"移動",
-"2d6c":"本ツールの転載・改変時は MIT 表記を残してください。楽曲・譜面ごとの利用条件もご確認ください。",
-"8641":"テーマ:",
+"2d6c":"本ツールは MIT ライセンスです。再配布・改変時は表記を残し、楽曲と譜面は個別の利用条件に従ってください。",
+"8641":"テーマ",
 "126b":"自動",
 "3d4c":"クラシックグリーン",
 "784d":"ミスティックイエロー",
@@ -2235,7 +2622,7 @@ const I18N={
 "d14c":" | 同時超過上限で破棄 {n}",
 "6dec":"同時に鳴らす音符が多すぎるため、{n} 個の音符が破棄されました。\n\n原因：1 本のレッドストーン遅延線で 1 ステップに最大 {slots} 個のノートブロックまで（レッドストーン線 1 マスごとに左右 1 個ずつ、チェーン長はレッドストーンの信号減衰 15 マスに制限）、この曲の最大同時発音数は {max} です。\n\nエクスポートは可能ですが、その分の音符は欠落します。完全に再現するには「回路スタイル」を NBS クラシック（同時発音数制限なし）に切り替えてください。",
 "d3f4":"{n} マスが「行の長さ」に収まりません：この曲は音符が少なすぎ、リピーターを最も細かくしてもレッドストーンダストを最長にしても {span} マスの行を埋められません。\n\nこれらの行は目標より短くなります（構造は使えますが、端が揃いません）。\n完全に揃えるには「行の長さ」を小さくしてください。",
-"bb97":"{n} 個の音符がノートブロックの音域（F#3–F#5 の 2 オクターブ）を超えたため、自動的に音域内へ折り返しました。",
+"bb97":"音符ブロックで鳴らせない {n} 個の音を、鳴らせる高さに調整しました。",
 "1e90":"曲の URL にアクセスできません（ネットワークエラー）\nURL: {path}\n理由: {msg}",
 "7657":"サーバーがエラーを返しました\nURL: {path}\n理由: {why}",
 "0345":"曲データの読み込みに失敗しました\nURL: {path}\n理由: {msg}",
@@ -2256,9 +2643,8 @@ const I18N={
 "ff50":"アップロード成功：『{name}』",
 "e9f8":"アップロードに失敗しました: {reason}",
 "a983":"解析に失敗しました",
-"cab1":"\nアップロード元: {where}",
 "ca46":"ページへ移動",
-"c562":"言語:",
+"c562":"言語",
 "631a":"ブラウザに合わせる",
 "0362":"お探しの曲が見つからない場合は、簡体字中国語に翻訳してから検索してください。"
   }
@@ -2912,7 +3298,10 @@ function parseNBS(arrayBuffer){
             if(maxTick>songLength)songLength=maxTick;
         }
         const credits=readNBSCredits(song);
-        return{notes,songLength:songLength+1,tempo:song.getTempo(),timePerTick:20/song.getTempo()*50,credits,version:song.version,loop:{enabled:!!song.loop.enabled,startTick:song.loop.startTick|0,totalLoops:song.loop.totalLoops|0}};
+        const imported=importMetadata(song.importName,credits.importType);
+        if(imported.importType)credits.importType=imported.importType;
+        else delete credits.importType;
+        return{notes,songLength:songLength+1,tempo:song.getTempo(),timePerTick:20/song.getTempo()*50,credits,importName:imported.importName,version:song.version,loop:{enabled:!!song.loop.enabled,startTick:song.loop.startTick|0,totalLoops:song.loop.totalLoops|0}};
     }catch(e){
         console.error(t("e258"),e);
         throw new Error(t("ec58")+e.message);
@@ -3232,6 +3621,8 @@ function startPreview(){
     ensureAudioChain();
     if(previewContext.state==='suspended')previewContext.resume();
     isPlaying=true;
+    previewPaused=false;
+    syncCardPlayback();
     const playBtn=document.getElementById('playBtn');
     playBtn.innerHTML=`${ICON_PAUSE} ${t("44f9")}`;
     playBtn.classList.add('running');
@@ -3247,6 +3638,8 @@ function pausePreview(){
     if(!isPlaying)return;
     if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
     isPlaying=false;
+    previewPaused=true;
+    syncCardPlayback();
     const playBtn=document.getElementById('playBtn');
     playBtn.innerHTML=`${ICON_PLAY} ${t("29ab")}`;
     playBtn.classList.remove('running');
@@ -3304,6 +3697,8 @@ function stopPreviewClean(){
 }
 function stopPreview(){
     stopPreviewClean();
+    previewPaused=false;
+    syncCardPlayback();
     previewCurrentTick=0;
     updateProgressVisual(0);
     const playBtn=document.getElementById('playBtn');
@@ -3620,9 +4015,16 @@ function renderChainListChunked(chainCmds){
 function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTick,customSoundKey){
     if(!notes||notes.length===0)return false;
     const platform=document.querySelector('input[name="targetPlatform"]:checked').value,displayOctaveShift=octaveShift;
-    let renderNotes=notes,effectiveOctaveShift=octaveShift;
+    let renderNotes=notes,effectiveOctaveShift=octaveShift,adjustedNotes=0;
     if(platform==='java'){
-        renderNotes=notes.map(n=>{const rawKey=n.key+octaveShift*12;let k=rawKey;while(k<JAVA_KEY_MIN)k+=12;while(k>JAVA_KEY_MAX)k-=12;return{tick:n.tick,instrument:n.instrument,key:k,velocity:n.velocity,panning:n.panning,pitch:n.pitch};});
+        renderNotes=notes.map(n=>{
+            const rawKey=n.key+octaveShift*12;
+            let k=rawKey;
+            while(k<JAVA_KEY_MIN)k+=12;
+            while(k>JAVA_KEY_MAX)k-=12;
+            if(k!==rawKey)adjustedNotes++;
+            return {tick:n.tick,instrument:n.instrument,key:k,velocity:n.velocity,panning:n.panning,pitch:n.pitch};
+        });
         effectiveOctaveShift=0;
     }
     const groups=groupNotesByInstrumentAndPitch(renderNotes),effectiveCustomKey=(harpOnly&&customSoundKey&&customSoundKey.trim()!=='')?customSoundKey.trim():null;
@@ -3641,13 +4043,15 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     previewCurrentTick=0;
     if(timePerTick!==undefined)previewTimePerTick=timePerTick;
     else previewTimePerTick=50;
+    if(currentFileOrigin==='local')updateCreditSong();
     document.getElementById('playBtn').disabled=!hasWebAudio;
     document.getElementById('stopBtn').disabled=true;
     document.getElementById('tickDisplay').innerText=`Tick: 0 / ${songLength}`;
     document.getElementById('progressFill').style.width='0%';
-    const durationSec=(songLength/20).toFixed(1),uniqueInstruments=[...new Set(renderNotes.map(n=>n.instrument))],instrumentNames=uniqueInstruments.map(id=>INSTRUMENT_SOUND_MAP[id]||id).join(', ');
+    const durationSec=(songLength*previewTimePerTick/1000).toFixed(1),uniqueInstruments=[...new Set(renderNotes.map(n=>n.instrument))],instrumentNames=uniqueInstruments.map(id=>INSTRUMENT_SOUND_MAP[id]||id).join(', ');
     cachedOctaveShift=effectiveOctaveShift;
-    const platformTag=platform==='java'?t("7009"):t("dc3e"),octaveNote=platform==='java'?t("bdf5"):'';
+    const platformTag=platform==='java'?t("7009"):t("dc3e");
+    const octaveNote=adjustedNotes?t("bdf5",{n:adjustedNotes}):'';
     const groupCount=chainCmds.filter(c=>!c.isLoop).length,loopTag=previewLoopActive()?t("ef33",{tick:currentLoop.startTick}):'';
     document.getElementById('stats').innerHTML=`<span class="success">${ICON_SUCCESS} ${t("38d0")} ${platformTag} | ${escapeHtml(songName||'')} | ${t("0cee",{n:renderNotes.length})} | ${t("bc5d",{s:durationSec})} | ${t("1eb8",{n:groupCount})} | ${t("0eb1",{list:instrumentNames})} | ${t("91ef",{n:displayOctaveShift})}${octaveNote}${loopTag}</span>`;
     if(hasWebAudio)ensureAudioChain();
@@ -3666,14 +4070,18 @@ let chainCmdByTick=new Map();
 // I.2 文件入口。开始读取即作废旧文件的投稿信息和仍在等待的预检。
 let fileGeneration=0;
 let currentCredits={};
+let currentImportName='';
 function beginSongLoad(){
     ++fileGeneration;
+    pendingPlaylistRequest=null;
+    loadedPlaylistId=null;
     stopPreview();
     currentFileOrigin='';
     currentFileType=null;
     currentFileArrayBuffer=null;
     originalFileName=currentSongName='';
     currentCredits={};
+    currentImportName='';
     currentLoop=null;
     currentNotes=[];
     previewNotes=[];
@@ -3685,6 +4093,10 @@ function beginSongLoad(){
     document.getElementById('songCredits').hidden=true;
     document.getElementById('creditFields').disabled=false;
     creditForm.reset();
+    setCreditTags('');
+    document.getElementById('creditPreview').replaceChildren();
+    document.getElementById('importNameRow').hidden=true;
+    document.getElementById('importNameValue').textContent='';
     creditForm.querySelectorAll('[aria-invalid]').forEach(el=>{
         el.removeAttribute('aria-invalid');
         el.setCustomValidity('');
@@ -3694,23 +4106,26 @@ function beginSongLoad(){
     return fileGeneration;
 }
 
-function handleFile(arrayBuffer,fileType,fileName,origin){
+function handleFile(arrayBuffer,fileType,fileName,origin,parsedCBND){
     try{
         const snap=document.getElementById('enableSnap');
         snap.disabled=fileType!=='midi';
         let result;
         if(fileType==='midi'){
             result=parseMIDI(arrayBuffer,snap.checked);
+            result.credits={importType:'midi'};
+            result.importName=importMetadata(fileName).importName;
             result.timePerTick=50;
         }else{
             if(fileType==='nbs')result=parseNBS(arrayBuffer);
-            else if(fileType==='cbnd')result=parseCBND(arrayBuffer);
+            else if(fileType==='cbnd')result=parsedCBND||parseCBND(arrayBuffer);
             else throw new Error(t("119c"));
             result.timePerTick=result.tempo>0?1000/result.tempo:50;
         }
         if(!result.notes.length)throw new Error(t("08f4"));
         originalFileName=fileName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'song';
         currentCredits=result.credits||{};
+        currentImportName=result.importName||currentCredits.importName||'';
         currentSongName=currentCredits.title||(origin==='online'?originalFileName:result.songName||originalFileName);
         currentNotes=result.notes;
         currentLoop=result.loop&&result.loop.enabled?{...result.loop,songLength:result.songLength}:null;
@@ -3770,11 +4185,12 @@ document.getElementById('fileInput').addEventListener('change',async e=>{
 });
 // J.2 播放控制
 document.getElementById('playBtn').addEventListener('click',function(){
+    cancelPendingPlayback();
     if(!previewNotes.length){showToast(t("3ae0"),'warn');return;}
     if(isPlaying)pausePreview();
     else startPreview();
 });
-document.getElementById('stopBtn').addEventListener('click',stopPreview);
+document.getElementById('stopBtn').addEventListener('click',()=>{cancelPendingPlayback();stopPreview();});
 document.getElementById('previewSpeed').addEventListener('input',updateSpeed);
 // J.3 移调与音色模式
 document.getElementById('octaveShift').addEventListener('change',function(){
@@ -4050,7 +4466,7 @@ function drawWaterfall(){
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle=progressTrackColor;
-    ctx.font='10px monospace';
+    ctx.font='10px '+CANVAS_UI_FONT;
     ctx.fillText('@ ZeroRaltal',4,14);
     const windowTicks=waterfallWindowTicks;
     const noteHeight=16;
@@ -4134,7 +4550,7 @@ function drawLowPerfMessage(){
     ctx.fillRect(0,0,displayWidth,displayHeight);
     ctx.textAlign='center';
     ctx.textBaseline='middle';
-    ctx.font='14px monospace';
+    ctx.font='14px '+CANVAS_UI_FONT;
     ctx.fillStyle=textColor;
     ctx.fillText(t("e7f1"),displayWidth/2,displayHeight/2-14);
     ctx.fillStyle=accentColor;
@@ -4264,23 +4680,14 @@ function foldKeysInPlace(items,lo,hi){
     for(const it of items)it.key=foldKeyIntoRange(it.key,lo,hi);
     return items;
 }
-function normalizeCmdKeyRange(cmds,lo,hi){
-    if(!cmds||cmds.length===0)return cmds;
-    return foldKeysInPlace(cmds,lo,hi);
-}
-function buildCBNDStream(chainCmds,tempo,loopOverride){
-    const writer=new BitWriter();
-    writer.writeBits(Math.min(255,Math.max(0,tempo)),8);
-    writer.writeBits(0,16);
-    chainCmds=chainCmds.filter(c=>!c.isLoop);
-
-    normalizeCmdKeyRange(chainCmds,0,127);
-
+// 预览与导出共用音符分组规则，不改动播放器的指令对象。
+function cbndGroups(chainCmds){
     const seenTick=new Set();
     const groups=[];
     for(const cmd of chainCmds){
+        if(cmd.isLoop)continue;
         const instrId=getCBNDInstrumentId(cmd.instrumentName);
-        const keyNow=Math.min(127,Math.max(0,cmd.key));
+        const keyNow=foldKeyIntoRange(cmd.key,0,127);
         const ticks=[];
         for(const tick of cmd.ticks){
             const tVal=tick+1;
@@ -4292,6 +4699,13 @@ function buildCBNDStream(chainCmds,tempo,loopOverride){
         }
         if(ticks.length)groups.push({instrId,key:keyNow,ticks});
     }
+    return groups;
+}
+function buildCBNDStream(chainCmds,tempo,loopOverride){
+    const writer=new BitWriter();
+    writer.writeBits(Math.min(255,Math.max(0,tempo)),8);
+    writer.writeBits(0,16);
+    const groups=cbndGroups(chainCmds);
     for(let i=0;i<groups.length;i++){
         const g=groups[i];
         writer.writeBits(g.instrId,4);
@@ -4308,7 +4722,7 @@ function buildCBNDStream(chainCmds,tempo,loopOverride){
         let songLen=lp.songLength|0;
         if(!(songLen>0)){
             let maxTick=-1;
-            for(const c of chainCmds)for(const t of c.ticks)if(t>maxTick)maxTick=t;
+            for(const c of chainCmds)if(!c.isLoop)for(const t of c.ticks)if(t>maxTick)maxTick=t;
             songLen=maxTick+1;
         }
         if(startTick>=0&&startTick<songLen&&(startTick+1)<=0xFFFE){
@@ -4357,8 +4771,9 @@ function parseCBND(arrayBuffer){
     if(startMarker!==0)throw new Error(t("4027"));
     const allNotes=[];
     let maxTick=0;
-    let isEnd=false;
+    let isEnd=false,group=0;
     while(!isEnd){
+        group++;
         const instrId=reader.readBits(4);
         const key=reader.readBits(7);
         let tVal;
@@ -4385,15 +4800,24 @@ function parseCBND(arrayBuffer){
         }
     }
     const credits=readCredits(bytes,Math.ceil(reader.bitIndex/8));
-    return{notes:allNotes,songLength,tempo,loop,credits};
+    return{notes:allNotes,songLength,tempo,loop,credits,group};
 }
 // N.4.2 可选的文件署名。先保留完整的 24 位循环槽，再对齐到字节。
 // 没有署名时沿用原字节序列。旧版读取到循环槽即停止，不会把署名当音符。
 const CREDIT_MAGIC=[0x43,0x42,0x41,0x54]; // CBAT
 const CREDIT_VERSION=1;
 const CREDIT_LIMIT=32*1024;
-const EXTRA_CREDITS=['uploader','genre','source','license','url','basis','tags','fileAuthor','fileComposer'];
-const CREDIT_KEYS=['title','author','composer','description',...EXTRA_CREDITS];
+const EXTRA_CREDITS=['uploader','genre','source','license','url','basis','tags','fileAuthor','fileComposer','importType'];
+const CREDIT_KEYS=['title','author','composer','description','importName',...EXTRA_CREDITS];
+
+// NBS 头字段表示工程从何种文件导入，不表示作品归属。只保留文件名，不允许带路径。
+function importMetadata(name,type){
+    const base=typeof name==='string'?name.split(/[\\/]/).pop().trim():'';
+    if(/\.(mid|midi|schematic|schem)$/i.test(base)){
+        return {importType:/\.midi?$/i.test(base)?'midi':'schematic',importName:base};
+    }
+    return type==='midi'||type==='schematic'?{importType:type}:{};
+}
 
 function appendCredits(music,hasLoop,credits){
     if(!CREDIT_KEYS.some(k=>credits[k]))return music;
@@ -4421,9 +4845,9 @@ function readCredits(bytes,offset){
     for(const key of CREDIT_KEYS){
         if(!Object.hasOwn(data,key))continue;
         if(typeof data[key]!=='string')throw new Error(t("895a"));
-        credits[key]=data[key];
+        if(key!=='importType'&&key!=='importName')credits[key]=data[key];
     }
-    return credits;
+    return Object.assign(credits,importMetadata(data.importName,data.importType));
 }
 
 // NBS 的曲名、作者和原作者使用标准字段，其余信息放在说明末尾的可读文本块。
@@ -4455,7 +4879,8 @@ function readNBSCredits(song){
         if(!EXTRA_CREDITS.includes(key)||Object.hasOwn(extra,key))return c;
         extra[key]=line.slice(pos+3).replace(/\n  /g,'\n');
     }
-    if(!extra.license)return c;
+    const typeOnly=Object.keys(extra).length===1&&['midi','schematic'].includes(extra.importType);
+    if(!extra.license&&!typeOnly)return c;
     return {...c,...extra,description:start?text.slice(0,start-2):''};
 }
 // N.5 公告
@@ -4554,67 +4979,302 @@ function updatePlaylistSource(label){
         el.style.display='none';
     }
 }
-// O.2 渲染快捷歌曲
+// O.2 首页、搜索结果和完整歌单共用卡片。只在查看资料或试听时请求歌曲。
+const songFiles=new Map();
+const songSummaries=new Map();
+const songRequests=new Map();
+
+function songSummary({notes,credits,tempo,songLength,loop,group}){
+    if(!notes.length)throw new Error(t("08f4"));
+    const counts=new Map();
+    let minKey=127,maxKey=0,noteCount=0;
+    for(const {key,instrument,count=1} of notes){
+        minKey=Math.min(minKey,key);
+        maxKey=Math.max(maxKey,key);
+        counts.set(instrument,(counts.get(instrument)||0)+count);
+        noteCount+=count;
+    }
+    const instruments=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a-b);
+    return {credits,instruments,minKey,maxKey,noteCount,group,tempo,sec:songLength/(tempo||20),loop:!!loop};
+}
+
+function cardSource(c){
+    if(c.source==='original')return t("88d7");
+    if(c.source==='public-domain')return t("4efe");
+    return c.source?optionText('source',c.source):'';
+}
+function cardLicense(c){
+    if(c.license==='site-only')return t("c143");
+    if(c.license==='custom')return t("1d4a");
+    return optionText('license',c.license);
+}
+function importLabel(c){
+    return c.importType==='midi'?t("c818"):c.importType==='schematic'?t("58c4"):'';
+}
+
+function hasCardInfo(song){
+    return song.credits&&song.instruments?.length&&song.minKey!=null&&song.maxKey!=null;
+}
+
+function pitchStatus(song){
+    if(song.minKey==null||song.maxKey==null)return null;
+    const low=song.minKey<JAVA_KEY_MIN,high=song.maxKey>JAVA_KEY_MAX;
+    return low&&high?'53a4':low?'2c54':high?'bb43':'761a';
+}
+function splitTags(value){
+    return [...new Set(value.split(/[,，]/).map(s=>s.trim()).filter(Boolean))];
+}
+function cardSpan(cls,value){
+    return '<span class="'+cls+'">'+escapeHtml(value)+'</span>';
+}
+function cardRow(cls,parts){
+    return parts.length?'<div class="'+cls+'">'+parts.join('')+'</div>':'';
+}
+function instrumentDot(id){
+    return '<i class="pl-dot" aria-hidden="true" style="--tone:'+getInstrumentColor(id)+'"></i>';
+}
+function instrumentChip(id,names){
+    return '<span class="pl-instrument">'+instrumentDot(id)+escapeHtml(names[id])+'</span>';
+}
+function pitchDetails(song){
+    const {minKey,maxKey}=song;
+    const status=pitchStatus(song);
+    if(!status)return '';
+    const start=Math.min(minKey,JAVA_KEY_MIN),end=Math.max(maxKey,JAVA_KEY_MAX);
+    // 每个半音占一格，单个音以及刚好落在边界的音也占一格。
+    const band=(cls,lo,hi)=>lo>hi?'':'<span class="pl-range-'+cls+'" style="grid-column:'+(lo-start+1)+'/'+(hi-start+2)+'"></span>';
+    const track='<div class="pl-track" aria-hidden="true" style="grid-template-columns:repeat('+(end-start+1)+',1fr)">'
+        +band('safe',JAVA_KEY_MIN,JAVA_KEY_MAX)
+        +band('outside',minKey,Math.min(maxKey,JAVA_KEY_MIN-1))
+        +band('inside',Math.max(minKey,JAVA_KEY_MIN),Math.min(maxKey,JAVA_KEY_MAX))
+        +band('outside',Math.max(minKey,JAVA_KEY_MAX+1),maxKey)+'</div>';
+    const range=(key,lo,hi)=>'<span>'+escapeHtml(t(key))+' <b class="pl-number">'+getNoteName(lo)+(hi===lo?'':' – '+getNoteName(hi))+'</b></span>';
+    const labels=cardRow('pl-range-labels',[range("e907",minKey,maxKey),range("e908",JAVA_KEY_MIN,JAVA_KEY_MAX)]);
+    const text=status==='761a'?t(status):[t(status),t("9fd7")].join(LANG==='en'?' ':'');
+    return '<section class="pl-range"><h4>'+escapeHtml(t("377b"))+'</h4>'+labels+track
+        +'<p class="pl-explanation">'+escapeHtml(text)+'</p></section>';
+}
+function songDetails(song,compact,names){
+    const {credits:c,group,noteCount,tempo,instruments=[]}=song;
+    const fields=[];
+    if(noteCount)fields.push(t("0cee",{n:noteCount}));
+    if(tempo>0)fields.push(t("1568",{n:tempo}));
+    if(group!=null)fields.push(t("b0d6",{n:group}));
+    if(c?.genre)fields.push(optionText('genre',c.genre));
+    if(compact&&c?.composer)fields.push(t("90aa")+' '+c.composer);
+    if(c?.uploader)fields.push(t("1c84")+' '+c.uploader);
+    if(compact&&c?.source)fields.push(cardSource(c));
+    const keywords=splitTags(c?.tags||'').map(tag=>cardSpan('pl-keyword',tag.startsWith('#')?tag:'#'+tag));
+    return pitchDetails(song)+'<section class="pl-details"><h4>'+escapeHtml(t("91e7"))+'</h4>'
+        +cardRow('pl-band',instruments.map(id=>instrumentChip(id,names)))
+        +cardRow('pl-fields',fields.map(value=>cardSpan('',value)))+cardRow('pl-keywords',keywords)+'</section>';
+}
+function songMeta({id,sec,downloads}){
+    const stat=(cls,icon,value,label)=>'<span class="'+cls+'" role="img" title="'+escapeHtml(label)
+        +'" aria-label="'+escapeHtml(label)+'">'+icon+cardSpan('pl-number',value)+'</span>';
+    let html=id==null?'':cardSpan('pl-id','#'+id);
+    if(sec!=null)html+=stat('pl-duration',ICON_TIME,fmtDuration(sec),t("d4c7")+' '+fmtDuration(sec));
+    if(downloads!=null)html+=stat('pl-downloads',ICON_DOWNLOAD,downloads,t("4da7",{n:downloads}));
+    return html;
+}
+
+let loadedPlaylistId=null,previewPaused=false,pendingPlaylistRequest=null;
+function cancelPendingPlayback(){
+    if(!pendingPlaylistRequest)return;
+    pendingPlaylistRequest=null;
+    syncCardPlayback();
+}
+function updateCardPlayback(card){
+    const {id,name,credits}=card.song;
+    const current=card.localPreview?currentFileOrigin==='local':loadedPlaylistId!=null&&id===loadedPlaylistId;
+    const playing=current&&isPlaying,paused=current&&previewPaused;
+    const play=card.querySelector('.pl-play');
+    const busy=!card.localPreview&&pendingPlaylistRequest?.id===id;
+    const label=busy?t("17b1"):t(playing?"e909":paused?"e90a":"a4a1",{name:credits?.title||name});
+    play.disabled=busy||(card.localPreview&&!hasWebAudio);
+    play.setAttribute('aria-busy',String(busy));
+    play.title=label;
+    play.setAttribute('aria-label',label);
+    play.setAttribute('aria-pressed',String(playing));
+    play.innerHTML=busy?'…':playing?ICON_PAUSE:ICON_PLAY;
+    card.classList.toggle('is-current',playing||paused);
+}
+function syncCardPlayback(){
+    document.querySelectorAll('.playlist-item').forEach(updateCardPlayback);
+}
+function drawSongCard(card){
+    const song=card.song;
+    const {name,credits:c,loop,instruments}=song;
+    const compact=card.parentElement.classList.contains('pl-compact');
+    const info=card.querySelector('.pl-info');
+    const more=card.querySelector('.pl-extra');
+    const title=c?.title||name;
+    const top=[cardSpan('pl-name',title)],credits=[],tags=[];
+    if(loop)top.push(cardSpan('pl-badge pl-loop',t("6095")));
+    if(c){
+        if(c.author)credits.push(cardSpan('pl-author',t("b9f7")+' '+c.author));
+        else tags.push(cardSpan('pl-badge pl-status',t("427f")));
+        if(!compact&&c.composer)credits.push(cardSpan('pl-composer',t("90aa")+' '+c.composer));
+        if(!compact&&c.source)credits.push(cardSpan('pl-source',cardSource(c)));
+        if(c.license)credits.push(cardSpan('pl-license',cardLicense(c)));
+        else tags.push(cardSpan('pl-badge pl-status',t("0888")));
+        if(c.importType)credits.push(cardSpan('pl-import',importLabel(c)+(c.importName?' · '+c.importName:'')));
+    }else{
+        tags.push(cardSpan('pl-badge pl-status',t("51fa")));
+    }
+    const names=t("38ed").split(',');
+    if(instruments?.length){
+        const n=instruments.length;
+        const count=t(n===1?"e911":"31c6",{n});
+        const dots=compact?'<span class="pl-dots">'+instruments.slice(0,4).map(instrumentDot).join('')+'</span>':'';
+        tags.push('<span class="pl-count" title="'+escapeHtml(instruments.map(id=>names[id]).join(', '))+'">'+dots+escapeHtml(count)+'</span>');
+        if(!compact){
+            tags.push(...instruments.slice(0,3).map(id=>instrumentChip(id,names)));
+            if(n>3)tags.push(cardSpan('pl-rest',t("7629",{n:n-3})));
+        }
+    }
+    const status=pitchStatus(song);
+    if(status)tags.push(status==='761a'?cardSpan('pl-badge pl-fit',t("1999")):cardSpan('pl-badge pl-adjust',t("7931")));
+    card.querySelector('.pl-body').innerHTML=cardRow('pl-top',top)+cardRow('pl-credit',credits)+cardRow('pl-tags',tags);
+    card.querySelector('.pl-name').title=title;
+    card.querySelector('.pl-meta').innerHTML=songMeta(song);
+    card.classList.toggle('is-expanded',!more.hidden);
+    if(!more.hidden)more.innerHTML=songDetails(song,compact,names);
+    info.hidden=card.localPreview&&!hasCardInfo(song);
+    info.textContent=more.hidden?(hasCardInfo(song)?t("4598"):t("5329")):t("be6e");
+    info.title=hasCardInfo(song)?'':t("b83c");
+    info.setAttribute('aria-expanded',String(!more.hidden));
+    info.setAttribute('aria-label',info.textContent+' · '+title);
+    updateCardPlayback(card);
+}
+
+function createSongCard(container,song){
+    const card=document.createElement('article');
+    card.className='playlist-item';
+    card.localPreview=container.id==='creditPreview';
+    card.song=song;
+    card.innerHTML='<button type="button" class="pl-play"></button><div class="pl-body"></div>'
+        +'<div class="pl-side"><span class="pl-meta"></span><button type="button" class="pl-info" aria-live="polite"></button></div>'
+        +'<div class="pl-extra" hidden></div>';
+    const more=card.querySelector('.pl-extra'),info=card.querySelector('.pl-info');
+    more.id=container.id+'-details-'+container.childElementCount;
+    info.setAttribute('aria-controls',more.id);
+    const play=card.querySelector('.pl-play');
+    play.addEventListener('click',()=>{
+        if(card.localPreview||card.song.id===loadedPlaylistId)document.getElementById('playBtn').click();
+        else loadSongFromPlaylist(card.song);
+    });
+    info.addEventListener('click',async()=>{
+        if(more.hidden&&!hasCardInfo(card.song)&&!card.localPreview){
+            info.disabled=true;
+            info.textContent=t("17b1");
+            try{
+                await getPlaylistFile(card.song);
+            }catch(e){
+                info.textContent=t("cfb7");
+                info.setAttribute('aria-label',info.textContent+' · '+card.song.name);
+                return;
+            }finally{info.disabled=false;}
+        }
+        more.hidden=!more.hidden;
+        drawSongCard(card);
+    });
+    container.append(card);
+    drawSongCard(card);
+    return card;
+}
+function renderSongCards(container,songs){
+    container.replaceChildren();
+    for(const song of songs)createSongCard(container,{...song,...songSummaries.get(song.id)});
+}
 function renderLatestSongs(songs){
     const container=document.getElementById('latestSongs');
-    if(!container)return;
-    if(!songs||songs.length===0){
-        container.innerHTML='<span style="color:var(--text-muted); font-size:13px;">'+t("69c5")+'</span>';
+    if(!songs.length){container.textContent=t("69c5");return;}
+    renderSongCards(container,songs.slice(0,4));
+}
+
+// 只筛选当前页已经取得的资料，不为筛选批量下载歌曲。
+function applyPlaylistFilter(){
+    const filter=document.querySelector('#playlistFilters [aria-pressed="true"]').dataset.filter;
+    const cards=document.querySelectorAll('#playlistList .playlist-item');
+    let unknown=0,matched=0;
+    for(const card of cards){
+        const song=card.song;
+        let match=true;
+        if(filter==='pitch'){
+            const status=pitchStatus(song);
+            match=status===null?null:status==='761a';
+        }
+        if(filter==='license')match=song.credits?!!song.credits.license:null;
+        if(filter==='loop')match=song.loop;
+        if(match==null)unknown++;
+        if(match)matched++;
+        card.hidden=!match;
+    }
+    const tips=[];
+    if(cards.length&&!matched)tips.push(t("e905"));
+    if(unknown)tips.push(t(unknown===1?"e913":"e906",{n:unknown}));
+    document.getElementById('playlistFilterStatus').textContent=tips.join(' ');
+}
+// O.3 读取资料和播放共用同一请求。缓存限于本页内存，不在浏览歌单时批量下载。
+function getPlaylistFile(song){
+    const id=song.id;
+    if(songFiles.has(id))return Promise.resolve({buffer:songFiles.get(id)});
+    if(songRequests.has(id))return songRequests.get(id);
+    const request=fetchPlaylistFile(id).then(buffer=>{
+        const parsed=parseCBND(buffer);
+        const summary=songSummary(parsed);
+        songSummaries.set(id,summary);
+        if(songSummaries.size>30)songSummaries.delete(songSummaries.keys().next().value);
+        songFiles.set(id,buffer);
+        if(songFiles.size>5)songFiles.delete(songFiles.keys().next().value);
+        for(const card of document.querySelectorAll('.playlist-item')){
+            if(card.song.id!==id)continue;
+            Object.assign(card.song,summary);
+            drawSongCard(card);
+        }
+        applyPlaylistFilter();
+        return {buffer,parsed};
+    }).finally(()=>songRequests.delete(id));
+    songRequests.set(id,request);
+    return request;
+}
+async function fetchPlaylistFile(id){
+    const path='/api/download/'+encodeURIComponent(id);
+    let resp;
+    try{resp=await apiFetch(path);}
+    catch(e){throw new Error(t("1e90",{path,msg:e.message}));}
+    if(!resp.ok)await apiThrowForResponse(resp);
+    const buffer=await resp.arrayBuffer();
+    if(!buffer.byteLength)throw new Error(t("bab6",{path}));
+    return buffer;
+}
+async function loadSongFromPlaylist(song){
+    // 远程文件读完前保留已有工程和播放状态，避免失败或迟到的请求覆盖新操作。
+    const request={id:song.id};
+    pendingPlaylistRequest=request;
+    syncCardPlayback();
+    let data;
+    try{
+        data=await getPlaylistFile(song);
+    }catch(e){
+        if(request!==pendingPlaylistRequest)return;
+        cancelPendingPlayback();
+        const reason=e.message||String(e);
+        if(!currentFileOrigin){
+            document.getElementById('stats').innerHTML='<span class="error">'+ICON_ERROR+' '+t("2360")+'<br>'
+                +t("f986")+escapeHtml(song.name)+'<br>'+t("dd64")+escapeHtml(reason).replace(/\n/g,'<br>')+'</span>';
+        }
+        showToast(isApiUnreachable(e)?API_DEAD_MSG:t("38d2",{reason}),'error');
         return;
     }
-    container.innerHTML=songs.map(song=>`
-        <span class="playlist-item" data-file="${escapeHtml(song.file)}" data-type="${escapeHtml(song.type)}" data-name="${escapeHtml(song.name)}">
-            ${escapeHtml(song.name)}
-            <span class="badge">${escapeHtml(song.type)}</span>
-        </span>
-    `).join('');
-    container.querySelectorAll('.playlist-item').forEach(el=>{
-        el.addEventListener('click',function(){
-            const nm=this.getAttribute('data-name');
-            loadSongFromPlaylist(this.dataset.file,this.dataset.type,nm);
-        });
-    });
-}
-// O.3 加载在线歌曲
-async function loadSongFromPlaylist(filePath,type,displayName){
-    const generation=beginSongLoad();
+    if(request!==pendingPlaylistRequest)return;
+    beginSongLoad();
     document.getElementById('fileInput').value='';
-    const statsEl=document.getElementById('stats');
-    const shortName=String(filePath).split('/').pop();
-    try{
-        let resp;
-        try{resp=await fetch(filePath);}catch(netErr){const msg=netErr&&netErr.message?netErr.message:String(netErr);throw new Error(t("1e90",{path:filePath,msg:msg}));}
-        if(!resp.ok){
-
-            let why='';
-            try{
-                const ej=await resp.json();
-                why=apiErrDescribe(ej&&ej.error,resp.status);
-            }catch(_){
-                why=t("4de8",{status:resp.status,text:(resp.statusText?(' '+resp.statusText):'')});
-            }
-            throw new Error(t("7657",{path:filePath,why:why}));
-        }
-        let buffer;
-        try{buffer=await resp.arrayBuffer();}catch(readErr){const msg=readErr&&readErr.message?readErr.message:String(readErr);throw new Error(t("0345",{path:filePath,msg:msg}));}
-        if(!buffer||buffer.byteLength===0)throw new Error(t("bab6",{path:filePath}));
-
-        const nameForFile=(displayName&&String(displayName).trim())?String(displayName).trim():filePath;
-        if(generation!==fileGeneration)return;
-        handleFile(buffer,type,nameForFile,'online');
-        if(hasWebAudio&&currentFileOrigin==='online')setTimeout(()=>{
-            if(generation===fileGeneration)startPreview();
-        },100);
-    }catch(e){
-        if(generation!==fileGeneration)return;
-        const fullMsg=(e&&e.message)?e.message:String(e);
-        console.error(t("d287",{path:filePath}),e);
-        const dead=isApiUnreachable(e);
-
-        if(statsEl)statsEl.innerHTML='<span class="error">'+ICON_ERROR+' '+t("2360")+'<br>'
-            +t("f986")+escapeHtml(shortName)+'<br>'
-            +t("dd64")+escapeHtml(fullMsg).replace(/\n/g,'<br>')+'</span>';
-        showToast(dead?API_DEAD_MSG:t("38d2",{reason:fullMsg}),'error');
+    handleFile(data.buffer,'cbnd',song.name,'online',data.parsed);
+    if(currentFileOrigin==='online'){
+        loadedPlaylistId=song.id;
+        if(hasWebAudio)startPreview();
     }
 }
 // O.4 歌单弹窗事件
@@ -4626,6 +5286,14 @@ function initApiPanel(){
     apiInitSortBar();
 }
 function initPlaylistEvents(){
+    const filters=document.getElementById('playlistFilters');
+    filters.addEventListener('click',e=>{
+        const button=e.target.closest('button[data-filter]');
+        if(!button)return;
+        for(const el of filters.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===button));
+        applyPlaylistFilter();
+        document.getElementById('playlistList').scrollTop=0;
+    });
 
     document.getElementById('openPlaylistBtn').addEventListener('click',function(){
         const modal=document.getElementById('playlistModal');
@@ -4633,9 +5301,15 @@ function initPlaylistEvents(){
         document.body.style.overflow='hidden';
         apiRenderPage(1).catch(function(e){console.warn(t("811c"),e);});
     },true);
+    document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&!e.isComposing&&!document.getElementById('playlistModal').classList.contains('hidden')){
+            document.getElementById('closePlaylistBtn').click();
+        }
+    });
     document.getElementById('closePlaylistBtn').addEventListener('click',function(){
         document.getElementById('playlistModal').classList.add('hidden');
         document.body.style.overflow='';
+        document.getElementById('openPlaylistBtn').focus({preventScroll:true});
     },true);
 }
 // P 复制弹窗
@@ -4720,7 +5394,7 @@ function drawImportCanvas(){
     const total=lastChainCmds?lastChainCmds.length:0;
     if(total===0){
         ctx.fillStyle=mutedColor;
-        ctx.font='16px monospace';
+        ctx.font='16px '+CANVAS_UI_FONT;
         ctx.fillText(t("5091"),w/2,h/2);
         return;
     }
@@ -4753,14 +5427,14 @@ function drawImportCanvas(){
     ctx.font='bold '+Math.round(Math.min(w,h)*0.18)+'px monospace';
     ctx.fillText('#'+importSeq,cx,cy-4);
     ctx.fillStyle=countColor;
-    ctx.font=Math.round(Math.min(w,h)*0.055)+'px monospace';
+    ctx.font=Math.round(Math.min(w,h)*0.055)+'px '+CANVAS_UI_FONT;
     ctx.fillText(t("79ce",{n:importCopiedSet.size,total:total}),cx,cy+Math.round(Math.min(w,h)*0.13));
     let hintText;
     if(allCopied)hintText=t("745c");
     else if(isCurrentCopied)hintText=t("09e3");
     else hintText=t("61ac")+importSeq;
     ctx.fillStyle=hintColor;
-    ctx.font=Math.round(Math.min(w,h)*0.055)+'px monospace';
+    ctx.font=Math.round(Math.min(w,h)*0.055)+'px '+CANVAS_UI_FONT;
     ctx.fillText(hintText,cx,h-Math.round(Math.min(w,h)*0.08));
 }
 function updateImportNav(){
@@ -5422,7 +6096,7 @@ function generateWorldIcon(songName,durationStr,instrumentCount){
     ctx.fillStyle='#CCCCCC';
     ctx.fillText(t("7273",{d:durationStr}),400,285);
     ctx.fillText(t("002b",{n:instrumentCount}),400,330);
-    ctx.font='16px monospace';
+    ctx.font='16px '+CANVAS_UI_FONT;
     ctx.fillStyle='#888888';
     ctx.textAlign='right';
     ctx.fillText('@ZeroRaltal',780,430);
@@ -5802,9 +6476,8 @@ async function exportMcWorld(){
 // S 交互反馈与弹窗保护
 // S.1 按钮按压反馈
 document.addEventListener('pointerdown',function(e){
-    const btn=e.target.closest('button,.playlist-item');
-    if(!btn)return;
-    if(btn.tagName==='BUTTON'&&btn.disabled)return;
+    const btn=e.target.closest('button');
+    if(!btn||btn.disabled)return;
     clearTimeout(btn._pressedTimer);
     btn.classList.add('pressed');
     btn._pressedTimer=setTimeout(function(){btn.classList.remove('pressed');},250);
@@ -5917,7 +6590,7 @@ function normalizeNbsKeyRange(notes,loByte,hiByte){
     const hi=(hiByte|0)+9;
     return foldKeysInPlace(notes,lo,hi);
 }
-function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,composer,description){
+function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,composer,description,importName){
     const bytes=[];
     const u8=v=>{bytes.push(v&0xFF);};
     const i16=v=>{v=Math.max(-32768,Math.min(32767,v|0));bytes.push(v&0xFF,(v>>8)&0xFF);};
@@ -5973,7 +6646,7 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,c
     i16(tempoField);
     u8(0);u8(10);u8(4);
     i32(0);i32(0);i32(0);i32(0);i32(0);
-    str('');
+    str(importName);
     u8(loopOn?1:0);
     u8(loopOn?Math.max(0,Math.min(255,lp.totalLoops|0)):0);
     i16(loopOn?(lp.startTick|0):0);
@@ -6033,7 +6706,7 @@ function doExportNBS(){
     const tempoValue=previewTimePerTick>0?1000/previewTimePerTick:20;
     const c=currentCredits;
     const description=describeNBSCredits(c);
-    const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,currentSongName,c.author,c.composer,description);
+    const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,currentSongName,c.author,c.composer,description,c.importName);
     downloadBinary(built.bytes,`${originalFileName||'song'}.nbs`,'application/octet-stream');
 }
 // T.3.2 导出为 WAV（离线渲染，用内置音源）
@@ -7312,6 +7985,7 @@ const API_REQ_TIMEOUT_MS=8000;
 
 function apiLoadConfig(){
     try{
+        sessionStorage.removeItem('cbnd_api_etag_v1');
         localStorage.removeItem('cbnd_api_enabled');
         localStorage.removeItem('cbnd_api_base');
     }catch(_){}
@@ -7373,29 +8047,32 @@ async function apiProbe(){
     }
 }
 
-function apiToPlaylistItem(s,idx){
-    return {
-        index:idx+1,
-        name:s.name,
-
-        file:apiBase.replace(/\/+$/,'')+'/api/download/'+encodeURIComponent(s.id),
-        type:'cbnd',
-        durationSec:s.sec,
-        instrumentGroups:(s.group!=null?s.group:0),
-        tempo:(s.tempo!=null?s.tempo:20),
-        supportsLoop:(s.loop===true),
-        downloads:(s.downloads||0),
-
-        geo:s.geo||'',
-        apiId:s.id
-    };
+// 歌单数据同时用于渲染和会话缓存。仅接收展示所需字段，不保留上传者的 IP 或属地。
+function apiToPlaylistItem(s){
+    const {id,name,sec,group,downloads,tempo,loop,minKey,maxKey,noteCount,instruments}=s;
+    const song={id,name,sec,group,downloads,tempo,loop,noteCount};
+    if(s.credits){
+        const c={};
+        for(const key of ['title','author','composer','uploader','source','license','genre','tags']){
+            if(typeof s.credits[key]==='string')c[key]=s.credits[key];
+        }
+        song.credits=Object.assign(c,importMetadata(s.credits.importName,s.credits.importType));
+    }
+    if(Array.isArray(instruments)){
+        song.instruments=[...new Set(instruments.filter(n=>Number.isInteger(n)&&n>=0&&n<CBND_INSTRUMENT_ORDER.length))];
+    }
+    if(Number.isInteger(minKey)&&Number.isInteger(maxKey)&&minKey>=0&&minKey<=maxKey&&maxKey<=127){
+        song.minKey=minKey;
+        song.maxKey=maxKey;
+    }
+    return song;
 }
 
 let apiPageCache={};
 let apiTotal=0;
 let apiTotalPages=1;
 
-const API_ETAG_KEY='cbnd_api_etag_v1';
+const API_ETAG_KEY='cbnd_api_etag_v2';
 let apiEtagStore=null;
 function apiEtagLoad(){
     if(apiEtagStore)return apiEtagStore;
@@ -7441,7 +8118,9 @@ async function apiFetchJsonCached(url){
         r=await apiFetch(url);
     }
     if(!r.ok)await apiThrowForResponse(r);
-    const j=await r.json();
+    const {ok,unchanged,items,total,totalPages,sha256,error}=await r.json();
+    if(!ok)throw new Error(apiErrText(error,r.status));
+    const j={ok,unchanged,total,totalPages,sha256,items:items?.map(apiToPlaylistItem)};
     const etag=r.headers.get('ETag');
     if(etag){
         store[url]={etag:etag,body:j};
@@ -7482,11 +8161,10 @@ function apiFpSet(url,fp){
     apiFpSave();
 }
 
-function apiPageFromJson(j,page,size){
+function apiPageFromJson(j){
     if(!j||j.ok!==true||!Array.isArray(j.items))throw new Error(apiErrText(j&&j.error));
-    const base=(page-1)*size;
     return {
-        items:j.items.map((s,i)=>apiToPlaylistItem(s,base+i)),
+        items:j.items,
         total:j.total||0,
         totalPages:j.totalPages||1,
     };
@@ -7511,7 +8189,7 @@ async function apiFetchPageSmart(url,page,onLocal){
     }
 
     const j=await apiFetchJsonCached(url);
-    const out=apiPageFromJson(j,page,size);
+    const out=apiPageFromJson(j);
 
     if(page<=(out.totalPages||1))apiCachePage(page,size,out,query);
     if(j&&j.sha256)apiFpSet(url,j.sha256);
@@ -7532,7 +8210,7 @@ async function apiRevalidatePage(url,page,size,fp,query){
         return;
     }
 
-    const out=apiPageFromJson(j,page,size);
+    const out=apiPageFromJson(j);
 
     if(page<=(out.totalPages||1))apiCachePage(page,size,out,query);
     if(j.sha256)apiFpSet(url,j.sha256);
@@ -7632,51 +8310,9 @@ function apiPaintPage(page,data){
         listEl.innerHTML='<div style="color:var(--text-muted); padding:20px; text-align:center;">'
             +(apiQuery?t("59b8")+'<br><span style="font-size:12px;color:var(--text-secondary);">'+t("0362")+'</span>':t("9380"))+'</div>';
     }else{
-        listEl.innerHTML=items.map(function(song){
-
-            const dur=song.durationSec!=null?fmtDuration(song.durationSec):'--:--';
-            const group=(song.instrumentGroups!=null?song.instrumentGroups:'--');
-            const tempo=song.tempo!=null?song.tempo:'--';
-            const dl=song.downloads||0;
-            const loopTag=song.supportsLoop
-                ?'<span class="badge" style="background:var(--text-success);color:var(--badge-loop-text);">'+t("6095")+'</span>'
-                :'';
-
-            const tip=song.name+'　ID '+song.apiId
-                +(song.geo?t("cab1",{where:song.geo}):'')
-;
-            return '<div class="playlist-item" data-file="'+escapeHtml(song.file)+'" data-type="cbnd"'
-                +' data-name="'+escapeHtml(song.name)+'"'
-                +' title="'+escapeHtml(tip)+'">'
-                +'<span class="info">'
-                +'<span class="pl-id" style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
-                +'<span class="pl-name">'+escapeHtml(song.name)+'</span>'
-                +'</span>'
-
-                +'<span class="pl-meta" style="display:flex; gap:8px; align-items:center; font-family:monospace; color:var(--text-muted);">'
-                +'<span>'+escapeHtml(dur)+'</span>'
-                +'<span class="pl-sep">|</span>'
-                +'<span>'+escapeHtml(String(group))+' CB</span>'
-                +'<span class="pl-sep">|</span>'
-                +'<span>'+escapeHtml(String(tempo))+' t/s</span>'
-                +'<span class="pl-sep">|</span>'
-                +'<span class="pl-dl">↓'+dl+'</span>'
-                +loopTag
-                +'</span>'
-                +'</div>';
-        }).join('');
-        listEl.querySelectorAll('.playlist-item').forEach(function(el){
-            el.addEventListener('click',function(){
-
-                const nm=this.getAttribute('data-name');
-
-                loadSongFromPlaylist(this.dataset.file,this.dataset.type,nm);
-                document.getElementById('playlistModal').classList.add('hidden');
-                document.body.style.overflow='';
-
-            });
-        });
+        renderSongCards(listEl,items);
     }
+    applyPlaylistFilter();
 
     const info=document.getElementById('playlistPageInfo');
     if(info)info.textContent=t("8d79",{page:page,total:totalPages});
@@ -7690,13 +8326,14 @@ function apiPaintPage(page,data){
 
 function fmtDuration(sec){
     if(sec==null||isNaN(sec))return '';
-    const m=Math.floor(sec/60), s=Math.round(sec%60);
+    const seconds=Math.round(sec);
+    const m=Math.floor(seconds/60), s=seconds%60;
     return m+':'+String(s).padStart(2,'0');
 }
 
 async function apiRenderRandom(){
     try{
-        const r=await apiFetch('/api/random?count=5');
+        const r=await apiFetch('/api/random?count=4');
         if(!r.ok)await apiThrowForResponse(r);
         const j=await r.json();
         if(!j||j.ok!==true)throw new Error(apiErrText(j&&j.error,r.status));
@@ -7856,6 +8493,8 @@ function creditRows(c){
         ["e63a",c.composer],
         ["ee64",c.fileComposer],
         ["1c84",c.uploader],
+        ["5125",importLabel(c)],
+        ["bf58",c.importName],
         ["6da7",c.genre&&optionText('genre',c.genre)],
         ["0e57",c.source&&optionText('source',c.source)],
         ["069d",c.license==='site-only'?license+'\n'+t("a5b8"):license,licenseUrl(c.license)],
@@ -7899,6 +8538,8 @@ function loadSongCredits(fileName){
     renderCredits(document.getElementById('songCreditText'),{...c,title:c.title||originalFileName});
     if(online)return;
     document.getElementById('creditFileName').textContent=fileName;
+    document.getElementById('importNameRow').hidden=!currentImportName;
+    document.getElementById('importNameValue').textContent=currentImportName;
     document.getElementById('creditFileSize').textContent=(currentFileArrayBuffer.byteLength/1024).toFixed(1)+' KB';
     const original=document.getElementById('creditOriginal');
     original.hidden=!c.author&&!c.license;
@@ -7908,9 +8549,90 @@ function loadSongCredits(fileName){
     creditFields.composer.value=c.composer||'';
     creditFields.genre.value=c.genre||'';
     creditFields.url.value=c.url||'';
-    creditFields.tags.value=c.tags||'';
+    setCreditTags(c.tags||'');
+    updateCreditSong();
     // 不从原文件推定投稿人、授权或同意，也不将本地工程备注自动公开。
     refreshCreditForm();
+}
+
+// 表单只保存逗号分隔的字符串。输入中的最后一项尚未确认时，也计入预览和保存。
+const tagInput=document.getElementById('creditTags');
+const tagList=document.getElementById('creditTagList');
+function setCreditTags(value){
+    const tags=splitTags(value);
+    creditFields.tags.value=tags.join(', ');
+    tagList.replaceChildren();
+    for(const name of tags){
+        const chip=document.createElement('span');
+        chip.className='credit-tag';
+        const text=document.createElement('bdi');
+        text.textContent=name;
+        const remove=document.createElement('button');
+        remove.type='button';
+        remove.textContent='×';
+        remove.setAttribute('aria-label',t("e90e",{name}));
+        remove.addEventListener('click',()=>{
+            setCreditTags(tags.filter(tag=>tag!==name).join(', '));
+            tagInput.dispatchEvent(new Event('input',{bubbles:true}));
+            tagInput.focus();
+        });
+        chip.append(text,remove);
+        tagList.append(chip);
+    }
+}
+function commitTags(all){
+    const parts=tagInput.value.split(/[,，]/);
+    if(!all&&parts.length===1)return;
+    const pending=all?'':parts.pop();
+    if(parts.some(part=>part.trim()))setCreditTags([creditFields.tags.value,...parts].join(','));
+    tagInput.value=pending;
+}
+function initCreditTags(){
+    tagInput.addEventListener('keydown',e=>{
+        if(e.isComposing||e.keyCode===229)return;
+        if(e.key==='Enter'||e.key===','||e.key==='，'){
+            e.preventDefault();
+            commitTags(true);
+        }else if(e.key==='Backspace'&&!tagInput.value&&tagList.lastElementChild){
+            e.preventDefault();
+            tagList.lastElementChild.querySelector('button').click();
+        }
+    });
+    tagInput.addEventListener('input',e=>{if(!e.isComposing)commitTags(false);});
+    tagInput.addEventListener('compositionend',()=>commitTags(false));
+    tagInput.addEventListener('blur',e=>{if(!tagList.contains(e.relatedTarget))commitTags(true);});
+}
+
+// 只在载入文件或转换设置变化时扫描音符。编辑表单时复用摘要。
+function updateCreditSong(){
+    const {cmds,tempo}=currentCBNDSource();
+    const groups=cbndGroups(cmds);
+    let songLength=0;
+    const notes=groups.map(({instrId,key,ticks})=>{
+        for(const tick of ticks)songLength=Math.max(songLength,tick);
+        return {instrument:instrId,key,count:ticks.length};
+    });
+    const summary=notes.length?songSummary({notes,tempo,songLength,loop:currentLoop,group:groups.length}):{};
+    const preview=document.getElementById('creditPreview');
+    const song={...summary,credits:readCreditForm(),name:t("e910")};
+    if(preview.firstElementChild){
+        preview.firstElementChild.song=song;
+        drawSongCard(preview.firstElementChild);
+    }else createSongCard(preview,song);
+}
+function updateCreditPreview(c){
+    const card=document.querySelector('#creditPreview .playlist-item');
+    card.song.credits=c;
+    drawSongCard(card);
+    const fields=document.getElementById('creditSummaryFields');
+    const labels=[
+        ['title','9e98'],['author','5ed1'],['composer','e63a'],['uploader','1c84'],
+        ['fileAuthor','3c97'],['fileComposer','ee64'],['genre','6da7'],['source','0e57'],
+        ['license','069d'],['url','ef54'],['basis','9054'],['description','526e'],
+        ['tags','1331'],['importType','5125'],['importName','bf58']
+    ];
+    fields.textContent=labels.filter(([key])=>c[key]).map(([,key])=>t(key)).join(' · ');
+    document.getElementById('creditSummary').hidden=!fields.textContent;
 }
 
 function readCreditForm(){
@@ -7918,7 +8640,10 @@ function readCreditForm(){
     for(const [key,value] of new FormData(creditForm)){
         if(value.trim())c[key]=value.trim();
     }
-    if(c.tags)c.tags=Array.from(new Set(c.tags.split(/[,，]/).map(s=>s.trim()).filter(Boolean))).join(', ');
+    const tags=splitTags([c.tags,tagInput.value].join(','));
+    if(tags.length)c.tags=tags.join(', ');
+    if(currentCredits.importType)c.importType=currentCredits.importType;
+    if(currentImportName&&document.getElementById('shareImportName').checked)c.importName=currentImportName;
     const embedded=currentCredits.fileAuthor||currentCredits.author;
     if(embedded&&embedded.trim()!==c.author)c.fileAuthor=embedded;
     const composer=currentCredits.fileComposer||currentCredits.composer;
@@ -7943,7 +8668,7 @@ function refreshCreditForm(){
         hint.textContent=licenseTerms(license)+'  ';
         hint.append(creditLink(licenseUrl(license),t("2692")));
     }
-    renderCredits(document.getElementById('creditPreview'),readCreditForm());
+    updateCreditPreview(readCreditForm());
 }
 
 function setUploadStatus(message,color='var(--text-secondary)'){
@@ -7964,7 +8689,7 @@ function validateSubmission(publish){
             if(!field.checked)field.setCustomValidity(t("4cc6"));
         }else if(field.required&&!field.value.trim()){
             field.setCustomValidity(t("79a7"));
-        }else if(field.maxLength>0&&field.value.length>field.maxLength){
+        }else if(field.maxLength>0&&(field===tagInput?(c.tags||''):field.value).length>field.maxLength){
             field.setCustomValidity(t("8223",{n:field.maxLength}));
         }else if(field.name==='url'&&c.url&&!sourceUrl(c.url)){
             field.setCustomValidity(t("600d"));
@@ -7994,6 +8719,7 @@ function initCreditForm(){
         copyToClipboard(creditText({...currentCredits,title:currentCredits.title||originalFileName}),this);
     });
     creditForm.addEventListener('input',e=>{
+        cancelPendingPlayback();
         e.target.removeAttribute('aria-invalid');
         e.target.setCustomValidity('');
         setUploadStatus('');
@@ -8002,12 +8728,7 @@ function initCreditForm(){
             refreshCreditForm();
         }
     });
-    creditFields.tags.addEventListener('keydown',function(e){
-        if(e.key==='Enter'&&!e.isComposing){
-            e.preventDefault();
-            if(this.value.trim()&&!/[,，]\s*$/.test(this.value)&&this.value.length+2<=this.maxLength)this.value+=', ';
-        }
-    });
+    initCreditTags();
     document.getElementById('saveCredits').addEventListener('click',()=>{
         const c=validateSubmission(false);
         if(!c)return;
@@ -8121,12 +8842,14 @@ function apiRenderStatus(online){
     el.innerHTML='<span style="color:var(--text-muted);">'+t("82d8")+why+'</span>';
 }
 
+function currentCBNDSource(){
+    const bedrock=document.querySelector('input[name="targetPlatform"]:checked').value==='bedrock';
+    const cmds=bedrock?lastChainCmds:generateChainCmdsForPlatform('bedrock');
+    return {cmds,tempo:Math.min(255,Math.round(1000/previewTimePerTick))};
+}
 function buildCurrentCBND(){
-    const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
-    const cmds=(currentPlatform==='bedrock')?lastChainCmds:generateChainCmdsForPlatform('bedrock');
-    if(!cmds||cmds.length===0)throw new TypeError(t("915d"));
-    const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
-
+    const {cmds,tempo}=currentCBNDSource();
+    if(!cmds.length)throw new TypeError(t("915d"));
     return buildCBNDStream(cmds,tempo);
 }
 

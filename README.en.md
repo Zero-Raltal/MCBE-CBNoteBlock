@@ -138,7 +138,7 @@ Before export the page reports notes, repeaters, dust, rows, layers, size and ma
 
 - notes are dropped because "too many notes at once" (with the per-step capacity);
 - a row cannot be filled to the target row length (structure still works, edges uneven);
-- notes fall outside the note block range (F#3–F#5) and were folded into range.
+- notes are too high or too low for note blocks (F#3–F#5) and have been adjusted.
 
 ---
 
@@ -148,16 +148,18 @@ Data comes from **`https://api.c.zero0.asia`**.
 
 - Search by name, or `#ID` for an exact match.
 - Paging, page jump, and sorting (time / name / duration / instrument groups / downloads, asc or desc).
-- Random picks on the landing view.
-- Click a song to load and preview it.
+- The home page recommends up to four songs. Press the round play button to play, pause or resume. The current song is highlighted in both lists. Select text anywhere else on the card without changing playback.
+- Cards show credits, license and instruments. The number by the download icon counts downloads. Shared MIDI and schematic names appear beside the import label. Choose **Details** for full names, instruments, song parameters and tags.
+- **Filter this page** uses only the information available for the current page. Songs missing the selected field are left out. Choose **All** and then **View info** to read one song without interrupting playback or a local submission.
+- **Original pitch on all platforms** refers only to pitch. **JE needs pitch changes** means some notes fall outside the note block range. Java Edition commands and redstone note blocks in both editions shift those notes by octaves. Bedrock `/playsound` keeps the original pitch. **Details** shows the song and note block ranges, with notes in range in green and notes outside in amber. The labels do not assess redstone timing.
 - When a search returns nothing the page suggests translating the title into Simplified Chinese and retrying (the library is mostly Chinese titles).
 - When the service is down (tunnel closed, timeout) the status bar explains why instead of failing silently.
 
 ### Submissions and credits
 
-Local import, playback and ordinary exports do not require submission. Once a local file loads, choose **Add credits and submit** to preview the public details.
+Local import, playback and ordinary exports do not require submission. Once a local file loads, choose **Add credits and submit** to see a live playlist card and the fields that will be saved. Press Enter or type a comma to add a tag. Select × to remove it.
 
-1. Check the title, **project author** and original composer. Enter the submitter’s public name separately. The form reads existing NBS credits and leaves the public description blank so local notes stay private.
+1. Check the title, **project author** and original composer. Enter the submitter’s public name separately. The form reads existing NBS credits and leaves the public description blank so local notes stay private. For MIDI and schematic imports, only the import type is shared by default. Check **Also publish the imported file name** to include the name in your submission.
 2. Select the genre, source and project license. Adaptations, arrangements of public domain works and reposts require a source link and the basis for sharing. Preserve the original credits and terms when reposting. Explain any custom terms. Omit private messages and personal contact details.
 3. **Save credited CBND** creates a local copy, even offline. **Submit for review** requires permission for conversion, listing, playback and download. The page checks for duplicates before sending the credited CBND. A duplicate or failed check stops the upload. The 512 KB limit includes credits. Hourly quotas still apply.
 4. After loading a credited file or library entry, view or copy its credits below the player. Ordinary exports retain the file’s existing credits. NBS exports include source and license details in the description. Missing information stays unspecified.

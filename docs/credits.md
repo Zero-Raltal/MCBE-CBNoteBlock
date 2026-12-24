@@ -25,12 +25,35 @@
 | --- | --- |
 | `title`, `author`, `composer`, `uploader` | 曲名、工程作者、原曲作曲人、投稿人 |
 | `fileAuthor`, `fileComposer` | 填写值变更时保留的文件原署名 |
+| `importType`, `importName` | 导入类型为 `midi` 或 `schematic`。导入文件名可选，去掉目录后保存 |
 | `genre`, `tags`, `description` | 流派、以逗号分隔的标签、说明 |
 | `source` | `original`、`adaptation`、`public-domain`、`repost` |
 | `license` | `site-only`、[六种 CC 4.0 许可](https://creativecommons.org/cc-licenses/)的标识符、`CC0-1.0`、`custom` |
 | `url`, `basis` | 公开来源链接、授权依据和使用范围 |
 
-[标准 NBS 文件头](https://noteblock.studio/nbs)的曲名、作者、原作者分别保存前三项署名。附加字段写在说明末尾，以 `[CBND credits v1]` 单独成行，每行采用 `key = value`，多行值的续行缩进两空格。`terms` 供人阅读。重新导入时只解析带完整标记和许可字段的块。普通文本说明不会被推断为许可。
+[标准 NBS 文件头](https://noteblock.studio/nbs)的曲名、作者、原作者分别保存前三项署名。附加字段写在说明末尾，以 `[CBND credits v1]` 单独成行，每行采用 `key = value`，多行值的续行缩进两空格。`terms` 供人阅读。重新导入时仅识别含许可字段的完整块，或仅含有效 `importType` 的块。普通文本说明不会被推断为许可。
+
+[Note Block World 的歌曲资料](https://noteblock.world/help/browsing-songs)将导入记录与作者分开。这里从 NBS 的 MIDI/Schematic 文件名识别 `.mid`、`.midi`、`.schematic` 和 `.schem`。直接导入 MIDI 也标为 MIDI 导入。缺少记录时不推断原创或手工制谱。保存署名版和投稿时仅在勾选公开文件名后写入 `importName`，由 CBND 导出 NBS 时把已公开的名称写入标准头字段。导入方式与作品来源、许可各自独立。
+
+## 歌单摘要与隐私
+
+首页推荐、完整歌单和搜索结果共用卡片。服务端可在 `/api/random`、`/api/songs` 和 `/api/search` 的每个条目上附加下列摘要，客户端即可直接展示。建议在入库时从审核通过的 CBND 计算。
+
+```json
+{
+  "id": 7, "name": "示例曲目", "sec": 32, "tempo": 20, "loop": false,
+  "credits": {"author": "示例制谱人", "source": "adaptation", "license": "site-only", "importType": "midi"},
+  "instruments": [0, 5], "minKey": 42, "maxKey": 69, "noteCount": 120
+}
+```
+
+- `credits` 仅需公开的曲名、署名、流派、来源、许可、导入记录和标签。歌单没有提供这些资料时省略该字段，卡片在曲名下方提示「歌单未列出署名和许可」。只有确认文件没有相关资料时才返回空对象。点击「查看资料」或试听后，卡片根据文件中的实际内容更新，不给曲名添加版本标记。若下载接口按请求计数，首次查看资料也可能计入下载量。
+- `importName` 只应包含投稿人同意公开的文件名。卡片在导入方式旁显示文件名，只有 `importType` 时只显示导入方式。点击「详情」可查看音域、乐器和标签。本页筛选只使用当前搜索页和已读取的歌曲资料，未知值不会当作已满足条件。
+- 标签输入支持回车、半角逗号和全角逗号。保存时去除空项与重复项，仍写入逗号分隔的字符串。卡片预览复用 CBND 的音符分组规则，不会生成投稿请求。
+- `instruments` 为实际发声的 CBND 乐器编号（0–15），按音符数量从多到少排列并去重。`group` 保持原有分组数含义，不能代替乐器种类。播放器仅在当前页面保留最近读取的 5 个文件和 30 份摘要。
+- `minKey` 和 `maxKey` 是未移调的 CBND 键值。[NBS 音符盒范围](https://noteblock.studio/nbs) 33–57 在本项目中加 9，即 42–66，含两端。Java 指令和红石导出会调高低于 42 的音、调低高于 66 的音，每次调整 12 个半音，直到进入范围。基岩版 [`/playsound`](https://minecraft.wiki/w/Commands/playsound) 使用原始倍率。卡片只判断所存音符的音域，无法从 CBND 还原原工程的自定义音色、微调或判断红石时序。
+- 浏览器不再展示投稿者属地，也不将 IP 地址和属地写入歌单会话缓存。升级时清理的是浏览器中的旧版歌单缓存。此项调整不改变投稿请求，无需修改服务端存储或删除历史记录。
+- 如果公开接口仍返回 `geo` 或 IP 地址，访问者仍可从原始响应中看到这些信息。维护者可在生成公开响应时省略相关字段，保留服务端现有的记录和配额管理逻辑。
 
 ## 曲库服务对接
 
