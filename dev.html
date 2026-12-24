@@ -366,12 +366,12 @@
     </div>
     <div class="box">
         <h4 data-i18n="b4ab">1. Chat input</h4>
-		<pre id="chatAddObj">/scoreboard objectives add t dummy</pre>
-		<pre id="chatSetZero">/scoreboard players set @a t 0</pre>
+		<pre id="chatAddObj"></pre>
+		<pre id="chatSetZero"></pre>
 		<h4 data-i18n="b4c0">2. Impulse command block (initial reset and restart)</h4>
-        <pre id="pulseReset">scoreboard players set @a t 0</pre>
+        <pre id="pulseReset"></pre>
         <h4 data-i18n="cc8e">3. Repeating command block</h4>
-        <div id="cycleCmd"><pre>scoreboard players add @a t 1</pre></div>
+        <div id="cycleCmd"><pre></pre></div>
         <h4 data-i18n="844e">4. Chain command block</h4>
         <div id="chainList" class="note-grid"><pre data-i18n="9c11">Not parsed yet</pre></div>
         <button id="copyCycle" data-i18n="0157">Copy loop commands</button>
@@ -2927,12 +2927,21 @@ function getScoreboardName(){
     return sanitizeScoreboardName(el?el.value:'t');
 }
 
-function refreshScoreboardExamples(){
+function getScoreboardCommands(){
     const name=getScoreboardName();
-    const set=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
-    set('chatAddObj','/scoreboard objectives add '+name+' dummy');
-    set('chatSetZero','/scoreboard players set @a '+name+' 0');
-    set('pulseReset','scoreboard players set @a '+name+' 0');
+    return {
+        name,
+        resetCmd:'scoreboard players set @a '+name+' 0',
+        cycleCmd:'scoreboard players add @a '+name+' 1'
+    };
+}
+
+function refreshScoreboardExamples(){
+    const {name,resetCmd,cycleCmd}=getScoreboardCommands();
+    document.getElementById('chatAddObj').textContent='/scoreboard objectives add '+name+' dummy';
+    document.getElementById('chatSetZero').textContent='/'+resetCmd;
+    document.getElementById('pulseReset').textContent=resetCmd;
+    document.querySelector('#cycleCmd pre').textContent=cycleCmd;
 }
 
 function buildScoreboardDat(objectiveName){
@@ -2958,11 +2967,11 @@ function buildScoreboardDat(objectiveName){
 }
 
 let currentLoop=null;
-function buildLoopEntry(){
+function buildLoopEntry(name){
     if(!currentLoop||!currentLoop.enabled)return null;
     const songLength=currentLoop.songLength|0,start=currentLoop.startTick|0;
     if(!(songLength>0)||start<0||start>=songLength)return null;
-    const name=getScoreboardName(),threshold=songLength+1;
+    const threshold=songLength+1;
     return{
         seq:0,
         noteName:t("6095"),
@@ -2984,8 +2993,8 @@ function buildLoopEntry(){
 }
 // H.1 生成循环与连锁指令
 function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVelocity){
-    const sbName=getScoreboardName(),sbTargets=v=>'@a[scores={'+sbName+'='+v+'}]';
-    const cycleCmd=`scoreboard players add @a ${sbName} 1`;
+    const {name:sbName,cycleCmd}=getScoreboardCommands();
+    const sbTargets=v=>'@a[scores={'+sbName+'='+v+'}]';
     let chainCmds=[];
     function pushCmds(sg,sound,pitch,isCustomSound){
         const isPerc=PERCUSSION_INSTRUMENTS.includes(sg.instrument),volume=parseFloat(sg.volumeScale.toFixed(2)).toString(),pitchStr=parseFloat(pitch).toString();
@@ -2994,13 +3003,13 @@ function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVeloc
         let cmd;
         if(shifted.length===1)cmd=`execute as ${sbTargets(shifted[0])} at @s run playsound ${sound} @s ~ ~ ~ ${volume} ${pitchStr}`;
         else{
-            const ranges=[];let s=shifted[0],p=shifted[0];
-            for(let i=1;i<shifted.length;i++){
-                if(shifted[i]===p+1){p=shifted[i];continue;}
-                ranges.push(s===p?`${sbName}=!${s}`:`${sbName}=!${s}..${p}`);
-                s=p=shifted[i];
+            const ranges=[];
+            for(let i=0;i<shifted.length;){
+                const start=shifted[i++];
+                let end=start;
+                while(i<shifted.length&&shifted[i]===end+1)end=shifted[i++];
+                ranges.push(`${sbName}=!${start}`+(start===end?'':'..'+end));
             }
-            ranges.push(s===p?`t=!${s}`:`t=!${s}..${p}`);
             cmd=`execute as ${sbTargets('-1..')} at @s unless entity @s[scores={${ranges.join(',')}}] run playsound ${sound} @s ~ ~ ~ ${volume} ${pitchStr}`;
         }
         chainCmds.push({seq:0,noteName:getNoteName(sg.key),shiftedNoteName:getShiftedNoteName(sg.key,octaveShift),instrument:sg.instrument,instrumentName:instrName,key:sg.key,pitch:pitch,sound:sound,ticks:sg.ticks,tickCount:sg.ticks.length,cmd:cmd});
@@ -3045,7 +3054,7 @@ function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVeloc
         return a.instrument-b.instrument;
     });
     chainCmds.forEach((cmd,i)=>cmd.seq=i+1);
-    const loopEntry=buildLoopEntry();
+    const loopEntry=buildLoopEntry(sbName);
     if(loopEntry){loopEntry.seq=chainCmds.length+1;chainCmds.push(loopEntry);}
     return{cycleCmd,chainCmds};
 }
@@ -3061,7 +3070,7 @@ function buildJavaCommand(ticks,sound,pitch,volume,sbName){
     return `execute as ${sbRange(min,max)} at @s ${gaps.join(' ')} run playsound ${sound} record @s ~ ~ ~ ${volume} ${pitch}`;
 }
 function generateJavaCommands(groups,octaveShift,harpOnly,enableVelocity){
-    const sbName=getScoreboardName();
+    const {name:sbName,cycleCmd}=getScoreboardCommands();
     const MAX_LEN=31520,intermediate=[];
     for(const g of groups){
         const isPerc=PERCUSSION_INSTRUMENTS.includes(g.instrument),effectiveInstrument=(harpOnly&&!isPerc)?0:g.instrument;
@@ -3102,9 +3111,9 @@ function generateJavaCommands(groups,octaveShift,harpOnly,enableVelocity){
         return a.instrument-b.instrument;
     });
     chainCmds.forEach((c,i)=>c.seq=i+1);
-    const loopEntry=buildLoopEntry();
+    const loopEntry=buildLoopEntry(sbName);
     if(loopEntry){loopEntry.seq=chainCmds.length+1;chainCmds.push(loopEntry);}
-    return{cycleCmd:`scoreboard players add @a ${sbName} 1`,chainCmds};
+    return{cycleCmd,chainCmds};
 }
 // H.2 渲染结果
 let lastChainCmds=[];
@@ -3149,7 +3158,7 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     let cycleCmd,chainCmds;
     if(platform==='java')({cycleCmd,chainCmds}=generateJavaCommands(groups,effectiveOctaveShift,harpOnly,enableVelocity));
     else({cycleCmd,chainCmds}=generateCommands(groups,effectiveOctaveShift,harpOnly,effectiveCustomKey,enableVelocity));
-    document.getElementById('cycleCmd').innerHTML=`<pre>${escapeHtml(cycleCmd)}</pre>`;
+    document.querySelector('#cycleCmd pre').textContent=cycleCmd;
     lastChainCmds=chainCmds;
     buildPreviewIndexes(renderNotes,chainCmds);
     if(chainCmds.length===0)document.getElementById('chainList').innerHTML='<div class="cmd-block">'+t("fce7")+'</div>';
@@ -3284,20 +3293,24 @@ document.getElementById('octaveShift').addEventListener('change',function(){
     updateRenderAndRestoreState();
 });
 
-function onScoreboardSettingChanged(){
-    refreshScoreboardExamples();
-    updateRenderAndRestoreState();
-}
-function bindScoreboardInput(id,sanitize){
-    const el=document.getElementById(id);
-    if(!el)return;
-    el.addEventListener('change',function(){
-
-        this.value=sanitize(this.value);
-        onScoreboardSettingChanged();
+function bindScoreboardInput(){
+    const el=document.getElementById('scoreboardName');
+    let lastName=getScoreboardName();
+    function update(){
+        const name=getScoreboardName();
+        if(name===lastName)return;
+        lastName=name;
+        refreshScoreboardExamples();
+        updateRenderAndRestoreState();
+    }
+    // 在输入时更新，避免失焦时重建指令列表，导致紧接着的复制点击丢失。
+    el.addEventListener('input',update);
+    el.addEventListener('change',()=>{
+        el.value=getScoreboardName();
+        update();
     });
 }
-bindScoreboardInput('scoreboardName',sanitizeScoreboardName);
+bindScoreboardInput();
 document.querySelectorAll('input[name="soundMode"]').forEach(radio=>{
     radio.addEventListener('change',function(){
         const customInput=document.getElementById('customSoundInput');
@@ -4376,11 +4389,12 @@ function buildStructureNBT(size,palette,blocks){
 }
 // Q.1 Java 版结构生成
 async function exportJavaNBTStructure(){
-    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
+    const {resetCmd,cycleCmd,chainCmds}=getExportData('java');
+    if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
     const LAYER_W=8,LAYER_D=8;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
-    const total=HEAD+lastChainCmds.length;
+    const total=HEAD+chainCmds.length;
     const layers=Math.ceil(total/PER_LAYER);
     function posOf(idx){
         const layer=Math.floor(idx/PER_LAYER);
@@ -4433,15 +4447,15 @@ async function exportJavaNBTStructure(){
         let name,cmd,auto;
         if(i===0){
             name='minecraft:command_block';
-            cmd='scoreboard players set @a t 0';
+            cmd=resetCmd;
             auto=0;
         }else if(i===1){
             name='minecraft:repeating_command_block';
-            cmd='scoreboard players add @a t 1';
+            cmd=cycleCmd;
             auto=0;
         }else{
             name='minecraft:chain_command_block';
-            cmd=lastChainCmds[i-HEAD].cmd;
+            cmd=chainCmds[i-HEAD].cmd;
             auto=1;
         }
         const props={facing,conditional:'false'};
@@ -4494,11 +4508,12 @@ function bPutVal(a,type,val){
 function bSerializeBE(root){const a=[];bPutTag(a,10,'',root);return new Uint8Array(a);}
 // Q.3 基岩版结构生成
 async function exportBedrockNBTStructure(){
-    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
+    const {resetCmd,cycleCmd,chainCmds}=getExportData('bedrock');
+    if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
     const LAYER_W=8,LAYER_D=8;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
-    const total=HEAD+lastChainCmds.length;
+    const total=HEAD+chainCmds.length;
     const layers=Math.ceil(total/PER_LAYER);
     function posOf(idx){
         const layer=Math.floor(idx/PER_LAYER);
@@ -4563,15 +4578,15 @@ async function exportBedrockNBTStructure(){
         let blockName,cmd,auto;
         if(i===0){
             blockName='minecraft:command_block';
-            cmd='scoreboard players set @a t 0';
+            cmd=resetCmd;
             auto=0;
         }else if(i===1){
             blockName='minecraft:repeating_command_block';
-            cmd='scoreboard players add @a t 1';
+            cmd=cycleCmd;
             auto=0;
         }else{
             blockName='minecraft:chain_command_block';
-            cmd=lastChainCmds[i-HEAD].cmd;
+            cmd=chainCmds[i-HEAD].cmd;
             auto=1;
         }
         const stateIdx=getPaletteIdx(blockName,{facing_direction:facingDir,conditional_bit:0});
@@ -5065,7 +5080,8 @@ function mcwBuildManifestWithLdb(logNumber,fileNumber,fileSize,smallestKey,large
 }
 // R.14 主流程
 async function exportMcWorld(){
-    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
+    const {name:sbName,resetCmd,cycleCmd,chainCmds}=getExportData('bedrock');
+    if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
     const worldName=(originalFileName||currentSongName||'CommandBlockMusic').trim()||'CommandBlockMusic';
     const now=new Date();
     const pad=(n)=>String(n).padStart(2,'0');
@@ -5074,14 +5090,14 @@ async function exportMcWorld(){
 
     const signText=getRedstoneSignText();
     let maxTick=0;
-    for(const c of lastChainCmds){for(const t of c.ticks)if(t>maxTick)maxTick=t;}
+    for(const c of chainCmds){for(const t of c.ticks)if(t>maxTick)maxTick=t;}
     const durationSec=Math.round(maxTick/20);
     const durationStr=`${Math.floor(durationSec/60)}:${pad(durationSec%60)}`;
-    const instrumentCount=new Set(lastChainCmds.filter(c=>!c.isLoop).map(c=>c.instrument)).size;
+    const instrumentCount=new Set(chainCmds.filter(c=>!c.isLoop).map(c=>c.instrument)).size;
     const LAYER_W=16,LAYER_D=16;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
-    const total=HEAD+lastChainCmds.length;
+    const total=HEAD+chainCmds.length;
     const layers=Math.ceil(total/PER_LAYER);
     const START_Y=-60;
     const MAX_WORLD_Y=319;
@@ -5121,9 +5137,9 @@ async function exportMcWorld(){
         else if(isLastOfLayer)facing=1;
         else facing=facingOf(p,posOf(i+1));
         let blockName,cmd,auto;
-        if(i===0){blockName='minecraft:command_block';cmd='scoreboard players set @a t 0';auto=0;}
-        else if(i===1){blockName='minecraft:repeating_command_block';cmd='scoreboard players add @a t 1';auto=0;}
-        else{blockName='minecraft:chain_command_block';cmd=lastChainCmds[i-HEAD].cmd;auto=1;}
+        if(i===0){blockName='minecraft:command_block';cmd=resetCmd;auto=0;}
+        else if(i===1){blockName='minecraft:repeating_command_block';cmd=cycleCmd;auto=0;}
+        else{blockName='minecraft:chain_command_block';cmd=chainCmds[i-HEAD].cmd;auto=1;}
         cmdBlocks.push({worldX:p.x,worldY:START_Y+p.y,worldZ:p.z,blockName,facing,cmd,auto});
     }
     const subChunkMap=new Map();
@@ -5261,7 +5277,7 @@ async function exportMcWorld(){
     entries.push({key:makeKey(-1,0,0x40),value:tag40});
     entries.push({key:makeKey(-1,0,0x41),value:tag41});
     entries.push({key:makeKey(-1,0,0x77),value:tag77});
-    const scoreboardBytes=buildScoreboardDat(getScoreboardName());
+    const scoreboardBytes=buildScoreboardDat(sbName);
     entries.push({key:NBT_ENCODER.encode('scoreboard'),value:scoreboardBytes});
     const LDB_FILE_NUMBER=5;
     const ldbBytes=mcwBuildSSTable(entries);
@@ -5350,14 +5366,11 @@ function generateChainCmdsForPlatform(targetPlatform){
     if(targetPlatform==='java')return generateJavaCommands(groups,effectiveOctaveShift,harpOnly,enableVelocity).chainCmds;
     return generateCommands(groups,effectiveOctaveShift,harpOnly,effectiveCustomKey,enableVelocity).chainCmds;
 }
-// T.2 平台感知导出包装：仅当平台不匹配时临时替换，用完立刻还原
-async function withExportData(targetPlatform,fn){
+// T.2 导出时只读取当前指令，跨平台生成的指令不写回页面，避免异步导出覆盖后续改名。
+function getExportData(targetPlatform){
     const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
-    if(currentPlatform===targetPlatform)return await fn();
-    const originalCmds=lastChainCmds;
-    lastChainCmds=generateChainCmdsForPlatform(targetPlatform);
-    try{return await fn();}
-    finally{lastChainCmds=originalCmds;}
+    const chainCmds=currentPlatform===targetPlatform?lastChainCmds:generateChainCmdsForPlatform(targetPlatform);
+    return {...getScoreboardCommands(),chainCmds};
 }
 // T.3 各导出的具体实现
 async function doExportCBND(){
@@ -5368,17 +5381,6 @@ async function doExportCBND(){
     const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
     const binary=exportToCBND(cmds,tempo);
     downloadCBND(binary,`${originalFileName||'song'}.cbnd`);
-}
-async function doExportStructure(targetPlatform){
-    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
-    await withExportData(targetPlatform,async()=>{
-        if(targetPlatform==='java')await exportJavaNBTStructure();
-        else await exportBedrockNBTStructure();
-    });
-}
-async function doExportMcWorld(){
-    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
-    await withExportData('bedrock',async()=>{await exportMcWorld();});
 }
 function doExportText(){
     if(!lastChainCmds.length){showToast(t("f295"),'warn');return;}
@@ -5624,9 +5626,9 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
             case 'cbnd':await doExportCBND();break;
             case 'nbs':doExportNBS();break;
             case 'wav':await doExportWAV();break;
-            case 'structure_be':await doExportStructure('bedrock');break;
-            case 'structure_java':await doExportStructure('java');break;
-            case 'mcworld':await doExportMcWorld();break;
+            case 'structure_be':await exportBedrockNBTStructure();break;
+            case 'structure_java':await exportJavaNBTStructure();break;
+            case 'mcworld':await exportMcWorld();break;
             case 'text':doExportText();break;
             case 'rs_structure_be':await doExportRedstone('bedrock_structure');break;
             case 'rs_structure_java':await doExportRedstone('java_structure');break;
