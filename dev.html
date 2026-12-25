@@ -10,34 +10,12 @@
                 @Zero Raltal 2026
 -->
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <meta name="description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
-    <link rel="canonical" href="https://c.zero0.asia/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Minecraft Music Generator by-ZeroRaltal">
-    <meta property="og:title" content="Minecraft 音乐生成器 by-ZeroRaltal" data-i18n-content="6852">
-    <meta property="og:description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
-    <meta property="og:url" content="https://c.zero0.asia/">
-    <meta property="og:locale" content="zh_CN">
-    <meta property="og:locale:alternate" content="zh_TW">
-    <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:locale:alternate" content="ja_JP">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Minecraft 音乐生成器 by-ZeroRaltal" data-i18n-content="6852">
-    <meta name="twitter:description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
-    <link rel="alternate" hreflang="x-default" href="https://c.zero0.asia/">
-    <link rel="alternate" hreflang="zh-CN" href="https://c.zero0.asia/?lang=zh-CN">
-    <link rel="alternate" hreflang="zh-TW" href="https://c.zero0.asia/?lang=zh-TW">
-    <link rel="alternate" hreflang="en" href="https://c.zero0.asia/?lang=en">
-    <link rel="alternate" hreflang="ja" href="https://c.zero0.asia/?lang=ja">
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Minecraft Music Generator by-ZeroRaltal","alternateName":"Minecraft 音乐生成器","url":"https://c.zero0.asia/","description":"Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN","zh-TW","en","ja"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"ZeroRaltal"},"sameAs":["https://github.com/Zero-Raltal/MCBE-CBNoteBlock/"]}
-    </script>
 	<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR42n2TT0vDQBDF8z1EibFgkqZaaQIWShWVCnopBalYoTc/gRdvoh68Cnryw475jZ3tZvvnMLxMdt/svLezUdZK5KRIG1EdtzXKo7yRh3GYxBLx8XJ3Ke/TC/mYDBSJ53F/Jew/CIfiWuDzcSTj3r68TfsOZ6epfM+vZD4o5PfpVpF8VrU0h6MFep1cXidDGWV78vMwlOt8dy2y/nV/7pBuyyL774C2/NPtVHJD7ao+Xbuou0MG3Ig2KKCndWLdAEI8y3Zcbkgh/sNpeGAafc0NTxbabR2OdoAO9IQaQ0+2ekA1vzqn+V7YjYC2z92CeWDawJtusqIZpBvzpuEBjob3vmkuDOFoAXQwB+u0bpsHOBs9CO/fR5vG5S3UD8bmAO0QDdEK2hyYF+YBXPeY/EdDdSL8RrflcLSD9CBWLURVB2+DsG9bKxd5t73cg4l/FJHaEezZJsMAAAAASUVORK5CYII=">
-    <title data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</title>
+    <title data-i18n="6852">Minecraft Music Generator by-ZeroRaltal</title>
     <style>
         :root{--bg-body:#1a2a32;--bg-box:#1e2f38;--bg-pre:#021016;--bg-stats:#071016;--bg-mode:#0a151a;--bg-waterfall:#0a151a;--bg-waterfall-label:#071016;--bg-progress-track:#2a3d3f;--bg-input:#2a3d3f;--bg-select:#2a3d3f;--bg-option:#1a2a32;--bg-cmd-playing:#1a3a2a;--bg-cmd-copied:#555555;--bg-btn-copy:#2d5f55;--bg-btn-primary:#3e8e62;--bg-btn-primary-hover:#4fa573;--bg-btn-preview:#3e5f6b;--bg-btn-preview-running:#8a4f3c;--bg-btn-close:#3e8e62;--bg-btn-close-hover:#57b984;--bg-modal:#1e2f38;--bg-overlay:#000000b3;--bg-scrollbar-track:#0a151a;--bg-scrollbar-thumb:#3e8e62;--bg-scrollbar-thumb-hover:#57b984;--text-primary:#ffffff;--text-secondary:#8abf9a;--text-muted:#5f8b78;--text-error:#ff6655;--text-success:#57b984;--text-modal-title:#ffff30;--text-update-green:#72ff30;--text-warning-red:#ff3030;--text-tick:#8abf9a;--border-accent:#57b984;--border-cmd-playing:#ffaa44;--border-cmd-copied:#666666;--border-input:#5f8b78;--border-input-focus:#57b984;--border-select-hover:#57b984;--border-waterfall-grid:#1a2a32;--border-waterfall-current:#57b984;--btn-text:#ffffff;--progress-fill:#57b984;--seq-bg:#2e5f4b;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#3e8e62 #0a151a;--shadow-modal:0 10px 40px #00000099;--bg-playlist-item:#12222b;--border-playlist:#2d5f55;--bg-playlist-hover:#2e5f4b;--badge-loop-text:#111111;--toast-warn:#e8a54b}
         [data-theme="dark-yellow"]{--bg-body:#0d0d0d;--bg-box:#1a1a1a;--bg-pre:#111111;--bg-stats:#0d0d0d;--bg-mode:#1a1a1a;--bg-waterfall:#0d0d0d;--bg-waterfall-label:#111111;--bg-progress-track:#2a2a2a;--bg-input:#2a2a2a;--bg-select:#2a2a2a;--bg-option:#1a1a1a;--bg-cmd-playing:#2a2a1a;--bg-cmd-copied:#666666;--bg-btn-copy:#d4a020;--bg-btn-primary:#d4a020;--bg-btn-primary-hover:#ffe100;--bg-btn-preview:#d4a020;--bg-btn-preview-running:#772a21;--bg-btn-close:#d4a020;--bg-btn-close-hover:#f0c040;--bg-modal:#1a1a1a;--bg-overlay:#000000cc;--bg-scrollbar-track:#1a1a1a;--bg-scrollbar-thumb:#d4a020;--bg-scrollbar-thumb-hover:#f0c040;--text-primary:#ffffff;--text-secondary:#f0d060;--text-muted:#a09050;--text-error:#ff6655;--text-success:#f0c040;--text-modal-title:#ffd700;--text-update-green:#b0ff50;--text-warning-red:#ff5050;--text-tick:#f0d060;--border-accent:#f0c040;--border-cmd-playing:#fffebd;--border-cmd-copied:#888888;--border-input:#8a7a40;--border-input-focus:#f0c040;--border-select-hover:#f0c040;--border-waterfall-grid:#2a2a2a;--border-waterfall-current:#f0c040;--btn-text:#ffffff;--progress-fill:#f0c040;--seq-bg:#d4a020;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#d4a020 #1a1a1a;--shadow-modal:0 10px 40px #000000cc;--bg-playlist-item:#222222;--border-playlist:#8a7a40;--bg-playlist-hover:#3a3a2a;--badge-loop-text:#111111;--toast-warn:#e8a54b}
@@ -95,7 +73,7 @@
         .modal-close-btn{background:var(--bg-btn-close);color:var(--btn-text);border:none;padding:10px 30px;font-size:16px;border-radius:4px;cursor:pointer;margin-top:15px;transition:background 0.2s ease}
         .modal-close-btn.pressed{background:var(--bg-btn-close-hover)}
         .waterfall-wrapper{background:var(--bg-waterfall);padding:0;margin-top:12px;border:0;position:relative;overflow:hidden;border-radius:4px;transition:background 0.3s ease}
-        .waterfall-wrapper canvas{display:block;width:100%;height:220px;background:var(--bg-waterfall);cursor:default;transition:background 0.3s ease}
+        .waterfall-wrapper canvas{display:block;width:100%;height:220px;background:var(--bg-waterfall);cursor:crosshair;transition:background 0.3s ease}
         .waterfall-label{font-size:11px;color:var(--text-muted);padding:4px 10px;background:var(--bg-waterfall-label);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border-waterfall-grid);transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease}
         .waterfall-label .left{display:flex;gap:16px;flex-wrap:wrap}
         .waterfall-label .legend-item{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);transition:color 0.3s ease}
@@ -132,19 +110,9 @@
         .playlist-item{background:var(--bg-playlist-item);padding:6px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--border-playlist);font-size:13px;color:var(--text-primary);transition:background 0.2s,border-color 0.2s;display:inline-flex;align-items:center;gap:6px}
         .playlist-item.pressed{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
         .playlist-item .badge{font-size:10px;background:var(--bg-btn-primary);color:#fff;padding:0 6px;border-radius:10px}
-        .playlist-modal-box{max-width:1280px;width:min(1280px,94vw);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:20px;box-sizing:border-box}
-        .playlist-modal-box>*:not(#playlistList){flex:0 0 auto}
-        #playlistList{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start;padding-right:4px}
-        #playlistList .playlist-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:14px 16px;border-radius:8px;background:var(--bg-playlist-item);border:1px solid var(--border-playlist);cursor:pointer;transition:background 0.2s,border-color 0.2s;user-select:text}
+        #playlistList .playlist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-radius:4px;background:var(--bg-playlist-item);border:1px solid var(--border-playlist);cursor:pointer;transition:background 0.2s}
         #playlistList .playlist-item.pressed{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-        .pl-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);font-family:monospace}
-        .pl-card-name{font-size:16px;line-height:1.35;font-weight:600;color:var(--text-primary);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-        .pl-card-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--text-muted);font-family:monospace}
-        .pl-card-rights{display:flex;flex-wrap:wrap;gap:6px}
-        .pl-badge{font-size:11px;padding:2px 8px;border-radius:3px;background:var(--bg-btn-primary);color:var(--btn-text);white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
-        .pl-badge.pl-license{background:var(--seq-bg)}
-        .pl-card-source{font-size:12px;line-height:1.45;color:var(--text-secondary);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-        .pl-card-geo{font-size:12px;color:var(--text-muted);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        #playlistList .playlist-item .info{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
         .page-btn{background:var(--bg-btn-primary);color:var(--btn-text);border:none;padding:4px 14px;cursor:pointer;font-family:monospace;font-size:13px;border-radius:4px;transition:background 0.2s}
         .page-btn.pressed:not(:disabled){background:var(--bg-btn-primary-hover)}
         .page-btn:disabled{opacity:0.4;cursor:not-allowed}
@@ -183,13 +151,18 @@
         .import-nav-btn{flex:0 0 auto;min-width:90px;padding:8px 20px;margin:0;font-size:14px;font-family:monospace;background:var(--bg-btn-preview);color:#fff;border:0;border-radius:4px;cursor:pointer}
         .import-nav-btn:hover:not(:disabled){background:var(--bg-btn-preview-running)}
         .import-nav-btn:disabled{opacity:0.4;cursor:not-allowed}
-        @media (orientation:portrait){
-            #playlistList{grid-template-columns:1fr;gap:10px}
-            .playlist-modal-box{width:min(560px,94vw);padding:14px}
+        #playlistList .playlist-item .pl-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        #playlistList .playlist-item .info{min-width:0;flex:1 1 auto}
+        #playlistList .playlist-item .pl-meta{font-size:12px;white-space:nowrap}
+        @media (max-width:640px){
+            #playlistList .playlist-item{flex-direction:column;align-items:stretch;gap:4px}
+            #playlistList .playlist-item .info{width:100%;flex-wrap:nowrap}
+            #playlistList .playlist-item .pl-name{flex:1 1 auto;min-width:0}
+            #playlistList .playlist-item .pl-meta{width:100%;box-sizing:border-box;flex-wrap:wrap;white-space:normal;font-size:11px;gap:6px;row-gap:2px;padding-left:calc(2.5em + 12px)}
+            #playlistList .playlist-item .pl-sep{display:none}
         }
-        @media (max-width:700px) and (orientation:landscape){
-            #playlistList{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-            #playlistList .playlist-item{padding:10px 12px}
+        @media (max-width:380px){
+            #playlistList .playlist-item .pl-meta{font-size:10px;gap:5px;padding-left:0}
         }
         #toastStack{position:fixed;top:14px;right:14px;z-index:99990;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 28px));pointer-events:none}
         .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:6px;background:var(--bg-box);color:var(--text-primary);border:1px solid var(--border-accent);border-left:3px solid var(--text-error);box-shadow:0 6px 20px #00000066;font-size:13px;line-height:1.5;opacity:0;transform:translateX(12px);transition:opacity 0.18s ease,transform 0.18s ease;word-break:break-word}
@@ -213,69 +186,69 @@
 </head>
 <body class="loading">
 <div id="loadingOverlay">
-    <svg viewBox="0 0 600 80" preserveAspectRatio="xMidYMid meet" aria-label="正在加载 Javascript..." data-i18n-aria="49a2">
-        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="#ffffff" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">正在加载 Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
+    <svg viewBox="0 0 600 80" preserveAspectRatio="xMidYMid meet" aria-label="Loading Javascript..." data-i18n-aria="49a2">
+        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="#ffffff" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">Loading Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
     </svg>
 </div>
-<div id="updateModal" class="modal-overlay" data-nosnippet>
+<div id="updateModal" class="modal-overlay">
     <div class="modal-box">
-        <h1 data-i18n="3f22">公告</h1>
-        <h2 id="annSubtitle" data-nosnippet style="font-weight:400; font-size:15px; color:var(--text-secondary); margin:4px 0 10px;"></h2>
-        <button class="modal-close-btn" id="modalCloseBtn" data-i18n="85e4">确定</button>
+        <h1 data-i18n="3f22">Announcements</h1>
+        <h2 id="annSubtitle" style="font-weight:400; font-size:15px; color:var(--text-secondary); margin:4px 0 10px;"></h2>
+        <button class="modal-close-btn" id="modalCloseBtn" data-i18n="85e4">OK</button>
         <br>
-        <div id="annList" data-nosnippet>
-            <h3 style="color:var(--text-muted); font-weight:400;" data-i18n="b93b">正在加载公告…</h3>
+        <div id="annList">
+            <h3 style="color:var(--text-muted); font-weight:400;" data-i18n="b93b">Loading announcements…</h3>
         </div>
         <div style="text-align:center; margin:10px 0 6px;">
-            <button id="annMoreBtn" style="display:none; background:var(--bg-btn-primary); padding:5px 20px; font-size:13px;" data-i18n="2b7b">加载更多</button>
+            <button id="annMoreBtn" style="display:none; background:var(--bg-btn-primary); padding:5px 20px; font-size:13px;" data-i18n="2b7b">Load more</button>
         </div>
         <div id="annStatus" style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:6px;"></div>
         <br>
         <div style="text-align:center;">
-            <h3 style="text-align:center;" data-i18n="1734">赞助开发者</h3>
-            <img id="sponsorQr" alt="赞助开发者" data-i18n-alt="1734" width="128" height="128" style="background:#fff;border-radius:6px;">
+            <h3 style="text-align:center;" data-i18n="1734">Support the developer</h3>
+            <img id="sponsorQr" alt="Support the developer" data-i18n-alt="1734" width="128" height="128" style="background:#fff;border-radius:6px;">
         </div>
     </div>
 </div>
 <div id="playlistModal" class="modal-overlay hidden">
-    <div class="modal-box playlist-modal-box">
+    <div class="modal-box" style="max-width:800px; text-align:left; padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <h2 style="margin:0; color:var(--text-modal-title);" data-i18n="a1fb">全部歌曲</h2>
-            <button id="closePlaylistBtn" class="modal-close-btn" style="padding:6px 20px; font-size:14px;" data-i18n="abcd">✕ 关闭</button>
+            <h2 style="margin:0; color:var(--text-modal-title);" data-i18n="a1fb">All songs</h2>
+            <button id="closePlaylistBtn" class="modal-close-btn" style="padding:6px 20px; font-size:14px;" data-i18n="abcd">✕ Close</button>
         </div>
         <div style="margin-bottom:12px;">
-            <input type="text" id="playlistSearch" placeholder="搜索歌曲名称，或输入 #ID 精确查找..." data-i18n-placeholder="9162" style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
+            <input type="text" id="playlistSearch" placeholder="Search song name, or #ID for exact match..." data-i18n-placeholder="9162" style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
         </div>
         <div id="apiSortBar" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-            <span style="color:var(--text-muted); font-size:13px;" data-i18n="8459">排序</span>
+            <span style="color:var(--text-muted); font-size:13px;" data-i18n="8459">Sort</span>
             <select id="apiSortField" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:5px 8px; font-size:13px; border-radius:4px;">
                 <option value="id">ID</option>
-                <option value="time" data-i18n="dfe4">时间</option>
-                <option value="name" data-i18n="0fe0">名称</option>
-                <option value="duration" data-i18n="d4c7">时长</option>
-                <option value="group" data-i18n="3eb5">乐器组数量</option>
-                <option value="downloads" data-i18n="5393">下载量</option>
+                <option value="time" data-i18n="dfe4">Time</option>
+                <option value="name" data-i18n="0fe0">Name</option>
+                <option value="duration" data-i18n="d4c7">Duration</option>
+                <option value="group" data-i18n="3eb5">Instrument groups</option>
+                <option value="downloads" data-i18n="5393">Downloads</option>
             </select>
-            <button id="apiSortDir" class="page-btn" style="padding:5px 12px; font-size:13px;" data-i18n="7171">↑ 升序</button>
+            <button id="apiSortDir" class="page-btn" style="padding:5px 12px; font-size:13px;" data-i18n="7171">↑ Ascending</button>
         </div>
-        <div id="playlistList">
+        <div id="playlistList" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px;">
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
-            <span id="playlistPageInfo" style="color:var(--text-muted); font-size:13px;" data-i18n="b5ac">第 1 / 1 页</span>
+            <span id="playlistPageInfo" style="color:var(--text-muted); font-size:13px;" data-i18n="b5ac">Page 1 / 1</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button id="playlistPrev" class="page-btn" disabled data-i18n="e75c">《 上一页</button>
-                <button id="playlistNext" class="page-btn" data-i18n="a451">下一页 》</button>
+                <button id="playlistPrev" class="page-btn" disabled data-i18n="e75c">« Previous </button>
+                <button id="playlistNext" class="page-btn" data-i18n="a451"> Next »</button>
                 <span style="color:var(--text-muted); font-size:13px; display:flex; align-items:center; gap:4px;">
-                    <span data-i18n="ca46">跳转到</span> <input type="number" id="playlistJump" min="1" value="1" style="width:50px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:4px; text-align:center;">
+                    <span data-i18n="ca46">Go to page</span> <input type="number" id="playlistJump" min="1" value="1" style="width:50px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:4px; text-align:center;">
                 </span>
-                <button id="playlistJumpBtn" class="page-btn" data-i18n="41d0">跳转</button>
+                <button id="playlistJumpBtn" class="page-btn" data-i18n="41d0">Go</button>
             </div>
         </div>
     </div>
 </div>
 <div id="importModal" class="modal-overlay hidden">
     <div class="modal-box import-modal-box">
-        <button id="importCloseBtn" class="import-close-btn" aria-label="关闭" data-i18n-aria="cd86">✕</button>
+        <button id="importCloseBtn" class="import-close-btn" aria-label="Close" data-i18n-aria="cd86">✕</button>
         <canvas id="importCanvas" width="280" height="280"></canvas>
         <div class="import-nav">
             <button id="importPrevBtn" class="import-nav-btn">《 </button>
@@ -284,21 +257,21 @@
     </div>
 </div>
 <div style="max-width:1400px;margin:0 auto">
-    <h1 data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</h1>
-	<h3 style="color:#ff3030" data-i18n="2d6c">转载/二改请保留MIT声明，感谢理解!</h3>
+    <h1 data-i18n="6852">Minecraft Music Generator by-ZeroRaltal</h1>
+	<h3 style="color:#ff3030" data-i18n="2d6c">Please keep the MIT notice when reposting or modifying. Thank you!</h3>
     <div class="theme-control">
-        <label data-i18n="8641">主题配色: </label>
+        <label data-i18n="8641">Theme: </label>
         <select id="themeSelect">
-            <option value="auto" data-i18n="126b">自动</option>
-            <option value="classic" data-i18n="3d4c">经典绿</option>
-            <option value="dark-yellow" data-i18n="784d">神秘黄</option>
-            <option value="light-blue" data-i18n="3b00">晴空蓝</option>
+            <option value="auto" data-i18n="126b">Auto</option>
+            <option value="classic" data-i18n="3d4c">Classic Green</option>
+            <option value="dark-yellow" data-i18n="784d">Mystic Yellow</option>
+            <option value="light-blue" data-i18n="3b00">Sky Blue</option>
         </select>
     </div>
     <div class="theme-control">
-        <label data-i18n="c562">语言:</label>
+        <label data-i18n="c562">Language:</label>
         <select id="langSelect">
-            <option value="auto" data-i18n="631a">跟随浏览器</option>
+            <option value="auto" data-i18n="631a">Auto (browser)</option>
             <option value="zh-CN">简体中文</option>
             <option value="zh-TW">繁體中文</option>
             <option value="en">English</option>
@@ -307,17 +280,17 @@
     </div>
     <div class="playlist-quick" id="playlistQuick">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="color:var(--text-secondary); font-size:14px;"><span data-i18n="81ce">在线歌单</span><span id="playlistSource" style="color:var(--text-muted); font-size:12px;"></span>
+            <span style="color:var(--text-secondary); font-size:14px;"><span data-i18n="81ce">Online Playlist</span><span id="playlistSource" style="color:var(--text-muted); font-size:12px;"></span>
                 <span id="apiStatus" style="font-size:12px; margin-left:8px; display:none;"></span></span>
-            <button id="openPlaylistBtn" style="background:var(--bg-btn-primary); padding:4px 16px; font-size:13px;" data-i18n="4a4f">查看全部</button>
+            <button id="openPlaylistBtn" style="background:var(--bg-btn-primary); padding:4px 16px; font-size:13px;" data-i18n="4a4f">View all</button>
         </div>
         <div id="latestSongs" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-            <span style="color:var(--text-muted); font-size:13px;" data-i18n="17b1">加载中...</span>
+            <span style="color:var(--text-muted); font-size:13px;" data-i18n="17b1">Loading...</span>
         </div>
     </div>
     <div class="box">
-		<label data-i18n="c579">上传(.mid/.midi/.nbs/.cbnd)文件: </label>
-        <a href="https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;margin-left:8px;" data-i18n="f058">点击此处将音频转换为MIDI</a>
+		<label data-i18n="c579">Upload file (.mid/.midi/.nbs/.cbnd): </label>
+        <a href="https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;margin-left:8px;" data-i18n="f058">Convert audio to MIDI here</a>
         <br>
         <br>
         <input type="file" id="fileInput">
@@ -332,103 +305,103 @@
             </div>
         </div>
         <div class="preview-controls">
-            <span data-i18n="6ba6">预览播放:</span>
+            <span data-i18n="6ba6">Preview:</span>
             <button id="playBtn" disabled>-</button>
             <button id="stopBtn" disabled>-</button>
             <div class="progress-bar" id="progressBar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
             <span class="tick-display" id="tickDisplay">Tick: - / -</span>
-            <span data-i18n="813a">速度:</span>
+            <span data-i18n="813a">Speed:</span>
             <input type="range" id="previewSpeed" min="0.10" max="5.00" step="0.05" value="1.00" class="speed-slider">
             <span class="speed-value" id="speedValue">1.00x</span>
         </div>
         <div class="snap-control">
-            <span class="snap-prefix" data-i18n="9aa9">MIDI优化:</span>
+            <span class="snap-prefix" data-i18n="9aa9">MIDI optimization:</span>
             <label class="snap-suffix">
                 <input type="checkbox" id="enableSnap" checked>
-                <span data-i18n="4918">自动对齐 20 tick/s</span>
+                <span data-i18n="4918">Auto-align to 20 tick/s</span>
             </label>
         </div>
         <div class="mode-control">
-            <label data-i18n="2225">音色模式: </label>
-            <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="fc91">乐器映射</span> </label>
+            <label data-i18n="2225">Sound mode: </label>
+            <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="fc91">Instrument mapping</span> </label>
             <label><input type="radio" name="soundMode" value="harp"> Harp Only </label>
-            <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">自定义音色</span> </label>
+            <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">Custom sound</span> </label>
             <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="width:150px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
         </div>
         <div class="snap-control">
-            <span class="snap-prefix" data-i18n="fcd8">音符力度: </span>
+            <span class="snap-prefix" data-i18n="fcd8">Note velocity: </span>
             <label class="snap-suffix">
                 <input type="checkbox" id="enableVelocity">
-                <span data-i18n="eb8f">启用力度</span>
+                <span data-i18n="eb8f">Enable velocity</span>
             </label>
         </div>
         <div class="mode-control">
-            <label data-i18n="076e">平台: </label>
+            <label data-i18n="076e">Platform: </label>
             <label><input type="radio" name="targetPlatform" value="bedrock" checked> BE 1.19+</label>
             <label><input type="radio" name="targetPlatform" value="java"> JE 1.13+</label>
         </div>
         <div class="shift-control">
-            <label data-i18n="9854">八度移调: </label>
+            <label data-i18n="9854">Octave shift: </label>
             <select id="octaveShift">
-                <option value="-4" data-i18n="7855">-4 八度</option>
-                <option value="-3" data-i18n="62c5">-3 八度</option>
-                <option value="-2" data-i18n="bc24">-2 八度</option>
-                <option value="-1" data-i18n="1466">-1 八度</option>
-                <option value="0" selected data-i18n="6e3c">+0 八度</option>
-                <option value="1" data-i18n="3de3">+1 八度</option>
-                <option value="2" data-i18n="2b8d">+2 八度</option>
-                <option value="3" data-i18n="cc18">+3 八度</option>
-                <option value="4" data-i18n="5c06">+4 八度</option>
+                <option value="-4" data-i18n="7855">-4 octaves</option>
+                <option value="-3" data-i18n="62c5">-3 octaves</option>
+                <option value="-2" data-i18n="bc24">-2 octaves</option>
+                <option value="-1" data-i18n="1466">-1 octaves</option>
+                <option value="0" selected data-i18n="6e3c">+0 octaves </option>
+                <option value="1" data-i18n="3de3">+1 octaves</option>
+                <option value="2" data-i18n="2b8d">+2 octaves</option>
+                <option value="3" data-i18n="cc18">+3 octaves</option>
+                <option value="4" data-i18n="5c06">+4 octaves</option>
             </select>
         </div>
         <div class="shift-control sb-control">
             <div class="sb-row">
-                <label data-i18n="4403">计分板: </label>
-                <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="计分板目标名，只影响生成的指令，不影响 .cbnd 导出" data-i18n-title="72c0" style="width:90px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+                <label data-i18n="4403">Scoreboard: </label>
+                <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="Scoreboard objective name. Only affects generated commands, not .cbnd export." data-i18n-title="72c0" style="width:90px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
             </div>
         </div>
-        <div class="stats" id="stats" data-i18n="3115">等待上传文件...</div>
+        <div class="stats" id="stats" data-i18n="3115">Waiting for a file...</div>
     </div>
     <div class="box">
-        <h4 data-i18n="b4ab">1.聊天栏输入</h4>
+        <h4 data-i18n="b4ab">1. Chat input</h4>
 		<pre id="chatAddObj">/scoreboard objectives add t dummy</pre>
 		<pre id="chatSetZero">/scoreboard players set @a t 0</pre>
-		<h4 data-i18n="b4c0">2.脉冲命令方块(初始复位与重置播放进度)</h4>
+		<h4 data-i18n="b4c0">2. Impulse command block (initial reset and restart)</h4>
         <pre id="pulseReset">scoreboard players set @a t 0</pre>
-        <h4 data-i18n="cc8e">3.循环命令方块</h4>
+        <h4 data-i18n="cc8e">3. Repeating command block</h4>
         <div id="cycleCmd"><pre>scoreboard players add @a t 1</pre></div>
-        <h4 data-i18n="844e">4.连锁命令方块</h4>
-        <div id="chainList" class="note-grid"><pre data-i18n="9c11">尚未解析</pre></div>
-        <button id="copyCycle" data-i18n="0157">复制循环指令</button>
-        <button id="copyAll" data-i18n="e920">复制连锁指令</button>
-        <button id="importToGameBtn" data-i18n="c9c8">手动输入指令</button>
+        <h4 data-i18n="844e">4. Chain command block</h4>
+        <div id="chainList" class="note-grid"><pre data-i18n="9c11">Not parsed yet</pre></div>
+        <button id="copyCycle" data-i18n="0157">Copy loop commands</button>
+        <button id="copyAll" data-i18n="e920">Copy chain commands</button>
+        <button id="importToGameBtn" data-i18n="c9c8">Enter commands manually</button>
         <select id="exportTypeSelect">
-            <option value="" data-i18n="0dd8">------请选择文件类型------</option>
-            <option value="structure_be" data-i18n="a30e">指令音乐-基岩版结构文件(.mcstructure)</option>
-            <option value="structure_java" data-i18n="51b3">指令音乐-Java版结构文件(.nbt)</option>
-            <option value="mcworld" data-i18n="6b28">指令音乐-基岩版存档(.mcworld)</option>
-            <option value="rs_structure_be" data-i18n="3ced">红石音乐-基岩版结构文件(.mcstructure)</option>
-            <option value="rs_structure_java" data-i18n="cba0">红石音乐-Java版结构文件(.nbt)</option>
-            <option value="rs_mcworld" data-i18n="5dd3">红石音乐-基岩版存档(.mcworld)</option>
-            <option value="cbnd" data-i18n="1685">CBND序列(.cbnd)</option>
-            <option value="nbs" data-i18n="f386">NBS工程文件(.nbs)</option>
-            <option value="wav" data-i18n="c539">音频文件(.wav)</option>
-            <option value="text" data-i18n="f43d">指令文本文件(.txt)</option>
+            <option value="" data-i18n="0dd8">------Select file type------</option>
+            <option value="structure_be" data-i18n="a30e">Command music - Bedrock structure (.mcstructure)</option>
+            <option value="structure_java" data-i18n="51b3">Command music - Java structure (.nbt)</option>
+            <option value="mcworld" data-i18n="6b28">Command music - Bedrock world (.mcworld)</option>
+            <option value="rs_structure_be" data-i18n="3ced">Redstone music - Bedrock structure (.mcstructure)</option>
+            <option value="rs_structure_java" data-i18n="cba0">Redstone music - Java structure (.nbt)</option>
+            <option value="rs_mcworld" data-i18n="5dd3">Redstone music - Bedrock world (.mcworld)</option>
+            <option value="cbnd" data-i18n="1685">CBND sequence (.cbnd)</option>
+            <option value="nbs" data-i18n="f386">NBS project (.nbs)</option>
+            <option value="wav" data-i18n="c539">Audio file (.wav)</option>
+            <option value="text" data-i18n="f43d">Command text file (.txt)</option>
         </select>
-        <button id="exportBtn" disabled data-i18n="e863">导出</button>
+        <button id="exportBtn" disabled data-i18n="e863">Export</button>
         <div class="rs-control" id="rsControl" style="display:none;">
-            <span class="snap-prefix" data-i18n="02d2">红石设置:</span>
+            <span class="snap-prefix" data-i18n="02d2">Redstone settings:</span>
             <label class="snap-suffix" style="cursor:default;">
-                <span title="红石电路的布线样式。&#10;默认：按「每行跨度」把时间轴切成行，同一时刻最多 22 个音符盒。&#10;NBS 经典：移植 NBS 原版布局，同一时刻的音符按层叠放，不限制同时发声数。" data-i18n-title="c537" data-i18n="7a7e">电路样式</span>
+                <span title="Redstone circuit layout.&#10;Default: splits the timeline into rows by &quot;Row length&quot;; at most 22 note blocks can sound at the same time.&#10;NBS Classic: ports the original NBS layout; simultaneous notes are stacked in layers with no limit on simultaneous sounds." data-i18n-title="c537" data-i18n="7a7e">Circuit style</span>
                 <select id="rsStyle" style="width:110px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
-                    <option value="default" selected data-i18n="19dc">默认</option>
-                    <option value="nbs" data-i18n="6c5f">NBS 经典</option>
+                    <option value="default" selected data-i18n="19dc">Default</option>
+                    <option value="nbs" data-i18n="6c5f">NBS Classic</option>
                 </select>
             </label>
             <label class="snap-suffix" id="rsNotesPerRowWrap" style="cursor:default;display:none;">
-                <span title="NBS 经典样式中每行并排的音符数（偶数）。数值越大，结构越宽、每行能放越多同时发声的音符。" data-i18n-title="48ce" data-i18n="96b0">每行音符数</span>
+                <span title="Number of simultaneous notes per row in NBS Classic (even number). Larger values make the structure wider and fit more simultaneous notes per row." data-i18n-title="48ce" data-i18n="96b0">Notes per row</span>
                 <select id="rsNotesPerRow" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
                     <option value="8">8</option>
                     <option value="12">12</option>
@@ -442,7 +415,7 @@
                 </select>
             </label>
             <label class="snap-suffix" id="rsRowLenWrap" style="cursor:default;">
-                <span title="每行沿 Z 方向的目标长度（格）。必须是 16 的倍数，最大 256。数值越大，结构越扁长、行数越少；越小则越方正。" data-i18n-title="125b" data-i18n="84b2">每行跨度</span>
+                <span title="Target length of each row along Z (in blocks). Must be a multiple of 16, max 256. Larger values make the structure flatter and longer with fewer rows; smaller values make it more square." data-i18n-title="125b" data-i18n="84b2">Row length</span>
                 <select id="rsRowLen" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
                     <option value="16">16</option>
                     <option value="32">32</option>
@@ -463,50 +436,24 @@
                 </select>
             </label>
             <label class="snap-suffix" style="cursor:default;">
-                <span title="用来替换红石电路里石头的方块 ID，例如 minecraft:oak_planks。&#10;留空则使用默认的石头。&#10;注意：红石粉正下方那层必须是「可导电的完整方块」，否则音符盒不会被激活。" data-i18n-title="4e2d" data-i18n="2d5c">电路方块ID</span>
+                <span title="Block ID used to replace stone in the redstone circuit, e.g. minecraft:oak_planks.&#10;Leave empty to use default stone.&#10;Note: the layer directly below redstone dust must be a full conductive block, otherwise note blocks will not activate." data-i18n-title="4e2d" data-i18n="2d5c">Support block ID</span>
                 <input type="text" id="rsSupportBlock" placeholder="minecraft:stone" maxlength="64"
                        style="width:170px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
             </label>
             <span id="rsInfo" style="color:var(--text-muted);font-size:12px;"></span>
-            <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;" data-i18n="b58a">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
+            <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;" data-i18n="b58a">⚠ An invalid ID may make the game fail to recognize this block</span>
         </div>
     </div>
 <div class="box" id="apiUploadBox" style="display:none">
-    <h4 data-i18n="2756">上传到歌单库</h4>
+    <h4 data-i18n="2756">Upload to playlist</h4>
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="9e98">歌曲名</span>
-        <input type="text" id="apiUploadName" placeholder="请输入歌曲名" data-i18n-placeholder="aa5e" maxlength="120"
+        <span style="font-size:13px; color:var(--text-muted);" data-i18n="9e98">Song name</span>
+        <input type="text" id="apiUploadName" placeholder="Enter song name" data-i18n-placeholder="aa5e" maxlength="120"
                style="flex:1; min-width:220px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-family:monospace; font-size:13px; box-sizing:border-box;">
-        <button id="apiUploadBtn" data-i18n="2756">上传到歌单库</button>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="10b7">来源属性</span>
-        <select id="apiUploadSourceType" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-size:13px; border-radius:4px; box-sizing:border-box;">
-            <option value="" selected data-i18n="aa02">请选择来源属性</option>
-            <option value="1" data-i18n="f1f9">原创</option>
-            <option value="2" data-i18n="a3bc">二次创作</option>
-            <option value="3" data-i18n="aaef">基于公共领域作品的创作</option>
-            <option value="4" data-i18n="487f">转载</option>
-        </select>
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="38e7">许可协议</span>
-        <select id="apiUploadLicenseType" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-size:13px; border-radius:4px; box-sizing:border-box;">
-            <option value="" selected data-i18n="f810">请选择许可协议</option>
-            <option value="1" data-i18n="6316">CC0-自由使用</option>
-            <option value="2" data-i18n="77d4">署名</option>
-            <option value="3" data-i18n="668d">署名-同种方式共享</option>
-            <option value="4" data-i18n="f142">署名-禁止演绎</option>
-            <option value="5" data-i18n="6986">署名-非商业使用</option>
-            <option value="6" data-i18n="db51">署名-非商业使用-同种方式共享</option>
-            <option value="7" data-i18n="3dcc">署名-非商业使用-禁止演绎</option>
-            <option value="8" data-i18n="9913">仅限个人学习使用</option>
-        </select>
-    </div>
-    <div id="apiUploadSourceRow" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="af7b">来源说明</span>
-        <input type="text" id="apiUploadSource" placeholder="来源（二次创作 / 转载时必填）" data-i18n-placeholder="0969" maxlength="200" disabled style="flex:1; min-width:220px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-family:monospace; font-size:13px; box-sizing:border-box;">
+        <button id="apiUploadBtn" data-i18n="2756">Upload to playlist</button>
     </div>
     <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-        <span data-i18n="aa87">配额重置倒计时 </span><span id="apiQuotaCountdown" style="font-family:monospace; color:var(--text-secondary);">--:--</span>
+        <span data-i18n="aa87">Quota resets in </span><span id="apiQuotaCountdown" style="font-family:monospace; color:var(--text-secondary);">--:--</span>
     </div>
     <div id="apiUploadStatus" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></div>
 </div>
@@ -858,43 +805,7 @@ const I18N={
 "ca46":"Go to page",
 "c562":"Language:",
 "631a":"Auto (browser)",
-"0362":"If you can't find the song you want, try translating it into Simplified Chinese and search again.",
-"d7e2":"Open online playlist",
-"ca3b":"Loading shared song...",
-"0579":"Failed to load shared song: {reason}",
-"305d":"Shared song loaded: {name}",
-"897b":"Online Playlist - Minecraft Music Generator",
-"e734":"Back to generator",
-"7738":"Random picks",
-"0815":"Refresh",
-"6964":"Download",
-"538b":"Open",
-"4620":"A source is required when choosing Derivative work or Repost",
-"5331":"Source description is too long (max 200 characters)",
-"6316":"CC0 - free to use",
-"6986":"Attribution - NonCommercial",
-"9913":"Personal study only",
-"10b7":"Source type",
-"38e7":"License",
-"af7b":"Source description",
-"0969":"Source (required for derivative works / reposts)",
-"aa02":"Select a source type",
-"f810":"Select a license",
-"1ea4":"Please select a source type",
-"a56a":"Please select a license",
-"422d":"Invalid source type",
-"c114":"Invalid license",
-"f1f9":"Original work",
-"a3bc":"Derivative work",
-"aaef":"Based on a public domain work",
-"487f":"Repost",
-"77d4":"Attribution",
-"668d":"Attribution - ShareAlike",
-"f142":"Attribution - NoDerivatives",
-"db51":"Attribution - NonCommercial - ShareAlike",
-"3dcc":"Attribution - NonCommercial - NoDerivatives",
-"61e2":"Source",
-"34fc":"Minecraft Music Generator: upload .mid/.midi/.nbs/.cbnd songs, preview and play them online, generate Java & Bedrock command-block music, and export redstone music.",
+"0362":"If you can't find the song you want, try translating it into Simplified Chinese and search again."
   },
   'zh-CN':{
 "f0d9":"文件太大了，超过服务器允许的上传大小",
@@ -1219,43 +1130,7 @@ const I18N={
 "ca46":"跳转到",
 "c562":"语言:",
 "631a":"跟随浏览器",
-"0362":"如果你没找到想要的歌曲，请尝试翻译为简体中文再搜索",
-"d7e2":"打开在线歌单",
-"ca3b":"正在加载分享的歌曲...",
-"0579":"加载分享歌曲失败：{reason}",
-"305d":"已加载分享歌曲：{name}",
-"897b":"在线歌单 - Minecraft 音乐生成器",
-"e734":"返回生成器",
-"7738":"随机推荐",
-"0815":"刷新",
-"6964":"下载",
-"538b":"打开",
-"4620":"选择二次创作或转载时必须填写来源",
-"5331":"来源说明太长（最多 200 字）",
-"6316":"CC0-自由使用",
-"6986":"署名-非商业使用",
-"9913":"仅限个人学习使用",
-"10b7":"来源属性",
-"38e7":"许可协议",
-"af7b":"来源说明",
-"0969":"来源（二次创作 / 转载时必填）",
-"aa02":"请选择来源属性",
-"f810":"请选择许可协议",
-"1ea4":"请选择来源属性",
-"a56a":"请选择许可协议",
-"422d":"来源属性无效",
-"c114":"许可协议无效",
-"f1f9":"原创",
-"a3bc":"二次创作",
-"aaef":"基于公共领域作品的创作",
-"487f":"转载",
-"77d4":"署名",
-"668d":"署名-同种方式共享",
-"f142":"署名-禁止演绎",
-"db51":"署名-非商业使用-同种方式共享",
-"3dcc":"署名-非商业使用-禁止演绎",
-"61e2":"来源",
-"34fc":"Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。",
+"0362":"如果你没找到想要的歌曲，请尝试翻译为简体中文再搜索"
   },
   'zh-TW':{
 "f0d9":"檔案太大，超過伺服器允許的上傳大小",
@@ -1580,43 +1455,7 @@ const I18N={
 "ca46":"跳轉到",
 "c562":"語言:",
 "631a":"跟隨瀏覽器",
-"0362":"如果你沒找到想要的歌曲，請嘗試翻譯為簡體中文再搜尋",
-"d7e2":"開啟線上歌單",
-"ca3b":"正在載入分享的歌曲...",
-"0579":"載入分享歌曲失敗：{reason}",
-"305d":"已載入分享歌曲：{name}",
-"897b":"線上歌單 - Minecraft 音樂產生器",
-"e734":"返回產生器",
-"7738":"隨機推薦",
-"0815":"重新整理",
-"6964":"下載",
-"538b":"開啟",
-"4620":"選擇二次創作或轉載時必須填寫來源",
-"5331":"來源說明太長（最多 200 字）",
-"6316":"CC0-自由使用",
-"6986":"姓名標示-非商業性",
-"9913":"僅限個人學習使用",
-"10b7":"來源屬性",
-"38e7":"授權條款",
-"af7b":"來源說明",
-"0969":"來源（二次創作／轉載時必填）",
-"aa02":"請選擇來源屬性",
-"f810":"請選擇授權條款",
-"1ea4":"請選擇來源屬性",
-"a56a":"請選擇授權條款",
-"422d":"來源屬性無效",
-"c114":"授權條款無效",
-"f1f9":"原創",
-"a3bc":"二次創作",
-"aaef":"基於公共領域作品的創作",
-"487f":"轉載",
-"77d4":"姓名標示",
-"668d":"姓名標示-相同方式分享",
-"f142":"姓名標示-禁止改作",
-"db51":"姓名標示-非商業性-相同方式分享",
-"3dcc":"姓名標示-非商業性-禁止改作",
-"61e2":"來源",
-"34fc":"Minecraft 音樂產生器：上傳 .mid/.midi/.nbs/.cbnd 歌曲，線上試聽與播放，產生 Java 和基岩版指令方塊音樂，並匯出紅石音樂。",
+"0362":"如果你沒找到想要的歌曲，請嘗試翻譯為簡體中文再搜尋"
   },
   'ja':{
 "f0d9":"ファイルが大きすぎます。サーバーのアップロード上限を超えています",
@@ -1941,43 +1780,7 @@ const I18N={
 "ca46":"ページへ移動",
 "c562":"言語:",
 "631a":"ブラウザに合わせる",
-"0362":"お探しの曲が見つからない場合は、簡体字中国語に翻訳してから検索してください。",
-"d7e2":"オンラインプレイリストを開く",
-"ca3b":"共有された曲を読み込み中...",
-"0579":"共有された曲の読み込みに失敗しました: {reason}",
-"305d":"共有された曲を読み込みました: {name}",
-"897b":"オンラインプレイリスト - Minecraft 音楽ジェネレーター",
-"e734":"ジェネレーターに戻る",
-"7738":"ランダムおすすめ",
-"0815":"更新",
-"6964":"ダウンロード",
-"538b":"開く",
-"4620":"二次創作または転載を選択した場合は出典の入力が必須です",
-"5331":"出典の説明が長すぎます（最大 200 文字）",
-"6316":"CC0 - 自由利用",
-"6986":"表示 - 非営利",
-"9913":"個人学習のみ",
-"10b7":"出典の種類",
-"38e7":"ライセンス",
-"af7b":"出典の説明",
-"0969":"出典（二次創作・転載の場合は必須）",
-"aa02":"出典の種類を選択してください",
-"f810":"ライセンスを選択してください",
-"1ea4":"出典の種類を選択してください",
-"a56a":"ライセンスを選択してください",
-"422d":"出典の種類が無効です",
-"c114":"ライセンスが無効です",
-"f1f9":"オリジナル作品",
-"a3bc":"二次創作",
-"aaef":"パブリックドメイン作品に基づく創作",
-"487f":"転載",
-"77d4":"表示",
-"668d":"表示 - 継承",
-"f142":"表示 - 改変禁止",
-"db51":"表示 - 非営利 - 継承",
-"3dcc":"表示 - 非営利 - 改変禁止",
-"61e2":"出典",
-"34fc":"Minecraft 音楽ジェネレーター：.mid/.midi/.nbs/.cbnd 形式の曲をアップロードしてオンラインで試聴・再生し、Java 版と Bedrock 版のコマンドブロック音楽を生成、レッドストーン音楽をエクスポートできます。",
+"0362":"お探しの曲が見つからない場合は、簡体字中国語に翻訳してから検索してください。"
   }
 };
 let LANG='en';
@@ -2018,7 +1821,6 @@ function applyI18n(root){
     root.querySelectorAll('[data-i18n-placeholder]').forEach(setAttr('placeholder','data-i18n-placeholder'));
     root.querySelectorAll('[data-i18n-aria]').forEach(setAttr('aria-label','data-i18n-aria'));
     root.querySelectorAll('[data-i18n-alt]').forEach(setAttr('alt','data-i18n-alt'));
-    root.querySelectorAll('[data-i18n-content]').forEach(setAttr('content','data-i18n-content'));
 }
 
 function initLangSelect(){
@@ -2136,13 +1938,6 @@ const API_ERR_TEXT={
     WRITE_FAILED:t("e4af"),
     FILE_EXISTS:t("348c"),
     REPLACE_FAILED:t("1dfa"),
-
-    MISSING_SOURCE_TYPE:t("1ea4"),
-    INVALID_SOURCE_TYPE:t("422d"),
-    MISSING_LICENSE_TYPE:t("a56a"),
-    INVALID_LICENSE_TYPE:t("c114"),
-    MISSING_SOURCE:t("4620"),
-    SOURCE_TOO_LONG:t("5331"),
 
     DUPLICATE_IN_LIBRARY:t("0fd0"),
     DUPLICATE_IN_REVIEW:t("0288"),
@@ -3132,21 +2927,12 @@ function getScoreboardName(){
     return sanitizeScoreboardName(el?el.value:'t');
 }
 
-function getScoreboardCommands(){
-    const name=getScoreboardName();
-    return {
-        name,
-        resetCmd:'scoreboard players set @a '+name+' 0',
-        cycleCmd:'scoreboard players add @a '+name+' 1'
-    };
-}
-
 function refreshScoreboardExamples(){
-    const {name,resetCmd,cycleCmd}=getScoreboardCommands();
-    document.getElementById('chatAddObj').textContent='/scoreboard objectives add '+name+' dummy';
-    document.getElementById('chatSetZero').textContent='/'+resetCmd;
-    document.getElementById('pulseReset').textContent=resetCmd;
-    document.querySelector('#cycleCmd pre').textContent=cycleCmd;
+    const name=getScoreboardName();
+    const set=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
+    set('chatAddObj','/scoreboard objectives add '+name+' dummy');
+    set('chatSetZero','/scoreboard players set @a '+name+' 0');
+    set('pulseReset','scoreboard players set @a '+name+' 0');
 }
 
 function buildScoreboardDat(objectiveName){
@@ -3172,11 +2958,11 @@ function buildScoreboardDat(objectiveName){
 }
 
 let currentLoop=null;
-function buildLoopEntry(name){
+function buildLoopEntry(){
     if(!currentLoop||!currentLoop.enabled)return null;
     const songLength=currentLoop.songLength|0,start=currentLoop.startTick|0;
     if(!(songLength>0)||start<0||start>=songLength)return null;
-    const threshold=songLength+1;
+    const name=getScoreboardName(),threshold=songLength+1;
     return{
         seq:0,
         noteName:t("6095"),
@@ -3198,8 +2984,8 @@ function buildLoopEntry(name){
 }
 // H.1 生成循环与连锁指令
 function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVelocity){
-    const {name:sbName,cycleCmd}=getScoreboardCommands();
-    const sbTargets=v=>'@a[scores={'+sbName+'='+v+'}]';
+    const sbName=getScoreboardName(),sbTargets=v=>'@a[scores={'+sbName+'='+v+'}]';
+    const cycleCmd=`scoreboard players add @a ${sbName} 1`;
     let chainCmds=[];
     function pushCmds(sg,sound,pitch,isCustomSound){
         const isPerc=PERCUSSION_INSTRUMENTS.includes(sg.instrument),volume=parseFloat(sg.volumeScale.toFixed(2)).toString(),pitchStr=parseFloat(pitch).toString();
@@ -3208,13 +2994,13 @@ function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVeloc
         let cmd;
         if(shifted.length===1)cmd=`execute as ${sbTargets(shifted[0])} at @s run playsound ${sound} @s ~ ~ ~ ${volume} ${pitchStr}`;
         else{
-            const ranges=[];
-            for(let i=0;i<shifted.length;){
-                const start=shifted[i++];
-                let end=start;
-                while(i<shifted.length&&shifted[i]===end+1)end=shifted[i++];
-                ranges.push(`${sbName}=!${start}`+(start===end?'':'..'+end));
+            const ranges=[];let s=shifted[0],p=shifted[0];
+            for(let i=1;i<shifted.length;i++){
+                if(shifted[i]===p+1){p=shifted[i];continue;}
+                ranges.push(s===p?`${sbName}=!${s}`:`${sbName}=!${s}..${p}`);
+                s=p=shifted[i];
             }
+            ranges.push(s===p?`t=!${s}`:`t=!${s}..${p}`);
             cmd=`execute as ${sbTargets('-1..')} at @s unless entity @s[scores={${ranges.join(',')}}] run playsound ${sound} @s ~ ~ ~ ${volume} ${pitchStr}`;
         }
         chainCmds.push({seq:0,noteName:getNoteName(sg.key),shiftedNoteName:getShiftedNoteName(sg.key,octaveShift),instrument:sg.instrument,instrumentName:instrName,key:sg.key,pitch:pitch,sound:sound,ticks:sg.ticks,tickCount:sg.ticks.length,cmd:cmd});
@@ -3259,7 +3045,7 @@ function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVeloc
         return a.instrument-b.instrument;
     });
     chainCmds.forEach((cmd,i)=>cmd.seq=i+1);
-    const loopEntry=buildLoopEntry(sbName);
+    const loopEntry=buildLoopEntry();
     if(loopEntry){loopEntry.seq=chainCmds.length+1;chainCmds.push(loopEntry);}
     return{cycleCmd,chainCmds};
 }
@@ -3275,7 +3061,7 @@ function buildJavaCommand(ticks,sound,pitch,volume,sbName){
     return `execute as ${sbRange(min,max)} at @s ${gaps.join(' ')} run playsound ${sound} record @s ~ ~ ~ ${volume} ${pitch}`;
 }
 function generateJavaCommands(groups,octaveShift,harpOnly,enableVelocity){
-    const {name:sbName,cycleCmd}=getScoreboardCommands();
+    const sbName=getScoreboardName();
     const MAX_LEN=31520,intermediate=[];
     for(const g of groups){
         const isPerc=PERCUSSION_INSTRUMENTS.includes(g.instrument),effectiveInstrument=(harpOnly&&!isPerc)?0:g.instrument;
@@ -3316,9 +3102,9 @@ function generateJavaCommands(groups,octaveShift,harpOnly,enableVelocity){
         return a.instrument-b.instrument;
     });
     chainCmds.forEach((c,i)=>c.seq=i+1);
-    const loopEntry=buildLoopEntry(sbName);
+    const loopEntry=buildLoopEntry();
     if(loopEntry){loopEntry.seq=chainCmds.length+1;chainCmds.push(loopEntry);}
-    return{cycleCmd,chainCmds};
+    return{cycleCmd:`scoreboard players add @a ${sbName} 1`,chainCmds};
 }
 // H.2 渲染结果
 let lastChainCmds=[];
@@ -3363,7 +3149,7 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     let cycleCmd,chainCmds;
     if(platform==='java')({cycleCmd,chainCmds}=generateJavaCommands(groups,effectiveOctaveShift,harpOnly,enableVelocity));
     else({cycleCmd,chainCmds}=generateCommands(groups,effectiveOctaveShift,harpOnly,effectiveCustomKey,enableVelocity));
-    document.querySelector('#cycleCmd pre').textContent=cycleCmd;
+    document.getElementById('cycleCmd').innerHTML=`<pre>${escapeHtml(cycleCmd)}</pre>`;
     lastChainCmds=chainCmds;
     buildPreviewIndexes(renderNotes,chainCmds);
     if(chainCmds.length===0)document.getElementById('chainList').innerHTML='<div class="cmd-block">'+t("fce7")+'</div>';
@@ -3498,24 +3284,20 @@ document.getElementById('octaveShift').addEventListener('change',function(){
     updateRenderAndRestoreState();
 });
 
-function bindScoreboardInput(){
-    const el=document.getElementById('scoreboardName');
-    let lastName=getScoreboardName();
-    function update(){
-        const name=getScoreboardName();
-        if(name===lastName)return;
-        lastName=name;
-        refreshScoreboardExamples();
-        updateRenderAndRestoreState();
-    }
-    // 在输入时更新，避免失焦时重建指令列表，导致紧接着的复制点击丢失。
-    el.addEventListener('input',update);
-    el.addEventListener('change',()=>{
-        el.value=getScoreboardName();
-        update();
+function onScoreboardSettingChanged(){
+    refreshScoreboardExamples();
+    updateRenderAndRestoreState();
+}
+function bindScoreboardInput(id,sanitize){
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener('change',function(){
+
+        this.value=sanitize(this.value);
+        onScoreboardSettingChanged();
     });
 }
-bindScoreboardInput();
+bindScoreboardInput('scoreboardName',sanitizeScoreboardName);
 document.querySelectorAll('input[name="soundMode"]').forEach(radio=>{
     radio.addEventListener('change',function(){
         const customInput=document.getElementById('customSoundInput');
@@ -3584,16 +3366,10 @@ window.addEventListener('DOMContentLoaded',function(){
     if(initialMode==='custom'){customInput.style.display='inline-block';customInput.disabled=false;}
     else{customInput.style.display='none';customInput.disabled=true;}
     document.getElementById('customSoundInput').disabled=(initialMode!=='custom');
+    modal.classList.remove('hidden');
+    document.body.style.overflow='hidden';
 
-    if(noticeDisabled()){
-        modal.classList.add('hidden');
-        document.body.style.overflow='';
-    }else{
-        modal.classList.remove('hidden');
-        document.body.style.overflow='hidden';
-
-        try{ if(typeof initAnnouncements==='function')initAnnouncements(); }catch(e){ console.warn(t("b395"),e); }
-    }
+    try{ if(typeof initAnnouncements==='function')initAnnouncements(); }catch(e){ console.warn(t("b395"),e); }
     closeBtn.addEventListener('click',function(){
         modal.classList.add('hidden');
         document.body.style.overflow='';
@@ -3617,8 +3393,6 @@ window.addEventListener('DOMContentLoaded',function(){
     });
     loadPlaylist();
     initPlaylistEvents();
-    plHookResize();
-    initSharedSong();
     initImportCanvas();
     const loadingEl=document.getElementById('loadingOverlay');
     if(loadingEl){
@@ -4182,8 +3956,6 @@ async function annLoad(reset){
     }
 }
 function initAnnouncements(){
-
-    if(noticeDisabled())return;
     const moreBtn=document.getElementById('annMoreBtn');
     if(moreBtn){
         moreBtn.addEventListener('click',function(){annLoad(false);});
@@ -4264,62 +4036,7 @@ async function loadSongFromPlaylist(filePath,type,displayName){
         showToast(dead?API_DEAD_MSG:t("38d2",{reason:fullMsg}),'error');
     }
 }
-// O.2 分享链接：?shareid=<id> 时自动拉取并加载歌曲（不自动播放）
-function sharedSongId(){
-    const m=/[?&]shareid=([^&#]*)/.exec(location.search);
-    if(!m)return '';
-    let v='';try{v=decodeURIComponent(m[1]);}catch(_){v=m[1];}
-    return String(v||'').trim();
-}
-// O.2.1 公告开关：?notice=false 时不显示公告弹窗，也不请求公告接口
-
-function isCrawlerUA(){
-    const ua=(navigator&&navigator.userAgent)||'';
-    return /bot|crawler|spider|crawling|bingpreview|slurp|yandex|baiduspider|duckduckbot|applebot|semrush|ahrefs|facebookexternalhit|twitterbot|linkedinbot|embedly|quora link preview|pinterest/i.test(ua);
-}
-function noticeDisabled(){
-    if(isCrawlerUA())return true;
-    const m=/[?&]notice=([^&#]*)/.exec(location.search);
-    if(!m)return false;
-    let v='';try{v=decodeURIComponent(m[1]);}catch(_){v=m[1];}
-    v=String(v||'').trim().toLowerCase();
-    return v==='false'||v==='0'||v==='off'||v==='no';
-}
-async function initSharedSong(){
-    const sid=sharedSongId();
-    if(!sid)return;
-    const statsEl=document.getElementById('stats');
-    if(statsEl)statsEl.innerHTML='<span style="color:var(--text-muted);">'+escapeHtml(t("ca3b"))+'</span>';
-    try{
-        let songName='';
-
-        try{
-            const mr=await apiFetch('/api/song/'+encodeURIComponent(sid),null,API_REQ_TIMEOUT_MS);
-            if(!mr.ok)await apiThrowForResponse(mr);
-            const mj=await mr.json();
-            if(mj&&mj.ok&&mj.data&&mj.data.name)songName=String(mj.data.name);
-        }catch(_metaErr){
-            songName='';
-        }
-        const dr=await apiFetch('/api/download/'+encodeURIComponent(sid),null,API_REQ_TIMEOUT_MS*4);
-        if(!dr.ok)await apiThrowForResponse(dr);
-        const buf=await dr.arrayBuffer();
-        if(!buf||buf.byteLength===0)throw new Error(t("bab6",{path:'/api/download/'+sid}));
-        apiLastLoadedName=songName;
-
-        loadAndParseBuffer(buf,'cbnd',songName||('song-'+sid),'online',false);
-        if(songName)showToast(t("305d",{name:songName}),'ok');
-    }catch(e){
-        const raw=String((e&&e.message)||e);
-        const dead=isApiUnreachable(e);
-        if(statsEl)statsEl.innerHTML='<span class="error">'+ICON_ERROR+' '+t("2360")+'<br>'
-            +t("f986")+'#'+escapeHtml(sid)+'<br>'
-            +t("dd64")+escapeHtml(raw).replace(/\n/g,'<br>')+'</span>';
-        showToast(dead?API_DEAD_MSG:t("0579",{reason:raw}),'error');
-    }
-}
-// O.3 解析并渲染（autoPlay 传 false 时加载后不自动播放）
-function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay){
+function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin){
     try{
         if(isPlaying)stopPreview();
 
@@ -4363,7 +4080,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay){
             if(mode==='custom')customSoundKey=sanitizeCustomSound(document.getElementById('customSoundInput').value);
             renderResults(result.notes,result.songLength,currentSongName,octaveShift,isHarpOrCustom,result.timePerTick,customSoundKey);
         }
-        if(autoPlay!==false&&previewNotes&&previewNotes.length>0)setTimeout(()=>{startPreview();},100);
+        if(previewNotes&&previewNotes.length>0)setTimeout(()=>{startPreview();},100);
     }catch(e){
         const shortName=String(fileName||'').split('/').pop().split('\\').pop();
         const msg=(e&&e.message)?e.message:String(e);
@@ -4399,10 +4116,6 @@ function initApiPanel(){
     if(openBtnEl)openBtnEl.addEventListener('click',function(){
         setTimeout(apiSyncUploadName,60);
     });
-
-    const stEl=document.getElementById('apiUploadSourceType');
-    if(stEl)stEl.addEventListener('change',apiSyncSourceRow);
-    apiSyncSourceRow();
 
     apiHookPager();
 
@@ -4663,12 +4376,11 @@ function buildStructureNBT(size,palette,blocks){
 }
 // Q.1 Java 版结构生成
 async function exportJavaNBTStructure(){
-    const {resetCmd,cycleCmd,chainCmds}=getExportData('java');
-    if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
     const LAYER_W=8,LAYER_D=8;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
-    const total=HEAD+chainCmds.length;
+    const total=HEAD+lastChainCmds.length;
     const layers=Math.ceil(total/PER_LAYER);
     function posOf(idx){
         const layer=Math.floor(idx/PER_LAYER);
@@ -4721,15 +4433,15 @@ async function exportJavaNBTStructure(){
         let name,cmd,auto;
         if(i===0){
             name='minecraft:command_block';
-            cmd=resetCmd;
+            cmd='scoreboard players set @a t 0';
             auto=0;
         }else if(i===1){
             name='minecraft:repeating_command_block';
-            cmd=cycleCmd;
+            cmd='scoreboard players add @a t 1';
             auto=0;
         }else{
             name='minecraft:chain_command_block';
-            cmd=chainCmds[i-HEAD].cmd;
+            cmd=lastChainCmds[i-HEAD].cmd;
             auto=1;
         }
         const props={facing,conditional:'false'};
@@ -4782,12 +4494,11 @@ function bPutVal(a,type,val){
 function bSerializeBE(root){const a=[];bPutTag(a,10,'',root);return new Uint8Array(a);}
 // Q.3 基岩版结构生成
 async function exportBedrockNBTStructure(){
-    const {resetCmd,cycleCmd,chainCmds}=getExportData('bedrock');
-    if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
     const LAYER_W=8,LAYER_D=8;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
-    const total=HEAD+chainCmds.length;
+    const total=HEAD+lastChainCmds.length;
     const layers=Math.ceil(total/PER_LAYER);
     function posOf(idx){
         const layer=Math.floor(idx/PER_LAYER);
@@ -4852,15 +4563,15 @@ async function exportBedrockNBTStructure(){
         let blockName,cmd,auto;
         if(i===0){
             blockName='minecraft:command_block';
-            cmd=resetCmd;
+            cmd='scoreboard players set @a t 0';
             auto=0;
         }else if(i===1){
             blockName='minecraft:repeating_command_block';
-            cmd=cycleCmd;
+            cmd='scoreboard players add @a t 1';
             auto=0;
         }else{
             blockName='minecraft:chain_command_block';
-            cmd=chainCmds[i-HEAD].cmd;
+            cmd=lastChainCmds[i-HEAD].cmd;
             auto=1;
         }
         const stateIdx=getPaletteIdx(blockName,{facing_direction:facingDir,conditional_bit:0});
@@ -5354,8 +5065,7 @@ function mcwBuildManifestWithLdb(logNumber,fileNumber,fileSize,smallestKey,large
 }
 // R.14 主流程
 async function exportMcWorld(){
-    const {name:sbName,resetCmd,cycleCmd,chainCmds}=getExportData('bedrock');
-    if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
+    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
     const worldName=(originalFileName||currentSongName||'CommandBlockMusic').trim()||'CommandBlockMusic';
     const now=new Date();
     const pad=(n)=>String(n).padStart(2,'0');
@@ -5364,14 +5074,14 @@ async function exportMcWorld(){
 
     const signText=getRedstoneSignText();
     let maxTick=0;
-    for(const c of chainCmds){for(const t of c.ticks)if(t>maxTick)maxTick=t;}
+    for(const c of lastChainCmds){for(const t of c.ticks)if(t>maxTick)maxTick=t;}
     const durationSec=Math.round(maxTick/20);
     const durationStr=`${Math.floor(durationSec/60)}:${pad(durationSec%60)}`;
-    const instrumentCount=new Set(chainCmds.filter(c=>!c.isLoop).map(c=>c.instrument)).size;
+    const instrumentCount=new Set(lastChainCmds.filter(c=>!c.isLoop).map(c=>c.instrument)).size;
     const LAYER_W=16,LAYER_D=16;
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
-    const total=HEAD+chainCmds.length;
+    const total=HEAD+lastChainCmds.length;
     const layers=Math.ceil(total/PER_LAYER);
     const START_Y=-60;
     const MAX_WORLD_Y=319;
@@ -5411,9 +5121,9 @@ async function exportMcWorld(){
         else if(isLastOfLayer)facing=1;
         else facing=facingOf(p,posOf(i+1));
         let blockName,cmd,auto;
-        if(i===0){blockName='minecraft:command_block';cmd=resetCmd;auto=0;}
-        else if(i===1){blockName='minecraft:repeating_command_block';cmd=cycleCmd;auto=0;}
-        else{blockName='minecraft:chain_command_block';cmd=chainCmds[i-HEAD].cmd;auto=1;}
+        if(i===0){blockName='minecraft:command_block';cmd='scoreboard players set @a t 0';auto=0;}
+        else if(i===1){blockName='minecraft:repeating_command_block';cmd='scoreboard players add @a t 1';auto=0;}
+        else{blockName='minecraft:chain_command_block';cmd=lastChainCmds[i-HEAD].cmd;auto=1;}
         cmdBlocks.push({worldX:p.x,worldY:START_Y+p.y,worldZ:p.z,blockName,facing,cmd,auto});
     }
     const subChunkMap=new Map();
@@ -5551,7 +5261,7 @@ async function exportMcWorld(){
     entries.push({key:makeKey(-1,0,0x40),value:tag40});
     entries.push({key:makeKey(-1,0,0x41),value:tag41});
     entries.push({key:makeKey(-1,0,0x77),value:tag77});
-    const scoreboardBytes=buildScoreboardDat(sbName);
+    const scoreboardBytes=buildScoreboardDat(getScoreboardName());
     entries.push({key:NBT_ENCODER.encode('scoreboard'),value:scoreboardBytes});
     const LDB_FILE_NUMBER=5;
     const ldbBytes=mcwBuildSSTable(entries);
@@ -5640,11 +5350,14 @@ function generateChainCmdsForPlatform(targetPlatform){
     if(targetPlatform==='java')return generateJavaCommands(groups,effectiveOctaveShift,harpOnly,enableVelocity).chainCmds;
     return generateCommands(groups,effectiveOctaveShift,harpOnly,effectiveCustomKey,enableVelocity).chainCmds;
 }
-// T.2 导出时只读取当前指令，跨平台生成的指令不写回页面，避免异步导出覆盖后续改名。
-function getExportData(targetPlatform){
+// T.2 平台感知导出包装：仅当平台不匹配时临时替换，用完立刻还原
+async function withExportData(targetPlatform,fn){
     const currentPlatform=document.querySelector('input[name="targetPlatform"]:checked').value;
-    const chainCmds=currentPlatform===targetPlatform?lastChainCmds:generateChainCmdsForPlatform(targetPlatform);
-    return {...getScoreboardCommands(),chainCmds};
+    if(currentPlatform===targetPlatform)return await fn();
+    const originalCmds=lastChainCmds;
+    lastChainCmds=generateChainCmdsForPlatform(targetPlatform);
+    try{return await fn();}
+    finally{lastChainCmds=originalCmds;}
 }
 // T.3 各导出的具体实现
 async function doExportCBND(){
@@ -5655,6 +5368,17 @@ async function doExportCBND(){
     const tempo=Math.min(255,Math.round(1000/previewTimePerTick));
     const binary=exportToCBND(cmds,tempo);
     downloadCBND(binary,`${originalFileName||'song'}.cbnd`);
+}
+async function doExportStructure(targetPlatform){
+    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
+    await withExportData(targetPlatform,async()=>{
+        if(targetPlatform==='java')await exportJavaNBTStructure();
+        else await exportBedrockNBTStructure();
+    });
+}
+async function doExportMcWorld(){
+    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("5a0f"),'warn');return;}
+    await withExportData('bedrock',async()=>{await exportMcWorld();});
 }
 function doExportText(){
     if(!lastChainCmds.length){showToast(t("f295"),'warn');return;}
@@ -5900,9 +5624,9 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
             case 'cbnd':await doExportCBND();break;
             case 'nbs':doExportNBS();break;
             case 'wav':await doExportWAV();break;
-            case 'structure_be':await exportBedrockNBTStructure();break;
-            case 'structure_java':await exportJavaNBTStructure();break;
-            case 'mcworld':await exportMcWorld();break;
+            case 'structure_be':await doExportStructure('bedrock');break;
+            case 'structure_java':await doExportStructure('java');break;
+            case 'mcworld':await doExportMcWorld();break;
             case 'text':doExportText();break;
             case 'rs_structure_be':await doExportRedstone('bedrock_structure');break;
             case 'rs_structure_java':await doExportRedstone('java_structure');break;
@@ -7161,9 +6885,6 @@ function apiToPlaylistItem(s,idx){
         downloads:(s.downloads||0),
 
         geo:s.geo||'',
-        sourceType:(s.sourceType!=null?s.sourceType:null),
-        licenseType:(s.licenseType!=null?s.licenseType:null),
-        source:(s.source!=null?String(s.source):''),
         apiId:s.id
     };
 }
@@ -7195,6 +6916,7 @@ function apiEtagSave(){
         sessionStorage.setItem(API_ETAG_KEY,JSON.stringify(store));
     }catch(_){}
 }
+
 async function apiFetchJsonCached(url){
     const store=apiEtagLoad();
     const hit=store[url];
@@ -7361,65 +7083,15 @@ function apiSortQS(){
     return '&sort='+encodeURIComponent(apiSort)+'&order='+encodeURIComponent(apiOrder);
 }
 
-const PL_SOURCE_LABEL={
-    1:'f1f9',2:'a3bc',3:'aaef',4:'487f'
-};
-const PL_LICENSE_LABEL={
-    1:'6316',2:'77d4',3:'668d',4:'f142',5:'6986',6:'db51',7:'3dcc',8:'9913'
-};
-function plSourceLabel(v){
-    const k=PL_SOURCE_LABEL[Number(v)];
-    return k?t(k):'';
-}
-function plLicenseLabel(v){
-    const k=PL_LICENSE_LABEL[Number(v)];
-    return k?t(k):'';
-}
-
-function plIsPortrait(){
-    return window.innerHeight>window.innerWidth;
-}
-function plCalcPageSize(){
-    return plIsPortrait()?5:12;
-}
-
-let plResizeTimer=null;
-let plLastSize=0;
-function plHookResize(){
-    const modal=document.getElementById('playlistModal');
-    if(!modal)return;
-    function onResize(){
-        if(modal.classList.contains('hidden'))return;
-        clearTimeout(plResizeTimer);
-        plResizeTimer=setTimeout(function(){
-            if(!apiMode)return;
-            const size=plCalcPageSize();
-            if(size===plLastSize)return;
-            plLastSize=size;
-            apiPageSize=size;
-            apiCurPage=1;
-            apiRenderPage(1).catch(function(){});
-        },200);
-    }
-    window.addEventListener('resize',onResize);
-    window.addEventListener('orientationchange',onResize);
-}
-
 async function apiRenderPage(page){
     const listEl=document.getElementById('playlistList');
     if(!listEl)return;
-
-    const modal=document.getElementById('playlistModal');
-    if(modal&&modal.classList.contains('hidden'))return;
     if(page<1)page=1;
 
     const query=apiQuery;
-    const size=plCalcPageSize();
-    apiPageSize=size;
-    plLastSize=size;
     const url=query
-        ?('/api/search?q='+encodeURIComponent(query)+'&page='+page+'&size='+size+apiSortQS())
-        :('/api/songs?page='+page+'&size='+size+apiSortQS());
+        ?('/api/search?q='+encodeURIComponent(query)+'&page='+page+'&size='+apiPageSize+apiSortQS())
+        :('/api/songs?page='+page+'&size='+apiPageSize+apiSortQS());
     let result;
     try{
 
@@ -7459,75 +7131,40 @@ function apiPaintPage(page,data){
             +(apiQuery?t("59b8")+'<br><span style="font-size:12px;color:var(--text-secondary);">'+t("0362")+'</span>':t("9380"))+'</div>';
     }else{
         listEl.innerHTML=items.map(function(song){
+
             const dur=song.durationSec!=null?fmtDuration(song.durationSec):'--:--';
             const group=(song.instrumentGroups!=null?song.instrumentGroups:'--');
             const tempo=song.tempo!=null?song.tempo:'--';
             const dl=song.downloads||0;
             const loopTag=song.supportsLoop
-                ?'<span class="pl-badge">'+t("6095")+'</span>'
+                ?'<span class="badge" style="background:var(--text-success);color:var(--badge-loop-text);">'+t("6095")+'</span>'
                 :'';
 
-            const stLabel=plSourceLabel(song.sourceType);
-            const ltLabel=plLicenseLabel(song.licenseType);
-            let rightsHtml='';
-            if(stLabel||ltLabel){
-                rightsHtml='<div class="pl-card-rights">'
-                    +(stLabel?'<span class="pl-badge pl-source" title="'+escapeHtml(t("10b7"))+'">'+escapeHtml(stLabel)+'</span>':'')
-                    +(ltLabel?'<span class="pl-badge pl-license" title="'+escapeHtml(t("38e7"))+'">'+escapeHtml(ltLabel)+'</span>':'')
-                    +'</div>';
-            }
-
-            const srcText=(song.source!=null)?String(song.source).trim():'';
-            const sourceHtml=srcText
-                ?'<div class="pl-card-source" title="'+escapeHtml(t("af7b")+': '+srcText)+'">'
-                    +escapeHtml(t("61e2"))+': '+escapeHtml(srcText)+'</div>'
-                :'';
             const tip=song.name+'　ID '+song.apiId
-                +(song.geo?String(t("cab1",{where:song.geo})).trim():'');
-
-            const geoText=(song.geo!=null)?String(song.geo).trim():'';
-            const geoHtml=geoText
-                ?'<div class="pl-card-geo">'+escapeHtml(String(t("cab1",{where:geoText})).trim())+'</div>'
-                :'';
+                +(song.geo?t("cab1",{where:song.geo}):'')
+;
             return '<div class="playlist-item" data-file="'+escapeHtml(song.file)+'" data-type="cbnd"'
                 +' data-name="'+escapeHtml(song.name)+'"'
                 +' title="'+escapeHtml(tip)+'">'
-                +'<div class="pl-card-head"><span>#'+escapeHtml(String(song.apiId))+'</span>'+loopTag+'</div>'
-                +'<div class="pl-card-name">'+escapeHtml(song.name)+'</div>'
-                +'<div class="pl-card-meta">'
+                +'<span class="info">'
+                +'<span class="pl-id" style="color:var(--text-muted); min-width:2.5em; text-align:right;">#'+song.apiId+'</span>'
+                +'<span class="pl-name">'+escapeHtml(song.name)+'</span>'
+                +'</span>'
+
+                +'<span class="pl-meta" style="display:flex; gap:8px; align-items:center; font-family:monospace; color:var(--text-muted);">'
                 +'<span>'+escapeHtml(dur)+'</span>'
+                +'<span class="pl-sep">|</span>'
                 +'<span>'+escapeHtml(String(group))+' CB</span>'
+                +'<span class="pl-sep">|</span>'
                 +'<span>'+escapeHtml(String(tempo))+' t/s</span>'
-                +'<span>↓'+dl+'</span>'
-                +'</div>'
-                +rightsHtml
-                +sourceHtml
-                +geoHtml
+                +'<span class="pl-sep">|</span>'
+                +'<span class="pl-dl">↓'+dl+'</span>'
+                +loopTag
+                +'</span>'
                 +'</div>';
         }).join('');
         listEl.querySelectorAll('.playlist-item').forEach(function(el){
-
-            let downX=0,downY=0,downOn=false;
-            el.addEventListener('mousedown',function(e){
-                delete this.dataset.suppressClick;
-                downOn=true;downX=e.clientX;downY=e.clientY;
-            });
-            el.addEventListener('mouseup',function(e){
-                if(!downOn)return;
-                downOn=false;
-                if(Math.abs(e.clientX-downX)>4||Math.abs(e.clientY-downY)>4){
-                    el.dataset.suppressClick='1';
-                }
-            });
             el.addEventListener('click',function(){
-
-                if(this.dataset.suppressClick){
-                    delete this.dataset.suppressClick;
-                    return;
-                }
-
-                const sel=window.getSelection&&window.getSelection();
-                if(sel&&String(sel.toString()).trim()!=='')return;
 
                 const nm=this.getAttribute('data-name');
                 if(nm)apiLastLoadedName=nm;
@@ -7769,7 +7406,6 @@ function apiUpdateUploadBox(){
     box.style.display=show?'':'none';
     if(show){
         apiStartQuotaCountdown();
-        apiLoadRights();
     }else{
         apiStopQuotaCountdown();
     }
@@ -7830,78 +7466,6 @@ function apiBuildCBNDBytes(){
     const binary=exportToCBND(cmds,tempo);
     if(!binary||binary.length===0)throw new TypeError(t("cc9b"));
     return binary;
-}
-// W.4.0 来源属性 / 许可协议
-
-const RIGHTS_FALLBACK={sourceMaxLen:200,sourceRequiredFor:[2,4]};
-let apiRights={sourceMaxLen:RIGHTS_FALLBACK.sourceMaxLen,sourceRequiredFor:RIGHTS_FALLBACK.sourceRequiredFor.slice()};
-let apiRightsLoaded=false;
-function apiRightsRequired(typeVal){
-    return apiRights.sourceRequiredFor.indexOf(Number(typeVal))>=0;
-}
-function apiSyncSourceRow(){
-    const sel=document.getElementById('apiUploadSourceType');
-    const row=document.getElementById('apiUploadSourceRow');
-    const input=document.getElementById('apiUploadSource');
-    if(!sel||!row||!input)return;
-    const need=apiRightsRequired(sel.value);
-    row.style.display=need?'flex':'none';
-    input.maxLength=apiRights.sourceMaxLen;
-    input.disabled=!need;
-    if(!need)input.value='';
-}
-async function apiLoadRights(){
-    if(apiRightsLoaded)return;
-    apiRightsLoaded=true;
-    try{
-        const r=await apiFetch('/api/upload/quota',null,API_REQ_TIMEOUT_MS*2);
-        if(!r.ok)return;
-        const j=await r.json();
-        const rights=j&&j.ok&&j.data&&j.data.rights;
-        if(!rights)return;
-        const maxLen=Number(rights.sourceMaxLen);
-        if(isFinite(maxLen)&&maxLen>0)apiRights.sourceMaxLen=maxLen;
-        if(Array.isArray(rights.sourceRequiredFor)&&rights.sourceRequiredFor.length){
-            apiRights.sourceRequiredFor=rights.sourceRequiredFor.map(Number).filter(function(n){return isFinite(n);});
-        }
-    }catch(_){
-
-    }
-    apiSyncSourceRow();
-}
-function apiRightsError(msg){
-    const e=new Error(msg);
-    e.rights=true;
-    return e;
-}
-function apiReadRights(){
-    const stEl=document.getElementById('apiUploadSourceType');
-    const ltEl=document.getElementById('apiUploadLicenseType');
-    const srcEl=document.getElementById('apiUploadSource');
-    const st=stEl?String(stEl.value||'').trim():'';
-    const lt=ltEl?String(ltEl.value||'').trim():'';
-    if(!st)throw apiRightsError(t("1ea4"));
-    if(!/^[1-4]$/.test(st))throw apiRightsError(t("422d"));
-    if(!lt)throw apiRightsError(t("a56a"));
-    if(!/^[1-8]$/.test(lt))throw apiRightsError(t("c114"));
-    const sourceType=Number(st);
-    const licenseType=Number(lt);
-    let source='';
-    if(apiRightsRequired(sourceType)){
-        source=srcEl?String(srcEl.value||'').trim():'';
-        if(!source)throw apiRightsError(t("4620"));
-        if([...source].length>apiRights.sourceMaxLen)throw apiRightsError(t("5331"));
-    }
-    return {sourceType:sourceType,licenseType:licenseType,source:source};
-}
-function apiResetRights(){
-    const stEl=document.getElementById('apiUploadSourceType');
-    const ltEl=document.getElementById('apiUploadLicenseType');
-    const srcEl=document.getElementById('apiUploadSource');
-    if(stEl)stEl.value='';
-    if(ltEl)ltEl.value='';
-    if(srcEl)srcEl.value='';
-    apiSyncSourceRow();
 }
 // W.4 上传：先构建 CBND，再上传
 
@@ -7992,8 +7556,6 @@ async function apiUploadCurrentSong(){
             || String(currentSongName||'').trim()
             || 'upload';
         const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
-
-        const rights=apiReadRights();
         // W.5 上传前预检：本地算 sha256 先问服务端
 
         setStatus('<span style="color:var(--text-muted);">'+t("3324")+'</span>');
@@ -8026,11 +7588,7 @@ async function apiUploadCurrentSong(){
 
             const upHeaders={'Content-Type':'application/octet-stream'};
             if(digest)upHeaders['X-Content-Sha256']=digest;
-            let upUrl='/api/upload?name='+encodeURIComponent(songName+'.cbnd')
-                +'&sourceType='+rights.sourceType
-                +'&licenseType='+rights.licenseType;
-            if(rights.source)upUrl+='&source='+encodeURIComponent(rights.source);
-            r=await apiFetch(upUrl,{
+            r=await apiFetch('/api/upload?name='+encodeURIComponent(songName+'.cbnd'),{
                 method:'POST',
                 headers:upHeaders,
                 body:binary
@@ -8054,13 +7612,11 @@ async function apiUploadCurrentSong(){
                 '<br><span style="color:var(--text-muted);font-size:.9em;">'+
                 escapeHtml(t("ba38",{id:j.id||'-'}))+'</span></span>');
             showToast(t("82c9",{name:songName2}),'ok');
-            apiResetRights();
 
         }else{
             setStatus('<span style="color:var(--text-success);">'+escapeHtml(t("ff50",{name:songName2}))+
                 (j.quota?t("7188",{remaining:j.quota.remaining,max:j.quota.maxPerHour}):'')+'</span>');
             showToast(t("ff50",{name:songName2}),'ok');
-            apiResetRights();
 
             try{
                 await apiRenderPage(1);
@@ -8070,10 +7626,8 @@ async function apiUploadCurrentSong(){
 
         const raw=String((e&&e.message)||e);
         const dead=isApiUnreachable(e);
-
-        const shown=e&&e.rights?raw:t("e9f8",{reason:raw});
-        setStatus('<span style="color:var(--text-error);">'+escapeHtml(shown)+'</span>');
-        showToast(dead?API_DEAD_MSG:shown,'error');
+        setStatus('<span style="color:var(--text-error);">'+escapeHtml(t("e9f8",{reason:raw}))+'</span>');
+        showToast(dead?API_DEAD_MSG:t("e9f8",{reason:raw}),'error');
     }
 }</script>
 </html>
