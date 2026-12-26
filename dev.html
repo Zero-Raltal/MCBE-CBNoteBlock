@@ -97,7 +97,7 @@
         .meta-cell{display:flex;align-items:center;gap:6px;padding:5px 10px;border-left:1px solid var(--rule)}
         .meta-cell:first-child{border-left:0}
         .meta-cell label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);white-space:nowrap;text-transform:uppercase}
-        .meta-cell select{border:0;background:transparent;padding:2px 18px 2px 0;font-size:.8125rem;background-image:var(--caret);background-repeat:no-repeat;background-position:right 2px center}
+        .meta-cell select{border:0;background:transparent;padding:2px 22px 2px 6px;min-width:104px;font-size:.8125rem;background-image:var(--caret);background-repeat:no-repeat;background-position:right 4px center}
 
         .box{background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:18px 20px;margin-bottom:16px}
         .sheet-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
@@ -158,6 +158,7 @@
         .preview-controls button{margin:0}
         .control-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted)}
         button.running{border-color:var(--accent);color:var(--accent)}
+        button.running:hover:not(:disabled),button.running:focus-visible:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
         .progress-bar{flex:1 1 140px;min-width:120px;height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0;overflow:hidden;cursor:pointer;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
         .progress-fill{width:0%;height:100%;background:var(--accent);border-radius:0;pointer-events:none}
         .tick-display{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:104px;font-variant-numeric:tabular-nums}
@@ -184,10 +185,12 @@
         .mode-control input[type="radio"]:checked{box-shadow:inset 0 0 0 3px var(--sheet)}
         .snap-control input[type="checkbox"]:checked{background-image:var(--check);background-repeat:no-repeat;background-position:center;background-size:10px 10px}
         .mode-control input:disabled,.snap-control input:disabled{opacity:.35;cursor:not-allowed}
-        .seg{display:inline-flex;flex-wrap:wrap;border:0;background:transparent;vertical-align:middle}
-        .seg label{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;margin:0 -1px -1px 0;border:1px solid var(--rule);background:var(--field);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+        .seg{display:inline-flex;flex-wrap:wrap;gap:1px;padding:1px;border:0;background:transparent;vertical-align:middle}
+        .seg label{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;margin:0;border:0;background:var(--field);color:var(--ink-2);cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px var(--rule);transition:background-color .12s linear,color .12s linear,box-shadow .12s linear}
         .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-        .seg label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--sheet);z-index:1}
+        .seg label:hover{color:var(--ink);box-shadow:0 0 0 1px var(--rule),inset 0 0 0 1px var(--ink)}
+        .seg label:has(input:disabled):hover{color:var(--ink-2);box-shadow:0 0 0 1px var(--rule)}
+        .seg label:has(input:checked){background:var(--ink);color:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
         .seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px;z-index:2}
         .seg label:has(input:disabled){opacity:.35;cursor:not-allowed}
         .rs-control{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--rule)}
@@ -232,11 +235,12 @@
         #exportBtnRow{margin-top:14px}
         .wiz-row[hidden]{display:none}
         .wiz-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);min-width:52px}
-        .seg button{margin:-1px -1px 0 0;border:1px solid var(--rule);border-radius:0;background:var(--field);color:var(--ink-2);font-weight:600;padding:6px 12px;font-size:.8125rem}
-        .seg button:hover:not(:disabled){background:var(--field);color:var(--ink);border-color:var(--ink)}
+        .seg button{margin:0;border:0;border-radius:0;background:var(--field);color:var(--ink-2);font-weight:600;padding:6px 12px;font-size:.8125rem;box-shadow:0 0 0 1px var(--rule);transition:background-color .12s linear,color .12s linear,box-shadow .12s linear}
+        .seg button:hover:not(:disabled){background:var(--field);color:var(--ink);box-shadow:0 0 0 1px var(--rule),inset 0 0 0 1px var(--ink)}
         .seg button.pressed,
         .seg button.pressed:hover:not(:disabled),
-        .seg button.pressed:focus-visible{background:var(--ink);color:var(--sheet);border-color:var(--ink);z-index:1}
+        .seg button.pressed:focus-visible{background:var(--ink);color:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+        .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:2}
         .wav-progress{display:flex;align-items:center;gap:10px;margin-top:10px}
         .wav-progress .progress-bar{flex:1 1 180px;max-width:260px}
         #wavProgressText{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:38px;font-variant-numeric:tabular-nums}
@@ -377,6 +381,12 @@
             .mast-meta{width:100%}
             .meta-cell{flex:1 1 0;padding:5px 8px}
             .modal-box{padding:20px 16px}
+        }
+        @media (max-width:400px){
+            .mast-meta{flex-direction:column}
+            .meta-cell{flex:1 1 auto;border-left:0;border-top:1px solid var(--rule);padding:5px 8px}
+            .meta-cell:first-child{border-top:0}
+            .meta-cell select{flex:1 1 auto;min-width:0}
         }
         @media (max-width:520px){
             #toastStack{bottom:10px;right:10px;left:10px;max-width:none}
@@ -1158,7 +1168,8 @@ const I18N={
 "a64f":"Structure (.nbt)",
 "9e25":"World (.mcworld)",
 "9aa4":"Structure (.mcstructure)",
-"8381":"Render progress"
+"8381":"Render progress",
+"4a0b":"Sample rate"
   },
   'zh-CN':{
 "f0d9":"文件太大了，超过服务器允许的上传大小",
@@ -1538,7 +1549,8 @@ const I18N={
 "a64f":"结构 (.nbt)",
 "9e25":"存档 (.mcworld)",
 "9aa4":"结构 (.mcstructure)",
-"8381":"渲染进度"
+"8381":"渲染进度",
+"4a0b":"采样率"
   },
   'zh-TW':{
 "f0d9":"檔案太大，超過伺服器允許的上傳大小",
@@ -1918,7 +1930,8 @@ const I18N={
 "a64f":"結構 (.nbt)",
 "9e25":"存檔 (.mcworld)",
 "9aa4":"結構 (.mcstructure)",
-"8381":"渲染進度"
+"8381":"渲染進度",
+"4a0b":"採樣率"
   },
   'ja':{
 "f0d9":"ファイルが大きすぎます。サーバーのアップロード上限を超えています",
@@ -2298,7 +2311,8 @@ const I18N={
 "a64f":"構造 (.nbt)",
 "9e25":"ワールド (.mcworld)",
 "9aa4":"構造 (.mcstructure)",
-"8381":"レンダリング進捗"
+"8381":"レンダリング進捗",
+"4a0b":"サンプルレート"
   }
 };
 let LANG='en';
