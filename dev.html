@@ -38,217 +38,389 @@
     </script>
 	<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR42n2TT0vDQBDF8z1EibFgkqZaaQIWShWVCnopBalYoTc/gRdvoh68Cnryw475jZ3tZvvnMLxMdt/svLezUdZK5KRIG1EdtzXKo7yRh3GYxBLx8XJ3Ke/TC/mYDBSJ53F/Jew/CIfiWuDzcSTj3r68TfsOZ6epfM+vZD4o5PfpVpF8VrU0h6MFep1cXidDGWV78vMwlOt8dy2y/nV/7pBuyyL774C2/NPtVHJD7ao+Xbuou0MG3Ig2KKCndWLdAEI8y3Zcbkgh/sNpeGAafc0NTxbabR2OdoAO9IQaQ0+2ekA1vzqn+V7YjYC2z92CeWDawJtusqIZpBvzpuEBjob3vmkuDOFoAXQwB+u0bpsHOBs9CO/fR5vG5S3UD8bmAO0QDdEK2hyYF+YBXPeY/EdDdSL8RrflcLSD9CBWLURVB2+DsG9bKxd5t73cg4l/FJHaEezZJsMAAAAASUVORK5CYII=">
     <title data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</title>
-    <style>
-        :root{--bg-body:#1a2a32;--bg-box:#1e2f38;--bg-pre:#021016;--bg-stats:#071016;--bg-mode:#0a151a;--bg-waterfall:#0a151a;--bg-waterfall-label:#071016;--bg-progress-track:#2a3d3f;--bg-input:#2a3d3f;--bg-select:#2a3d3f;--bg-option:#1a2a32;--bg-cmd-playing:#1a3a2a;--bg-cmd-copied:#555555;--bg-btn-copy:#2d5f55;--bg-btn-primary:#3e8e62;--bg-btn-primary-hover:#4fa573;--bg-btn-preview:#3e5f6b;--bg-btn-preview-running:#8a4f3c;--bg-btn-close:#3e8e62;--bg-btn-close-hover:#57b984;--bg-modal:#1e2f38;--bg-overlay:#000000b3;--bg-scrollbar-track:#0a151a;--bg-scrollbar-thumb:#3e8e62;--bg-scrollbar-thumb-hover:#57b984;--text-primary:#ffffff;--text-secondary:#8abf9a;--text-muted:#5f8b78;--text-error:#ff6655;--text-success:#57b984;--text-modal-title:#ffff30;--text-update-green:#72ff30;--text-warning-red:#ff3030;--text-tick:#8abf9a;--border-accent:#57b984;--border-cmd-playing:#ffaa44;--border-cmd-copied:#666666;--border-input:#5f8b78;--border-input-focus:#57b984;--border-select-hover:#57b984;--border-waterfall-grid:#1a2a32;--border-waterfall-current:#57b984;--btn-text:#ffffff;--progress-fill:#57b984;--seq-bg:#2e5f4b;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#3e8e62 #0a151a;--shadow-modal:0 10px 40px #00000099;--bg-playlist-item:#12222b;--border-playlist:#2d5f55;--bg-playlist-hover:#2e5f4b;--badge-loop-text:#111111;--toast-warn:#e8a54b}
-        [data-theme="dark-yellow"]{--bg-body:#0d0d0d;--bg-box:#1a1a1a;--bg-pre:#111111;--bg-stats:#0d0d0d;--bg-mode:#1a1a1a;--bg-waterfall:#0d0d0d;--bg-waterfall-label:#111111;--bg-progress-track:#2a2a2a;--bg-input:#2a2a2a;--bg-select:#2a2a2a;--bg-option:#1a1a1a;--bg-cmd-playing:#2a2a1a;--bg-cmd-copied:#666666;--bg-btn-copy:#d4a020;--bg-btn-primary:#d4a020;--bg-btn-primary-hover:#ffe100;--bg-btn-preview:#d4a020;--bg-btn-preview-running:#772a21;--bg-btn-close:#d4a020;--bg-btn-close-hover:#f0c040;--bg-modal:#1a1a1a;--bg-overlay:#000000cc;--bg-scrollbar-track:#1a1a1a;--bg-scrollbar-thumb:#d4a020;--bg-scrollbar-thumb-hover:#f0c040;--text-primary:#ffffff;--text-secondary:#f0d060;--text-muted:#a09050;--text-error:#ff6655;--text-success:#f0c040;--text-modal-title:#ffd700;--text-update-green:#b0ff50;--text-warning-red:#ff5050;--text-tick:#f0d060;--border-accent:#f0c040;--border-cmd-playing:#fffebd;--border-cmd-copied:#888888;--border-input:#8a7a40;--border-input-focus:#f0c040;--border-select-hover:#f0c040;--border-waterfall-grid:#2a2a2a;--border-waterfall-current:#f0c040;--btn-text:#ffffff;--progress-fill:#f0c040;--seq-bg:#d4a020;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#d4a020 #1a1a1a;--shadow-modal:0 10px 40px #000000cc;--bg-playlist-item:#222222;--border-playlist:#8a7a40;--bg-playlist-hover:#3a3a2a;--badge-loop-text:#111111;--toast-warn:#e8a54b}
-        [data-theme="light-blue"]{--bg-body:#eef3f7;--bg-box:#ffffff;--bg-pre:#f0f4f8;--bg-stats:#e8ecf0;--bg-mode:#e8ecf0;--bg-waterfall:#eef3f7;--bg-waterfall-label:#e0e4e8;--bg-progress-track:#d0d8e0;--bg-input:#ffffff;--bg-select:#ffffff;--bg-option:#ffffff;--bg-cmd-playing:#d4e8f0;--bg-cmd-copied:#d0d0d0;--bg-btn-copy:#2c6fb0;--bg-btn-primary:#2c6fb0;--bg-btn-primary-hover:#4a90d9;--bg-btn-preview:#2c6fb0;--bg-btn-preview-running:#c8a060;--bg-btn-close:#2c6fb0;--bg-btn-close-hover:#4a90d9;--bg-modal:#ffffff;--bg-overlay:#00000066;--bg-scrollbar-track:#d0d8e0;--bg-scrollbar-thumb:#2c6fb0;--bg-scrollbar-thumb-hover:#4a90d9;--text-primary:#1a2a3a;--text-secondary:#2c6fb0;--text-muted:#5a7a8a;--text-error:#cc3333;--text-success:#2c6fb0;--text-modal-title:#1a5a8a;--text-update-green:#2a8a3a;--text-warning-red:#cc3333;--text-tick:#2c6fb0;--border-accent:#2c6fb0;--border-cmd-playing:#8dddff;--border-cmd-copied:#999999;--border-input:#8a9aa8;--border-input-focus:#2c6fb0;--border-select-hover:#2c6fb0;--border-waterfall-grid:#d0d8e0;--border-waterfall-current:#2c6fb0;--btn-text:#ffffff;--progress-fill:#2c6fb0;--seq-bg:#2c6fb0;--seq-text:#ffffff;--waterfall-note-stroke:#ffffff;--scrollbar-color:#2c6fb0 #d0d8e0;--shadow-modal:0 10px 40px #00000044;--bg-playlist-item:#f0f4f8;--border-playlist:#c0d0e0;--bg-playlist-hover:#e0eaf5;--badge-loop-text:#ffffff;--toast-warn:#c07d18}
-        body{background:var(--bg-body);font-family:monospace;padding:20px;color:var(--text-primary);transition:background 0.3s ease,color 0.3s ease}
-        .box{background:var(--bg-box);padding:15px;margin-bottom:20px;border:0;border-radius:4px;transition:background 0.3s ease}
-        button{background:var(--bg-btn-primary);color:var(--btn-text);border:0;padding:8px 16px;margin:5px;cursor:pointer;border-radius:4px;transition:background 0.2s ease,color 0.2s ease}
-        button.pressed:not(:disabled){background:var(--bg-btn-primary-hover)}
-        button:disabled{opacity:0.5;cursor:not-allowed}
-        pre{background:var(--bg-pre);padding:10px;overflow-x:auto;font-size:12px;white-space:pre-wrap;word-break:break-all;color:var(--text-primary);border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
-        .cmd-block{background:var(--bg-pre);border-left:4px solid var(--border-accent);margin:8px 0;padding:8px;font-size:12px;border-radius:4px;transition:border-left-color 0.2s ease,background 0.3s ease}
-        .cmd-block.copied{border-left-color:var(--border-cmd-copied)}
-        .cmd-block.copied .seq-num{background:var(--bg-cmd-copied)}
-        .cmd-block.playing{background:var(--bg-cmd-playing);border-left-color:var(--border-cmd-playing)}
-        .stats{background:var(--bg-stats);padding:8px;margin-top:10px;font-size:12px;color:var(--text-primary);border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
-        .note-grid{max-height:400px;overflow-y:auto}
-        .error{color:var(--text-error)}
-        .success{color:var(--text-success)}
-        .mode-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;border-radius:4px;transition:background 0.3s ease}
-        .mode-control label{margin-right:20px}
-        .seq-num{display:inline-block;background:var(--seq-bg);padding:2px 8px;margin-right:10px;font-size:11px;color:var(--seq-text);border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
-        .copy-btn{background:var(--bg-btn-copy);border:none;padding:4px 12px;cursor:pointer;border-radius:4px;transition:background 0.2s ease;color:#ffffff}
-        .copy-btn.copied{background:var(--bg-cmd-copied)}
-        .cmd-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-        .preview-controls{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;flex-wrap:wrap;gap:15px;border-radius:4px;transition:background 0.3s ease}
-        .preview-controls button{background:var(--bg-btn-preview);color:#ffffff}
-        .preview-controls button.running{background:var(--bg-btn-preview-running)}
-        .preview-controls button.pressed{background:var(--bg-btn-preview-running)}
-        .progress-bar{flex:1;min-width:200px;height:8px;background:var(--bg-progress-track);overflow:hidden;cursor:pointer;position:relative;border-radius:4px;transition:background 0.3s ease}
-        .progress-fill{width:0%;height:100%;background:var(--progress-fill);pointer-events:none;transition:background 0.3s ease}
-        .tick-display{font-size:12px;color:var(--text-tick);min-width:100px;transition:color 0.3s ease}
-        .speed-slider{width:150px;height:4px;-webkit-appearance:none;appearance:none;background:var(--bg-progress-track);outline:none;transition:background 0.3s ease}
-        .speed-value{font-size:12px;min-width:45px;color:var(--text-secondary)}
-        input[type="range"]{border:1px;padding:0px}
-        input[type="file"]{width:100%;max-width:100%;box-sizing:border-box;display:block;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:8px 36px;cursor:pointer;font-family:monospace;font-size:12px;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
-        input[type="file"]::file-selector-button{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg-btn-primary);border:none;color:var(--btn-text);padding:8px 18px;margin-right:12px;cursor:pointer;font-family:monospace;font-size:12px;border-radius:4px;transition:background 0.3s ease,color 0.3s ease}
-        .speed-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--progress-fill);cursor:pointer;border:none;transition:background 0.3s ease,transform 0.15s ease}
-        .speed-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--progress-fill);cursor:pointer;border:none;transition:background 0.3s ease}
-        select{background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:8px 12px;cursor:pointer;font-family:monospace;font-size:12px;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
-        select:focus{outline:none;border-color:var(--border-input-focus);box-shadow:0 0 0 1px var(--border-input-focus)}
-        select option{background:var(--bg-option);color:var(--text-primary);transition:background 0.3s ease,color 0.3s ease}
-        .mode-control input[type="radio"]{-webkit-appearance:none;appearance:none;width:16px;height:16px;border:1px solid var(--border-input);border-radius:50%;background:var(--bg-select);margin-right:4px;vertical-align:middle;cursor:pointer;position:relative;top:-1px;transition:background 0.3s ease,border-color 0.3s ease}
-        .mode-control input[type="radio"]:checked{background:var(--border-accent);border-color:var(--border-accent);box-shadow:inset 0 0 0 2px var(--bg-body)}
-        input[type="file"]:focus,select:focus{outline:none;border-color:var(--border-input-focus);box-shadow:0 0 0 1px var(--border-input-focus)}
-        ::-webkit-scrollbar{width:8px;height:8px}
-        ::-webkit-scrollbar-track{background:var(--bg-scrollbar-track);border-radius:4px}
-        ::-webkit-scrollbar-thumb{background:var(--bg-scrollbar-thumb);border-radius:4px;border:1px solid var(--bg-body)}
-        ::-webkit-scrollbar-corner{background:var(--bg-scrollbar-track)}
-        *{scrollbar-width:thin;scrollbar-color:var(--scrollbar-color)}
-        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg-overlay);z-index:9999;display:flex;align-items:center;justify-content:center}
-        .modal-overlay.hidden{display:none}
-        .modal-box{background:var(--bg-modal);padding:25px 30px;max-width:700px;width:90%;max-height:80vh;overflow-y:auto;border-radius:4px;box-shadow:var(--shadow-modal);color:var(--text-primary);position:relative;text-align:center;transition:background 0.3s ease,color 0.3s ease,box-shadow 0.3s ease}
-        .modal-box h1{margin-top:0;color:var(--text-modal-title);transition:color 0.3s ease}
-        .modal-box h3{text-align:left;color:var(--text-primary)}
-        .modal-close-btn{background:var(--bg-btn-close);color:var(--btn-text);border:none;padding:10px 30px;font-size:16px;border-radius:4px;cursor:pointer;margin-top:15px;transition:background 0.2s ease}
-        .modal-close-btn.pressed{background:var(--bg-btn-close-hover)}
-        .waterfall-wrapper{background:var(--bg-waterfall);padding:0;margin-top:12px;border:0;position:relative;overflow:hidden;border-radius:4px;transition:background 0.3s ease}
-        .waterfall-wrapper canvas{display:block;width:100%;height:220px;background:var(--bg-waterfall);cursor:default;transition:background 0.3s ease}
-        .waterfall-label{font-size:11px;color:var(--text-muted);padding:4px 10px;background:var(--bg-waterfall-label);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border-waterfall-grid);transition:background 0.3s ease,color 0.3s ease,border-color 0.3s ease}
-        .waterfall-label .left{display:flex;gap:16px;flex-wrap:wrap}
-        .waterfall-label .legend-item{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);transition:color 0.3s ease}
-        .waterfall-label .legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;flex-shrink:0}
-        .waterfall-label .note-count{color:var(--text-muted);font-size:11px;transition:color 0.3s ease}
-        h1,h2,h3,h4,h5,h6{color:var(--text-primary);transition:color 0.3s ease}
-        h1,h3{color:var(--text-primary)}
-        h3[style*="color:#ff3030"]{color:var(--text-warning-red)!important}
-        h3[style*="color:#72ff30"]{color:var(--text-update-green)!important}
-        .theme-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-radius:4px;transition:background 0.3s ease}
-        .theme-control label{color:var(--text-primary);font-size:13px;transition:color 0.3s ease}
-        .theme-control select{background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:6px 12px;font-family:monospace;font-size:12px;cursor:pointer;border-radius:4px;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
-        .theme-control select:focus{outline:none;border-color:var(--border-input-focus);box-shadow:0 0 0 1px var(--border-input-focus)}
-        .theme-control select option{background:var(--bg-option);color:var(--text-primary)}
-        .snap-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;gap:8px;border-radius:4px;transition:background 0.3s ease}
-        .snap-control .snap-prefix{color:var(--text-primary);font-size:13px;cursor:default;user-select:none;transition:color 0.3s ease}
-        .snap-control .snap-suffix{color:var(--text-primary);font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;transition:color 0.3s ease}
-        .snap-control input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:16px;height:16px;border:2px solid var(--border-input);border-radius:3px;background:var(--bg-input);cursor:pointer;position:relative;vertical-align:middle;transition:background 0.3s ease,border-color 0.3s ease;flex-shrink:0}
-        .snap-control input[type="checkbox"]:checked{background:var(--border-accent);border-color:var(--border-accent)}
-        .snap-control input[type="checkbox"]:checked::after{content:"✓";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--btn-text);font-size:12px;font-weight:bold;line-height:1}
-        .snap-control input[type="checkbox"]:disabled{opacity:0.5;cursor:not-allowed}
-        .snap-control input[type="checkbox"]:focus{outline:none;box-shadow:0 0 0 2px var(--border-input-focus)}
-        .snap-control .snap-suffix:has(input:disabled){cursor:not-allowed}
-        .shift-control{background:var(--bg-mode);padding:10px;border:0;margin-bottom:15px;display:flex;align-items:center;gap:8px;border-radius:4px;transition:background 0.3s ease}
-        .rs-control{background:var(--bg-mode);padding:10px;border:0;margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;border-radius:4px;transition:background 0.3s ease}
-        .rs-control .snap-prefix{color:var(--text-primary);font-size:13px;user-select:none}
-        .rs-control .snap-suffix{color:var(--text-primary);font-size:13px;display:inline-flex;align-items:center;gap:6px;user-select:none}
-        .shift-control label{color:var(--text-primary);font-size:13px;user-select:none;transition:color 0.3s ease}
-        .shift-control.sb-control{flex-direction:column;align-items:stretch;gap:8px}
-        .sb-row{display:flex;align-items:center;gap:8px;min-width:0}
+        <style>
+        /* 纸面 + 墨线 + 单一信号色。深色为默认，浅色是纸面。 */
+        :root{
+            color-scheme:dark;
+            --font-ui:Arial,"Helvetica Neue",Helvetica,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+            --font-mono:"Courier New",Courier,"Liberation Mono",monospace;
+            --paper:#0f0f0e;--sheet:#171715;--ink:#edeade;--ink-2:#bdb8a6;--muted:#8b8674;
+            --rule:#2e2d28;--rule-strong:#edeade;
+            --accent:#ff6a45;--accent-ink:#150d0a;--wash:#221814;
+            --ok:#7fd6a0;--err:#ff8a72;--warn:#e0b05a;
+            --field:#131311;--track:#2e2d28;
+            --caret:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6' fill='none' stroke='%23edeade' stroke-width='1.5'/></svg>");
+            --check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6.4L5 8.8L9.4 3.4' fill='none' stroke='%23171715' stroke-width='2' stroke-linecap='square'/></svg>");
+            /* JS 直接读这些旧名字，保留指向新令牌 */
+            --text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--muted);
+            --text-error:var(--err);--text-success:var(--ok);--text-warning:var(--warn);
+            --bg-waterfall:#121211;--border-waterfall-grid:#262521;--border-waterfall-current:var(--accent);
+            --waterfall-note-stroke:var(--ink);--bg-progress-track:var(--track);
+            --bg-mode:var(--sheet);--border-accent:var(--accent);--bg-cmd-copied:var(--wash);
+        }
+        [data-theme="light"]{
+            color-scheme:light;
+            --paper:#f2efe6;--sheet:#fbfaf5;--ink:#17160f;--ink-2:#4a4638;--muted:#6e6858;
+            --rule:#d8d2c0;--rule-strong:#17160f;
+            --accent:#b23a1d;--accent-ink:#fffdf7;--wash:#f0dfd8;
+            --ok:#1d6b3f;--err:#a52a1a;--warn:#8a5a12;
+            --field:#f7f5ed;--track:#d8d2c0;
+            --caret:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6' fill='none' stroke='%2317160f' stroke-width='1.5'/></svg>");
+            --check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6.4L5 8.8L9.4 3.4' fill='none' stroke='%23fbfaf5' stroke-width='2' stroke-linecap='square'/></svg>");
+            --text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--muted);
+            --text-error:var(--err);--text-success:var(--ok);--text-warning:var(--warn);
+            --bg-waterfall:#fbfaf5;--border-waterfall-grid:#e6e0d0;--border-waterfall-current:var(--accent);
+            --waterfall-note-stroke:var(--ink);--bg-progress-track:var(--track);
+            --bg-mode:var(--sheet);--border-accent:var(--accent);--bg-cmd-copied:var(--wash);
+        }
+        *{box-sizing:border-box}
+        html{-webkit-text-size-adjust:100%}
+        body{
+            margin:0;padding:22px 24px 40px;background:var(--paper);
+            color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.55;
+        }
+        ::selection{background:var(--accent);color:var(--accent-ink)}
+        h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+        h1{font-size:1.9rem;line-height:1.1;letter-spacing:-.035em}
+        h2{font-size:1.05rem;line-height:1.3}
+        h3{font-size:.95rem;line-height:1.45;font-weight:600;letter-spacing:0}
+        h4{font-size:.8rem;letter-spacing:.01em}
+        a{color:var(--ink)}
+        .page{max-width:1400px;margin:0 auto}
+
+        /* 抬头：标题块 + 右侧两格元数据 */
+        .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:14px;position:relative}
+        .masthead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--rule)}
+        .mast-title{min-width:0}
+        .mast-note{margin:6px 0 0;font-size:.8rem;color:var(--warn);letter-spacing:0}
+        .mast-meta{display:flex;border:1px solid var(--rule);background:var(--sheet)}
+        .meta-cell{display:flex;align-items:center;gap:6px;padding:5px 10px;border-left:1px solid var(--rule)}
+        .meta-cell:first-child{border-left:0}
+        .meta-cell label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);white-space:nowrap;text-transform:uppercase}
+        .meta-cell select{border:0;background:transparent;padding:2px 18px 2px 0;font-size:.8125rem;background-image:var(--caret);background-repeat:no-repeat;background-position:right 2px center}
+
+        .box{background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:18px 20px;margin-bottom:16px}
+        .sheet-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+        .sheet-label{font-size:.875rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+        .inline-link{font-size:.75rem;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+        .inline-link:hover{color:var(--accent)}
+        .sec-title{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.01em;line-height:1.4;margin:20px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+        .box>.sec-title:first-child,.box>.sheet-head+.sec-title{margin-top:0;padding-top:0;border-top:0}
+
+        button{font-family:var(--font-ui);font-size:.8125rem;font-weight:600;line-height:1.2;letter-spacing:.01em;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:7px 12px;margin:4px 4px 4px 0;cursor:pointer;transition:background .12s linear,color .12s linear,border-color .12s linear}
+        button:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        button.pressed:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        button:disabled{opacity:.35;cursor:not-allowed}
+        button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+        .ghost-btn{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+        .ghost-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        .primary{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+        .primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+        input,select{font-family:var(--font-ui);font-size:.8125rem;line-height:1.3;background:var(--field);color:var(--ink);border:1px solid var(--rule);border-radius:0;padding:6px 8px;caret-color:var(--accent)}
+        input:hover,select:hover{border-color:var(--ink-2)}
+        input:focus,select:focus{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px}
+        input::placeholder{color:var(--muted);opacity:1}
+        select{appearance:none;-webkit-appearance:none;padding-right:22px;background-image:var(--caret);background-repeat:no-repeat;background-position:right 7px center;cursor:pointer}
+        select option{background:var(--sheet);color:var(--ink)}
+        input[type="file"]{display:block;width:100%;padding:7px 8px;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2);cursor:pointer}
+        input[type="file"]::file-selector-button{font-family:var(--font-ui);font-size:.75rem;font-weight:600;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:5px 10px;margin-right:12px;cursor:pointer}
+        input[type="file"]::file-selector-button:hover{background:var(--ink);color:var(--sheet)}
+        input[type="range"]{padding:0;border:0;background:transparent;accent-color:var(--accent)}
+        pre{margin:6px 0;background:var(--field);border:1px solid var(--rule);border-radius:0;padding:9px 11px;font-family:var(--font-mono);font-size:.75rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;overflow-x:auto;color:var(--ink)}
+        /* 这四条是单行示例指令，换行会让下面的按钮在失焦刷新时移位 */
+        #chatAddObj,#chatSetZero,#pulseReset,#cycleCmd pre{white-space:pre;overflow-x:auto}
+        code{font-family:var(--font-mono)}
+        .stats{background:transparent;border-top:1px solid var(--rule);padding:10px 0 0;margin-top:16px;font-family:var(--font-mono);font-size:.6875rem;line-height:1.7;color:var(--ink-2);font-variant-numeric:tabular-nums}
+        .stats .success{color:var(--ink)}
+        .error{color:var(--err)}
+        .success{color:var(--ok)}
+
+        /* 工作区：左输入右输出，等宽两栏 */
+        .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+        .workspace>.box{margin-bottom:0;min-width:0}
+        .workspace>.col-left{min-width:0}
+        .col-left>.box{margin-bottom:16px}
+        .col-left>.box:last-child{margin-bottom:0}
+
+        /* 瀑布图 */
+        .waterfall-wrapper{background:var(--bg-waterfall);border:1px solid var(--rule);border-radius:0;margin-top:12px;position:relative;overflow:hidden}
+        .waterfall-wrapper canvas{display:block;width:100%;height:220px;background:var(--bg-waterfall);cursor:default}
+        .waterfall-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;background:var(--field);border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        .waterfall-label .left{display:flex;gap:14px;flex-wrap:wrap}
+        .note-count{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+        .waterfall-label .legend-item{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2)}
+        .waterfall-label .legend-dot{display:inline-block;width:7px;height:7px;flex-shrink:0}
+        #wfLegend{display:flex;flex-wrap:wrap;gap:3px 10px}
+
+        /* 预览与参数条：横线分隔，不套卡片 */
+        .preview-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 0 12px;margin:0;border-top:1px solid var(--rule)}
+        .preview-controls button{margin:0}
+        .control-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted)}
+        button.running{border-color:var(--accent);color:var(--accent)}
+        .progress-bar{flex:1 1 140px;min-width:120px;height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0;overflow:hidden;cursor:pointer;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+        .progress-fill{width:0%;height:100%;background:var(--accent);border-radius:0;pointer-events:none}
+        .tick-display{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:104px;font-variant-numeric:tabular-nums}
+        .speed-group{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+        .speed-slider{width:120px;height:18px;-webkit-appearance:none;appearance:none;background:transparent;border:0;border-radius:0;outline:none;cursor:pointer;padding:0}
+        .speed-slider::-webkit-slider-runnable-track{height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0}
+        .speed-slider::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:18px;margin-top:-6px;border-radius:0;background:var(--ink);border:0;cursor:pointer}
+        .speed-slider::-moz-range-track{height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0}
+        .speed-slider::-moz-range-thumb{width:9px;height:18px;border-radius:0;background:var(--ink);border:0;cursor:pointer}
+        .speed-value{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:44px;font-variant-numeric:tabular-nums}
+        .snap-control,.shift-control,.mode-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0;margin:0;border-top:1px solid var(--rule)}
+        .snap-prefix,.shift-control>label,.mode-control>label:first-child{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted);user-select:none}
+        .snap-suffix{display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;color:var(--ink);cursor:pointer;user-select:none}
+        .snap-suffix>span:first-child{font-size:.8125rem}
+        .shift-control label{font-size:.8125rem;color:var(--muted);user-select:none}
+        .shift-control.sb-control{flex-direction:column;align-items:stretch;gap:6px}
+        .sb-row{display:flex;align-items:center;gap:10px;min-width:0}
         .sb-row label{white-space:nowrap;flex:0 0 auto}
-        .sb-row input{min-width:0}
-        .playlist-quick{background:var(--bg-mode);padding:12px 16px;margin:12px 0;border:0;border-radius:4px;transition:background 0.3s ease}
-        .playlist-item{background:var(--bg-playlist-item);padding:6px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--border-playlist);font-size:13px;color:var(--text-primary);transition:background 0.2s,border-color 0.2s;display:inline-flex;align-items:center;gap:6px}
-        .playlist-item.pressed{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-        .playlist-item .badge{font-size:10px;background:var(--bg-btn-primary);color:#fff;padding:0 6px;border-radius:10px}
-        .playlist-modal-box{max-width:1280px;width:min(1280px,94vw);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:20px;box-sizing:border-box}
+        .sb-row input{min-width:0;max-width:220px}
+        .mode-control label{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--ink);cursor:pointer}
+        .mode-control>label:first-child{cursor:default}
+        .mode-control input[type="radio"],.snap-control input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:14px;height:14px;padding:0;margin:0;border:1px solid var(--ink-2);border-radius:0;background:transparent;cursor:pointer;flex-shrink:0}
+        .mode-control input[type="radio"]:checked,.snap-control input[type="checkbox"]:checked{background-color:var(--ink);border-color:var(--ink)}
+        .mode-control input[type="radio"]:checked{box-shadow:inset 0 0 0 3px var(--sheet)}
+        .snap-control input[type="checkbox"]:checked{background-image:var(--check);background-repeat:no-repeat;background-position:center;background-size:10px 10px}
+        .mode-control input:disabled,.snap-control input:disabled{opacity:.35;cursor:not-allowed}
+        .seg{display:inline-flex;flex-wrap:wrap;border:0;background:transparent;vertical-align:middle}
+        .seg label{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;margin:0 -1px -1px 0;border:1px solid var(--rule);background:var(--field);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+        .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+        .seg label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--sheet);z-index:1}
+        .seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px;z-index:2}
+        .seg label:has(input:disabled){opacity:.35;cursor:not-allowed}
+        .rs-control{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--rule)}
+        .rs-control .snap-suffix{cursor:default}
+        #rsInfo{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        #rsBlockWarn{font-size:.75rem;color:var(--warn);flex-basis:100%}
+        #rsStyle{width:118px}
+        #rsNotesPerRow,#rsRowLen{width:82px}
+        #rsSupportBlock{width:170px}
+        #customSoundInput{width:150px;font-family:var(--font-mono)}
+        #scoreboardName{width:96px;font-family:var(--font-mono)}
+        #octaveShift{width:120px}
+
+        /* 命令块 */
+        .note-grid{max-height:420px;overflow-y:auto;padding-right:2px}
+        .cmd-block{background:var(--field);border:1px solid var(--rule);border-radius:0;padding:9px 11px;margin:8px 0;font-size:.75rem}
+        .note-grid .cmd-block:first-child{margin-top:0}
+        .cmd-block pre{margin:5px 0 0;padding:0;border:0;background:transparent}
+        .cmd-block.copied{border-color:var(--ink-2);background:var(--wash)}
+        .cmd-block.copied pre{background:transparent}
+        .cmd-block.copied .seq-num{background:var(--ink);color:var(--sheet)}
+        .cmd-block.playing{border-color:var(--accent);background:var(--wash)}
+        .cmd-block.playing pre{background:transparent}
+        .cmd-header{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:1px;font-family:var(--font-mono);font-size:.6875rem}
+        .seq-num{display:inline-block;background:var(--ink);color:var(--sheet);font-family:var(--font-mono);font-size:.625rem;padding:1px 6px;border-radius:0;margin-right:2px;font-variant-numeric:tabular-nums}
+        .cmd-header b{font-family:var(--font-ui);font-weight:600;font-size:.75rem}
+        button.copy-btn{margin:0 0 0 auto;padding:3px 8px;font-size:.6875rem;font-family:var(--font-mono);font-weight:500;background:transparent;border:1px solid var(--rule);color:var(--ink-2)}
+        button.copy-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        .cmd-block.copied button.copy-btn{background:transparent;border-color:var(--ink-2);color:var(--muted)}
+
+        .btn-row,.export-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+        .btn-row button,.export-row button{margin:0}
+        #exportTypeSelect{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+        #exportBtn{display:block;width:100%;padding:11px 26px;font-size:.9375rem;letter-spacing:.02em}
+        #exportBtnRow{flex-direction:column;align-items:stretch;gap:8px}
+        .export-name{display:block;font-family:var(--font-mono);font-size:.6875rem;line-height:1.5;color:var(--muted);word-break:break-all}
+        .export-name:empty{display:none}
+        .layout-hint{display:block;flex:0 0 100%;font-family:var(--font-mono);font-size:.6875rem;line-height:1.5;color:var(--warn)}
+        .export-area{margin-top:14px}
+        .export-area .sec-title{margin-top:0}
+        .wiz-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+        #exportBtnRow{margin-top:14px}
+        .wiz-row[hidden]{display:none}
+        .wiz-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);min-width:52px}
+        .seg button{margin:-1px -1px 0 0;border:1px solid var(--rule);border-radius:0;background:var(--field);color:var(--ink-2);font-weight:600;padding:6px 12px;font-size:.8125rem}
+        .seg button:hover:not(:disabled){background:var(--field);color:var(--ink);border-color:var(--ink)}
+        .seg button.pressed,
+        .seg button.pressed:hover:not(:disabled),
+        .seg button.pressed:focus-visible{background:var(--ink);color:var(--sheet);border-color:var(--ink);z-index:1}
+        .wav-progress{display:flex;align-items:center;gap:10px;margin-top:10px}
+        .wav-progress .progress-bar{flex:1 1 180px;max-width:260px}
+        #wavProgressText{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:38px;font-variant-numeric:tabular-nums}
+
+        /* 在线歌单条 */
+        .playlist-quick{background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:12px 20px;margin-bottom:16px}
+        .quick-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+        .quick-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+        .quick-label{font-size:.875rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+        .quick-source,.quick-status{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        .quick-head button{margin:0 0 0 auto}
+        .quick-empty{font-size:.8125rem;color:var(--muted)}
+        #latestSongs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+        .playlist-item{display:inline-flex;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:5px 10px;font-size:.8125rem;color:var(--ink);cursor:pointer}
+        .playlist-item:hover,.playlist-item.pressed{border-color:var(--ink);background:var(--field)}
+        .playlist-item .badge{font-family:var(--font-mono);font-size:.625rem;line-height:1.5;background:transparent;color:var(--ink-2);border:1px solid var(--rule);padding:0 5px;border-radius:0}
+
+        /* 弹窗 */
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(8,8,7,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+        [data-theme="light"] .modal-overlay{background:rgba(23,22,15,.42)}
+        .modal-overlay.hidden{display:none}
+        .modal-box{background:var(--sheet);border:1px solid var(--ink);border-radius:0;box-shadow:none;padding:26px 30px;max-width:720px;width:100%;max-height:86vh;overflow-y:auto;color:var(--ink);position:relative;text-align:center}
+        .modal-box h1{font-size:1.35rem;letter-spacing:-.03em;margin-bottom:2px}
+        .modal-box h2{font-size:1rem}
+        .modal-box h3{text-align:left;font-size:.95rem;font-weight:400;line-height:1.6;margin:8px 0}
+        .modal-close-btn{background:var(--ink);color:var(--sheet);border-color:var(--ink);padding:8px 22px;font-size:.8125rem;margin:12px 0 0}
+        .modal-close-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        .ann-subtitle{font-weight:400;font-size:.9rem;color:var(--ink-2);margin:6px 0 14px}
+        .ann-item{padding:14px 0}
+        .ann-item+.ann-item{border-top:1px solid var(--rule)}
+        .ann-item h3:first-child{margin-top:0}
+        .ann-hl{color:var(--accent)}
+        .ann-empty{color:var(--muted);font-weight:400}
+        .ann-more-wrap{margin:14px 0 6px}
+        .ann-more-wrap button{margin:0}
+        .ann-status{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);margin-bottom:6px}
+        .ann-sponsor{text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+        .ann-sponsor h3{text-align:center;font-weight:700}
+        #sponsorQr{background:#fff;border-radius:0;image-rendering:pixelated}
+
+        /* 歌单弹窗 */
+        .playlist-modal-box{max-width:1280px;width:min(1280px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:18px 20px}
         .playlist-modal-box>*:not(#playlistList){flex:0 0 auto}
-        #playlistList{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start;padding-right:4px}
-        #playlistList .playlist-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:14px 16px;border-radius:8px;background:var(--bg-playlist-item);border:1px solid var(--border-playlist);cursor:pointer;transition:background 0.2s,border-color 0.2s;user-select:text}
-        #playlistList .playlist-item.pressed{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-        .pl-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);font-family:monospace}
-        .pl-card-name{font-size:16px;line-height:1.35;font-weight:600;color:var(--text-primary);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-        .pl-card-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--text-muted);font-family:monospace}
-        .pl-card-rights{display:flex;flex-wrap:wrap;gap:6px}
-        .pl-badge{font-size:11px;padding:2px 8px;border-radius:3px;background:var(--bg-btn-primary);color:var(--btn-text);white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
-        .pl-badge.pl-license{background:var(--seq-bg)}
-        .pl-card-source{font-size:12px;line-height:1.45;color:var(--text-secondary);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-        .pl-card-geo{font-size:12px;color:var(--text-muted);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-        .page-btn{background:var(--bg-btn-primary);color:var(--btn-text);border:none;padding:4px 14px;cursor:pointer;font-family:monospace;font-size:13px;border-radius:4px;transition:background 0.2s}
-        .page-btn.pressed:not(:disabled){background:var(--bg-btn-primary-hover)}
-        .page-btn:disabled{opacity:0.4;cursor:not-allowed}
-        #playlistSearch{border-radius:4px}
-        #playlistJump{border-radius:4px}
-        #loadingOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#000000;color:#ffffff;z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity 0.3s ease;pointer-events:all}
+        .pl-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+        .pl-head h2{margin:0}
+        .pl-close{padding:6px 14px;font-size:.75rem;margin:0}
+        #playlistSearch{width:100%;font-size:.8125rem;padding:8px 10px;font-family:var(--font-mono);margin-bottom:10px}
+        #playlistSearch::placeholder{color:var(--muted);font-family:var(--font-ui)}
+        #apiSortBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+        #apiSortBar>span{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted)}
+        #apiSortField{padding:4px 22px 4px 8px;font-size:.75rem}
+        #apiSortDir{padding:4px 10px;font-size:.75rem;margin:0}
+        #playlistList{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start;align-items:start;padding:2px 4px 2px 0}
+        #playlistList .playlist-item{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;padding:12px 13px;border-radius:0;cursor:pointer;user-select:text}
+        .pl-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.625rem;color:var(--muted);font-variant-numeric:tabular-nums}
+        .pl-card-name{font-size:.9375rem;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        .pl-card-meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-family:var(--font-mono);font-size:.625rem;color:var(--muted);font-variant-numeric:tabular-nums}
+        .pl-card-rights{display:flex;flex-wrap:wrap;gap:5px}
+        .pl-badge{font-size:.625rem;line-height:1.5;padding:1px 6px;border-radius:0;background:var(--ink);color:var(--sheet);white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+        .pl-badge.pl-license{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+        .pl-badge.pl-source{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+        .pl-card-source{font-size:.75rem;line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        .pl-card-geo{font-size:.6875rem;font-family:var(--font-mono);color:var(--muted);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        .page-btn{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:5px 10px;font-size:.75rem;margin:0}
+        .page-btn:disabled{opacity:.3;cursor:not-allowed}
+        .pl-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+        #playlistPageInfo{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+        .pl-pager{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+        .pl-jump-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        #playlistJump{width:56px;padding:4px 4px;text-align:center;font-family:var(--font-mono)}
+
+        /* 加载遮罩 */
+        #loadingOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--paper);color:var(--ink);z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .18s linear;pointer-events:all}
         #loadingOverlay.hidden{opacity:0;pointer-events:none}
         #loadingOverlay svg{width:min(60%,400px);height:auto;display:block}
-        #loadingOverlay .dot{opacity:0;animation:dotPulse 1.5s infinite}
-        #loadingOverlay .dot2{animation-delay:0.2s}
-        #loadingOverlay .dot3{animation-delay:0.4s}
+        #loadingOverlay .dot{opacity:0;animation:dotPulse 1.4s steps(2,end) infinite}
+        #loadingOverlay .dot2{animation-delay:.2s}
+        #loadingOverlay .dot3{animation-delay:.4s}
         @keyframes dotPulse{0%,15%,85%,100%{opacity:0}30%,70%{opacity:1}}
         body.loading{overflow:hidden;height:100vh;overscroll-behavior:none;touch-action:none}
-        .progress-bar{user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;touch-action:none}
         body.dragging,body.dragging *{user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;cursor:default!important}
-        @media (hover:hover) and (pointer:fine){
-            button:hover:not(:disabled){background:var(--bg-btn-primary-hover)}
-            input[type="file"]::file-selector-button:hover{background:var(--bg-btn-primary-hover)}
-            .speed-slider::-webkit-slider-thumb:hover{background:var(--border-accent);transform:scale(1.2)}
-            .speed-slider::-moz-range-thumb:hover{background:var(--border-accent)}
-            select:hover{border-color:var(--border-select-hover)}
-            ::-webkit-scrollbar-thumb:hover{background:var(--bg-scrollbar-thumb-hover)}
-            .modal-close-btn:hover{background:var(--bg-btn-close-hover)}
-            .theme-control select:hover{border-color:var(--border-select-hover)}
-            .playlist-item:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-            #playlistList .playlist-item:hover{background:var(--bg-playlist-hover);border-color:var(--border-accent)}
-            .page-btn:hover:not(:disabled){background:var(--bg-btn-primary-hover)}
-            .mode-control input[type="radio"]:hover{border-color:var(--border-select-hover)}
-            .copy-btn:hover{background:var(--bg-btn-primary-hover)}
-        }
-        .import-modal-box{position:relative;width:fit-content;max-width:calc(100vw - 40px);padding:50px 20px 20px;text-align:center}
-        .import-close-btn{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;margin:0;font-size:16px;line-height:1;background:var(--bg-btn-close);color:var(--btn-text);border:0;border-radius:4px;cursor:pointer}
-        .import-close-btn:hover{background:var(--bg-btn-close-hover)}
-        #importCanvas{display:block;width:min(70vw,280px);height:min(70vw,280px);margin:0 auto 20px;cursor:pointer;border-radius:4px;touch-action:manipulation}
+
+        /* 手动输入弹窗 */
+        .import-modal-box{position:relative;width:fit-content;max-width:calc(100vw - 40px);padding:44px 20px 20px;text-align:center}
+        .import-close-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;margin:0;font-size:.8125rem;line-height:1;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+        .import-close-btn:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        #importCanvas{display:block;width:min(70vw,280px);height:min(70vw,280px);margin:0 auto 18px;border-radius:0;border:1px solid var(--rule);cursor:pointer;touch-action:manipulation}
         .import-nav{display:flex;gap:10px;justify-content:center}
-        .import-nav-btn{flex:0 0 auto;min-width:90px;padding:8px 20px;margin:0;font-size:14px;font-family:monospace;background:var(--bg-btn-preview);color:#fff;border:0;border-radius:4px;cursor:pointer}
-        .import-nav-btn:hover:not(:disabled){background:var(--bg-btn-preview-running)}
-        .import-nav-btn:disabled{opacity:0.4;cursor:not-allowed}
+        .import-nav-btn{min-width:88px;padding:7px 18px;margin:0;font-size:.8125rem;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+        .import-nav-btn:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        .import-nav-btn:disabled{opacity:.3;cursor:not-allowed}
+
+        /* 通知 */
+        #toastStack{position:fixed;bottom:16px;right:16px;z-index:99990;display:flex;flex-direction:column-reverse;gap:6px;max-width:min(380px,calc(100vw - 28px));pointer-events:none}
+        .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:0;background:var(--sheet);color:var(--ink);border:1px solid var(--ink);box-shadow:none;font-size:.8125rem;line-height:1.5;opacity:0;transform:translateY(4px);transition:opacity .14s linear,transform .14s linear;word-break:break-word}
+        .toast.show{opacity:1;transform:none}
+        .toast-icon{flex:0 0 auto;margin-top:1px;color:var(--err)}
+        .toast.t-warn .toast-icon{color:var(--warn)}
+        .toast.t-ok .toast-icon{color:var(--ok)}
+        .toast.t-info .toast-icon{color:var(--ink-2)}
+        .toast-body{flex:1 1 auto;min-width:0}
+        .toast-close{flex:0 0 auto;background:none;border:0;cursor:pointer;color:var(--muted);font-size:.9375rem;line-height:1;padding:0;margin:0}
+        .toast-close:hover:not(:disabled){background:none;color:var(--ink)}
+
+        /* 上传区 */
+        .upload-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+        .row-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+        #apiUploadName,#apiUploadSource{flex:1 1 220px;min-width:180px;font-family:var(--font-mono)}
+        #apiUploadSourceType,#apiUploadLicenseType{font-size:.75rem;max-width:100%}
+        .upload-foot{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);margin-top:12px}
+        #apiQuotaCountdown{color:var(--ink-2);font-variant-numeric:tabular-nums}
+        #apiUploadStatus{font-size:.75rem;color:var(--muted);margin-top:6px;line-height:1.55}
+
+        footer{max-width:1400px;margin:22px auto 0;text-align:center;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);letter-spacing:.01em}
+        footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+        footer a:hover{color:var(--accent)}
+
+        @media (max-width:1000px){
+            .workspace{grid-template-columns:minmax(0,1fr)}
+        }
         @media (orientation:portrait){
-            #playlistList{grid-template-columns:1fr;gap:10px}
-            .playlist-modal-box{width:min(560px,94vw);padding:14px}
+            #playlistList{grid-template-columns:1fr;gap:8px}
+            .playlist-modal-box{width:min(560px,94vw)}
         }
         @media (max-width:700px) and (orientation:landscape){
             #playlistList{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-            #playlistList .playlist-item{padding:10px 12px}
         }
-        #toastStack{position:fixed;top:14px;right:14px;z-index:99990;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 28px));pointer-events:none}
-        .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:6px;background:var(--bg-box);color:var(--text-primary);border:1px solid var(--border-accent);border-left:3px solid var(--text-error);box-shadow:0 6px 20px #00000066;font-size:13px;line-height:1.5;opacity:0;transform:translateX(12px);transition:opacity 0.18s ease,transform 0.18s ease;word-break:break-word}
-        .toast.show{opacity:1;transform:translateX(0)}
-        .toast.t-error{border-left-color:var(--text-error)}
-        .toast.t-warn{border-left-color:var(--toast-warn)}
-        .toast.t-ok{border-left-color:var(--text-success)}
-        .toast.t-info{border-left-color:var(--border-accent)}
-        .toast-icon{flex:0 0 auto;margin-top:1px;color:var(--text-error)}
-        .toast.t-warn .toast-icon{color:var(--toast-warn)}
-        .toast.t-ok .toast-icon{color:var(--text-success)}
-        .toast.t-info .toast-icon{color:var(--text-secondary)}
-        .toast-body{flex:1 1 auto;min-width:0}
-        .toast-close{flex:0 0 auto;background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:16px;line-height:1;padding:0 0 0 2px;font-family:inherit}
-        .toast-close:hover{color:var(--text-primary)}
+        @media (max-width:640px){
+            .wiz-row{gap:6px 8px}
+            .wiz-label{flex:0 0 100%}
+            .wiz-row .seg{flex-wrap:wrap}
+            .wav-progress{flex-wrap:wrap}
+            body{padding:14px 14px 32px}
+            .box{padding:14px}
+            .playlist-quick{padding:12px 14px}
+            h1{font-size:1.5rem}
+            .masthead{align-items:flex-start}
+            .mast-meta{width:100%}
+            .meta-cell{flex:1 1 0;padding:5px 8px}
+            .modal-box{padding:20px 16px}
+        }
         @media (max-width:520px){
-            #toastStack{top:8px;right:8px;left:8px;max-width:none}
-            .toast{font-size:12.5px;padding:9px 10px}
+            #toastStack{bottom:10px;right:10px;left:10px;max-width:none}
+            .toast{font-size:.75rem;padding:9px 10px}
         }
-</style>
+        @media (prefers-reduced-motion:reduce){
+            *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+        }
+    </style>
 </head>
 <body class="loading">
 <div id="loadingOverlay">
     <svg viewBox="0 0 600 80" preserveAspectRatio="xMidYMid meet" aria-label="正在加载 Javascript..." data-i18n-aria="49a2">
-        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="#ffffff" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">正在加载 Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
+        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="currentColor" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">正在加载 Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
     </svg>
 </div>
 <div id="updateModal" class="modal-overlay" data-nosnippet>
     <div class="modal-box">
         <h1 data-i18n="3f22">公告</h1>
-        <h2 id="annSubtitle" data-nosnippet style="font-weight:400; font-size:15px; color:var(--text-secondary); margin:4px 0 10px;"></h2>
+        <h2 id="annSubtitle" class="ann-subtitle" data-nosnippet></h2>
         <button class="modal-close-btn" id="modalCloseBtn" data-i18n="85e4">确定</button>
-        <br>
         <div id="annList" data-nosnippet>
-            <h3 style="color:var(--text-muted); font-weight:400;" data-i18n="b93b">正在加载公告…</h3>
+            <h3 class="ann-empty" data-i18n="b93b">正在加载公告…</h3>
         </div>
-        <div style="text-align:center; margin:10px 0 6px;">
-            <button id="annMoreBtn" style="display:none; background:var(--bg-btn-primary); padding:5px 20px; font-size:13px;" data-i18n="2b7b">加载更多</button>
+        <div class="ann-more-wrap">
+            <button id="annMoreBtn" class="ghost-btn" style="display:none;" data-i18n="2b7b">加载更多</button>
         </div>
-        <div id="annStatus" style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:6px;"></div>
-        <br>
-        <div style="text-align:center;">
-            <h3 style="text-align:center;" data-i18n="1734">赞助开发者</h3>
-            <img id="sponsorQr" alt="赞助开发者" data-i18n-alt="1734" width="128" height="128" style="background:#fff;border-radius:6px;">
+        <div id="annStatus" class="ann-status"></div>
+        <div class="ann-sponsor">
+            <h3 data-i18n="1734">赞助开发者</h3>
+            <img id="sponsorQr" alt="赞助开发者" data-i18n-alt="1734" width="128" height="128" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         </div>
     </div>
 </div>
 <div id="playlistModal" class="modal-overlay hidden">
     <div class="modal-box playlist-modal-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <h2 style="margin:0; color:var(--text-modal-title);" data-i18n="a1fb">全部歌曲</h2>
-            <button id="closePlaylistBtn" class="modal-close-btn" style="padding:6px 20px; font-size:14px;" data-i18n="abcd">✕ 关闭</button>
+        <div class="pl-head">
+            <h2 data-i18n="a1fb">全部歌曲</h2>
+            <button id="closePlaylistBtn" class="modal-close-btn pl-close" data-i18n="abcd">✕ 关闭</button>
         </div>
-        <div style="margin-bottom:12px;">
-            <input type="text" id="playlistSearch" placeholder="搜索歌曲名称，或输入 #ID 精确查找..." data-i18n-placeholder="9162" style="width:100%; padding:8px 12px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); font-family:monospace; font-size:14px; box-sizing:border-box;">
-        </div>
-        <div id="apiSortBar" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-            <span style="color:var(--text-muted); font-size:13px;" data-i18n="8459">排序</span>
-            <select id="apiSortField" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:5px 8px; font-size:13px; border-radius:4px;">
+        <input type="text" id="playlistSearch" placeholder="搜索歌曲名称，或输入 #ID 精确查找..." data-i18n-placeholder="9162">
+        <div id="apiSortBar" style="display:none;">
+            <span data-i18n="8459">排序</span>
+            <select id="apiSortField">
                 <option value="id">ID</option>
                 <option value="time" data-i18n="dfe4">时间</option>
                 <option value="name" data-i18n="0fe0">名称</option>
@@ -256,18 +428,19 @@
                 <option value="group" data-i18n="3eb5">乐器组数量</option>
                 <option value="downloads" data-i18n="5393">下载量</option>
             </select>
-            <button id="apiSortDir" class="page-btn" style="padding:5px 12px; font-size:13px;" data-i18n="7171">↑ 升序</button>
+            <button id="apiSortDir" class="page-btn" data-i18n="7171">↑ 升序</button>
         </div>
         <div id="playlistList">
         </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px;">
-            <span id="playlistPageInfo" style="color:var(--text-muted); font-size:13px;" data-i18n="b5ac">第 1 / 1 页</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="pl-foot">
+            <span id="playlistPageInfo" data-i18n="b5ac">第 1 / 1 页</span>
+            <div class="pl-pager">
                 <button id="playlistPrev" class="page-btn" disabled data-i18n="e75c">《 上一页</button>
                 <button id="playlistNext" class="page-btn" data-i18n="a451">下一页 》</button>
-                <span style="color:var(--text-muted); font-size:13px; display:flex; align-items:center; gap:4px;">
-                    <span data-i18n="ca46">跳转到</span> <input type="number" id="playlistJump" min="1" value="1" style="width:50px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:4px; text-align:center;">
-                </span>
+                <label class="pl-jump-label">
+                    <span data-i18n="ca46">跳转到</span>
+                    <input type="number" id="playlistJump" min="1" value="1">
+                </label>
                 <button id="playlistJumpBtn" class="page-btn" data-i18n="41d0">跳转</button>
             </div>
         </div>
@@ -283,237 +456,309 @@
         </div>
     </div>
 </div>
-<div style="max-width:1400px;margin:0 auto">
-    <h1 data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</h1>
-	<h3 style="color:#ff3030" data-i18n="2d6c">转载/二改请保留MIT声明，感谢理解!</h3>
-    <div class="theme-control">
-        <label data-i18n="8641">主题配色: </label>
-        <select id="themeSelect">
-            <option value="auto" data-i18n="126b">自动</option>
-            <option value="classic" data-i18n="3d4c">经典绿</option>
-            <option value="dark-yellow" data-i18n="784d">神秘黄</option>
-            <option value="light-blue" data-i18n="3b00">晴空蓝</option>
-        </select>
-    </div>
-    <div class="theme-control">
-        <label data-i18n="c562">语言:</label>
-        <select id="langSelect">
-            <option value="auto" data-i18n="631a">跟随浏览器</option>
-            <option value="zh-CN">简体中文</option>
-            <option value="zh-TW">繁體中文</option>
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-        </select>
-    </div>
-    <div class="playlist-quick" id="playlistQuick">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="color:var(--text-secondary); font-size:14px;"><span data-i18n="81ce">在线歌单</span><span id="playlistSource" style="color:var(--text-muted); font-size:12px;"></span>
-                <span id="apiStatus" style="font-size:12px; margin-left:8px; display:none;"></span></span>
-            <button id="openPlaylistBtn" style="background:var(--bg-btn-primary); padding:4px 16px; font-size:13px;" data-i18n="4a4f">查看全部</button>
+<div class="page">
+    <header class="masthead">
+        <div class="mast-title">
+            <h1 data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</h1>
+            <p class="mast-note" data-i18n="2d6c">转载/二改请保留MIT声明，感谢理解!</p>
         </div>
-        <div id="latestSongs" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-            <span style="color:var(--text-muted); font-size:13px;" data-i18n="17b1">加载中...</span>
+        <div class="mast-meta">
+            <div class="meta-cell">
+                <label for="themeSelect" data-i18n="8641">主题配色:</label>
+                <select id="themeSelect">
+                    <option value="auto" data-i18n="126b">自动</option>
+                    <option value="dark" data-i18n="4557">深色</option>
+                    <option value="light" data-i18n="8ad2">浅色</option>
+                </select>
+            </div>
+            <div class="meta-cell">
+                <label for="langSelect" data-i18n="c562">语言:</label>
+                <select id="langSelect">
+                    <option value="auto" data-i18n="631a">跟随浏览器</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
         </div>
-    </div>
-    <div class="box">
-		<label data-i18n="c579">上传(.mid/.midi/.nbs/.cbnd)文件: </label>
-        <a href="https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;margin-left:8px;" data-i18n="f058">点击此处将音频转换为MIDI</a>
-        <br>
-        <br>
-        <input type="file" id="fileInput">
-        <br>
-        <div class="waterfall-wrapper" id="waterfallWrapper">
-            <canvas id="waterfallCanvas" height="220"></canvas>
-            <div class="waterfall-label">
-                <div class="left">
-                    <span class="note-count" id="wfNoteCount">-</span>
+    </header>
+    <section class="playlist-quick" id="playlistQuick">
+        <div class="quick-head">
+            <div class="quick-title">
+                <span class="quick-label" data-i18n="81ce">在线歌单</span>
+                <span id="playlistSource" class="quick-source"></span>
+                <span id="apiStatus" class="quick-status" style="display:none;"></span>
+            </div>
+            <button id="openPlaylistBtn" class="ghost-btn" data-i18n="4a4f">查看全部</button>
+        </div>
+        <div id="latestSongs">
+            <span class="quick-empty" data-i18n="17b1">加载中...</span>
+        </div>
+    </section>
+        <section class="box" id="inputBox">
+            <div class="sheet-head">
+                <span class="sheet-label" data-i18n="c579">上传(.mid/.midi/.nbs/.cbnd)文件:</span>
+                <a href="https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="f058">点击此处将音频转换为MIDI</a>
+            </div>
+            <input type="file" id="fileInput">
+            <div class="waterfall-wrapper" id="waterfallWrapper">
+                <canvas id="waterfallCanvas" height="220"></canvas>
+                <div class="waterfall-label">
+                    <div class="left">
+                        <span class="note-count" id="wfNoteCount">-</span>
+                    </div>
+                    <div id="wfLegend"></div>
                 </div>
-                <div id="wfLegend" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
             </div>
-        </div>
-        <div class="preview-controls">
-            <span data-i18n="6ba6">预览播放:</span>
-            <button id="playBtn" disabled>-</button>
-            <button id="stopBtn" disabled>-</button>
-            <div class="progress-bar" id="progressBar">
-                <div class="progress-fill" id="progressFill"></div>
+            <div class="preview-controls">
+                <span class="control-label" data-i18n="6ba6">预览播放:</span>
+                <button id="playBtn" disabled>-</button>
+                <button id="stopBtn" disabled>-</button>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="tick-display" id="tickDisplay">Tick: - / -</span>
+                <span class="speed-group">
+                    <span class="control-label" data-i18n="813a">速度:</span>
+                    <input type="range" id="previewSpeed" min="0.10" max="5.00" step="0.05" value="1.00" class="speed-slider">
+                    <span class="speed-value" id="speedValue">1.00x</span>
+                </span>
             </div>
-            <span class="tick-display" id="tickDisplay">Tick: - / -</span>
-            <span data-i18n="813a">速度:</span>
-            <input type="range" id="previewSpeed" min="0.10" max="5.00" step="0.05" value="1.00" class="speed-slider">
-            <span class="speed-value" id="speedValue">1.00x</span>
+        </section>
+    <div class="workspace">
+        <div class="col-left">
+        <section class="box" id="paramBox">
+            <h2 class="sec-title" data-i18n="fd7f">参数设置</h2>
+            <div class="snap-control">
+                <span class="snap-prefix" data-i18n="9aa9">MIDI优化:</span>
+                <label class="snap-suffix">
+                    <input type="checkbox" id="enableSnap" checked>
+                    <span data-i18n="4918">自动对齐 20 tick/s</span>
+                </label>
+            </div>
+            <div class="mode-control">
+                <label data-i18n="2225">音色模式: </label>
+                <span class="seg">
+                    <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="fc91">乐器映射</span></label>
+                    <label><input type="radio" name="soundMode" value="harp"> Harp Only</label>
+                    <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">自定义音色</span></label>
+                </span>
+                <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="display:none;">
+            </div>
+            <div class="snap-control">
+                <span class="snap-prefix" data-i18n="fcd8">音符力度: </span>
+                <label class="snap-suffix">
+                    <input type="checkbox" id="enableVelocity">
+                    <span data-i18n="eb8f">启用力度</span>
+                </label>
+            </div>
+            <div class="mode-control">
+                <label data-i18n="076e">平台: </label>
+                <span class="seg">
+                    <label><input type="radio" name="targetPlatform" value="bedrock" checked> BE 1.19+</label>
+                    <label><input type="radio" name="targetPlatform" value="java"> JE 1.13+</label>
+                </span>
+            </div>
+            <div class="shift-control">
+                <label data-i18n="9854">八度移调: </label>
+                <select id="octaveShift">
+                    <option value="-4" data-i18n="7855">-4 八度</option>
+                    <option value="-3" data-i18n="62c5">-3 八度</option>
+                    <option value="-2" data-i18n="bc24">-2 八度</option>
+                    <option value="-1" data-i18n="1466">-1 八度</option>
+                    <option value="0" selected data-i18n="6e3c">+0 八度</option>
+                    <option value="1" data-i18n="3de3">+1 八度</option>
+                    <option value="2" data-i18n="2b8d">+2 八度</option>
+                    <option value="3" data-i18n="cc18">+3 八度</option>
+                    <option value="4" data-i18n="5c06">+4 八度</option>
+                </select>
+            </div>
+            <div class="shift-control sb-control">
+                <div class="sb-row">
+                    <label for="scoreboardName" data-i18n="4403">计分板: </label>
+                    <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="计分板目标名，只影响生成的指令，不影响 .cbnd 导出" data-i18n-title="72c0">
+                </div>
+            </div>
+            <div class="stats" id="stats" data-i18n="3115">等待上传文件...</div>
+            <div class="export-area" id="exportArea" style="display:none;">
+                <h2 class="sec-title" data-i18n="185f">导出类型</h2>
+                <select id="exportTypeSelect">
+                    <option value="" data-i18n="0dd8">------请选择文件类型------</option>
+                    <option value="structure_be" data-i18n="a30e">指令音乐-基岩版结构文件(.mcstructure)</option>
+                    <option value="structure_java" data-i18n="51b3">指令音乐-Java版结构文件(.nbt)</option>
+                    <option value="mcworld" data-i18n="6b28">指令音乐-基岩版存档(.mcworld)</option>
+                    <option value="rs_structure_be" data-i18n="3ced">红石音乐-基岩版结构文件(.mcstructure)</option>
+                    <option value="rs_structure_java" data-i18n="cba0">红石音乐-Java版结构文件(.nbt)</option>
+                    <option value="rs_mcworld" data-i18n="5dd3">红石音乐-基岩版存档(.mcworld)</option>
+                    <option value="cbnd" data-i18n="1685">CBND序列(.cbnd)</option>
+                    <option value="nbs" data-i18n="f386">NBS工程文件(.nbs)</option>
+                    <option value="wav" data-i18n="c539">音频文件(.wav)</option>
+                    <option value="text" data-i18n="f43d">指令文本文件(.txt)</option>
+                </select>
+                <div class="wiz-row" id="wizL1">
+                    <span class="wiz-label">01</span>
+                    <span class="seg">
+                        <button type="button" data-wiz="cmd" data-i18n="eed7">指令音乐</button>
+                        <button type="button" data-wiz="rs" data-i18n="6d25">红石音乐</button>
+                        <button type="button" data-wiz="cbnd" data-i18n="3427">CBND序列</button>
+                        <button type="button" data-wiz="nbs" data-i18n="8ec4">NBS工程</button>
+                        <button type="button" data-wiz="wav" data-i18n="80e5">WAV音频</button>
+                        <button type="button" data-wiz="text" data-i18n="caf4">指令文本</button>
+                    </span>
+                </div>
+                <div class="wiz-row" id="wizL2" hidden>
+                    <span class="wiz-label">02</span>
+                    <span class="seg">
+                        <button type="button" data-wiz="java" data-i18n="216b">Java版</button>
+                        <button type="button" data-wiz="bedrock" data-i18n="ecae">基岩版</button>
+                    </span>
+                </div>
+                <div class="wiz-row" id="wizL3" hidden>
+                    <span class="wiz-label">03</span>
+                    <span class="seg" id="wizL3Java">
+                        <button type="button" data-wiz="structure" data-i18n="a64f">结构 (.nbt)</button>
+                    </span>
+                    <span class="seg" id="wizL3Bedrock">
+                        <button type="button" data-wiz="world" data-i18n="9e25">存档 (.mcworld)</button>
+                        <button type="button" data-wiz="structure" data-i18n="9aa4">结构 (.mcstructure)</button>
+                    </span>
+                </div>
+                <div class="wiz-row" id="wizL4" hidden>
+                    <span class="wiz-label">04</span>
+                    <span class="seg">
+                        <button type="button" data-wiz="default" data-i18n="04af">默认排列</button>
+                        <button type="button" data-wiz="vertical" data-i18n="93f5">竖直排列</button>
+                        <button type="button" data-wiz="horizontal" data-i18n="67df">水平排列</button>
+                    </span>
+                    <span id="blockLayoutHint" class="layout-hint" role="status" style="display:none;"></span>
+                </div>
+                <div class="wiz-row" id="wavRateRow" style="display:none;">
+                    <label class="wiz-label" for="wavSampleRate" data-i18n="4a0b">采样率</label>
+                    <input type="number" id="wavSampleRate" min="1" max="768000" step="1" value="48000" inputmode="numeric">
+                </div>
+                <div class="wav-progress" id="wavProgressWrap" style="display:none;">
+                    <span class="wiz-label" data-i18n="8381">渲染进度</span>
+                    <div class="progress-bar"><div class="progress-fill" id="wavProgressFill"></div></div>
+                    <span id="wavProgressText">0%</span>
+                </div>
+            <div class="rs-control" id="rsControl" style="display:none;">
+                <span class="snap-prefix" data-i18n="02d2">红石设置:</span>
+                <label class="snap-suffix">
+                    <span title="红石电路的布线样式。&#10;默认：按「每行跨度」把时间轴切成行，同一时刻最多 22 个音符盒。&#10;NBS 经典：移植 NBS 原版布局，同一时刻的音符按层叠放，不限制同时发声数。" data-i18n-title="c537" data-i18n="7a7e">电路样式</span>
+                    <select id="rsStyle">
+                        <option value="default" selected data-i18n="19dc">默认</option>
+                        <option value="nbs" data-i18n="6c5f">NBS 经典</option>
+                    </select>
+                </label>
+                <label class="snap-suffix" id="rsNotesPerRowWrap" style="display:none;">
+                    <span title="NBS 经典样式中每行并排的音符数（偶数）。数值越大，结构越宽、每行能放越多同时发声的音符。" data-i18n-title="48ce" data-i18n="96b0">每行音符数</span>
+                    <select id="rsNotesPerRow">
+                        <option value="8">8</option>
+                        <option value="12">12</option>
+                        <option value="16">16</option>
+                        <option value="20" selected>20</option>
+                        <option value="24">24</option>
+                        <option value="32">32</option>
+                        <option value="40">40</option>
+                        <option value="48">48</option>
+                        <option value="64">64</option>
+                    </select>
+                </label>
+                <label class="snap-suffix" id="rsRowLenWrap">
+                    <span title="每行沿 Z 方向的目标长度（格）。必须是 16 的倍数，最大 256。数值越大，结构越扁长、行数越少；越小则越方正。" data-i18n-title="125b" data-i18n="84b2">每行跨度</span>
+                    <select id="rsRowLen">
+                        <option value="16">16</option>
+                        <option value="32">32</option>
+                        <option value="48">48</option>
+                        <option value="64" selected>64</option>
+                        <option value="80">80</option>
+                        <option value="96">96</option>
+                        <option value="112">112</option>
+                        <option value="128">128</option>
+                        <option value="144">144</option>
+                        <option value="160">160</option>
+                        <option value="176">176</option>
+                        <option value="192">192</option>
+                        <option value="208">208</option>
+                        <option value="224">224</option>
+                        <option value="240">240</option>
+                        <option value="256">256</option>
+                    </select>
+                </label>
+                <label class="snap-suffix">
+                    <span title="用来替换红石电路里石头的方块 ID，例如 minecraft:oak_planks。&#10;留空则使用默认的石头。&#10;注意：红石粉正下方那层必须是「可导电的完整方块」，否则音符盒不会被激活。" data-i18n-title="4e2d" data-i18n="2d5c">电路方块ID</span>
+                    <input type="text" id="rsSupportBlock" placeholder="minecraft:stone" maxlength="64">
+                </label>
+                <span id="rsInfo"></span>
+                <span id="rsBlockWarn" style="display:none;" data-i18n="b58a">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
+            </div>
+                <div class="wiz-row" id="exportBtnRow" hidden>
+                    <span class="export-name" id="exportFileName"></span>
+                    <button id="exportBtn" class="primary" disabled data-i18n="e863">导出</button>
+                </div>
+            </div>
+        </section>
+    <section class="box" id="apiUploadBox" style="display:none">
+        <h2 class="sec-title" data-i18n="2756">上传到歌单库</h2>
+        <div class="upload-row">
+            <span class="row-label" data-i18n="9e98">歌曲名</span>
+            <input type="text" id="apiUploadName" placeholder="请输入歌曲名" data-i18n-placeholder="aa5e" maxlength="120">
+            <button id="apiUploadBtn" data-i18n="2756">上传到歌单库</button>
         </div>
-        <div class="snap-control">
-            <span class="snap-prefix" data-i18n="9aa9">MIDI优化:</span>
-            <label class="snap-suffix">
-                <input type="checkbox" id="enableSnap" checked>
-                <span data-i18n="4918">自动对齐 20 tick/s</span>
-            </label>
-        </div>
-        <div class="mode-control">
-            <label data-i18n="2225">音色模式: </label>
-            <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="fc91">乐器映射</span> </label>
-            <label><input type="radio" name="soundMode" value="harp"> Harp Only </label>
-            <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">自定义音色</span> </label>
-            <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="width:150px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
-        </div>
-        <div class="snap-control">
-            <span class="snap-prefix" data-i18n="fcd8">音符力度: </span>
-            <label class="snap-suffix">
-                <input type="checkbox" id="enableVelocity">
-                <span data-i18n="eb8f">启用力度</span>
-            </label>
-        </div>
-        <div class="mode-control">
-            <label data-i18n="076e">平台: </label>
-            <label><input type="radio" name="targetPlatform" value="bedrock" checked> BE 1.19+</label>
-            <label><input type="radio" name="targetPlatform" value="java"> JE 1.13+</label>
-        </div>
-        <div class="shift-control">
-            <label data-i18n="9854">八度移调: </label>
-            <select id="octaveShift">
-                <option value="-4" data-i18n="7855">-4 八度</option>
-                <option value="-3" data-i18n="62c5">-3 八度</option>
-                <option value="-2" data-i18n="bc24">-2 八度</option>
-                <option value="-1" data-i18n="1466">-1 八度</option>
-                <option value="0" selected data-i18n="6e3c">+0 八度</option>
-                <option value="1" data-i18n="3de3">+1 八度</option>
-                <option value="2" data-i18n="2b8d">+2 八度</option>
-                <option value="3" data-i18n="cc18">+3 八度</option>
-                <option value="4" data-i18n="5c06">+4 八度</option>
+        <div class="upload-row">
+            <span class="row-label" data-i18n="10b7">来源属性</span>
+            <select id="apiUploadSourceType">
+                <option value="" selected data-i18n="aa02">请选择来源属性</option>
+                <option value="1" data-i18n="f1f9">原创</option>
+                <option value="2" data-i18n="a3bc">二次创作</option>
+                <option value="3" data-i18n="aaef">基于公共领域作品的创作</option>
+                <option value="4" data-i18n="487f">转载</option>
+            </select>
+            <span class="row-label" data-i18n="38e7">许可协议</span>
+            <select id="apiUploadLicenseType">
+                <option value="" selected data-i18n="f810">请选择许可协议</option>
+                <option value="1" data-i18n="6316">CC0-自由使用</option>
+                <option value="2" data-i18n="77d4">署名</option>
+                <option value="3" data-i18n="668d">署名-同种方式共享</option>
+                <option value="4" data-i18n="f142">署名-禁止演绎</option>
+                <option value="5" data-i18n="6986">署名-非商业使用</option>
+                <option value="6" data-i18n="db51">署名-非商业使用-同种方式共享</option>
+                <option value="7" data-i18n="3dcc">署名-非商业使用-禁止演绎</option>
+                <option value="8" data-i18n="9913">仅限个人学习使用</option>
             </select>
         </div>
-        <div class="shift-control sb-control">
-            <div class="sb-row">
-                <label data-i18n="4403">计分板: </label>
-                <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="计分板目标名，只影响生成的指令，不影响 .cbnd 导出" data-i18n-title="72c0" style="width:90px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
+        <div class="upload-row" id="apiUploadSourceRow" style="display:none;">
+            <span class="row-label" data-i18n="af7b">来源说明</span>
+            <input type="text" id="apiUploadSource" placeholder="来源（二次创作 / 转载时必填）" data-i18n-placeholder="0969" maxlength="200" disabled>
+        </div>
+        <div class="upload-foot">
+            <span data-i18n="aa87">配额重置倒计时 </span><span id="apiQuotaCountdown">--:--</span>
+        </div>
+        <div id="apiUploadStatus"></div>
+    </section>
+        </div>
+        <section class="box" id="outputBox">
+            <h2 class="sec-title" data-i18n="b4ab">1.聊天栏输入</h2>
+            <pre id="chatAddObj">/scoreboard objectives add t dummy</pre>
+            <pre id="chatSetZero">/scoreboard players set @a t 0</pre>
+            <h2 class="sec-title" data-i18n="b4c0">2.脉冲命令方块(初始复位与重置播放进度)</h2>
+            <pre id="pulseReset">scoreboard players set @a t 0</pre>
+            <h2 class="sec-title" data-i18n="cc8e">3.循环命令方块</h2>
+            <div id="cycleCmd"><pre>scoreboard players add @a t 1</pre></div>
+            <h2 class="sec-title" data-i18n="844e">4.连锁命令方块</h2>
+            <div id="chainList" class="note-grid"><pre data-i18n="9c11">尚未解析</pre></div>
+            <div class="btn-row">
+                <button id="copyCycle" class="ghost-btn" data-i18n="0157">复制循环指令</button>
+                <button id="copyAll" class="ghost-btn" data-i18n="e920">复制连锁指令</button>
+                <button id="importToGameBtn" class="ghost-btn" data-i18n="c9c8">手动输入指令</button>
             </div>
-        </div>
-        <div class="stats" id="stats" data-i18n="3115">等待上传文件...</div>
+        </section>
     </div>
-    <div class="box">
-        <h4 data-i18n="b4ab">1.聊天栏输入</h4>
-		<pre id="chatAddObj">/scoreboard objectives add t dummy</pre>
-		<pre id="chatSetZero">/scoreboard players set @a t 0</pre>
-		<h4 data-i18n="b4c0">2.脉冲命令方块(初始复位与重置播放进度)</h4>
-        <pre id="pulseReset">scoreboard players set @a t 0</pre>
-        <h4 data-i18n="cc8e">3.循环命令方块</h4>
-        <div id="cycleCmd"><pre>scoreboard players add @a t 1</pre></div>
-        <h4 data-i18n="844e">4.连锁命令方块</h4>
-        <div id="chainList" class="note-grid"><pre data-i18n="9c11">尚未解析</pre></div>
-        <button id="copyCycle" data-i18n="0157">复制循环指令</button>
-        <button id="copyAll" data-i18n="e920">复制连锁指令</button>
-        <button id="importToGameBtn" data-i18n="c9c8">手动输入指令</button>
-        <select id="exportTypeSelect">
-            <option value="" data-i18n="0dd8">------请选择文件类型------</option>
-            <option value="structure_be" data-i18n="a30e">指令音乐-基岩版结构文件(.mcstructure)</option>
-            <option value="structure_java" data-i18n="51b3">指令音乐-Java版结构文件(.nbt)</option>
-            <option value="mcworld" data-i18n="6b28">指令音乐-基岩版存档(.mcworld)</option>
-            <option value="rs_structure_be" data-i18n="3ced">红石音乐-基岩版结构文件(.mcstructure)</option>
-            <option value="rs_structure_java" data-i18n="cba0">红石音乐-Java版结构文件(.nbt)</option>
-            <option value="rs_mcworld" data-i18n="5dd3">红石音乐-基岩版存档(.mcworld)</option>
-            <option value="cbnd" data-i18n="1685">CBND序列(.cbnd)</option>
-            <option value="nbs" data-i18n="f386">NBS工程文件(.nbs)</option>
-            <option value="wav" data-i18n="c539">音频文件(.wav)</option>
-            <option value="text" data-i18n="f43d">指令文本文件(.txt)</option>
-        </select>
-        <button id="exportBtn" disabled data-i18n="e863">导出</button>
-        <div class="rs-control" id="rsControl" style="display:none;">
-            <span class="snap-prefix" data-i18n="02d2">红石设置:</span>
-            <label class="snap-suffix" style="cursor:default;">
-                <span title="红石电路的布线样式。&#10;默认：按「每行跨度」把时间轴切成行，同一时刻最多 22 个音符盒。&#10;NBS 经典：移植 NBS 原版布局，同一时刻的音符按层叠放，不限制同时发声数。" data-i18n-title="c537" data-i18n="7a7e">电路样式</span>
-                <select id="rsStyle" style="width:110px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
-                    <option value="default" selected data-i18n="19dc">默认</option>
-                    <option value="nbs" data-i18n="6c5f">NBS 经典</option>
-                </select>
-            </label>
-            <label class="snap-suffix" id="rsNotesPerRowWrap" style="cursor:default;display:none;">
-                <span title="NBS 经典样式中每行并排的音符数（偶数）。数值越大，结构越宽、每行能放越多同时发声的音符。" data-i18n-title="48ce" data-i18n="96b0">每行音符数</span>
-                <select id="rsNotesPerRow" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
-                    <option value="8">8</option>
-                    <option value="12">12</option>
-                    <option value="16">16</option>
-                    <option value="20" selected>20</option>
-                    <option value="24">24</option>
-                    <option value="32">32</option>
-                    <option value="40">40</option>
-                    <option value="48">48</option>
-                    <option value="64">64</option>
-                </select>
-            </label>
-            <label class="snap-suffix" id="rsRowLenWrap" style="cursor:default;">
-                <span title="每行沿 Z 方向的目标长度（格）。必须是 16 的倍数，最大 256。数值越大，结构越扁长、行数越少；越小则越方正。" data-i18n-title="125b" data-i18n="84b2">每行跨度</span>
-                <select id="rsRowLen" style="width:80px;background:var(--bg-select);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
-                    <option value="16">16</option>
-                    <option value="32">32</option>
-                    <option value="48">48</option>
-                    <option value="64" selected>64</option>
-                    <option value="80">80</option>
-                    <option value="96">96</option>
-                    <option value="112">112</option>
-                    <option value="128">128</option>
-                    <option value="144">144</option>
-                    <option value="160">160</option>
-                    <option value="176">176</option>
-                    <option value="192">192</option>
-                    <option value="208">208</option>
-                    <option value="224">224</option>
-                    <option value="240">240</option>
-                    <option value="256">256</option>
-                </select>
-            </label>
-            <label class="snap-suffix" style="cursor:default;">
-                <span title="用来替换红石电路里石头的方块 ID，例如 minecraft:oak_planks。&#10;留空则使用默认的石头。&#10;注意：红石粉正下方那层必须是「可导电的完整方块」，否则音符盒不会被激活。" data-i18n-title="4e2d" data-i18n="2d5c">电路方块ID</span>
-                <input type="text" id="rsSupportBlock" placeholder="minecraft:stone" maxlength="64"
-                       style="width:170px;background:var(--bg-input);border:1px solid var(--border-input);color:var(--text-primary);padding:4px 8px;font-family:monospace;font-size:12px;">
-            </label>
-            <span id="rsInfo" style="color:var(--text-muted);font-size:12px;"></span>
-            <span id="rsBlockWarn" style="display:none;color:#e0a33c;font-size:12px;flex-basis:100%;" data-i18n="b58a">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
-        </div>
-    </div>
-<div class="box" id="apiUploadBox" style="display:none">
-    <h4 data-i18n="2756">上传到歌单库</h4>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="9e98">歌曲名</span>
-        <input type="text" id="apiUploadName" placeholder="请输入歌曲名" data-i18n-placeholder="aa5e" maxlength="120"
-               style="flex:1; min-width:220px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-family:monospace; font-size:13px; box-sizing:border-box;">
-        <button id="apiUploadBtn" data-i18n="2756">上传到歌单库</button>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="10b7">来源属性</span>
-        <select id="apiUploadSourceType" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-size:13px; border-radius:4px; box-sizing:border-box;">
-            <option value="" selected data-i18n="aa02">请选择来源属性</option>
-            <option value="1" data-i18n="f1f9">原创</option>
-            <option value="2" data-i18n="a3bc">二次创作</option>
-            <option value="3" data-i18n="aaef">基于公共领域作品的创作</option>
-            <option value="4" data-i18n="487f">转载</option>
-        </select>
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="38e7">许可协议</span>
-        <select id="apiUploadLicenseType" style="background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-size:13px; border-radius:4px; box-sizing:border-box;">
-            <option value="" selected data-i18n="f810">请选择许可协议</option>
-            <option value="1" data-i18n="6316">CC0-自由使用</option>
-            <option value="2" data-i18n="77d4">署名</option>
-            <option value="3" data-i18n="668d">署名-同种方式共享</option>
-            <option value="4" data-i18n="f142">署名-禁止演绎</option>
-            <option value="5" data-i18n="6986">署名-非商业使用</option>
-            <option value="6" data-i18n="db51">署名-非商业使用-同种方式共享</option>
-            <option value="7" data-i18n="3dcc">署名-非商业使用-禁止演绎</option>
-            <option value="8" data-i18n="9913">仅限个人学习使用</option>
-        </select>
-    </div>
-    <div id="apiUploadSourceRow" style="display:none; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-        <span style="font-size:13px; color:var(--text-muted);" data-i18n="af7b">来源说明</span>
-        <input type="text" id="apiUploadSource" placeholder="来源（二次创作 / 转载时必填）" data-i18n-placeholder="0969" maxlength="200" disabled style="flex:1; min-width:220px; background:var(--bg-input); border:1px solid var(--border-input); color:var(--text-primary); padding:7px 10px; font-family:monospace; font-size:13px; box-sizing:border-box;">
-    </div>
-    <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-        <span data-i18n="aa87">配额重置倒计时 </span><span id="apiQuotaCountdown" style="font-family:monospace; color:var(--text-secondary);">--:--</span>
-    </div>
-    <div id="apiUploadStatus" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></div>
+    <footer>
+        GitHub: <a href="https://github.com/Zero-Raltal/MCBE-CBNoteBlock/" target="_blank" rel="noopener noreferrer">https://github.com/Zero-Raltal/MCBE-CBNoteBlock/</a>
+    </footer>
 </div>
-</div>
-<footer style="max-width:1400px;margin:0 auto 20px;text-align:center;font-size:12px;color:var(--text-muted);">
-    GitHub: <a href="https://github.com/Zero-Raltal/MCBE-CBNoteBlock/" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary);text-decoration:underline;">https://github.com/Zero-Raltal/MCBE-CBNoteBlock/</a>
-</footer>
 <div id="toastStack" aria-live="polite" aria-atomic="false"></div>
 </body>
 <script>// A 全局状态与图标
@@ -700,12 +945,11 @@ const I18N={
 "e75c":"« Previous",
 "a451":"Next »",
 "41d0":"Go",
-"2d6c":"Please keep the MIT notice when reposting or modifying. Thank you!",
+"2d6c":"Please keep the MIT license when reposting or modifying. Thank you!",
 "8641":"Theme:",
-"126b":"Auto",
-"3d4c":"Classic Green",
-"784d":"Mystic Yellow",
-"3b00":"Sky Blue",
+"4557":"Dark",
+"126b":"Auto (browser)",
+"8ad2":"Light",
 "81ce":"Online Playlist",
 "4a4f":"View all",
 "17b1":"Loading...",
@@ -820,8 +1064,13 @@ const I18N={
 "c7fc":"Copied {n} commands",
 "79ce":"Copied {n}/{total}",
 "7273":"Duration: {d}",
-"002b":"Instrument count: {n}",
+"002b":"Instrument groups: {n}",
 "7203":"Too many command blocks ({total} blocks, {layers} layers). The highest block reaches Y={maxWorldY}, exceeding the world height limit Y={maxHeight}. Reduce the number of notes, or import using the structure file format instead.",
+"63bb":"Block layout",
+"04af":"Default",
+"93f5":"Vertical",
+"67df":"Horizontal",
+"886b":"Vertical layout is about {h} blocks tall including the flat ground. Blocks above Y={maxHeight} may be cut off.",
 "de4b":"【Java command export】\n\n【Exported at: {time}】\n\n【Mode: {mode}】\n\n【Author: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【Chat】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【Impulse block】\nscoreboard players set @a {sb} 0\n\n【Repeating block (unconditional, always active)】\nscoreboard players add @a {sb} 1\n\n【Chain block (unconditional, always active)】\n",
 "57ce":"【Bedrock command export】\n\n【Exported at: {time}】\n\n【Mode: {mode}】\n\n【Author: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【Chat】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【Repeating command block】\nscoreboard players add @a {sb} 1\n\n【Chain command block】\n",
 "cae2":"【Loop jump: ticks {start} ~ {end} loop】\n",
@@ -895,6 +1144,21 @@ const I18N={
 "3dcc":"Attribution - NonCommercial - NoDerivatives",
 "61e2":"Source",
 "34fc":"Minecraft Music Generator: upload .mid/.midi/.nbs/.cbnd songs, preview and play them online, generate Java & Bedrock command-block music, and export redstone music.",
+"fd7f":"Parameters",
+"185f":"Export type",
+"eed7":"Command music",
+"6d25":"Redstone music",
+"3427":"CBND sequence",
+"8ec4":"NBS project",
+"80e5":"WAV audio",
+"caf4":"Command text",
+"dc83":"Edition",
+"216b":"Java Edition",
+"ecae":"Bedrock Edition",
+"a64f":"Structure (.nbt)",
+"9e25":"World (.mcworld)",
+"9aa4":"Structure (.mcstructure)",
+"8381":"Render progress"
   },
   'zh-CN':{
 "f0d9":"文件太大了，超过服务器允许的上传大小",
@@ -1063,10 +1327,9 @@ const I18N={
 "41d0":"跳转",
 "2d6c":"转载/二改请保留MIT声明，感谢理解!",
 "8641":"主题配色: ",
+"4557":"深色",
 "126b":"自动",
-"3d4c":"经典绿",
-"784d":"神秘黄",
-"3b00":"晴空蓝",
+"8ad2":"浅色",
 "81ce":"在线歌单",
 "4a4f":"查看全部",
 "17b1":"加载中...",
@@ -1181,8 +1444,13 @@ const I18N={
 "c7fc":"已复制 {n} 条指令",
 "79ce":"已复制 {n}/{total}",
 "7273":"时长: {d}",
-"002b":"乐器数: {n}",
+"002b":"乐器组数: {n}",
 "7203":"命令方块过多（{total} 个，{layers} 层）。最高方块到达 Y={maxWorldY}，超过世界高度上限 Y={maxHeight}。请减少音符数量，或改用结构文件形式导入。",
+"63bb":"方块排列",
+"04af":"默认排列",
+"93f5":"竖直排列",
+"67df":"水平排列",
+"886b":"竖直排列含超平坦地面约 {h} 格高，超过 Y={maxHeight} 的部分可能会被截断。",
 "de4b":"【Java版命令导出】\n\n【导出时间: {time}】\n\n【模式: {mode}】\n\n【工具作者: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【聊天栏】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【脉冲方块】\nscoreboard players set @a {sb} 0\n\n【循环方块（无条件、保持开启）】\nscoreboard players add @a {sb} 1\n\n【连锁方块（无条件、保持开启）】\n",
 "57ce":"【基岩版命令导出】\n\n【导出时间: {time}】\n\n【模式: {mode}】\n\n【工具作者: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【聊天栏】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【循环命令方块】\nscoreboard players add @a {sb} 1\n\n【连锁命令方块】\n",
 "cae2":"【循环跳转：tick {start} ~ {end} 循环】\n",
@@ -1256,6 +1524,21 @@ const I18N={
 "3dcc":"署名-非商业使用-禁止演绎",
 "61e2":"来源",
 "34fc":"Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。",
+"fd7f":"参数设置",
+"185f":"导出类型",
+"eed7":"指令音乐",
+"6d25":"红石音乐",
+"3427":"CBND序列",
+"8ec4":"NBS工程",
+"80e5":"WAV音频",
+"caf4":"指令文本",
+"dc83":"版本",
+"216b":"Java版",
+"ecae":"基岩版",
+"a64f":"结构 (.nbt)",
+"9e25":"存档 (.mcworld)",
+"9aa4":"结构 (.mcstructure)",
+"8381":"渲染进度"
   },
   'zh-TW':{
 "f0d9":"檔案太大，超過伺服器允許的上傳大小",
@@ -1424,10 +1707,9 @@ const I18N={
 "41d0":"跳轉",
 "2d6c":"轉載/二改請保留 MIT 聲明，感謝理解!",
 "8641":"主題配色: ",
+"4557":"深色",
 "126b":"自動",
-"3d4c":"經典綠",
-"784d":"神祕黃",
-"3b00":"晴空藍",
+"8ad2":"淺色",
 "81ce":"線上歌單",
 "4a4f":"查看全部",
 "17b1":"載入中...",
@@ -1542,8 +1824,13 @@ const I18N={
 "c7fc":"已複製 {n} 條指令",
 "79ce":"已複製 {n}/{total}",
 "7273":"長度: {d}",
-"002b":"樂器數: {n}",
+"002b":"樂器組數: {n}",
 "7203":"命令方塊過多（{total} 個，{layers} 層）。最高方塊到達 Y={maxWorldY}，超過世界高度上限 Y={maxHeight}。請減少音符數量，或改用結構檔案形式匯入。",
+"63bb":"方塊排列",
+"04af":"預設排列",
+"93f5":"垂直排列",
+"67df":"水平排列",
+"886b":"垂直排列含超平坦地面約 {h} 格高，超過 Y={maxHeight} 的部分可能會被截斷。",
 "de4b":"【Java 版命令匯出】\n\n【匯出時間: {time}】\n\n【模式: {mode}】\n\n【工具作者: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【聊天欄】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【脈衝方塊】\nscoreboard players set @a {sb} 0\n\n【循環方塊（無條件、保持開啟）】\nscoreboard players add @a {sb} 1\n\n【連鎖方塊（無條件、保持開啟）】\n",
 "57ce":"【基岩版命令匯出】\n\n【匯出時間: {time}】\n\n【模式: {mode}】\n\n【工具作者: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【聊天欄】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【循環命令方塊】\nscoreboard players add @a {sb} 1\n\n【連鎖命令方塊】\n",
 "cae2":"【循環跳轉：tick {start} ~ {end} 循環】\n",
@@ -1617,6 +1904,21 @@ const I18N={
 "3dcc":"姓名標示-非商業性-禁止改作",
 "61e2":"來源",
 "34fc":"Minecraft 音樂產生器：上傳 .mid/.midi/.nbs/.cbnd 歌曲，線上試聽與播放，產生 Java 和基岩版指令方塊音樂，並匯出紅石音樂。",
+"fd7f":"參數設定",
+"185f":"匯出類型",
+"eed7":"指令音樂",
+"6d25":"紅石音樂",
+"3427":"CBND序列",
+"8ec4":"NBS工程",
+"80e5":"WAV音訊",
+"caf4":"指令文字",
+"dc83":"版本",
+"216b":"Java版",
+"ecae":"基岩版",
+"a64f":"結構 (.nbt)",
+"9e25":"存檔 (.mcworld)",
+"9aa4":"結構 (.mcstructure)",
+"8381":"渲染進度"
   },
   'ja':{
 "f0d9":"ファイルが大きすぎます。サーバーのアップロード上限を超えています",
@@ -1785,10 +2087,9 @@ const I18N={
 "41d0":"移動",
 "2d6c":"転載・改変時は MIT 表記を残してください。ご理解ありがとうございます!",
 "8641":"テーマ:",
+"4557":"ダーク",
 "126b":"自動",
-"3d4c":"クラシックグリーン",
-"784d":"ミスティックイエロー",
-"3b00":"スカイブルー",
+"8ad2":"ライト",
 "81ce":"オンラインプレイリスト",
 "4a4f":"すべて見る",
 "17b1":"読み込み中...",
@@ -1903,8 +2204,13 @@ const I18N={
 "c7fc":"{n} 件のコマンドをコピーしました",
 "79ce":"{n}/{total} 件コピー済み",
 "7273":"長さ: {d}",
-"002b":"楽器数: {n}",
+"002b":"楽器グループ数: {n}",
 "7203":"コマンドブロックが多すぎます（{total} 個、{layers} 層）。最も高いブロックは Y={maxWorldY} に達し、ワールドの高さ上限 Y={maxHeight} を超えています。音符の数を減らすか、ストラクチャファイル形式でインポートしてください。",
+"63bb":"ブロック配置",
+"04af":"デフォルト",
+"93f5":"縦並び",
+"67df":"横並び",
+"886b":"縦並びは超平坦の地面を含めて約 {h} ブロックの高さになります。Y={maxHeight} を超える部分は切り捨てられる可能性があります。",
 "de4b":"【Java 版コマンドエクスポート】\n\n【エクスポート日時: {time}】\n\n【モード: {mode}】\n\n【作者: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【チャット欄】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【インパルスブロック】\nscoreboard players set @a {sb} 0\n\n【リピートブロック（無条件・常時アクティブ）】\nscoreboard players add @a {sb} 1\n\n【チェーンブロック（無条件・常時アクティブ）】\n",
 "57ce":"【Bedrock 版コマンドエクスポート】\n\n【エクスポート日時: {time}】\n\n【モード: {mode}】\n\n【作者: ZeroRaltal】\n\n【Github: https://github.com/Zero-Raltal/MCBE-CBNoteBlock/】\n\n【チャット欄】\n/scoreboard objectives add {sb} dummy\n/scoreboard players set @a {sb} 0\n\n【リピートコマンドブロック】\nscoreboard players add @a {sb} 1\n\n【チェーンコマンドブロック】\n",
 "cae2":"【ループジャンプ：tick {start} ~ {end} ループ】\n",
@@ -1978,9 +2284,35 @@ const I18N={
 "3dcc":"表示 - 非営利 - 改変禁止",
 "61e2":"出典",
 "34fc":"Minecraft 音楽ジェネレーター：.mid/.midi/.nbs/.cbnd 形式の曲をアップロードしてオンラインで試聴・再生し、Java 版と Bedrock 版のコマンドブロック音楽を生成、レッドストーン音楽をエクスポートできます。",
+"fd7f":"パラメータ設定",
+"185f":"エクスポート種類",
+"eed7":"コマンド音楽",
+"6d25":"レッドストーン音楽",
+"3427":"CBNDシーケンス",
+"8ec4":"NBSプロジェクト",
+"80e5":"WAV音声",
+"caf4":"コマンドテキスト",
+"dc83":"バージョン",
+"216b":"Java版",
+"ecae":"Bedrock版",
+"a64f":"構造 (.nbt)",
+"9e25":"ワールド (.mcworld)",
+"9aa4":"構造 (.mcstructure)",
+"8381":"レンダリング進捗"
   }
 };
 let LANG='en';
+function detectBrowserLang(){
+    const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    for(let i=0;i<list.length;i++){
+        const l=String(list[i]||'').toLowerCase();
+        if(l.indexOf('zh-hant')===0||l==='zh-tw'||l==='zh-hk'||l==='zh-mo')return 'zh-TW';
+        if(l.indexOf('zh-hans')===0||l==='zh-cn'||l==='zh-sg'||l==='zh')return 'zh-CN';
+        if(l==='ja'||l.indexOf('ja-')===0)return 'ja';
+        if(l==='en'||l.indexOf('en-')===0)return 'en';
+    }
+    return 'en';
+}
 (function(){
     const m=/[?&]lang=([^&#]+)/.exec(location.search);
     if(m){
@@ -1991,14 +2323,7 @@ let LANG='en';
     let stored='';
     try{stored=localStorage.getItem('cbnote.lang')||'';}catch(_){}
     if(stored&&I18N_SUPPORTED.indexOf(stored)>=0){LANG=stored;return;}
-    const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
-    for(let i=0;i<list.length;i++){
-        const l=String(list[i]||'').toLowerCase();
-        if(l.indexOf('zh-hant')===0||l==='zh-tw'||l==='zh-hk'||l==='zh-mo'){LANG='zh-TW';return;}
-        if(l.indexOf('zh-hans')===0||l==='zh-cn'||l==='zh-sg'||l==='zh'){LANG='zh-CN';return;}
-        if(l==='ja'||l.indexOf('ja-')===0){LANG='ja';return;}
-        if(l==='en'||l.indexOf('en-')===0){LANG='en';return;}
-    }
+    LANG=detectBrowserLang();
 })();
 const I18N_LOCALE={en:'en-US','zh-CN':'zh-CN','zh-TW':'zh-TW',ja:'ja-JP'};
 
@@ -2021,6 +2346,55 @@ function applyI18n(root){
     root.querySelectorAll('[data-i18n-content]').forEach(setAttr('content','data-i18n-content'));
 }
 
+function setLanguage(v){
+    if(v==='auto'){
+        try{localStorage.removeItem('cbnote.lang');}catch(_){}
+        LANG=detectBrowserLang();
+    }else if(I18N_SUPPORTED.indexOf(v)>=0){
+        LANG=v;
+        try{localStorage.setItem('cbnote.lang',v);}catch(_){}
+    }else return;
+    document.documentElement.lang=LANG;
+    applyI18n();
+    try{
+        const u=new URL(location.href);
+        u.searchParams.delete('lang');
+        history.replaceState(null,'',u.toString());
+    }catch(_){}
+    refreshLanguageUI();
+}
+
+function refreshLanguageUI(){
+    const playBtn=document.getElementById('playBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(playBtn&&!playBtn.disabled)playBtn.innerHTML=isPlaying?(ICON_PAUSE+' '+t("44f9")):(ICON_PLAY+' '+t("29ab"));
+    if(stopBtn&&!stopBtn.disabled)stopBtn.innerHTML=ICON_STOP+' '+t("4b7f");
+    if(currentNotes&&currentNotes.length){
+        updateRenderAndRestoreState();
+    }else{
+        const stats=document.getElementById('stats');
+        if(stats)stats.innerHTML=t("3115");
+    }
+    if(typeof wizRender==='function')wizRender();
+    if(typeof updateRedstoneInfo==='function')updateRedstoneInfo();
+    if(typeof resizeWaterfall==='function')resizeWaterfall();
+    if(typeof apiRenderStatus==='function')apiRenderStatus(apiMode);
+    if(typeof apiSyncSourceRow==='function')apiSyncSourceRow();
+    if(typeof apiRenderQuotaCountdown==='function')apiRenderQuotaCountdown();
+    if(typeof apiRefreshSortDir==='function')apiRefreshSortDir();
+    if(typeof apiSyncUploadName==='function')apiSyncUploadName();
+    if(typeof updatePlaylistSource==='function'&&apiSourceLabel)updatePlaylistSource(apiSourceLabel);
+    if(typeof renderLatestSongs==='function'&&lastLatestSongs)renderLatestSongs(lastLatestSongs);
+    if(typeof drawImportCanvas==='function')drawImportCanvas();
+    const annStatus=document.getElementById('annStatus');
+    if(annStatus&&typeof annLoaded!=='undefined'&&annLoaded){
+        annStatus.textContent=annOffset>0?t("65de",{shown:annOffset,total:annTotal}):'';
+    }
+    const plModal=document.getElementById('playlistModal');
+    if(plModal&&!plModal.classList.contains('hidden')&&typeof apiRenderPage==='function'){
+        apiRenderPage(apiCurPage||1).catch(function(){});
+    }
+}
 function initLangSelect(){
     const el=document.getElementById('langSelect');
     if(!el)return;
@@ -2029,13 +2403,7 @@ function initLangSelect(){
     if(m){try{const v=decodeURIComponent(m[1]);if(I18N_SUPPORTED.indexOf(v)>=0)cur=v;}catch(_){}}
     else{try{const s=localStorage.getItem('cbnote.lang');if(s&&I18N_SUPPORTED.indexOf(s)>=0)cur=s;}catch(_){}}
     el.value=cur;
-    el.addEventListener('change',function(){
-        const v=this.value;
-        try{ if(v==='auto')localStorage.removeItem('cbnote.lang'); else localStorage.setItem('cbnote.lang',v); }catch(_){}
-        const u=new URL(location.href);
-        u.searchParams.delete('lang');
-        location.href=u.toString();
-    });
+    el.addEventListener('change',function(){setLanguage(this.value);});
 }
 document.documentElement.lang=LANG;
 // A.4 Toast 通知
@@ -3323,9 +3691,18 @@ function generateJavaCommands(groups,octaveShift,harpOnly,enableVelocity){
 // H.2 渲染结果
 let lastChainCmds=[];
 let chainRenderToken=0;
+let preserveChainDom=false;
 function renderChainListChunked(chainCmds){
-    const token=++chainRenderToken;
     const listEl=document.getElementById('chainList');
+
+    if(preserveChainDom&&listEl.querySelectorAll('.cmd-block').length===chainCmds.length){
+        for(let k=0;k<chainCmds.length;k++){
+            const pre=listEl.querySelector('#cmd-block-'+k+' pre');
+            if(pre)pre.textContent=chainCmds[k].cmd;
+        }
+        return;
+    }
+    const token=++chainRenderToken;
     listEl.innerHTML='';
     const CHUNK=200;
     let i=0;
@@ -3352,6 +3729,7 @@ function renderChainListChunked(chainCmds){
 }
 function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTick,customSoundKey){
     if(!notes||notes.length===0)return false;
+    wavProgressReset();
     const platform=document.querySelector('input[name="targetPlatform"]:checked').value,displayOctaveShift=octaveShift;
     let renderNotes=notes,effectiveOctaveShift=octaveShift;
     if(platform==='java'){
@@ -3385,6 +3763,7 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
     document.getElementById('stats').innerHTML=`<span class="success">${ICON_SUCCESS} ${t("38d0")} ${platformTag} | ${songName||''} | ${t("0cee",{n:renderNotes.length})} | ${t("bc5d",{s:durationSec})} | ${t("1eb8",{n:groupCount})} | ${t("0eb1",{list:instrumentNames})} | ${t("91ef",{n:displayOctaveShift})}${octaveNote}${loopTag}</span>`;
     ensureAudioChain();
     if(typeof initWaterfall==='function'){initWaterfall(renderNotes,songLength);requestWaterfallDraw();}
+    wizRender();
     importSeq=0;
     importCopiedSet.clear();
     if(typeof drawImportCanvas==='function')drawImportCanvas();
@@ -3399,6 +3778,7 @@ let chainCmdByTick=new Map();
 // I.2 文件入口
 function handleFile(arrayBuffer,fileType){
     try{
+        wavProgressReset();
         if(isPlaying)stopPreview();
         currentFileArrayBuffer=arrayBuffer;
         currentFileType=fileType;
@@ -3471,7 +3851,7 @@ document.getElementById('fileInput').addEventListener('change',(e)=>{
     if(!file)return;
     const fileName=file.name.toLowerCase();
     const fullName=file.name;
-    const baseName=fullName.replace(/\.[^.]+$/,'');
+    const baseName=stripFileExt(fullName);
     originalFileName=baseName||'song';
 
     currentFileOrigin='local';
@@ -3506,14 +3886,20 @@ function bindScoreboardInput(){
         if(name===lastName)return;
         lastName=name;
         refreshScoreboardExamples();
-        updateRenderAndRestoreState();
+        preserveChainDom=true;
+        try{updateRenderAndRestoreState();}finally{preserveChainDom=false;}
     }
-    // 在输入时更新，避免失焦时重建指令列表，导致紧接着的复制点击丢失。
-    el.addEventListener('input',update);
-    el.addEventListener('change',()=>{
+
+    window.flushScoreboardUpdate=function(){
         el.value=getScoreboardName();
         update();
-    });
+    };
+    function schedule(){
+        el.value=getScoreboardName();
+        update();
+    }
+    el.addEventListener('change',schedule);
+    el.addEventListener('blur',schedule);
 }
 bindScoreboardInput();
 document.querySelectorAll('input[name="soundMode"]').forEach(radio=>{
@@ -3551,10 +3937,12 @@ document.querySelectorAll('input[name="targetPlatform"]').forEach(radio=>{
 document.getElementById('enableVelocity').addEventListener('change',function(){updateRenderAndRestoreState();});
 // J.4 复制与导出
 document.getElementById('copyCycle').addEventListener('click',()=>{
+    if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
     const cmd=document.querySelector('#cycleCmd pre')?.innerText||'';
     copyToClipboard(cmd,null,null);
 });
 document.getElementById('copyAll').addEventListener('click',()=>{
+    if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
     if(!lastChainCmds.length){showToast(t("107b"),'warn');return;}
     copyToClipboard(lastChainCmds.map(c=>c.cmd).join('\n\n'),null,null);
     showToast(t("c7fc",{n:lastChainCmds.length}),'ok');
@@ -3606,6 +3994,7 @@ window.addEventListener('DOMContentLoaded',function(){
     document.getElementById('chainList').addEventListener('click',function(e){
         const btn=e.target.closest('.copy-btn');
         if(!btn)return;
+        if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
         const idx=parseInt(btn.dataset.idx,10);
         const block=document.getElementById(`cmd-block-${idx}`);
         copyToClipboard(lastChainCmds[idx].cmd,btn,block);
@@ -3933,12 +4322,14 @@ let importColorCache=null;
     const STORAGE_KEY='cbnote_theme';
     const select=document.getElementById('themeSelect');
     if(!select)return;
-    function getSystemTheme(){return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark-yellow':'light-blue';}
-    function applyTheme(theme){
+    const mq=window.matchMedia('(prefers-color-scheme: dark)');
+    const systemTheme=()=>mq.matches?'dark':'light';
+    function applyTheme(choice){
+        const theme=choice==='auto'?systemTheme():choice;
         const root=document.documentElement;
-        if(theme==='auto'){const system=getSystemTheme();root.setAttribute('data-theme',system);select.value='auto';}
-        else{root.setAttribute('data-theme',theme);select.value=theme;}
-        try{localStorage.setItem(STORAGE_KEY,select.value);}catch(_){}
+        root.setAttribute('data-theme',theme);
+        select.value=choice;
+        try{localStorage.setItem(STORAGE_KEY,choice);}catch(_){}
         wfColorCache=null;
         importColorCache=null;
         if(typeof requestWaterfallDraw==='function')requestWaterfallDraw();
@@ -3947,12 +4338,16 @@ let importColorCache=null;
     function loadTheme(){
         let saved;
         try{saved=localStorage.getItem(STORAGE_KEY);}catch(_){}
-        if(saved&&['auto','classic','dark-yellow','light-blue'].includes(saved))return saved;
-        return'auto';
+
+        if(saved==='classic'||saved==='dark-yellow')saved='dark';
+        if(saved==='light-blue')saved='light';
+        if(saved==='dark'||saved==='light'||saved==='auto')return saved;
+        return 'auto';
     }
-    const media=window.matchMedia('(prefers-color-scheme: dark)');
-    media.addEventListener('change',function(e){if(select.value==='auto')applyTheme('auto');});
     select.addEventListener('change',function(){applyTheme(this.value);});
+    const onSystemChange=function(){if(select.value==='auto')applyTheme('auto');};
+    if(mq.addEventListener)mq.addEventListener('change',onSystemChange);
+    else if(mq.addListener)mq.addListener(onSystemChange);
     applyTheme(loadTheme());
 })();
 // N CBND 导入导出
@@ -4055,6 +4450,15 @@ function downloadBinary(binaryData,filename,mime){
 function downloadCBND(binaryData,filename='song.cbnd'){
     downloadBinary(binaryData,filename,'application/octet-stream');
 }
+
+function stripFileExt(name){
+    const s=String(name==null?'':name);
+    const dot=s.lastIndexOf('.');
+    if(dot<=0||dot===s.length-1)return s;
+    const ext=s.slice(dot+1);
+    if(!/^[A-Za-z][A-Za-z0-9]{0,7}$/.test(ext))return s;
+    return s.slice(0,dot);
+}
 // N.4 位读取器与解析 CBND
 class BitReader{
     constructor(bytes){this.bytes=bytes;this.bitIndex=0;this.length=bytes.length*8;}
@@ -4119,16 +4523,12 @@ function annRenderOne(a){
     const parts=[];
     // 公告由服务端下发，内容按原样作为 HTML 渲染：标签直接生效，不转义
     const head=(a.date?a.date+' ':'')+(a.title||'');
-    parts.push('<h3 style="margin-top:12px;">'+head+'</h3>');
+    parts.push('<h3>'+(head||'&nbsp;')+'</h3>');
     for(const it of (a.items||[])){
         const html=String(it.html||'');
-        const color=it.highlight?'color:#72ff30':'';
-        parts.push('<h3'+(color?' style="'+color+'"':'')+'>'+html+'</h3>');
+        parts.push('<h3'+(it.highlight?' class="ann-hl"':'')+'>'+html+'</h3>');
     }
-    // 每条公告之间留一个空行：原版 HTML 里每条末尾都有 <br>，
-    // 没有它几十条公告会挤成一整块，读起来很累。
-    parts.push('<br>');
-    return parts.join('\n');
+    return '<div class="ann-item">'+parts.join('\n')+'</div>';
 }
 async function annLoad(reset){
     if(annLoading)return;
@@ -4195,7 +4595,9 @@ function initAnnouncements(){
 async function loadPlaylist(){
     return await apiOrFallbackLoad();
 }
+let apiSourceLabel='';
 function updatePlaylistSource(label){
+    apiSourceLabel=label||'';
     const el=document.getElementById('playlistSource');
     if(!el)return;
     if(label){
@@ -4207,7 +4609,9 @@ function updatePlaylistSource(label){
     }
 }
 // O.2 渲染快捷歌曲
+let lastLatestSongs=null;
 function renderLatestSongs(songs){
+    lastLatestSongs=songs||null;
     const container=document.getElementById('latestSongs');
     if(!container)return;
     if(!songs||songs.length===0){
@@ -4328,7 +4732,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay){
         currentFileArrayBuffer=arrayBuffer;
         currentFileType=fileType;
         const pureName=String(fileName).split('/').pop().split('\\').pop();
-        originalFileName=pureName.replace(/\.[^.]+$/,'')||'song';
+        originalFileName=stripFileExt(pureName)||'song';
         var enableSnap=document.getElementById('enableSnap');
         if(fileType==='midi'){
             enableSnap.disabled=false;
@@ -4469,7 +4873,7 @@ function getImportColors(){
         accent:s.getPropertyValue('--border-accent').trim()||'#57b984',
         text:s.getPropertyValue('--text-primary').trim()||'#ffffff',
         muted:s.getPropertyValue('--text-muted').trim()||'#5f8b78',
-        done:s.getPropertyValue('--bg-cmd-copied').trim()||'#555555'
+        done:s.getPropertyValue('--muted').trim()||'#8b8674'
     };
     return importColorCache;
 }
@@ -4591,6 +4995,11 @@ document.getElementById('importNextBtn').addEventListener('click',()=>{
     updateImportNav();
 });
 // Q NBT结构导出
+let javaNbtPreviewName='';
+function javaNbtFileName(){
+    if(!javaNbtPreviewName)javaNbtPreviewName=randomName()+'.nbt';
+    return javaNbtPreviewName;
+}
 function randomName(){
     const chars='abcdefghijklmnopqrstuvwxyz0123456789';
     let s='';
@@ -4662,6 +5071,30 @@ function buildStructureNBT(size,palette,blocks){
     return root;
 }
 // Q.1 Java 版结构生成
+function currentBlockLayout(){
+    const v=(typeof WIZ==='object'&&WIZ)?WIZ.layout:'';
+    return (v==='vertical'||v==='horizontal')?v:'default';
+}
+function cmdLayoutTotal(chainCmds){
+    return 2+chainCmds.length;
+}
+function cmdLayoutHeightWarn(layout,chainCmds){
+    if(layout!=='vertical')return '';
+    const total=cmdLayoutTotal(chainCmds);
+
+    const topY=-60+total-1;
+    if(topY<=319)return '';
+    return t("886b",{h:total+4,maxHeight:319});
+}
+function updateBlockLayoutHint(){
+    const el=document.getElementById('blockLayoutHint');
+    if(!el)return;
+    const layout=currentBlockLayout();
+    const cmds=(lastChainCmds||[]);
+    const msg=(layout==='vertical'&&cmds.length)?cmdLayoutHeightWarn(layout,cmds):'';
+    el.textContent=msg;
+    el.style.display=msg?'block':'none';
+}
 async function exportJavaNBTStructure(){
     const {resetCmd,cycleCmd,chainCmds}=getExportData('java');
     if(!chainCmds.length){showToast(t("5a0f"),'warn');return;}
@@ -4669,8 +5102,11 @@ async function exportJavaNBTStructure(){
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
     const total=HEAD+chainCmds.length;
-    const layers=Math.ceil(total/PER_LAYER);
+    const layout=currentBlockLayout();
+    const layers=(layout==='default')?Math.ceil(total/PER_LAYER):total;
     function posOf(idx){
+        if(layout==='vertical')return {x:0,y:idx,z:0};
+        if(layout==='horizontal')return {x:0,y:0,z:idx};
         const layer=Math.floor(idx/PER_LAYER);
         const within=idx%PER_LAYER;
         const row=Math.floor(within/LAYER_W);
@@ -4708,15 +5144,15 @@ async function exportJavaNBTStructure(){
     const blocks=[];
     for(let i=0;i<total;i++){
         const p=posOf(i);
-        const within=i%PER_LAYER;
-        const isLastOfLayer=(within===PER_LAYER-1);
         let facing;
-        if(isLastOfLayer){
-            facing='up';
-        }else if(i===total-1){
-            facing=(i>0)?facingOf(posOf(i-1),p):'up';
-        }else{
-            facing=facingOf(p,posOf(i+1));
+        if(layout==='vertical')facing='up';
+        else if(layout==='horizontal')facing='south';
+        else{
+            const within=i%PER_LAYER;
+            const isLastOfLayer=(within===PER_LAYER-1);
+            if(isLastOfLayer)facing='up';
+            else if(i===total-1)facing=(i>0)?facingOf(posOf(i-1),p):'up';
+            else facing=facingOf(p,posOf(i+1));
         }
         let name,cmd,auto;
         if(i===0){
@@ -4740,7 +5176,7 @@ async function exportJavaNBTStructure(){
             nbt:{Command:cmd,auto:auto,conditionMet:0,Powered:0}
         });
     }
-    const size=[LAYER_W,layers,LAYER_D];
+    const size=(layout==='vertical')?[1,total,1]:(layout==='horizontal')?[1,1,total]:[LAYER_W,layers,LAYER_D];
     const root=buildStructureNBT(size,palette,blocks);
     const nbtBytes=serializeNBTCompound(root);
     const gz=await gzipBytes(nbtBytes);
@@ -4748,7 +5184,7 @@ async function exportJavaNBTStructure(){
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;
-    a.download=randomName()+'.nbt';
+    a.download=javaNbtFileName();
     document.body.appendChild(a);a.click();document.body.removeChild(a);
     URL.revokeObjectURL(url);
 }
@@ -4788,8 +5224,11 @@ async function exportBedrockNBTStructure(){
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
     const total=HEAD+chainCmds.length;
-    const layers=Math.ceil(total/PER_LAYER);
+    const layout=currentBlockLayout();
+    const layers=(layout==='default')?Math.ceil(total/PER_LAYER):total;
     function posOf(idx){
+        if(layout==='vertical')return {x:0,y:idx,z:0};
+        if(layout==='horizontal')return {x:0,y:0,z:idx};
         const layer=Math.floor(idx/PER_LAYER);
         const within=idx%PER_LAYER;
         const row=Math.floor(within/LAYER_W);
@@ -4836,18 +5275,22 @@ async function exportBedrockNBTStructure(){
         return i;
     }
     getPaletteIdx('minecraft:air',{});
-    const sizeX=LAYER_W,sizeY=layers,sizeZ=LAYER_D;
+    const sizeX=(layout==='default')?LAYER_W:1,sizeY=(layout==='horizontal')?1:layers,sizeZ=(layout==='default')?LAYER_D:((layout==='horizontal')?total:1);
     const totalBlocks=sizeX*sizeY*sizeZ;
     const blockIndices=new Array(totalBlocks).fill(0);
     const blockPositionData=new Map();
     for(let i=0;i<total;i++){
         const p=posOf(i);
-        const within=i%PER_LAYER;
-        const isLastOfLayer=(within===PER_LAYER-1);
         let facingJava;
-        if(isLastOfLayer)facingJava='up';
-        else if(i===total-1)facingJava=(i>0)?facingOf(posOf(i-1),p):'up';
-        else facingJava=facingOf(p,posOf(i+1));
+        if(layout==='vertical')facingJava='up';
+        else if(layout==='horizontal')facingJava='south';
+        else{
+            const within=i%PER_LAYER;
+            const isLastOfLayer=(within===PER_LAYER-1);
+            if(isLastOfLayer)facingJava='up';
+            else if(i===total-1)facingJava=(i>0)?facingOf(posOf(i-1),p):'up';
+            else facingJava=facingOf(p,posOf(i+1));
+        }
         const facingDir=facingToBE(facingJava);
         let blockName,cmd,auto;
         if(i===0){
@@ -5191,27 +5634,51 @@ function generateWorldIcon(songName,durationStr,instrumentCount){
     canvas.width=800;
     canvas.height=450;
     const ctx=canvas.getContext('2d');
-    ctx.fillStyle='#000000';
+
+    const cs=getComputedStyle(document.documentElement);
+    const read=function(n,fallback){const v=cs.getPropertyValue(n).trim();return v||fallback;};
+    const paper=read('--paper','#0f0f0e');
+    const ink=read('--ink','#edeade');
+    const muted=read('--muted','#8b8674');
+    const accent=read('--accent','#ff6a45');
+    const mono=read('--font-mono','ui-monospace,monospace');
+    ctx.fillStyle=paper;
     ctx.fillRect(0,0,800,450);
-    ctx.textAlign='center';
+    ctx.strokeStyle=ink;
+    ctx.lineWidth=1;
+    ctx.globalAlpha=.35;
+    ctx.strokeRect(22.5,22.5,755,405);
+    ctx.globalAlpha=1;
+    ctx.fillStyle=accent;
+    ctx.fillRect(56,72,34,4);
+    ctx.textAlign='left';
     ctx.textBaseline='middle';
-    ctx.fillStyle='#57b984';
-    ctx.font='bold 22px sans-serif';
-    ctx.fillText(t("873c"),400,70);
-    ctx.fillStyle='#FFFFFF';
-    let fontSize=56;
-    ctx.font=`bold ${fontSize}px sans-serif`;
-    while(ctx.measureText(songName).width>720&&fontSize>20){fontSize-=2;ctx.font=`bold ${fontSize}px sans-serif`;}
-    ctx.fillText(songName,400,190);
-    ctx.font='26px monospace';
-    ctx.fillStyle='#CCCCCC';
-    ctx.fillText(t("7273",{d:durationStr}),400,285);
-    ctx.fillText(t("002b",{n:instrumentCount}),400,330);
-    ctx.font='16px monospace';
-    ctx.fillStyle='#888888';
+    ctx.font='600 16px '+mono;
+    ctx.fillStyle=muted;
+    ctx.fillText(t("873c").toUpperCase(),104,74);
+    let fontSize=58;
+    ctx.font='700 '+fontSize+'px '+mono;
+    while(ctx.measureText(songName).width>688&&fontSize>22){
+        fontSize-=2;
+        ctx.font='700 '+fontSize+'px '+mono;
+    }
+    ctx.fillStyle=ink;
+    ctx.fillText(songName,56,190);
+    ctx.fillStyle=ink;
+    ctx.globalAlpha=.25;
+    ctx.fillRect(56,262,688,1);
+    ctx.globalAlpha=1;
+    ctx.font='16px '+mono;
+    ctx.fillStyle=muted;
+    ctx.fillText(t("7273",{d:durationStr}),56,300);
+    ctx.fillText(t("002b",{n:instrumentCount}),56,330);
     ctx.textAlign='right';
-    ctx.fillText('@ZeroRaltal',780,430);
-    const dataUrl=canvas.toDataURL('image/jpeg',0.85);
+    ctx.fillStyle=ink;
+    ctx.font='600 15px '+mono;
+    ctx.fillText('@ZeroRaltal',744,392);
+    ctx.fillStyle=accent;
+    ctx.fillRect(744-34,410,34,4);
+    const dataUrl=canvas.toDataURL('image/jpeg',0.9);
     const base64=dataUrl.split(',')[1];
     const binary=atob(base64);
     const bytes=new Uint8Array(binary.length);
@@ -5372,16 +5839,19 @@ async function exportMcWorld(){
     const PER_LAYER=LAYER_W*LAYER_D;
     const HEAD=2;
     const total=HEAD+chainCmds.length;
-    const layers=Math.ceil(total/PER_LAYER);
+    const layout=currentBlockLayout();
+    const layers=(layout==='default')?Math.ceil(total/PER_LAYER):total;
     const START_Y=-60;
     const MAX_WORLD_Y=319;
     const maxWorldY=START_Y+layers-1;
-    if(maxWorldY>MAX_WORLD_Y){
+    if(layout!=='horizontal'&&maxWorldY>MAX_WORLD_Y){
 
         showToast(t("7203",{total:total,layers:layers,maxWorldY:maxWorldY,maxHeight:MAX_WORLD_Y}),'error',15000);
         return;
     }
     function posOf(idx){
+        if(layout==='vertical')return {x:0,y:idx,z:0};
+        if(layout==='horizontal')return {x:0,y:0,z:idx};
         const layer=Math.floor(idx/PER_LAYER);
         const within=idx%PER_LAYER;
         const row=Math.floor(within/LAYER_W);
@@ -5404,12 +5874,16 @@ async function exportMcWorld(){
     const cmdBlocks=[];
     for(let i=0;i<total;i++){
         const p=posOf(i);
-        const within=i%PER_LAYER;
-        const isLastOfLayer=(within===PER_LAYER-1);
         let facing;
-        if(i===total-1){if(i===0)facing=1;else facing=facingOf(posOf(i-1),posOf(i));}
-        else if(isLastOfLayer)facing=1;
-        else facing=facingOf(p,posOf(i+1));
+        if(layout==='vertical')facing=1;
+        else if(layout==='horizontal')facing=3;
+        else{
+            const within=i%PER_LAYER;
+            const isLastOfLayer=(within===PER_LAYER-1);
+            if(i===total-1){if(i===0)facing=1;else facing=facingOf(posOf(i-1),posOf(i));}
+            else if(isLastOfLayer)facing=1;
+            else facing=facingOf(p,posOf(i+1));
+        }
         let blockName,cmd,auto;
         if(i===0){blockName='minecraft:command_block';cmd=resetCmd;auto=0;}
         else if(i===1){blockName='minecraft:repeating_command_block';cmd=cycleCmd;auto=0;}
@@ -5591,6 +6065,8 @@ document.addEventListener('pointerdown',function(e){
     const btn=e.target.closest('button,.playlist-item');
     if(!btn)return;
     if(btn.tagName==='BUTTON'&&btn.disabled)return;
+
+    if(btn.hasAttribute('data-wiz'))return;
     clearTimeout(btn._pressedTimer);
     btn.classList.add('pressed');
     btn._pressedTimer=setTimeout(function(){btn.classList.remove('pressed');},250);
@@ -5811,11 +6287,21 @@ function doExportNBS(){
     downloadBinary(built.bytes,`${originalFileName||'song'}.nbs`,'application/octet-stream');
 }
 // T.3.2 导出为 WAV（离线渲染，用内置音源）
+function getWavSampleRate(){
+    const el=document.getElementById('wavSampleRate');
+    let v=el?parseInt(el.value,10):48000;
+    if(!isFinite(v))v=48000;
+    if(v<1)v=1;
+    if(v>768000)v=768000;
+    if(el&&String(v)!==el.value)el.value=String(v);
+    return v;
+}
 async function renderWAVBytes(){
     await preloadAllSamples();
-    let sampleRate=0;
-    for(const nm of SAMPLE_NAMES){const b=sampleBuffers[nm];if(b){sampleRate=b.sampleRate;break;}}
-    if(!sampleRate)throw new Error(t("4078"));
+    let srcRate=0;
+    for(const nm of SAMPLE_NAMES){const b=sampleBuffers[nm];if(b){srcRate=b.sampleRate;break;}}
+    if(!srcRate)throw new Error(t("4078"));
+    const sampleRate=getWavSampleRate();
     const src=(previewNotes&&previewNotes.length)?previewNotes:currentNotes;
     const secPerTick=(previewTimePerTick>0?previewTimePerTick:50)/1000;
     const shift=isFinite(cachedOctaveShift)?(cachedOctaveShift|0):0;
@@ -5826,18 +6312,22 @@ async function renderWAVBytes(){
         if(!buf)continue;
         const playRate=Math.pow(2,((n.key|0)+shift*12-54)/12);
         const startSec=(n.tick|0)*secPerTick;
+        const bufRate=buf.sampleRate||srcRate;
+        const step=playRate*bufRate/sampleRate;
         const durSec=buf.duration/playRate;
-        items.push({buf:buf,playRate:playRate,gain:Math.max(0,(n.velocity===undefined?100:n.velocity)/100),startSec:startSec});
+        items.push({buf:buf,step:step,gain:Math.max(0,(n.velocity===undefined?100:n.velocity)/100),startSec:startSec});
         if(startSec+durSec>endSec)endSec=startSec+durSec;
     }
     if(items.length===0)throw new Error(t("0b94"));
     const frames=Math.max(1,Math.ceil(endSec*sampleRate));
     if(frames>40000000)throw new Error(t("1348"));
     const mix=new Float32Array(frames);
+    const report=typeof wavProgress==='function'?wavProgress:null;
+    if(report)report(0.05);
     for(let k=0;k<items.length;k++){
         const it=items[k],srcBuf=it.buf.getChannelData(0),n=srcBuf.length;
         const start=Math.round(it.startSec*sampleRate);
-        const end=Math.min(frames,start+Math.ceil(n/it.playRate));
+        const end=Math.min(frames,start+Math.ceil(n/it.step));
         let pos=0;
         for(let o=start;o<end;o++){
             const ip=pos|0;
@@ -5846,8 +6336,9 @@ async function renderWAVBytes(){
             const s0=srcBuf[ip];
             const s1=(ip+1<n)?srcBuf[ip+1]:0;
             mix[o]+=(s0+(s1-s0)*frac)*it.gain;
-            pos+=it.playRate;
+            pos+=it.step;
         }
+        if(report&&(k&7)===7)report(0.05+0.65*(k+1)/items.length);
         if((k&63)===63)await new Promise(r=>setTimeout(r,0));
     }
     let peak=0;
@@ -5869,8 +6360,21 @@ async function renderWAVBytes(){
         let v=Math.round(x*32767);
         if(v>32767)v=32767;else if(v<-32768)v=-32768;
         out[i]=v;
+        if(report&&(i&65535)===65535)report(0.7+0.28*(i+1)/frames);
     }
+    if(report)report(1);
     return ab;
+}
+function wavProgressReset(){
+    const f=document.getElementById('wavProgressFill'),txt=document.getElementById('wavProgressText');
+    if(f)f.style.width='0%';
+    if(txt)txt.textContent='0%';
+}
+function wavProgress(p){
+    const f=document.getElementById('wavProgressFill'),txt=document.getElementById('wavProgressText');
+    const pct=Math.max(0,Math.min(100,Math.round(p*100)));
+    if(f)f.style.width=pct+'%';
+    if(txt)txt.textContent=pct+'%';
 }
 async function doExportWAV(){
     if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
@@ -5884,14 +6388,120 @@ async function doExportWAV(){
         if(btn){btn.disabled=false;btn.textContent=oldText;}
     }
 }
-// T.4 下拉框与导出按钮事件
+// T.4 导出向导：按类型分三级选，选完才出导出按钮
+const WIZ={kind:'',edition:'',form:'',layout:''};
+function wizTypeValue(){
+    if(WIZ.kind==='cbnd'||WIZ.kind==='nbs'||WIZ.kind==='wav'||WIZ.kind==='text')return WIZ.kind;
+    if(!WIZ.kind||!WIZ.edition||!WIZ.form)return '';
+    const ed=WIZ.edition==='java'?'java':'be';
+    if(WIZ.kind==='cmd'){
+        if(!WIZ.layout)return '';
+        return WIZ.form==='world'?'mcworld':'structure_'+ed;
+    }
+    return WIZ.form==='world'?'rs_mcworld':'rs_structure_'+ed;
+}
+function exportFileNameFor(type){
+    const raw=originalFileName||'';
+    switch(type){
+        case 'cbnd':return raw+'.cbnd';
+        case 'nbs':return raw+'.nbs';
+        case 'wav':return raw+'.wav';
+        case 'text':return (raw||'commandblock_export')+'.txt';
+        case 'structure_be':return (raw||'structure')+'.mcstructure';
+        case 'structure_java':return javaNbtFileName();
+        case 'mcworld':return ((raw||currentSongName||'CommandBlockMusic').trim()||'CommandBlockMusic')+'.mcworld';
+        case 'rs_structure_be':return ((raw||currentSongName||'redstone').trim()||'redstone')+'_redstone.mcstructure';
+        case 'rs_structure_java':return javaNbtFileName();
+        case 'rs_mcworld':return ((raw||currentSongName||'redstone').trim()||'redstone')+'_redstone.mcworld';
+    }
+    return '';
+}
+function wizRender(){
+    const kind=WIZ.kind;
+    const area=document.getElementById('exportArea');
+    if(area)area.style.display=(currentNotes&&currentNotes.length)?'':'none';
+    const l2=document.getElementById('wizL2'),l3=document.getElementById('wizL3');
+    const needEdition=(kind==='cmd'||kind==='rs');
+    if(l2)l2.hidden=!needEdition;
+    const needForm=needEdition&&!!WIZ.edition;
+    if(l3){
+        l3.hidden=!needForm;
+        const j=document.getElementById('wizL3Java'),b=document.getElementById('wizL3Bedrock');
+        if(j)j.style.display=(WIZ.edition==='java')?'':'none';
+        if(b)b.style.display=(WIZ.edition==='bedrock')?'':'none';
+    }
+    const wavWrap=document.getElementById('wavProgressWrap');
+    if(wavWrap)wavWrap.style.display=(kind==='wav')?'flex':'none';
+    const rateRow=document.getElementById('wavRateRow');
+    if(rateRow)rateRow.style.display=(kind==='wav')?'flex':'none';
+    const l4=document.getElementById('wizL4');
+    if(l4)l4.hidden=!(needForm&&kind==='cmd'&&WIZ.form);
+    document.querySelectorAll('#exportArea [data-wiz]').forEach(function(b){
+        const v=b.getAttribute('data-wiz');
+        let on=false;
+        if(b.closest('#wizL1'))on=(v===WIZ.kind);
+        else if(b.closest('#wizL2'))on=(v===WIZ.edition);
+        else if(b.closest('#wizL3'))on=(v===WIZ.form);
+        else if(b.closest('#wizL4'))on=(v===WIZ.layout);
+        b.classList.toggle('pressed',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    const value=wizTypeValue();
+    const sel=document.getElementById('exportTypeSelect');
+    if(sel&&sel.value!==value)sel.value=value;
+    const btn=document.getElementById('exportBtn');
+    if(btn)btn.disabled=!value;
+    const btnRow=document.getElementById('exportBtnRow');
+    if(btnRow)btnRow.hidden=!value;
+    const nameEl=document.getElementById('exportFileName');
+    if(nameEl)nameEl.textContent=value?exportFileNameFor(value):'';
+    const rs=document.getElementById('rsControl');
+    if(rs)rs.style.display=(value.indexOf('rs_')===0)?'flex':'none';
+    if(value.indexOf('rs_')===0&&typeof updateRedstoneInfo==='function')updateRedstoneInfo();
+    updateBlockLayoutHint();
+}
+function wizSelect(level,value){
+    if(level===1){
+        if(WIZ.kind===value){WIZ.kind='';WIZ.edition='';WIZ.form='';}
+        else{WIZ.kind=value;WIZ.edition='';WIZ.form='';}
+        WIZ.layout='';
+    }else if(level===2){
+        if(WIZ.edition===value){WIZ.edition='';WIZ.form='';}
+        else{WIZ.edition=value;WIZ.form='';}
+        WIZ.layout='';
+    }else if(level===3){
+        WIZ.form=(WIZ.form===value)?'':value;
+        WIZ.layout='';
+    }else if(level===4){
+        WIZ.layout=(WIZ.layout===value)?'':value;
+    }
+    wizRender();
+}
+document.querySelectorAll('#exportArea [data-wiz]').forEach(function(b){
+    b.addEventListener('click',function(){
+        const v=b.getAttribute('data-wiz');
+        if(b.closest('#wizL1'))wizSelect(1,v);
+        else if(b.closest('#wizL2'))wizSelect(2,v);
+        else if(b.closest('#wizL3'))wizSelect(3,v);
+        else if(b.closest('#wizL4'))wizSelect(4,v);
+    });
+});
+function wizSetFromType(type){
+    type=String(type||'');
+    WIZ.kind='';WIZ.edition='';WIZ.form='';WIZ.layout='';
+    if(type==='cbnd'||type==='nbs'||type==='wav'||type==='text'){WIZ.kind=type;}
+    else if(type==='structure_be'||type==='structure_java'){WIZ.kind='cmd';WIZ.edition=type==='structure_java'?'java':'bedrock';WIZ.form='structure';}
+    else if(type==='mcworld'){WIZ.kind='cmd';WIZ.edition='bedrock';WIZ.form='world';}
+    else if(type==='rs_structure_be'||type==='rs_structure_java'){WIZ.kind='rs';WIZ.edition=type==='rs_structure_java'?'java':'bedrock';WIZ.form='structure';}
+    else if(type==='rs_mcworld'){WIZ.kind='rs';WIZ.edition='bedrock';WIZ.form='world';}
+    if(WIZ.kind==='cmd'&&WIZ.edition&&WIZ.form)WIZ.layout='default';
+    wizRender();
+}
 document.getElementById('exportTypeSelect').addEventListener('change',function(){
-    document.getElementById('exportBtn').disabled=!this.value;
-    var rs=document.getElementById('rsControl');
-    if(rs)rs.style.display=this.value.indexOf('rs_')===0?'flex':'none';
-    if(this.value.indexOf('rs_')===0)updateRedstoneInfo();
+    wizSetFromType(this.value);
 });
 document.getElementById('exportBtn').addEventListener('click',async function(){
+    if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
     const type=document.getElementById('exportTypeSelect').value;
     if(!type)return;
     if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
@@ -7059,7 +7669,7 @@ async function doExportRedstone(kind){
         var jb=L.blocks.map(function(b){return Object.assign({},b,{x:b.x,y:b.y,z:b.z});});
         var root=rsJavaStructureNBT(L.size,jb);
         var gz=await gzipBytes(serializeNBTCompound(root));
-        downloadBlobBytes(gz,randomName()+'.nbt');
+        downloadBlobBytes(gz,javaNbtFileName());
     }else if(kind==='bedrock_structure'){
         var r=rsBuildBedrockStructure(L);
         downloadBlobBytes(r.bytes,base+'_redstone.mcstructure');
@@ -7483,7 +8093,7 @@ function apiPaintPage(page,data){
                     +escapeHtml(t("61e2"))+': '+escapeHtml(srcText)+'</div>'
                 :'';
             const tip=song.name+'　ID '+song.apiId
-                +(song.geo?String(t("cab1",{where:song.geo})).trim():'');
+                +(song.geo?'\n'+String(t("cab1",{where:song.geo})).trim():'');
 
             const geoText=(song.geo!=null)?String(song.geo).trim():'';
             const geoHtml=geoText
@@ -7637,6 +8247,10 @@ function apiHookPager(){
 }
 let apiSearchTimer=null;
 
+function apiRefreshSortDir(){
+    const btn=document.getElementById('apiSortDir');
+    if(btn)btn.textContent=(apiOrder==='desc'?t("cf0a"):t("7171"));
+}
 function apiInitSortBar(){
     const bar=document.getElementById('apiSortBar');
     const sel=document.getElementById('apiSortField');
@@ -7683,7 +8297,7 @@ function apiSyncUploadName(){
     const src=String(apiLastLoadedName||originalFileName||'').trim();
     if(!src)return;
 
-    let clean=src.replace(/\.(cbnd|nbs|mid|midi)$/i,'');
+    let clean=stripFileExt(src);
     if(!clean||/^\d+$/.test(clean))return;
     el.value=clean;
 }
@@ -7711,7 +8325,6 @@ function apiHookFileNameChange(){
         fileInput.addEventListener('change',function(){
 
             apiLastLoadedName='';
-
             currentFileOrigin='local';
             apiUpdateUploadBox();
 
@@ -7991,7 +8604,7 @@ async function apiUploadCurrentSong(){
             || String(originalFileName||'').trim()
             || String(currentSongName||'').trim()
             || 'upload';
-        const songName=rawName.replace(/\.(cbnd|nbs|mid|midi)$/i,'')||'upload';
+        const songName=stripFileExt(rawName)||'upload';
 
         const rights=apiReadRights();
         // W.5 上传前预检：本地算 sha256 先问服务端
@@ -8075,5 +8688,6 @@ async function apiUploadCurrentSong(){
         setStatus('<span style="color:var(--text-error);">'+escapeHtml(shown)+'</span>');
         showToast(dead?API_DEAD_MSG:shown,'error');
     }
-}</script>
+}
+</script>
 </html>
