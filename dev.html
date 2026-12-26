@@ -13,10 +13,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</title>
     <meta name="description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
     <link rel="canonical" href="https://c.zero0.asia/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Minecraft Music Generator by-ZeroRaltal">
+    <meta property="og:site_name" content="Minecraft 音乐生成器">
     <meta property="og:title" content="Minecraft 音乐生成器 by-ZeroRaltal" data-i18n-content="6852">
     <meta property="og:description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
     <meta property="og:url" content="https://c.zero0.asia/">
@@ -33,10 +34,9 @@
     <link rel="alternate" hreflang="en" href="https://c.zero0.asia/?lang=en">
     <link rel="alternate" hreflang="ja" href="https://c.zero0.asia/?lang=ja">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"Minecraft Music Generator by-ZeroRaltal","alternateName":"Minecraft 音乐生成器","url":"https://c.zero0.asia/","description":"Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN","zh-TW","en","ja"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"ZeroRaltal"},"sameAs":["https://github.com/Zero-Raltal/MCBE-CBNoteBlock/"]}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Minecraft 音乐生成器","alternateName":"Minecraft Music Generator by-ZeroRaltal","url":"https://c.zero0.asia/","description":"Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN","zh-TW","en","ja"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"ZeroRaltal"},"sameAs":["https://github.com/Zero-Raltal/MCBE-CBNoteBlock/"]}
     </script>
 	<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR42n2TT0vDQBDF8z1EibFgkqZaaQIWShWVCnopBalYoTc/gRdvoh68Cnryw475jZ3tZvvnMLxMdt/svLezUdZK5KRIG1EdtzXKo7yRh3GYxBLx8XJ3Ke/TC/mYDBSJ53F/Jew/CIfiWuDzcSTj3r68TfsOZ6epfM+vZD4o5PfpVpF8VrU0h6MFep1cXidDGWV78vMwlOt8dy2y/nV/7pBuyyL774C2/NPtVHJD7ao+Xbuou0MG3Ig2KKCndWLdAEI8y3Zcbkgh/sNpeGAafc0NTxbabR2OdoAO9IQaQ0+2ekA1vzqn+V7YjYC2z92CeWDawJtusqIZpBvzpuEBjob3vmkuDOFoAXQwB+u0bpsHOBs9CO/fR5vG5S3UD8bmAO0QDdEK2hyYF+YBXPeY/EdDdSL8RrflcLSD9CBWLURVB2+DsG9bKxd5t73cg4l/FJHaEezZJsMAAAAASUVORK5CYII=">
-    <title data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</title>
         <style>        :root{
             color-scheme:dark;
             --font-ui:Arial,"Helvetica Neue",Helvetica,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -835,6 +835,7 @@ function i18nDict(){
     return I18N;
 }
 let LANG='en';
+let LANG_EXPLICIT=false;
 function detectBrowserLang(){
     const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
     for(let i=0;i<list.length;i++){
@@ -851,11 +852,11 @@ function detectBrowserLang(){
     if(m){
         let v='';
         try{v=decodeURIComponent(m[1]);}catch(_){v=m[1];}
-        if(I18N_SUPPORTED.indexOf(v)>=0){LANG=v;return;}
+        if(I18N_SUPPORTED.indexOf(v)>=0){LANG=v;LANG_EXPLICIT=true;return;}
     }
     let stored='';
     try{stored=localStorage.getItem('cbnote.lang')||'';}catch(_){}
-    if(stored&&I18N_SUPPORTED.indexOf(stored)>=0){LANG=stored;return;}
+    if(stored&&I18N_SUPPORTED.indexOf(stored)>=0){LANG=stored;LANG_EXPLICIT=true;return;}
     LANG=detectBrowserLang();
 })();
 const I18N_LOCALE={en:'en-US','zh-CN':'zh-CN','zh-TW':'zh-TW',ja:'ja-JP'};
@@ -867,8 +868,9 @@ function t(key,vars){
 }
 function applyI18n(root){
     root=root||document;
-    const setText=function(el){el.textContent=t(el.getAttribute('data-i18n'));};
-    const setAttr=function(attr,dattr){return function(el){el.setAttribute(attr,t(el.getAttribute(dattr)));};};
+    const skipHead=function(el){return !LANG_EXPLICIT&&el.closest&&el.closest('head');};
+    const setText=function(el){if(skipHead(el))return;el.textContent=t(el.getAttribute('data-i18n'));};
+    const setAttr=function(attr,dattr){return function(el){if(skipHead(el))return;el.setAttribute(attr,t(el.getAttribute(dattr)));};};
     root.querySelectorAll('[data-i18n]').forEach(setText);
     root.querySelectorAll('[data-i18n-title]').forEach(setAttr('title','data-i18n-title'));
     root.querySelectorAll('[data-i18n-placeholder]').forEach(setAttr('placeholder','data-i18n-placeholder'));
@@ -885,6 +887,7 @@ function setLanguage(v){
         try{localStorage.setItem('cbnote.lang',v);}catch(_){}
     }else return;
     document.documentElement.lang=LANG;
+    LANG_EXPLICIT=true;
     applyI18n();
     try{
         const u=new URL(location.href);
