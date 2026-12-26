@@ -13,6 +13,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta http-equiv="content-language" content="zh-CN">
     <title data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</title>
     <meta name="description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
     <link rel="canonical" href="https://c.zero0.asia/">
@@ -29,7 +30,7 @@
     <meta name="twitter:title" content="Minecraft 音乐生成器 by-ZeroRaltal" data-i18n-content="6852">
     <meta name="twitter:description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
     <link rel="alternate" hreflang="x-default" href="https://c.zero0.asia/">
-    <link rel="alternate" hreflang="zh-CN" href="https://c.zero0.asia/?lang=zh-CN">
+    <link rel="alternate" hreflang="zh-CN" href="https://c.zero0.asia/">
     <link rel="alternate" hreflang="zh-TW" href="https://c.zero0.asia/?lang=zh-TW">
     <link rel="alternate" hreflang="en" href="https://c.zero0.asia/?lang=en">
     <link rel="alternate" hreflang="ja" href="https://c.zero0.asia/?lang=ja">
@@ -866,11 +867,41 @@ function t(key,vars){
     if(vars)for(const k in vars)s=s.split('{'+k+'}').join(String(vars[k]));
     return s;
 }
+const HEAD_STATIC=(function(){
+    const items=[];
+    document.querySelectorAll('[data-i18n-content]').forEach(function(el){
+        items.push({el:el,attr:'content',val:el.getAttribute('content')});
+    });
+    return {title:document.title,items:items,canonical:(document.querySelector('link[rel="canonical"]')||{getAttribute:function(){return null;}}).getAttribute('href'),contentLanguage:(document.querySelector('meta[http-equiv="content-language"]')||{getAttribute:function(){return null;}}).getAttribute('content')};
+})();
+function restoreHeadStatic(){
+    document.title=HEAD_STATIC.title;
+    HEAD_STATIC.items.forEach(function(it){if(it.val!=null)it.el.setAttribute(it.attr,it.val);});
+    const can=document.querySelector('link[rel="canonical"]');
+    if(can&&HEAD_STATIC.canonical)can.setAttribute('href',HEAD_STATIC.canonical);
+    const cl=document.querySelector('meta[http-equiv="content-language"]');
+    if(cl&&HEAD_STATIC.contentLanguage)cl.setAttribute('content',HEAD_STATIC.contentLanguage);
+    const lc=document.querySelector('meta[property="og:locale"]');
+    if(lc)lc.setAttribute('content','zh_CN');
+    const ld=document.querySelector('script[type="application/ld+json"]');
+    if(ld){try{const j=JSON.parse(ld.textContent);j.name='Minecraft 音乐生成器';j.alternateName='Minecraft Music Generator by-ZeroRaltal';j.description='Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。';ld.textContent=JSON.stringify(j);}catch(_){}}
+}
 function applyI18n(root){
     root=root||document;
     const skipHead=function(el){return !LANG_EXPLICIT&&el.closest&&el.closest('head');};
     const setText=function(el){if(skipHead(el))return;el.textContent=t(el.getAttribute('data-i18n'));};
     const setAttr=function(attr,dattr){return function(el){if(skipHead(el))return;el.setAttribute(attr,t(el.getAttribute(dattr)));};};
+    if(LANG_EXPLICIT){
+        const path=location.pathname.replace(/\/index\.html$/,'/');
+        const can=document.querySelector('link[rel="canonical"]');
+        if(can)can.setAttribute('href',location.origin+path+(LANG==='zh-CN'?'':'?lang='+LANG));
+        const cl=document.querySelector('meta[http-equiv="content-language"]');
+        if(cl)cl.setAttribute('content',LANG);
+        const lc=document.querySelector('meta[property="og:locale"]');
+        if(lc)lc.setAttribute('content',I18N_LOCALE[LANG]?I18N_LOCALE[LANG].replace('-','_'):'zh_CN');
+        const ld=document.querySelector('script[type="application/ld+json"]');
+        if(ld){try{const j=JSON.parse(ld.textContent);j.name=t('6852');j.alternateName=LANG==='en'?'Minecraft 音乐生成器':'Minecraft Music Generator by-ZeroRaltal';j.description=t('34fc');ld.textContent=JSON.stringify(j);}catch(_){}}
+    }
     root.querySelectorAll('[data-i18n]').forEach(setText);
     root.querySelectorAll('[data-i18n-title]').forEach(setAttr('title','data-i18n-title'));
     root.querySelectorAll('[data-i18n-placeholder]').forEach(setAttr('placeholder','data-i18n-placeholder'));
@@ -887,11 +918,13 @@ function setLanguage(v){
         try{localStorage.setItem('cbnote.lang',v);}catch(_){}
     }else return;
     document.documentElement.lang=LANG;
-    LANG_EXPLICIT=true;
+    LANG_EXPLICIT=v!=='auto';
     applyI18n();
+    if(!LANG_EXPLICIT)restoreHeadStatic();
     try{
         const u=new URL(location.href);
-        u.searchParams.delete('lang');
+        if(LANG_EXPLICIT&&LANG!=='zh-CN')u.searchParams.set('lang',LANG);
+        else u.searchParams.delete('lang');
         history.replaceState(null,'',u.toString());
     }catch(_){}
     refreshLanguageUI();
