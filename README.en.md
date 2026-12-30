@@ -7,7 +7,23 @@
 
 [简体中文](README.md) | **English**
 
-> Convert MIDI / NBS / CBND files into Minecraft **Bedrock 1.19+** or **Java 1.13+** music command blocks — or into pure redstone-music structures. Includes in-browser preview, waterfall visualizer, online song library, community uploads, and export to structure files, worlds, NBS and WAV.
+> Drop in a MIDI, NBS or CBND score to copy Minecraft commands, build a command block array or redstone circuit, or convert the score to WAV, NBS or CBND. Supports **Bedrock 1.19+** and **Java 1.13+**.
+
+## Quick start
+
+Open [index.html](index.html) in a browser. The latest site announcement appears in the center. Under **Open a score**, choose a local file or open **Song library**. You can also drop a score anywhere. If you have a recording, start with **Audio to MIDI**. Local score parsing, playback, rendering and export work offline.
+
+Choose an **Output type**. You can switch between all three with the same score.
+
+| Output type | First view | What you can do |
+| --- | --- | --- |
+| Commands (default) | 3D view | Export a structure or Bedrock world directly, or switch to the command list for manual placement |
+| Redstone | 3D view | Inspect the circuit, adjust rows and supports, and export a structure or a Bedrock world |
+| Convert | Waterfall and format selector | Choose WAV audio, an NBS project or a CBND sequence |
+
+Use the bottom bar to listen. On phones, tap the sliders icon at the top left to open **Options**. If the circuit drops notes or a vertical command chain exceeds the build height, tap the yellow warning to open the relevant setting. The export button at the top right shows the file extension. Click it to download.
+
+To explore an example without a score, select **Commands** or **Redstone**, click **View sample**, then click **Back** to return to the announcement.
 
 ---
 
@@ -15,9 +31,10 @@
 
 - **Multiple input formats** – `.mid` / `.midi` / `.nbs` / `.cbnd`, with notes, instruments, velocities and loop markers parsed automatically.
 - **Both editions** – generates the matching `playsound` commands for **Bedrock BE 1.19+** and **Java JE 1.13+**.
-- **Accurate commands** – pitch and timing match the source; three timbre modes: **instrument mapping**, **Harp Only**, and **custom sound**.
+- **Accurate commands** – choose **Default mapping**, **Similar mapping**, **Harp Only** or **Custom sound**.
 - **Velocity support** – optionally keep MIDI velocities by grouping notes into volume tiers (increases command block count).
 - **Live preview** – built-in Web Audio synth, adjustable playback speed, click/drag the progress bar to seek.
+- **3D view** – inspect the build in orthographic, top or perspective view, reveal lower layers, follow playback and save PNG snapshots.
 - **Waterfall visualizer** – animated note view with playhead highlight; drops into a low-power mode on frame loss (click the canvas to resume).
 - **Manual input helper** – a copy dialog to grab commands one by one, handy on mobile or for manual placement.
 - **CBND format** – export a bit-packed `.cbnd` sequence and import it back later; much smaller files.
@@ -27,17 +44,15 @@
 - **NBS / WAV export** – round-trip back to `.nbs`, or offline-render a `.wav` with the built-in instrument samples.
 - **Online library** – search, paging, page jump, random picks; clear status messages when the service is unreachable.
 - **Community upload** – submit the current song to the library: local SHA-256 duplicate pre-check, per-IP hourly quota, visible only after admin approval.
-- **Announcements** – startup announcement panel with "load more" paging.
+- **Announcements** – choose **All announcements** on the start screen or **News** in the top bar to browse earlier entries. Retry a failed request in place. Add `?notice=false` to the URL to hide announcements and skip the request.
 - **Multi-language** – 简体中文 / 繁體中文 / English / 日本語, auto-detected from the browser with a manual switcher.
-- **Themes** – Classic Green, Mystic Yellow, Sky Blue, plus follow-system dark mode.
+- **Themes** – dark by default on first use. Select light mode or follow the system in **Preferences**.
 
 ---
 
 ## Online Demo
 
-**<https://zero-raltal.github.io/MCBE-CBNoteBlock/>**
-
-No install required — open in a browser.
+The [upstream demo](https://zero-raltal.github.io/MCBE-CBNoteBlock/) may differ from this branch.
 
 > Need to turn audio (mp3/wav/…) into MIDI first? Use the companion page: **<https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html>**
 
@@ -63,40 +78,70 @@ No install required — open in a browser.
 | NBS project | `.nbs` | Back into Note Block Studio |
 | Audio file | `.wav` | Offline render with built-in samples |
 | Command text | `.txt` | Plain text command list |
+| 3D snapshot | `.png` | **Snapshot** saves the current angle and visible layers |
 
 ---
 
 ## Usage
 
-### 1. Upload a file
+### 1. Open a score
 
-Click **Upload file** and pick a `.mid` / `.midi` / `.nbs` / `.cbnd` file. On success the page reports note count, duration and instrument groups.
+Use **Choose a file** under **Open a score**, or drop a `.mid`, `.midi`, `.nbs` or `.cbnd` file. The panel shows the filename, note count and duration. A failed import leaves the previous score available. **Recent scores** keeps up to six local files in memory, limited to 16 MiB per file and 32 MiB in total. Reloading or closing the page clears this list.
 
-You can also pick a song from the **online library** — it loads and previews immediately.
+**Song library** shows random picks and all songs on one page. Selecting a song loads it and starts playback. Once a score is open, the library button moves to the top bar.
 
-### 2. Tune the options (optional)
+### 2. Adjust settings for your output
+
+**Commands** and **Redstone** share the game edition setting. Choose **Commands** for the scoreboard, velocity grouping and custom Bedrock sounds. **Redstone** offers circuit styles and support materials. **Convert** lets you choose a file type directly. Only WAV offers a sample rate. CBND preserves the original pitches.
 
 - **Platform**
   - **BE 1.19+** – Bedrock command syntax, supports custom sounds.
   - **JE 1.13+** – Java command syntax, uses `minecraft:block.note_block.*`.
 - **Timbre mode**
-  - **Instrument mapping** – map MIDI programs / NBS instrument IDs to game sounds.
+  - **Default mapping** – map MIDI programs or NBS instruments to game sounds.
+  - **Similar mapping** – layer game sounds by MIDI program or percussion key. Changing the mapping reads the original MIDI while keeping the playback position and submission draft.
   - **Harp Only** – collapse all melodic instruments to harp; fewer commands.
   - **Custom sound** – Bedrock only, e.g. `note.pling`; affects command generation only, not preview.
 - **Octave shift** – transpose everything by up to ±4 octaves.
 - **Velocity** – group by velocity for finer dynamics (more command blocks).
 - **MIDI optimize** – snap to 20 tick/s to avoid rhythmic drift.
 - **Scoreboard** – the objective name only affects generated commands, not `.cbnd` export.
-- **Preview speed** – 0.10x to 5.00x.
-- **Language / theme** – top-right dropdowns; language has a "follow browser" option.
+- **Preview speed** – choose a preset on the playback bar or fine-tune it under **…** from 0.10× to 5.00×. WAV always renders at the original speed.
+- **Language and theme** – open **Preferences** in the top bar. The language can follow the browser.
+- **Preview updates** – to pause automatic 3D updates, clear **Update preview automatically** under **View**. Click **Update 3D** or press `Ctrl` / `⌘` + `Enter` to apply changes.
+- **Settings files** – open **Configuration files** in **Preferences** to load or save JSON. Files include the output type, format, layout, sound, speed and view preferences and exclude scores and file paths. Select **Apply settings** after editing JSON. Invalid settings leave the current values intact.
 
-### 3. Preview
+### 3. Inspect the build and listen
 
-Press **Play** to hear it in the browser. Drag or click the progress bar to seek; **Stop** halts and resets.
+Use the playback bar to play, pause or return to the beginning. Open **…** to advance by one tick with `+1t`, enter a tick or jump to the next note, previous note or a time marker. Drag the playhead or click a note block or chain command block with a tick in its tooltip to seek. Enable **Follow playback** under **View** to move the camera to the active notes. Manual rotation, zoom or pan exits follow mode.
+
+| Action | Controls |
+| --- | --- |
+| Orbit, pan, zoom | Drag to orbit, right-drag or Shift-drag to pan, scroll to zoom. On touchscreens, use two fingers to pan and pinch |
+| Focus or fit | Double-click a block to focus. Press `F` or click the fit button to reset |
+| Inspect | Hover for block type, relative position and available pitch, delay or tick data |
+| Read command direction | Arrows point along the chain. A solid dot points out of the face, a ring points into it |
+| See inside | Open **View** at the top right to increase **Layer separation**, hide supports or limit the visible height. Above 512 layers, enter the highest visible Y value or clear the field for all layers |
+| Keyboard | Focus the canvas and press Space to play or pause. Use arrow keys to orbit, Shift with arrows to pan and `+` / `-` to zoom. On the timeline, Left and Right seek about one second. Home and End jump to the first and last ticks |
+
+The ground, grid, lighting, axes, layer spacing and visibility controls help you inspect the model. Snapshots capture the visible scene. Structure exports include the complete layout.
+
+#### 3D preview textures
+
+Opening the 3D view draws the model immediately using built-in materials. The browser requests vanilla textures for visible blocks from [Mojang's bedrock-samples repository](https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks). Faces that fail to load keep their built-in appearance. You can continue working and exporting, or use **View → Retry** to fetch missing textures.
+
+Clear **Load vanilla textures online** under **View** to stop requests. The browser remembers this choice. Requests use predefined GitHub paths. They never include scores or local files. The site does not bundle these textures. See the [repository license](https://github.com/Mojang/bedrock-samples/blob/main/LICENSE.md) and the [Minecraft EULA](https://www.minecraft.net/en-us/eula).
+
+**Local textures take priority.** Open **View → Load local pack**. Choose one unencrypted `.mcpack` or `.zip` resource pack, select multiple block PNGs, or drop the files onto the page. Use assets you have permission to use.
+
+- Bedrock packs can use `textures/blocks/` with names such as `noteblock.png`. Java packs can use `assets/minecraft/textures/block/` with names such as `note_block.png`. Keep the filenames when selecting individual PNGs.
+- The preview maps the front, back and side of each command block type, note blocks, instrument bases, common supports, repeater tops and grass. Vertical animation strips use their first frame. Missing faces and unsupported parts retain the built-in appearance.
+- Archives can use standard ZIP storage or Deflate. Only matching PNGs up to 4 MiB each are read. If your browser cannot decompress a pack, select the PNGs directly.
+- The page reuses textures across score changes. Click **Remove** or reload the page to clear local textures. Textures appear in the preview and PNG snapshots and stay out of settings, share links, structure files and world exports.
 
 ### 4. Get the commands
 
-The lower part of the page lists:
+Choose **Commands** to see the array in 3D. Change the scoreboard objective and arrangement in the settings panel. To copy commands, switch to the **Commands** tab next to **3D view**. Selecting **Text file** opens the command list directly. The four groups follow placement order.
 
 1. **Chat input** – scoreboard creation and init commands.
 2. **Impulse command block** – resets progress.
@@ -105,11 +150,11 @@ The lower part of the page lists:
 
 ### 5. Copy or export
 
-- Per-command **Copy** button.
-- **Copy loop commands** / **Copy chain commands** for bulk copy.
-- **Export** dropdown for any format in the table above.
-- Commands are regenerated for the selected platform before export, so platform/format mismatch cannot produce wrong commands.
-- **Enter commands manually** opens the copy dialog.
+- Search chain commands by number (for example, `#2`), instrument or command text. Click any tick below a command to seek to that point.
+- Use **Copy** for one command or **Guided copy** to work through the list. Click the command number or press Enter or Space to copy. The number matches the list and advances on a successful copy. Press Esc to close the dialog.
+- **Copy all chains** includes commands outside the search results.
+- In **Commands**, set **Output** to **Text file** for a `.txt` list, **Structure** for a structure file or **World** for a Bedrock world.
+- For WAV, NBS or CBND, switch to **Convert**. Check the filename and any warnings, then click the export button at the top right.
 
 ### 6. Placing command blocks in game
 
@@ -123,12 +168,12 @@ The lower part of the page lists:
 
 ### 7. Redstone music export
 
-Pick a "Redstone music" export format to use **redstone circuitry** instead of command blocks:
+Choose **Redstone** to inspect the circuit layout and support material in 3D. If a chord exceeds the default circuit capacity, click **Use NBS Classic for dense chords** below the warning to rebuild the layout.
 
 - **Circuit style**
   - **Default** – splits the timeline into rows by "Row length", up to 22 note blocks per step.
   - **NBS Classic** – ports the Note Block Studio layout; no simultaneous-note cap (width controlled by "Notes per row").
-- **Row length** – target length along Z per row, multiple of 16, 16–256. Larger = flatter and fewer rows.
+- **Row length** – **Auto** estimates a span from timing and simultaneous notes. Set a multiple of 16 between 16 and 256 to override it. Choose 64 to use the previous default.
 - **Notes per row** – notes per row in NBS Classic style (even number).
 - **Circuit block ID** – block used to replace the supporting stone, e.g. `minecraft:oak_planks`. Empty = stone.
 
@@ -146,21 +191,39 @@ Before export the page reports notes, repeaters, dust, rows, layers, size and ma
 
 Data comes from **`https://api.c.zero0.asia`**.
 
+Only `index.html` is needed for offline use. The [HTTP contract](docs/library-api.md) and [client, build and test guide](docs/library-client.md) are available in Chinese.
+
 - Search by name, or `#ID` for an exact match.
-- Paging, page jump, and sorting (time / name / duration / instrument groups / downloads, asc or desc).
-- Random picks on the landing view.
-- Click a song to load and preview it.
+- Use the page controls to navigate or jump to a page. Sort by upload date, ID, name, duration, instrument groups or download count in either direction.
+- Random picks appear above the full list. **Shuffle** changes just the picks. On phones, swipe to see more recommendations.
+- Cards in each section have a consistent size and top-aligned titles of up to two lines. Use the arrow on a card to show the full title and available credits, license and upload region below its row. Use the arrow again or press Esc to collapse. Viewing details does not download or play a score.
+- The catalog and search results use their existing metadata. When a recommendation only includes a summary, expanding it requests `GET /api/song/{id}`. The song remains playable if the details request fails.
+- Press `/` to focus the search box, then press Enter to search immediately.
+- Browsing loads song metadata and available covers. Select a song to load the score and start playback. A failed request leaves the current score and search results intact.
 - When a search returns nothing the page suggests translating the title into Simplified Chinese and retrying (the library is mostly Chinese titles).
 - When the service is down (tunnel closed, timeout) the status bar explains why instead of failing silently.
 
+### Optional song cover API
+
+The server can add a boolean `hasCover` field to each song in `/api/random`, `/api/songs` and `/api/search`.
+
+| Server response | Client behavior |
+| --- | --- |
+| `hasCover: true` | Lazily request `GET /api/song/{id}/cover` on the same API host. Song 42 uses `/api/song/42/cover` |
+| `hasCover: false` or omitted | Show a question mark without requesting a cover |
+| Failed request, HTTP 404 or invalid image | Keep the question mark and allow song selection |
+
+Return HTTP 200 with image bytes and the corresponding image `Content-Type` (WebP, JPEG or PNG, for example). Keep the subject centered for the landscape crop in recommendations and the square crop in the catalog. This repository contains the frontend. The server can adopt this contract independently.
+
 ### Community upload
 
-After a local file parses successfully, an **Upload to library** panel appears (only while the API is online):
+While the service is online, select **Submit to library** next to **Score** to submit a local file. On phones, open the options panel at the top left first. For a library song, the same area lets you copy a share link. Opening a link loads the song and any included settings. Press Play when you're ready to listen.
 
-- The page builds the `.cbnd` locally, computes SHA-256 and asks the server whether it already exists — **no bytes are sent when it is a duplicate**;
-- Remaining hourly quota and a quota reset countdown are shown before uploading;
-- Server limits: 512 KB per file, per-IP hourly quota;
-- Accepted uploads go to a **review queue** and appear in the library only after admin approval (the page shows the review ID).
+- Choose a source type and license. By default, derivative works and reposts require a source description. It is optional for original works and works based on public domain material. Switching types preserves your text.
+- A blank optional field omits the `source` parameter. When you enter a source, the page trims surrounding whitespace and sends it with the score.
+- The page builds the `.cbnd` file locally and computes SHA-256. If the duplicate check finds a match, the page skips the file upload.
+- Each file can be up to 512 KB. The dialog shows when the hourly quota for your IP address resets.
+- The page shows the review ID once your submission enters the **review queue**. The song appears in the library after approval.
 
 ---
 
@@ -168,8 +231,8 @@ After a local file parses successfully, an **Upload to library** panel appears (
 
 - **简体中文 / 繁體中文 / English / 日本語**.
 - Defaults to the **browser language** (`zh-Hant` / `zh-TW` / `zh-HK` / `zh-Mo` → Traditional, `zh-CN` / `zh-SG` / `zh` → Simplified, `ja` → Japanese); anything else falls back to **English**.
-- The top-right dropdown switches manually and remembers the choice; "follow browser" clears it.
-- Can be forced via URL: `?lang=zh-CN`, `?lang=zh-TW`, `?lang=en`, `?lang=ja`.
+- A URL with `?lang=zh-CN`, `?lang=zh-TW`, `?lang=en` or `?lang=ja` overrides the saved preference for that visit. Opening the link leaves your saved choice intact.
+- Changing the language in **Preferences** saves your choice and updates the URL while preserving share parameters and the fragment. Simplified Chinese uses a URL without `lang`. Choosing **Auto (browser)** clears the saved preference and removes `lang`.
 - Traditional Chinese uses **Taiwanese wording** (e.g. 音樂產生器, 載入更多, 匯出, 配額重置倒數計時), not a character-level conversion.
 
 ---
@@ -186,12 +249,37 @@ After a local file parses successfully, an **Upload to library** panel appears (
 - **World generation** – a ZIP writer (deflate-raw + CRC32C), `level.dat`, sub-chunks and LevelDB log records are built in the browser to produce a working `.mcworld`.
 - **Redstone generation** – timing becomes repeater delay lines (0.1 s per cell), note blocks hung off redstone dust and fired in order; supports are auto-filled and button faces re-checked.
 - **Waterfall** – Canvas rendering bucketed by tick, playhead highlighted, low-power mode on frame loss.
-- **i18n** – English source strings are compiled into 4-hex short keys (with an English table kept inside the dictionary) so the same sentence is not duplicated across code and dictionary.
+- **3D preview** – WebGL 2 draws instanced blocks. Canvas 2D can draw the same projected geometry where WebGL 2 is unavailable. Redstone uses the export layout. The command array shares coordinates, orientation and layer order with its exporter. Colors identify block types. The view omits game physics, world terrain and surrounding decorations.
+- **Large scores** – automatic redstone preview pauses above 60,000 notes or when estimated geometry cost is high. Command previews pause at 150,000 chain commands. Playback, waterfall and export remain available within browser memory limits.
+- **i18n** – the workbench strings in `STUDIO_WORDS` share the translation functions with the existing compressed dictionary.
+
+### Interfaces and offline builds
+
+Download either [Studio](index.html) or the [classic interface](classic/index.html) and open that one file in a browser. Library access, covers and optional remote textures need a connection.
+
+Edit [Studio](dev.html) or [classic](classic/dev.html) with the repository directories intact. Both use the same [score core](docs/core.md), [library client](docs/library-client.md) and build script. Integrators can load `core.js` or `src/library-client.js` independently. The [HTTP contract](docs/library-api.md) is unchanged.
+
+See the [integration guide](docs/integration.md) for standalone modules, the shared score lifecycle and per-interface builds.
+
+NBS export preserves long rests and note positions. For scores longer than 32,767 ticks, some players may display the shorter duration stored in the file header. If a loop starts after tick 32,767, export stops and asks you to adjust the loop or choose a different format.
+
+CBND supports ticks 0 through 65,533. An out-of-range note or enabled loop start stops CBND download and submission with an explanation. You can still export Java commands or shorten the score. Files within range keep their original encoding.
 
 ### Browser requirements
 
 - Recent Chrome / Edge / Firefox (`CompressionStream` is required for `.mcworld` export).
-- Web Audio (preview) and Canvas 2D (waterfall).
+- Web Audio and Canvas 2D. Hardware acceleration is recommended for larger builds.
+
+### Development and verification
+
+Use Node.js 20 or later, Python 3, Playwright and Chrome. Run these commands in the repository root. Both standalone pages are generated from source. [Offline tests](tests/README.md) use simulated library and upload responses.
+
+```sh
+npm ci
+python3 -m pip install playwright
+npm run build
+npm test
+```
 
 ## Changelog (recent)
 

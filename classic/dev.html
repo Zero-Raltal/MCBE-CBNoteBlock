@@ -1,0 +1,3299 @@
+<!--
+ ________   _______    ________   ________
+|\_____  \ |\  ___ \  |\   __  \ |\   __  \
+ \|___/  /|\ \   __/| \ \  \|\  \\ \  \|\  \
+     /  / / \ \  \_|/__\ \   _  _\\ \  \\\  \
+    /  /_/__ \ \  \_|\ \\ \  \\  \|\ \  \\\  \
+   |\________\\ \_______\\ \__\\ _\ \ \_______\
+    \|_______| \|_______| \|__|\|__| \|_______|
+                @Zero Raltal 2026
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta http-equiv="content-language" content="zh-CN">
+    <title data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</title>
+    <meta name="description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
+    <link rel="canonical" href="https://c.zero0.asia/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Minecraft 音乐生成器">
+    <meta property="og:title" content="Minecraft 音乐生成器 by-ZeroRaltal" data-i18n-content="6852">
+    <meta property="og:description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
+    <meta property="og:url" content="https://c.zero0.asia/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Minecraft 音乐生成器 by-ZeroRaltal" data-i18n-content="6852">
+    <meta name="twitter:description" content="Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。" data-i18n-content="34fc">
+    <link rel="alternate" hreflang="x-default" href="https://c.zero0.asia/">
+    <link rel="alternate" hreflang="zh-CN" href="https://c.zero0.asia/">
+    <link rel="alternate" hreflang="zh-TW" href="https://c.zero0.asia/?lang=zh-TW">
+    <link rel="alternate" hreflang="en" href="https://c.zero0.asia/?lang=en">
+    <link rel="alternate" hreflang="ja" href="https://c.zero0.asia/?lang=ja">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Minecraft 音乐生成器","alternateName":"Minecraft Music Generator by-ZeroRaltal","url":"https://c.zero0.asia/","description":"Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-CN","zh-TW","en","ja"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"ZeroRaltal"},"sameAs":["https://github.com/Zero-Raltal/MCBE-CBNoteBlock/"]}
+    </script>
+	<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUklEQVR42n2TT0vDQBDF8z1EibFgkqZaaQIWShWVCnopBalYoTc/gRdvoh68Cnryw475jZ3tZvvnMLxMdt/svLezUdZK5KRIG1EdtzXKo7yRh3GYxBLx8XJ3Ke/TC/mYDBSJ53F/Jew/CIfiWuDzcSTj3r68TfsOZ6epfM+vZD4o5PfpVpF8VrU0h6MFep1cXidDGWV78vMwlOt8dy2y/nV/7pBuyyL774C2/NPtVHJD7ao+Xbuou0MG3Ig2KKCndWLdAEI8y3Zcbkgh/sNpeGAafc0NTxbabR2OdoAO9IQaQ0+2ekA1vzqn+V7YjYC2z92CeWDawJtusqIZpBvzpuEBjob3vmkuDOFoAXQwB+u0bpsHOBs9CO/fR5vG5S3UD8bmAO0QDdEK2hyYF+YBXPeY/EdDdSL8RrflcLSD9CBWLURVB2+DsG9bKxd5t73cg4l/FJHaEezZJsMAAAAASUVORK5CYII=">
+        <style>        :root{
+            color-scheme:dark;
+            --font-ui:Arial,"Helvetica Neue",Helvetica,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+            --font-mono:"Courier New",Courier,"Liberation Mono",monospace;
+            --paper:#0f0f0e;--sheet:#171715;--ink:#edeade;--ink-2:#bdb8a6;--muted:#8b8674;
+            --rule:#2e2d28;--rule-strong:#edeade;
+            --accent:#ff6a45;--accent-ink:#150d0a;--wash:#221814;
+            --ok:#7fd6a0;--err:#ff8a72;--warn:#e0b05a;
+            --field:#131311;--track:#2e2d28;
+            --caret:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6' fill='none' stroke='%23edeade' stroke-width='1.5'/></svg>");
+            --check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6.4L5 8.8L9.4 3.4' fill='none' stroke='%23171715' stroke-width='2' stroke-linecap='square'/></svg>");
+            --text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--muted);
+            --text-error:var(--err);--text-success:var(--ok);--text-warning:var(--warn);
+            --bg-waterfall:#121211;--border-waterfall-grid:#262521;--border-waterfall-current:var(--accent);
+            --waterfall-note-stroke:var(--ink);--bg-progress-track:var(--track);
+            --bg-mode:var(--sheet);--border-accent:var(--accent);--bg-cmd-copied:var(--wash);
+        }
+        [data-theme="light"]{
+            color-scheme:light;
+            --paper:#f2efe6;--sheet:#fbfaf5;--ink:#17160f;--ink-2:#4a4638;--muted:#6e6858;
+            --rule:#d8d2c0;--rule-strong:#17160f;
+            --accent:#b23a1d;--accent-ink:#fffdf7;--wash:#f0dfd8;
+            --ok:#1d6b3f;--err:#a52a1a;--warn:#8a5a12;
+            --field:#f7f5ed;--track:#d8d2c0;
+            --caret:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6' fill='none' stroke='%2317160f' stroke-width='1.5'/></svg>");
+            --check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.6 6.4L5 8.8L9.4 3.4' fill='none' stroke='%23fbfaf5' stroke-width='2' stroke-linecap='square'/></svg>");
+            --text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--muted);
+            --text-error:var(--err);--text-success:var(--ok);--text-warning:var(--warn);
+            --bg-waterfall:#fbfaf5;--border-waterfall-grid:#e6e0d0;--border-waterfall-current:var(--accent);
+            --waterfall-note-stroke:var(--ink);--bg-progress-track:var(--track);
+            --bg-mode:var(--sheet);--border-accent:var(--accent);--bg-cmd-copied:var(--wash);
+        }
+        *{box-sizing:border-box}
+        html{-webkit-text-size-adjust:100%}
+        body{
+            margin:0;padding:22px 24px 40px;background:var(--paper);
+            color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.55;
+        }
+        ::selection{background:var(--accent);color:var(--accent-ink)}
+        h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+        h1{font-size:1.9rem;line-height:1.1;letter-spacing:-.035em}
+        h2{font-size:1.05rem;line-height:1.3}
+        h3{font-size:.95rem;line-height:1.45;font-weight:600;letter-spacing:0}
+        h4{font-size:.8rem;letter-spacing:.01em}
+        a{color:var(--ink)}
+        .page{max-width:1400px;margin:0 auto}
+        .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:14px;position:relative}
+        .masthead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--rule)}
+        .mast-title{min-width:0}
+        .mast-note{margin:6px 0 0;font-size:.8rem;color:var(--warn);letter-spacing:0}
+        .mast-meta{display:flex;border:1px solid var(--rule);background:var(--sheet)}
+        .meta-cell{display:flex;align-items:center;gap:6px;padding:5px 10px;border-left:1px solid var(--rule)}
+        .meta-cell:first-child{border-left:0}
+        .meta-cell label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);white-space:nowrap;text-transform:uppercase}
+        .meta-cell select{border:0;background:transparent;padding:2px 22px 2px 6px;min-width:104px;font-size:.8125rem;background-image:var(--caret);background-repeat:no-repeat;background-position:right 4px center}
+        .box{background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:18px 20px;margin-bottom:16px}
+        .sheet-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+        .sheet-label{font-size:.875rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+        .inline-link{font-size:.75rem;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+        .inline-link:hover{color:var(--accent)}
+        .sec-title{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.01em;line-height:1.4;margin:20px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+        .box>.sec-title:first-child,.box>.sheet-head+.sec-title{margin-top:0;padding-top:0;border-top:0}
+        button{font-family:var(--font-ui);font-size:.8125rem;font-weight:600;line-height:1.2;letter-spacing:.01em;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:7px 12px;margin:4px 4px 4px 0;cursor:pointer;transition:background .12s linear,color .12s linear,border-color .12s linear}
+        button:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        button.pressed:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        button:disabled{opacity:.35;cursor:not-allowed}
+        button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+        .ghost-btn{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+        .ghost-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        .primary{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+        .primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        .share-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+        .share-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        .share-btn.copied{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        input,select{font-family:var(--font-ui);font-size:.8125rem;line-height:1.3;background:var(--field);color:var(--ink);border:1px solid var(--rule);border-radius:0;padding:6px 8px;caret-color:var(--accent)}
+        input:hover,select:hover{border-color:var(--ink-2)}
+        input:focus,select:focus{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px}
+        input::placeholder{color:var(--muted);opacity:1}
+        select{appearance:none;-webkit-appearance:none;padding-right:22px;background-image:var(--caret);background-repeat:no-repeat;background-position:right 7px center;cursor:pointer}
+        select option{background:var(--sheet);color:var(--ink)}
+        input[type="file"]{display:block;width:100%;padding:7px 8px;font-family:var(--font-mono);font-size:.75rem;color:var(--ink-2);cursor:pointer}
+        input[type="file"]::file-selector-button{font-family:var(--font-ui);font-size:.75rem;font-weight:600;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:5px 10px;margin-right:12px;cursor:pointer}
+        input[type="file"]::file-selector-button:hover{background:var(--ink);color:var(--sheet)}
+        input[type="range"]{padding:0;border:0;background:transparent;accent-color:var(--accent)}
+        pre{margin:6px 0;background:var(--field);border:1px solid var(--rule);border-radius:0;padding:9px 11px;font-family:var(--font-mono);font-size:.75rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;overflow-x:auto;color:var(--ink)}
+        #chatAddObj,#chatSetZero,#pulseReset,#cycleCmd pre{white-space:pre;overflow-x:auto}
+        code{font-family:var(--font-mono)}
+        .stats{background:transparent;border-top:1px solid var(--rule);padding:10px 0 0;margin-top:16px;font-family:var(--font-mono);font-size:.6875rem;line-height:1.7;color:var(--ink-2);font-variant-numeric:tabular-nums}
+        .stats .success{color:var(--ink)}
+        .error{color:var(--err)}
+        .success{color:var(--ok)}
+        .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+        .workspace>.box{margin-bottom:0;min-width:0}
+        .workspace>.col-left{min-width:0}
+        .col-left>.box{margin-bottom:16px}
+        .col-left>.box:last-child{margin-bottom:0}
+        .waterfall-wrapper{background:var(--bg-waterfall);border:1px solid var(--rule);border-radius:0;margin-top:12px;position:relative;overflow:hidden}
+        .waterfall-wrapper canvas{display:block;width:100%;height:220px;background:var(--bg-waterfall);cursor:default}
+        .waterfall-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;background:var(--field);border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        .waterfall-label .left{display:flex;gap:14px;flex-wrap:wrap}
+        .note-count{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+        .waterfall-label .legend-item{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2)}
+        .waterfall-label .legend-dot{display:inline-block;width:7px;height:7px;flex-shrink:0}
+        #wfLegend{display:flex;flex-wrap:wrap;gap:3px 10px}
+        .preview-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 0 12px;margin:0;border-top:1px solid var(--rule)}
+        .preview-controls button{margin:0}
+        .control-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted)}
+        button.running{border-color:var(--accent);color:var(--accent)}
+        button.running:hover:not(:disabled),button.running:focus-visible:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        .progress-bar{flex:1 1 140px;min-width:120px;height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0;overflow:hidden;cursor:pointer;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+        .progress-fill{width:0%;height:100%;background:var(--accent);border-radius:0;pointer-events:none}
+        .tick-display{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:104px;font-variant-numeric:tabular-nums}
+        .speed-group{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+        .speed-slider{width:120px;height:18px;-webkit-appearance:none;appearance:none;background:transparent;border:0;border-radius:0;outline:none;cursor:pointer;padding:0}
+        .speed-slider::-webkit-slider-runnable-track{height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0}
+        .speed-slider::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:18px;margin-top:-6px;border-radius:0;background:var(--ink);border:0;cursor:pointer}
+        .speed-slider::-moz-range-track{height:6px;background:var(--track);border:1px solid var(--rule);border-radius:0}
+        .speed-slider::-moz-range-thumb{width:9px;height:18px;border-radius:0;background:var(--ink);border:0;cursor:pointer}
+        .speed-value{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:44px;font-variant-numeric:tabular-nums}
+        .snap-control,.shift-control,.mode-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0;margin:0;border-top:1px solid var(--rule)}
+        .snap-prefix,.shift-control>label,.mode-control>label:first-child{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted);user-select:none}
+        .snap-suffix{display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;color:var(--ink);cursor:pointer;user-select:none}
+        .snap-suffix>span:first-child{font-size:.8125rem}
+        .shift-control label{font-size:.8125rem;color:var(--muted);user-select:none}
+        .shift-control.sb-control{flex-direction:column;align-items:stretch;gap:6px}
+        .sb-row{display:flex;align-items:center;gap:10px;min-width:0}
+        .sb-row label{white-space:nowrap;flex:0 0 auto}
+        .sb-row input{min-width:0;max-width:220px}
+        .mode-control label{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--ink);cursor:pointer}
+        .mode-control>label:first-child{cursor:default}
+        .mode-control input[type="radio"],.snap-control input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:14px;height:14px;padding:0;margin:0;border:1px solid var(--ink-2);border-radius:0;background:transparent;cursor:pointer;flex-shrink:0}
+        .mode-control input[type="radio"]:checked,.snap-control input[type="checkbox"]:checked{background-color:var(--ink);border-color:var(--ink)}
+        .mode-control input[type="radio"]:checked{box-shadow:inset 0 0 0 3px var(--sheet)}
+        .snap-control input[type="checkbox"]:checked{background-image:var(--check);background-repeat:no-repeat;background-position:center;background-size:10px 10px}
+        .mode-control input:disabled,.snap-control input:disabled{opacity:.35;cursor:not-allowed}
+        .seg{display:inline-flex;flex-wrap:wrap;gap:1px;padding:1px;border:0;background:transparent;vertical-align:middle}
+        .seg label{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;margin:0;border:0;background:var(--field);color:var(--ink-2);cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px var(--rule);transition:background-color .12s linear,color .12s linear,box-shadow .12s linear}
+        .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+        .seg label:hover{color:var(--ink);box-shadow:0 0 0 1px var(--rule),inset 0 0 0 1px var(--ink)}
+        .seg label:has(input:disabled):hover{color:var(--ink-2);box-shadow:0 0 0 1px var(--rule)}
+        .seg label:has(input:checked){background:var(--ink);color:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+        .seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px;z-index:2}
+        .seg label:has(input:disabled){opacity:.35;cursor:not-allowed}
+        .rs-control{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--rule)}
+        .rs-control .snap-suffix{cursor:default}
+        #rsInfo{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        #rsBlockWarn{font-size:.75rem;color:var(--warn);flex-basis:100%}
+        #rsStyle{width:118px}
+        #rsNotesPerRow,#rsRowLen{width:82px}
+        #rsSupportBlock{width:170px}
+        #customSoundInput{width:150px;font-family:var(--font-mono)}
+        #scoreboardName{width:96px;font-family:var(--font-mono)}
+        #octaveShift{width:120px}
+        .note-grid{max-height:420px;overflow-y:auto;padding-right:2px}
+        .cmd-block{background:var(--field);border:1px solid var(--rule);border-radius:0;padding:9px 11px;margin:8px 0;font-size:.75rem}
+        .note-grid .cmd-block:first-child{margin-top:0}
+        .cmd-block pre{margin:5px 0 0;padding:0;border:0;background:transparent}
+        .cmd-block.copied{border-color:var(--ink-2);background:var(--wash)}
+        .cmd-block.copied pre{background:transparent}
+        .cmd-block.copied .seq-num{background:var(--ink);color:var(--sheet)}
+        .cmd-block.playing{border-color:var(--accent);background:var(--wash)}
+        .cmd-block.playing pre{background:transparent}
+        .cmd-header{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:1px;font-family:var(--font-mono);font-size:.6875rem}
+        .seq-num{display:inline-block;background:var(--ink);color:var(--sheet);font-family:var(--font-mono);font-size:.625rem;padding:1px 6px;border-radius:0;margin-right:2px;font-variant-numeric:tabular-nums}
+        .cmd-header b{font-family:var(--font-ui);font-weight:600;font-size:.75rem}
+        button.copy-btn{margin:0 0 0 auto;padding:3px 8px;font-size:.6875rem;font-family:var(--font-mono);font-weight:500;background:transparent;border:1px solid var(--rule);color:var(--ink-2)}
+        /* 失焦时可能更换按钮图标，按下与释放都要命中按钮本身。 */
+        button.copy-btn > *{pointer-events:none}
+        button.copy-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        .cmd-block.copied button.copy-btn{background:transparent;border-color:var(--ink-2);color:var(--muted)}
+        .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+        .btn-row button{margin:0}
+        #exportTypeSelect{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+        #exportBtn{display:block;width:100%;padding:11px 26px;font-size:.9375rem;letter-spacing:.02em}
+        #exportBtnRow{flex-direction:column;align-items:stretch;gap:8px}
+        .export-name{display:block;font-family:var(--font-mono);font-size:.6875rem;line-height:1.5;color:var(--muted);word-break:break-all}
+        .export-name:empty{display:none}
+        .layout-hint{display:block;flex:0 0 100%;font-family:var(--font-mono);font-size:.6875rem;line-height:1.5;color:var(--warn)}
+        .export-area{margin-top:14px}
+        .export-area .sec-title{margin-top:0}
+        .wiz-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+        #exportBtnRow{margin-top:14px}
+        .wiz-row[hidden]{display:none}
+        .wiz-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);min-width:52px}
+        .seg button{margin:0;border:0;border-radius:0;background:var(--field);color:var(--ink-2);font-weight:600;padding:6px 12px;font-size:.8125rem;box-shadow:0 0 0 1px var(--rule);transition:background-color .12s linear,color .12s linear,box-shadow .12s linear}
+        .seg button:hover:not(:disabled){background:var(--field);color:var(--ink);box-shadow:0 0 0 1px var(--rule),inset 0 0 0 1px var(--ink)}
+        .seg button.pressed,
+        .seg button.pressed:hover:not(:disabled),
+        .seg button.pressed:focus-visible{background:var(--ink);color:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+        .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:2}
+        .wav-progress{display:flex;align-items:center;gap:10px;margin-top:10px}
+        .wav-progress .progress-bar{flex:1 1 180px;max-width:260px}
+        #wavProgressText{font-family:var(--font-mono);font-size:.6875rem;color:var(--ink-2);min-width:38px;font-variant-numeric:tabular-nums}
+        .playlist-quick{background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:12px 20px;margin-bottom:16px}
+        .quick-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+        .quick-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+        .quick-label{font-size:.875rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+        .quick-source,.quick-status{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        .quick-head button{margin:0 0 0 auto}
+        .quick-empty{font-size:.8125rem;color:var(--muted)}
+        #latestSongs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+        .playlist-item{display:inline-flex;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:5px 10px;font-size:.8125rem;color:var(--ink);cursor:pointer}
+        .playlist-item:hover,.playlist-item.pressed{border-color:var(--ink);background:var(--field)}
+        .playlist-item .badge{font-family:var(--font-mono);font-size:.625rem;line-height:1.5;background:transparent;color:var(--ink-2);border:1px solid var(--rule);padding:0 5px;border-radius:0}
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(8,8,7,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+        [data-theme="light"] .modal-overlay{background:rgba(23,22,15,.42)}
+        .modal-overlay.hidden{display:none}
+        .modal-box{background:var(--sheet);border:1px solid var(--ink);border-radius:0;box-shadow:none;padding:26px 30px;max-width:720px;width:100%;max-height:86vh;overflow-y:auto;color:var(--ink);position:relative;text-align:center}
+        .modal-box h1{font-size:1.35rem;letter-spacing:-.03em;margin-bottom:2px}
+        .modal-box h2{font-size:1rem}
+        .modal-box h3{text-align:left;font-size:.95rem;font-weight:400;line-height:1.6;margin:8px 0}
+        .modal-close-btn{background:var(--ink);color:var(--sheet);border-color:var(--ink);padding:8px 22px;font-size:.8125rem;margin:12px 0 0}
+        .modal-close-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        .ann-subtitle{font-weight:400;font-size:.9rem;color:var(--ink-2);margin:6px 0 14px}
+        .ann-item{padding:14px 0}
+        .ann-item+.ann-item{border-top:1px solid var(--rule)}
+        .ann-item h3:first-child{margin-top:0}
+        .ann-hl{color:var(--accent)}
+        .ann-empty{color:var(--muted);font-weight:400}
+        .ann-more-wrap{margin:14px 0 6px}
+        .ann-more-wrap button{margin:0}
+        .ann-status{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);margin-bottom:6px}
+        .ann-sponsor{text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+        .ann-sponsor h3{text-align:center;font-weight:700}
+        #sponsorQr{background:#fff;border-radius:0;image-rendering:pixelated}
+        .playlist-modal-box{max-width:1280px;width:min(1280px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;text-align:left;padding:18px 20px}
+        .playlist-modal-box>*:not(#playlistList){flex:0 0 auto}
+        .pl-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+        .pl-head h2{margin:0}
+        .pl-close{padding:6px 14px;font-size:.75rem;margin:0}
+        #playlistSearch{width:100%;font-size:.8125rem;padding:8px 10px;font-family:var(--font-mono);margin-bottom:10px}
+        #playlistSearch::placeholder{color:var(--muted);font-family:var(--font-ui)}
+        #apiSortBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+        #apiSortBar>span{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted)}
+        #apiSortField{padding:4px 22px 4px 8px;font-size:.75rem}
+        #apiSortDir{padding:4px 10px;font-size:.75rem;margin:0}
+        #playlistList{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start;align-items:start;padding:2px 4px 2px 0}
+        #playlistList .playlist-item{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;padding:12px 13px;border-radius:0;cursor:pointer;user-select:text}
+        .pl-song-main{display:flex;align-items:center;gap:6px;min-width:0}
+        #playlistList .pl-song-main{width:100%}
+        .pl-song-play{flex:1;display:flex;align-items:center;gap:5px;min-width:0;text-align:left;margin:0;padding:4px 0;border:0}
+        .pl-song-play:disabled{opacity:1;cursor:default}
+        .pl-song-card[data-read-only]{cursor:default!important}
+        .pl-song-play svg{flex:none}
+        .pl-song-detail-toggle,.pl-selection-cancel{margin:0;font-size:.6875rem;padding:5px 7px;white-space:nowrap}
+        .pl-song-detail{width:100%;min-width:0;cursor:default}
+        .pl-song-detail>*+*{margin-top:4px}
+        #latestSongs .playlist-item{flex-wrap:wrap;max-width:100%}
+        .pl-selection{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.75rem;overflow-wrap:anywhere}
+        .pl-selection:has(:empty):has(.pl-selection-cancel[hidden]){display:none}
+        .pl-selection [role="status"]{min-width:0}
+        .pl-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.625rem;color:var(--muted);font-variant-numeric:tabular-nums}
+        .pl-card-name{font-size:.9375rem;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        .pl-card-meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-family:var(--font-mono);font-size:.625rem;color:var(--muted);font-variant-numeric:tabular-nums}
+        .pl-card-rights{display:flex;flex-wrap:wrap;gap:5px}
+        .pl-badge{font-size:.625rem;line-height:1.5;padding:1px 6px;border-radius:0;background:var(--ink);color:var(--sheet);white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+        .pl-badge.pl-license{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+        .pl-badge.pl-source{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+        .pl-card-source{font-size:.75rem;line-height:1.5;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        .pl-card-geo{font-size:.6875rem;font-family:var(--font-mono);color:var(--muted);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+        .share-modal-box{max-width:440px;width:min(440px,96vw);text-align:left;padding:18px 20px}
+        .share-card{margin:12px 0}
+        .share-card .playlist-item{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:12px 13px;cursor:default}
+        .share-card .playlist-item:hover{border-color:var(--rule);background:var(--sheet)}
+        .share-params-note{margin:0 0 12px;padding:7px 10px;border:1px solid var(--rule);background:var(--wash);color:var(--ink);font-size:.75rem;line-height:1.5}
+        .share-params-note.hidden{display:none}
+        .share-modal-box .modal-close-btn{display:block;width:100%;margin-top:14px}
+        .page-btn{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:5px 10px;font-size:.75rem;margin:0}
+        .page-btn:disabled{opacity:.3;cursor:not-allowed}
+        .pl-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+        #playlistPageInfo{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+        .pl-pager{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+        .pl-jump-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+        #playlistJump{width:56px;padding:4px 4px;text-align:center;font-family:var(--font-mono)}
+        #loadingOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--paper);color:var(--ink);z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .18s linear;pointer-events:all}
+        #loadingOverlay.hidden{opacity:0;pointer-events:none}
+        #loadingOverlay svg{width:min(60%,400px);height:auto;display:block}
+        #loadingOverlay .dot{opacity:0;animation:dotPulse 1.4s steps(2,end) infinite}
+        #loadingOverlay .dot2{animation-delay:.2s}
+        #loadingOverlay .dot3{animation-delay:.4s}
+        @keyframes dotPulse{0%,15%,85%,100%{opacity:0}30%,70%{opacity:1}}
+        body.loading{overflow:hidden;height:100vh;overscroll-behavior:none;touch-action:none}
+        body.dragging,body.dragging *{user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;cursor:default!important}
+        .import-modal-box{position:relative;width:fit-content;max-width:calc(100vw - 40px);padding:44px 20px 20px;text-align:center}
+        .import-close-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;margin:0;font-size:.8125rem;line-height:1;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+        .import-close-btn:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        #importCanvas{display:block;width:min(70vw,280px);height:min(70vw,280px);margin:0 auto 18px;border-radius:0;border:1px solid var(--rule);cursor:pointer;touch-action:manipulation}
+        .import-nav{display:flex;gap:10px;justify-content:center}
+        .import-nav-btn{min-width:88px;padding:7px 18px;margin:0;font-size:.8125rem;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+        .import-nav-btn:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        .import-nav-btn:disabled{opacity:.3;cursor:not-allowed}
+        #audioWarning{position:fixed;bottom:clamp(100px,16vh,156px);left:50%;transform:translateX(-50%);z-index:99985;
+            max-width:min(480px,92vw);width:max-content;background:#312917;color:#ffe4ad;border:1px solid #82693a;
+            border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5;box-sizing:border-box;box-shadow:0 4px 22px #0003}
+        #audioWarning:not([hidden]){display:flex;align-items:center;gap:10px}
+        #audioWarning button{color:inherit;font:inherit;white-space:nowrap;cursor:pointer;border:0;padding:5px;background:none;text-decoration:underline}
+        #audioWarning button[hidden]{display:none}
+        #toastStack{position:fixed;bottom:16px;right:16px;z-index:99990;display:flex;flex-direction:column-reverse;gap:6px;max-width:min(380px,calc(100vw - 28px));pointer-events:none}
+        .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:0;background:var(--sheet);color:var(--ink);border:1px solid var(--ink);box-shadow:none;font-size:.8125rem;line-height:1.5;opacity:0;transform:translateY(4px);transition:opacity .14s linear,transform .14s linear;word-break:break-word}
+        .toast.show{opacity:1;transform:none}
+        .toast-icon{flex:0 0 auto;margin-top:1px;color:var(--err)}
+        .toast.t-warn .toast-icon{color:var(--warn)}
+        .toast.t-ok .toast-icon{color:var(--ok)}
+        .toast.t-info .toast-icon{color:var(--ink-2)}
+        .toast-body{flex:1 1 auto;min-width:0}
+        .toast-close{flex:0 0 auto;background:none;border:0;cursor:pointer;color:var(--muted);font-size:.9375rem;line-height:1;padding:0;margin:0}
+        .toast-close:hover:not(:disabled){background:none;color:var(--ink)}
+        .upload-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+        .row-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+        #apiUploadName,#apiUploadSource{flex:1 1 220px;min-width:180px;font-family:var(--font-mono)}
+        #apiUploadSourceType,#apiUploadLicenseType{font-size:.75rem;max-width:100%}
+        .upload-foot{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);margin-top:12px}
+        #apiQuotaCountdown{color:var(--ink-2);font-variant-numeric:tabular-nums}
+        #apiUploadStatus{font-size:.75rem;color:var(--muted);margin-top:6px;line-height:1.55}
+        footer{max-width:1400px;margin:22px auto 0;text-align:center;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted);letter-spacing:.01em}
+        footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+        footer a:hover{color:var(--accent)}
+        @media (max-width:1000px){
+            .workspace{grid-template-columns:minmax(0,1fr)}
+        }
+        @media (orientation:portrait){
+            #playlistList{grid-template-columns:1fr;gap:8px}
+            .playlist-modal-box{width:min(560px,94vw)}
+        }
+        @media (max-width:700px) and (orientation:landscape){
+            #playlistList{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+        }
+        @media (max-width:640px){
+            .wiz-row{gap:6px 8px}
+            .wiz-label{flex:0 0 100%}
+            .wiz-row .seg{flex-wrap:wrap}
+            .wav-progress{flex-wrap:wrap}
+            body{padding:14px 14px 32px}
+            .box{padding:14px}
+            .playlist-quick{padding:12px 14px}
+            h1{font-size:1.5rem}
+            .masthead{align-items:flex-start}
+            .mast-meta{width:100%}
+            .meta-cell{flex:1 1 0;padding:5px 8px}
+            .modal-box{padding:20px 16px}
+        }
+        @media (max-width:400px){
+            .mast-meta{flex-direction:column}
+            .meta-cell{flex:1 1 auto;border-left:0;border-top:1px solid var(--rule);padding:5px 8px}
+            .meta-cell:first-child{border-top:0}
+            .meta-cell select{flex:1 1 auto;min-width:0}
+        }
+        @media (max-width:520px){
+            #toastStack{bottom:10px;right:10px;left:10px;max-width:none}
+            .toast{font-size:.75rem;padding:9px 10px}
+        }
+        @media (prefers-reduced-motion:reduce){
+            *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+        }</style>
+</head>
+<body class="loading">
+<div id="loadingOverlay">
+    <svg viewBox="0 0 600 80" preserveAspectRatio="xMidYMid meet" aria-label="正在加载 Javascript..." data-i18n-aria="49a2">
+        <text x="300" y="40" text-anchor="middle" dominant-baseline="middle" font-family="monospace" font-size="48" fill="currentColor" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan data-i18n="3a40">正在加载 Javascript</tspan><tspan class="dot dot1">.</tspan><tspan class="dot dot2">.</tspan><tspan class="dot dot3">.</tspan></text>
+    </svg>
+</div>
+<div id="updateModal" class="modal-overlay" data-nosnippet>
+    <div class="modal-box">
+        <h1 data-i18n="3f22">公告</h1>
+        <h2 id="annSubtitle" class="ann-subtitle" data-nosnippet></h2>
+        <button class="modal-close-btn" id="modalCloseBtn" data-i18n="85e4">确定</button>
+        <div id="annList" data-nosnippet>
+            <h3 class="ann-empty" data-i18n="b93b">正在加载公告…</h3>
+        </div>
+        <div class="ann-more-wrap">
+            <button id="annMoreBtn" class="ghost-btn" style="display:none;" data-i18n="2b7b">加载更多</button>
+        </div>
+        <div id="annStatus" class="ann-status"></div>
+        <div class="ann-sponsor">
+            <h3 data-i18n="1734">赞助开发者</h3>
+            <img id="sponsorQr" alt="赞助开发者" data-i18n-alt="1734" width="128" height="128" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        </div>
+    </div>
+</div>
+<div id="playlistModal" class="modal-overlay hidden">
+    <div class="modal-box playlist-modal-box">
+        <div class="pl-head">
+            <h2 data-i18n="a1fb">全部歌曲</h2>
+            <button id="closePlaylistBtn" class="modal-close-btn pl-close" data-i18n="abcd">✕ 关闭</button>
+        </div>
+        <input type="text" id="playlistSearch" placeholder="搜索歌曲名称，或输入 #ID 精确查找..." data-i18n-placeholder="9162">
+        <div id="apiSortBar" style="display:none;">
+            <span data-i18n="8459">排序</span>
+            <select id="apiSortField">
+                <option value="id">ID</option>
+                <option value="time" data-i18n="dfe4">时间</option>
+                <option value="name" data-i18n="0fe0">名称</option>
+                <option value="duration" data-i18n="d4c7">时长</option>
+                <option value="group" data-i18n="3eb5">乐器组数量</option>
+                <option value="downloads" data-i18n="5393">下载量</option>
+            </select>
+            <button id="apiSortDir" class="page-btn" data-i18n="7171">↑ 升序</button>
+        </div>
+        <div class="pl-selection" data-selection-panel>
+            <span role="status" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" class="pl-selection-cancel ghost-btn" data-i18n="classicCancelSong" hidden></button>
+        </div>
+        <div id="playlistList">
+        </div>
+        <div class="pl-foot">
+            <span id="playlistPageInfo" data-i18n="b5ac">第 1 / 1 页</span>
+            <div class="pl-pager">
+                <button id="playlistPrev" class="page-btn" disabled data-i18n="e75c">《 上一页</button>
+                <button id="playlistNext" class="page-btn" data-i18n="a451">下一页 》</button>
+                <label class="pl-jump-label">
+                    <span data-i18n="ca46">跳转到</span>
+                    <input type="number" id="playlistJump" min="1" value="1">
+                </label>
+                <button id="playlistJumpBtn" class="page-btn" data-i18n="41d0">跳转</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="importModal" class="modal-overlay hidden">
+    <div class="modal-box import-modal-box">
+        <button id="importCloseBtn" class="import-close-btn" aria-label="关闭" data-i18n-aria="cd86">✕</button>
+        <canvas id="importCanvas" width="280" height="280"></canvas>
+        <div class="import-nav">
+            <button id="importPrevBtn" class="import-nav-btn">《 </button>
+            <button id="importNextBtn" class="import-nav-btn"> 》</button>
+        </div>
+    </div>
+</div>
+<div id="shareModal" class="modal-overlay hidden">
+    <div class="modal-box share-modal-box">
+        <h2 data-i18n="eea0">此链接分享的歌曲</h2>
+        <div id="shareCard" class="share-card"></div>
+        <div id="shareParamsNote" class="share-params-note hidden" data-i18n="4a14">参数设置已导入</div>
+        <button class="modal-close-btn" id="shareCloseBtn" data-i18n="85e4">确定</button>
+    </div>
+</div>
+<div class="page">
+    <header class="masthead">
+        <div class="mast-title">
+            <h1 data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</h1>
+            <p class="mast-note" data-i18n="2d6c">转载/二改请保留MIT声明，感谢理解!</p>
+        </div>
+        <div class="mast-meta">
+            <div class="meta-cell">
+                <label for="themeSelect" data-i18n="8641">主题配色:</label>
+                <select id="themeSelect">
+                    <option value="auto" data-i18n="126b">自动</option>
+                    <option value="dark" data-i18n="4557">深色</option>
+                    <option value="light" data-i18n="8ad2">浅色</option>
+                </select>
+            </div>
+            <div class="meta-cell">
+                <label for="langSelect" data-i18n="c562">语言:</label>
+                <select id="langSelect">
+                    <option value="auto" data-i18n="631a">跟随浏览器</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    <section class="playlist-quick" id="playlistQuick">
+        <div class="quick-head">
+            <div class="quick-title">
+                <span class="quick-label" data-i18n="81ce">在线歌单</span>
+                <span id="playlistSource" class="quick-source"></span>
+                <span id="apiStatus" class="quick-status" style="display:none;"></span>
+            </div>
+            <button id="openPlaylistBtn" class="ghost-btn" data-i18n="4a4f">查看全部</button>
+        </div>
+        <div class="pl-selection" data-selection-panel>
+            <span role="status" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" class="pl-selection-cancel ghost-btn" data-i18n="classicCancelSong" hidden></button>
+        </div>
+        <div id="latestSongs">
+            <span class="quick-empty" data-i18n="17b1">加载中...</span>
+        </div>
+    </section>
+        <section class="box" id="inputBox">
+            <div class="sheet-head">
+                <span class="sheet-label" data-i18n="c579">上传(.mid/.midi/.nbs/.cbnd)文件:</span>
+                <a href="https://zero-raltal.github.io/MCBE-CBNoteBlock/Audio2Midi.html" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="f058">点击此处将音频转换为MIDI</a>
+            </div>
+            <input type="file" id="fileInput">
+            <div class="waterfall-wrapper" id="waterfallWrapper">
+                <canvas id="waterfallCanvas" height="220"></canvas>
+                <div class="waterfall-label">
+                    <div class="left">
+                        <span class="note-count" id="wfNoteCount">-</span>
+                    </div>
+                    <div id="wfLegend"></div>
+                </div>
+            </div>
+            <div class="preview-controls">
+                <span class="control-label" data-i18n="6ba6">预览播放:</span>
+                <button id="playBtn" disabled>-</button>
+                <button id="stopBtn" disabled>-</button>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="tick-display" id="tickDisplay">Tick: - / -</span>
+                <span class="speed-group">
+                    <span class="control-label" data-i18n="813a">速度:</span>
+                    <input type="range" id="previewSpeed" min="0.10" max="5.00" step="0.05" value="1.00" class="speed-slider">
+                    <span class="speed-value" id="speedValue">1.00x</span>
+                </span>
+            </div>
+        </section>
+    <div class="workspace">
+        <div class="col-left">
+        <section class="box" id="paramBox">
+            <h2 class="sec-title" data-i18n="fd7f">参数设置</h2>
+            <div class="snap-control">
+                <span class="snap-prefix" data-i18n="9aa9">MIDI优化:</span>
+                <label class="snap-suffix">
+                    <input type="checkbox" id="enableSnap" checked>
+                    <span data-i18n="4918">自动对齐 20 tick/s</span>
+                </label>
+            </div>
+            <div class="mode-control">
+                <label data-i18n="2225">音色模式: </label>
+                <span class="seg">
+                    <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="3a2e">默认映射</span></label>
+                    <label><input type="radio" name="soundMode" value="similar"> <span data-i18n="4446">相似映射</span></label>
+                    <label><input type="radio" name="soundMode" value="harp"> Harp Only</label>
+                    <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">自定义音色</span></label>
+                </span>
+                <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="display:none;">
+            </div>
+            <div class="snap-control">
+                <span class="snap-prefix" data-i18n="fcd8">音符力度: </span>
+                <label class="snap-suffix">
+                    <input type="checkbox" id="enableVelocity">
+                    <span data-i18n="eb8f">启用力度</span>
+                </label>
+            </div>
+            <div class="mode-control">
+                <label data-i18n="076e">平台: </label>
+                <span class="seg">
+                    <label><input type="radio" name="targetPlatform" value="bedrock" checked> BE 1.19+</label>
+                    <label><input type="radio" name="targetPlatform" value="java"> JE 1.13+</label>
+                </span>
+            </div>
+            <div class="shift-control">
+                <label data-i18n="9854">八度移调: </label>
+                <select id="octaveShift">
+                    <option value="-4" data-i18n="7855">-4 八度</option>
+                    <option value="-3" data-i18n="62c5">-3 八度</option>
+                    <option value="-2" data-i18n="bc24">-2 八度</option>
+                    <option value="-1" data-i18n="1466">-1 八度</option>
+                    <option value="0" selected data-i18n="6e3c">+0 八度</option>
+                    <option value="1" data-i18n="3de3">+1 八度</option>
+                    <option value="2" data-i18n="2b8d">+2 八度</option>
+                    <option value="3" data-i18n="cc18">+3 八度</option>
+                    <option value="4" data-i18n="5c06">+4 八度</option>
+                </select>
+            </div>
+            <div class="shift-control sb-control">
+                <div class="sb-row">
+                    <label for="scoreboardName" data-i18n="4403">计分板: </label>
+                    <input type="text" id="scoreboardName" value="t" maxlength="16" spellcheck="false" title="计分板目标名，只影响生成的指令，不影响 .cbnd 导出" data-i18n-title="72c0">
+                </div>
+            </div>
+            <div class="stats" id="stats" data-i18n="3115">等待上传文件...</div>
+            <div class="export-area" id="exportArea" style="display:none;">
+                <h2 class="sec-title" data-i18n="185f">导出类型</h2>
+                <select id="exportTypeSelect">
+                    <option value="" data-i18n="0dd8">------请选择文件类型------</option>
+                    <option value="structure_be" data-i18n="a30e">指令音乐-基岩版结构文件(.mcstructure)</option>
+                    <option value="structure_java" data-i18n="51b3">指令音乐-Java版结构文件(.nbt)</option>
+                    <option value="mcworld" data-i18n="6b28">指令音乐-基岩版存档(.mcworld)</option>
+                    <option value="rs_structure_be" data-i18n="3ced">红石音乐-基岩版结构文件(.mcstructure)</option>
+                    <option value="rs_structure_java" data-i18n="cba0">红石音乐-Java版结构文件(.nbt)</option>
+                    <option value="rs_mcworld" data-i18n="5dd3">红石音乐-基岩版存档(.mcworld)</option>
+                    <option value="cbnd" data-i18n="1685">CBND序列(.cbnd)</option>
+                    <option value="nbs" data-i18n="f386">NBS工程文件(.nbs)</option>
+                    <option value="wav" data-i18n="c539">音频文件(.wav)</option>
+                    <option value="text" data-i18n="f43d">指令文本文件(.txt)</option>
+                </select>
+                <div class="wiz-row" id="wizL1">
+                    <span class="wiz-label">01</span>
+                    <span class="seg">
+                        <button type="button" data-wiz="cmd" data-i18n="eed7">指令音乐</button>
+                        <button type="button" data-wiz="rs" data-i18n="6d25">红石音乐</button>
+                        <button type="button" data-wiz="cbnd" data-i18n="3427">CBND序列</button>
+                        <button type="button" data-wiz="nbs" data-i18n="8ec4">NBS工程</button>
+                        <button type="button" data-wiz="wav" data-i18n="80e5">WAV音频</button>
+                        <button type="button" data-wiz="text" data-i18n="caf4">指令文本</button>
+                    </span>
+                </div>
+                <div class="wiz-row" id="wizL2" hidden>
+                    <span class="wiz-label">02</span>
+                    <span class="seg">
+                        <button type="button" data-wiz="java" data-i18n="216b">Java版</button>
+                        <button type="button" data-wiz="bedrock" data-i18n="ecae">基岩版</button>
+                    </span>
+                </div>
+                <div class="wiz-row" id="wizL3" hidden>
+                    <span class="wiz-label">03</span>
+                    <span class="seg" id="wizL3Java">
+                        <button type="button" data-wiz="structure" data-i18n="a64f">结构 (.nbt)</button>
+                    </span>
+                    <span class="seg" id="wizL3Bedrock">
+                        <button type="button" data-wiz="world" data-i18n="9e25">存档 (.mcworld)</button>
+                        <button type="button" data-wiz="structure" data-i18n="9aa4">结构 (.mcstructure)</button>
+                    </span>
+                </div>
+                <div class="wiz-row" id="wizL4" hidden>
+                    <span class="wiz-label">04</span>
+                    <span class="seg">
+                        <button type="button" data-wiz="default" data-i18n="04af">默认排列</button>
+                        <button type="button" data-wiz="vertical" data-i18n="93f5">竖直排列</button>
+                        <button type="button" data-wiz="horizontal" data-i18n="67df">水平排列</button>
+                    </span>
+                    <span id="blockLayoutHint" class="layout-hint" role="status" style="display:none;"></span>
+                </div>
+                <div class="wiz-row" id="wavRateRow" style="display:none;">
+                    <label class="wiz-label" for="wavSampleRate" data-i18n="4a0b">采样率</label>
+                    <input type="number" id="wavSampleRate" min="1" max="768000" step="1" value="48000" inputmode="numeric">
+                </div>
+                <div class="wav-progress" id="wavProgressWrap" style="display:none;">
+                    <span class="wiz-label" data-i18n="8381">渲染进度</span>
+                    <div class="progress-bar"><div class="progress-fill" id="wavProgressFill"></div></div>
+                    <span id="wavProgressText">0%</span>
+                </div>
+            <div class="rs-control" id="rsControl" style="display:none;">
+                <span class="snap-prefix" data-i18n="02d2">红石设置:</span>
+                <label class="snap-suffix">
+                    <span title="红石电路的布线样式。&#10;默认：按「每行跨度」把时间轴切成行，同一时刻最多 22 个音符盒。&#10;NBS 经典：移植 NBS 原版布局，同一时刻的音符按层叠放，不限制同时发声数。" data-i18n-title="c537" data-i18n="7a7e">电路样式</span>
+                    <select id="rsStyle">
+                        <option value="default" selected data-i18n="19dc">默认</option>
+                        <option value="nbs" data-i18n="6c5f">NBS 经典</option>
+                    </select>
+                </label>
+                <label class="snap-suffix" id="rsNotesPerRowWrap" style="display:none;">
+                    <span title="NBS 经典样式中每行并排的音符数（偶数）。数值越大，结构越宽、每行能放越多同时发声的音符。" data-i18n-title="48ce" data-i18n="96b0">每行音符数</span>
+                    <select id="rsNotesPerRow">
+                        <option value="8">8</option>
+                        <option value="12">12</option>
+                        <option value="16">16</option>
+                        <option value="20" selected>20</option>
+                        <option value="24">24</option>
+                        <option value="32">32</option>
+                        <option value="40">40</option>
+                        <option value="48">48</option>
+                        <option value="64">64</option>
+                    </select>
+                </label>
+                <label class="snap-suffix" id="rsRowLenWrap">
+                    <span title="每行沿 Z 方向的目标长度（格）。必须是 16 的倍数，最大 256。数值越大，结构越扁长、行数越少；越小则越方正。" data-i18n-title="125b" data-i18n="84b2">每行跨度</span>
+                    <select id="rsRowLen">
+                        <option value="16">16</option>
+                        <option value="32">32</option>
+                        <option value="48">48</option>
+                        <option value="64" selected>64</option>
+                        <option value="80">80</option>
+                        <option value="96">96</option>
+                        <option value="112">112</option>
+                        <option value="128">128</option>
+                        <option value="144">144</option>
+                        <option value="160">160</option>
+                        <option value="176">176</option>
+                        <option value="192">192</option>
+                        <option value="208">208</option>
+                        <option value="224">224</option>
+                        <option value="240">240</option>
+                        <option value="256">256</option>
+                    </select>
+                </label>
+                <label class="snap-suffix">
+                    <span title="用来替换红石电路里石头的方块 ID，例如 minecraft:oak_planks。&#10;留空则使用默认的石头。&#10;注意：红石粉正下方那层必须是「可导电的完整方块」，否则音符盒不会被激活。" data-i18n-title="4e2d" data-i18n="2d5c">电路方块ID</span>
+                    <input type="text" id="rsSupportBlock" placeholder="minecraft:stone" maxlength="64">
+                </label>
+                <span id="rsInfo"></span>
+                <span id="rsBlockWarn" style="display:none;" data-i18n="b58a">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
+            </div>
+                <div class="wiz-row" id="exportBtnRow" hidden>
+                    <span class="export-name" id="exportFileName"></span>
+                    <button id="exportBtn" class="primary" disabled data-i18n="e863">导出</button>
+                </div>
+            </div>
+        </section>
+    <section class="box" id="apiUploadBox" style="display:none">
+        <h2 class="sec-title" data-i18n="2756">上传到歌单库</h2>
+        <div class="upload-row">
+            <span class="row-label" data-i18n="9e98">歌曲名</span>
+            <input type="text" id="apiUploadName" placeholder="请输入歌曲名" data-i18n-placeholder="aa5e" maxlength="120">
+            <button id="apiUploadBtn" data-i18n="2756">上传到歌单库</button>
+        </div>
+        <div class="upload-row">
+            <span class="row-label" data-i18n="10b7">来源属性</span>
+            <select id="apiUploadSourceType">
+                <option value="" selected data-i18n="aa02">请选择来源属性</option>
+                <option value="1" data-i18n="f1f9">原创</option>
+                <option value="2" data-i18n="a3bc">二次创作</option>
+                <option value="3" data-i18n="aaef">基于公共领域作品的创作</option>
+                <option value="4" data-i18n="487f">转载</option>
+            </select>
+            <span class="row-label" data-i18n="38e7">许可协议</span>
+            <select id="apiUploadLicenseType">
+                <option value="" selected data-i18n="f810">请选择许可协议</option>
+                <option value="1" data-i18n="6316">CC0-自由使用</option>
+                <option value="2" data-i18n="77d4">署名</option>
+                <option value="3" data-i18n="668d">署名-同种方式共享</option>
+                <option value="4" data-i18n="f142">署名-禁止演绎</option>
+                <option value="5" data-i18n="6986">署名-非商业使用</option>
+                <option value="6" data-i18n="db51">署名-非商业使用-同种方式共享</option>
+                <option value="7" data-i18n="3dcc">署名-非商业使用-禁止演绎</option>
+                <option value="8" data-i18n="9913">仅限个人学习使用</option>
+            </select>
+        </div>
+        <div class="upload-row" id="apiUploadSourceRow" style="display:none;">
+            <span class="row-label" data-i18n="af7b">来源说明</span>
+            <input type="text" id="apiUploadSource" placeholder="来源（二次创作 / 转载时必填，其余选填）" data-i18n-placeholder="0969" maxlength="200" disabled>
+        </div>
+        <div class="upload-foot">
+            <span data-i18n="aa87">配额重置倒计时 </span><span id="apiQuotaCountdown">--:--</span>
+        </div>
+        <div id="apiUploadStatus"></div>
+    </section>
+        </div>
+        <section class="box" id="outputBox">
+            <h2 class="sec-title" data-i18n="b4ab">1.聊天栏输入</h2>
+            <pre id="chatAddObj">/scoreboard objectives add t dummy</pre>
+            <pre id="chatSetZero">/scoreboard players set @a t 0</pre>
+            <h2 class="sec-title" data-i18n="b4c0">2.脉冲命令方块(初始复位与重置播放进度)</h2>
+            <pre id="pulseReset">scoreboard players set @a t 0</pre>
+            <h2 class="sec-title" data-i18n="cc8e">3.循环命令方块</h2>
+            <div id="cycleCmd"><pre>scoreboard players add @a t 1</pre></div>
+            <h2 class="sec-title" data-i18n="844e">4.连锁命令方块</h2>
+            <div id="chainList" class="note-grid"><pre data-i18n="9c11">尚未解析</pre></div>
+            <div class="btn-row">
+                <button id="copyCycle" class="ghost-btn" data-i18n="0157">复制循环指令</button>
+                <button id="copyAll" class="ghost-btn" data-i18n="e920">复制连锁指令</button>
+                <button id="importToGameBtn" class="ghost-btn" data-i18n="c9c8">手动输入指令</button>
+                <button id="shareBtn" class="share-btn" data-i18n="4f85">分享</button>
+            </div>
+        </section>
+    </div>
+    <footer>
+        GitHub: <a href="https://github.com/Zero-Raltal/MCBE-CBNoteBlock/" target="_blank" rel="noopener noreferrer">https://github.com/Zero-Raltal/MCBE-CBNoteBlock/</a>
+    </footer>
+</div>
+<div id="audioWarning" role="status" hidden>
+    <span id="audioWarningText"></span>
+    <button id="retrySamples" type="button" data-i18n="retrySamples"></button>
+    <button id="dismissSamples" type="button" data-i18n-aria="dismissSamples">×</button>
+</div>
+<div id="toastStack" aria-live="polite" aria-atomic="false"></div>
+</body>
+<script src="../core.js"></script>
+<script src="../src/score-view.js"></script>
+<script src="../src/assets.js"></script>
+<script src="../src/playback.js"></script>
+<script src="../src/structure-export.js"></script>
+<script src="../src/media-export.js"></script>
+<script src="../src/library-client.js"></script>
+<script src="../src/submission.js"></script>
+<script src="../src/share.js"></script>
+<script>// A 全局状态与图标
+// A.1 文件与播放状态
+let previewTimePerTick=50,previewTimer=null,playbackStartTime=0,isDragging=false,dragTargetTick=0,isDraggingProgress=false,wasPlayingBeforeDrag=false,importSeq=0,importCopiedSet=new Set(),importCanvas=null,importCtx=null,importFlashUntil=0;
+let elProgressFill=null,elTickDisplay=null;
+let shareBtnTimer=null,pendingShareSong=null,shareParamsImported=false;
+// A.2 SVG 图标常量
+const ICON_PLAY=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><polygon points="5,3 19,12 5,21"/></svg>`;
+const ICON_PAUSE=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+const ICON_STOP=`<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle"><rect x="4" y="4" width="16" height="16"/></svg>`;
+const ICON_COPY=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>`;
+const ICON_NOTE=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
+const ICON_SUCCESS=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
+const ICON_ERROR=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`;
+const ICON_CHECK=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+// A.3 多语言
+const I18N_SUPPORTED=['en','zh-CN','zh-TW','ja'];
+const CLASSIC_SELECTION_TEXT={
+    classicPlaySong:['Play {name}','播放 {name}','播放 {name}','{name} を再生'],
+    classicSongDetails:['Details','详情','詳情','詳細'],
+    classicDetailsFor:['Details for {name}','查看 {name} 的详情','查看 {name} 的詳情','{name} の詳細'],
+    classicDetailUnavailable:['Some details are unavailable.','部分资料暂不可用。','部分資料暫不可用。','一部の詳細を取得できません。'],
+    classicLoadingSong:['Loading {name}…','正在加载 {name}…','正在載入 {name}…','{name} を読み込み中…'],
+    classicCancelSong:['Cancel loading','取消加载','取消載入','読み込みをキャンセル'],
+    classicCancelledSong:['Loading cancelled.','已取消加载。','已取消載入。','読み込みをキャンセルしました。'],
+    classicSongFailed:['Could not load {name}. {reason}','无法加载 {name}。{reason}','無法載入 {name}。{reason}','{name} を読み込めませんでした。{reason}'],
+    classicSongInvalid:['The score file could not be opened.','无法打开曲谱文件。','無法開啟曲譜檔案。','楽譜ファイルを開けませんでした。'],
+    classicPlayUnavailable:['Online playback is unavailable in this preview.','此预览暂不支持在线播放。','此預覽暫不支援線上播放。','このプレビューではオンライン再生を利用できません。'],
+    classicPlayManually:['Loaded {name}. Press Play when audio is available.','已加载 {name}。音频可用后请点播放。','已載入 {name}。音訊可用後請按播放。','{name} を読み込みました。音声が使える状態で再生を押してください。']
+};
+// A.3.2 四语言字库：JSON 文本经 LZ77 + base91 压缩后内嵌，首次使用时解码
+let I18N=null;
+function i18nDict(){
+    if(I18N)return I18N;
+    const raw=lz77Decode(base91Decode(I18N_LZ91),I18N_RAW_LEN);
+    const parts=new TextDecoder('utf-8').decode(raw).split('\u0002');
+    const keys=parts[0].split(',');
+    const dict={};
+    for(let li=0;li<I18N_SUPPORTED.length;li++){
+        const arr=parts[li+1].split('\u0001');
+        const map={};
+        for(let i=0;i<keys.length;i++)map[keys[i]]=arr[i];
+        for(const [key,values] of Object.entries(CLASSIC_SELECTION_TEXT))map[key]=values[li];
+        for(const key in RECOVERY_WORDS)map[key]=RECOVERY_WORDS[key][li];
+        dict[I18N_SUPPORTED[li]]=map;
+    }
+    I18N=dict;
+    return I18N;
+}
+let LANG='en';
+let LANG_EXPLICIT=false;
+function detectBrowserLang(){
+    const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+    for(let i=0;i<list.length;i++){
+        const l=String(list[i]||'').toLowerCase();
+        if(l.indexOf('zh-hant')===0||l==='zh-tw'||l==='zh-hk'||l==='zh-mo')return 'zh-TW';
+        if(l.indexOf('zh-hans')===0||l==='zh-cn'||l==='zh-sg'||l==='zh')return 'zh-CN';
+        if(l==='ja'||l.indexOf('ja-')===0)return 'ja';
+        if(l==='en'||l.indexOf('en-')===0)return 'en';
+    }
+    return 'en';
+}
+(function(){
+    const m=/[?&]lang=([^&#]+)/.exec(location.search);
+    if(m){
+        let v='';
+        try{v=decodeURIComponent(m[1]);}catch(_){v=m[1];}
+        if(I18N_SUPPORTED.indexOf(v)>=0){LANG=v;LANG_EXPLICIT=true;return;}
+    }
+    let stored='';
+    try{stored=localStorage.getItem('cbnote.lang')||'';}catch(_){}
+    if(stored&&I18N_SUPPORTED.indexOf(stored)>=0){LANG=stored;LANG_EXPLICIT=true;return;}
+    LANG=detectBrowserLang();
+})();
+const I18N_LOCALE={en:'en-US','zh-CN':'zh-CN','zh-TW':'zh-TW',ja:'ja-JP'};
+function t(key,vars){
+    const m=i18nDict()[LANG];
+    let s=(m&&Object.prototype.hasOwnProperty.call(m,key))?m[key]:key;
+    if(vars)for(const k in vars)s=s.split('{'+k+'}').join(String(vars[k]));
+    return s;
+}
+const HEAD_STATIC=(function(){
+    const items=[];
+    document.querySelectorAll('[data-i18n-content]').forEach(function(el){
+        items.push({el:el,attr:'content',val:el.getAttribute('content')});
+    });
+    return {title:document.title,items:items,canonical:(document.querySelector('link[rel="canonical"]')||{getAttribute:function(){return null;}}).getAttribute('href'),contentLanguage:(document.querySelector('meta[http-equiv="content-language"]')||{getAttribute:function(){return null;}}).getAttribute('content')};
+})();
+function restoreHeadStatic(){
+    document.title=HEAD_STATIC.title;
+    HEAD_STATIC.items.forEach(function(it){if(it.val!=null)it.el.setAttribute(it.attr,it.val);});
+    const can=document.querySelector('link[rel="canonical"]');
+    if(can&&HEAD_STATIC.canonical)can.setAttribute('href',HEAD_STATIC.canonical);
+    const cl=document.querySelector('meta[http-equiv="content-language"]');
+    if(cl&&HEAD_STATIC.contentLanguage)cl.setAttribute('content',HEAD_STATIC.contentLanguage);
+    const lc=document.querySelector('meta[property="og:locale"]');
+    if(lc)lc.setAttribute('content','zh_CN');
+    const ld=document.querySelector('script[type="application/ld+json"]');
+    if(ld){try{const j=JSON.parse(ld.textContent);j.name='Minecraft 音乐生成器';j.alternateName='Minecraft Music Generator by-ZeroRaltal';j.description='Minecraft 音乐生成器：上传 .mid/.midi/.nbs/.cbnd 歌曲，在线试听与播放，生成 Java 和基岩版命令方块音乐，并导出红石音乐。';ld.textContent=JSON.stringify(j);}catch(_){}}
+}
+function applyI18n(root){
+    root=root||document;
+    const skipHead=function(el){return !LANG_EXPLICIT&&el.closest&&el.closest('head');};
+    const setText=function(el){if(skipHead(el))return;el.textContent=t(el.getAttribute('data-i18n'));};
+    const setAttr=function(attr,dattr){return function(el){if(skipHead(el))return;el.setAttribute(attr,t(el.getAttribute(dattr)));};};
+    if(LANG_EXPLICIT){
+        const path=location.pathname.replace(/\/index\.html$/,'/');
+        const can=document.querySelector('link[rel="canonical"]');
+        if(can)can.setAttribute('href',location.origin+path+(LANG==='zh-CN'?'':'?lang='+LANG));
+        const cl=document.querySelector('meta[http-equiv="content-language"]');
+        if(cl)cl.setAttribute('content',LANG);
+        const lc=document.querySelector('meta[property="og:locale"]');
+        if(lc)lc.setAttribute('content',I18N_LOCALE[LANG]?I18N_LOCALE[LANG].replace('-','_'):'zh_CN');
+        const ld=document.querySelector('script[type="application/ld+json"]');
+        if(ld){try{const j=JSON.parse(ld.textContent);j.name=t('6852');j.alternateName=LANG==='en'?'Minecraft 音乐生成器':'Minecraft Music Generator by-ZeroRaltal';j.description=t('34fc');ld.textContent=JSON.stringify(j);}catch(_){}}
+    }
+    root.querySelectorAll('[data-i18n]').forEach(setText);
+    root.querySelectorAll('[data-i18n-title]').forEach(setAttr('title','data-i18n-title'));
+    root.querySelectorAll('[data-i18n-placeholder]').forEach(setAttr('placeholder','data-i18n-placeholder'));
+    root.querySelectorAll('[data-i18n-aria]').forEach(setAttr('aria-label','data-i18n-aria'));
+    root.querySelectorAll('[data-i18n-alt]').forEach(setAttr('alt','data-i18n-alt'));
+    root.querySelectorAll('[data-i18n-content]').forEach(setAttr('content','data-i18n-content'));
+}
+function setLanguage(v){
+    if(v==='auto'){
+        try{localStorage.removeItem('cbnote.lang');}catch(_){}
+        LANG=detectBrowserLang();
+    }else if(I18N_SUPPORTED.indexOf(v)>=0){
+        LANG=v;
+        try{localStorage.setItem('cbnote.lang',v);}catch(_){}
+    }else return;
+    document.documentElement.lang=LANG;
+    LANG_EXPLICIT=v!=='auto';
+    applyI18n();
+    if(!LANG_EXPLICIT)restoreHeadStatic();
+    try{
+        const u=new URL(location.href);
+        if(LANG_EXPLICIT&&LANG!=='zh-CN')u.searchParams.set('lang',LANG);
+        else u.searchParams.delete('lang');
+        history.replaceState(null,'',u.toString());
+    }catch(_){}
+    refreshLanguageUI();
+}
+// 语言变化只刷新已显示的数据。未完成的分批渲染会自动使用最新语言。
+function refreshLanguageUI(){
+    renderAudioSampleStatus();
+    document.getElementById('playBtn').innerHTML=isPlaying?(ICON_PAUSE+' '+t("44f9")):(ICON_PLAY+' '+t("29ab"));
+    document.getElementById('stopBtn').innerHTML=ICON_STOP+' '+t("4b7f");
+    if(lastCompilation){
+        if(document.querySelector('#stats .success'))renderScoreStats();
+        const blocks=document.getElementById('chainList').children;
+        for(let i=0;i<blocks.length&&i<lastChainCmds.length;i++)renderCommandLabels(blocks[i],lastChainCmds[i]);
+    }
+    document.getElementById('wfNoteCount').textContent=t("0cee",{n:waterfallAllNotes.length});
+    if(lowPerformanceMode)drawLowPerfMessage();
+    if(!document.getElementById('importModal').classList.contains('hidden'))drawImportCanvas();
+    renderBlockLayoutHint();
+    if(wizTypeValue().startsWith('rs_')&&redstoneCache)renderRedstoneInfo(redstoneCache.layout);
+    apiRenderStatus();
+    if(apiClient)apiSyncSourceRow();
+    apiRenderQuotaCountdown();
+    apiRefreshSortDir();
+    if(apiSourceLabel)updatePlaylistSource(apiSourceLabel);
+    if(lastLatestSongs&&!lastLatestSongs.length)renderLatestSongs(lastLatestSongs);
+    document.querySelectorAll('.pl-song-card').forEach(card=>card.refreshLabels());
+    renderClassicSelectionStatus();
+    apiRefreshPageLabels();
+    const annStatus=document.getElementById('annStatus');
+    if(annStatus&&typeof annLoaded!=='undefined'&&annLoaded){
+        annStatus.textContent=annOffset>0?t("65de",{shown:annOffset,total:annTotal}):'';
+    }
+    const shareBtnEl=document.getElementById('shareBtn');
+    if(shareBtnEl?.classList.contains('copied'))shareBtnEl.textContent=t("3887");
+}
+function initLangSelect(){
+    const el=document.getElementById('langSelect');
+    if(!el)return;
+    const m=/[?&]lang=([^&#]+)/.exec(location.search);
+    let cur='auto';
+    if(m){try{const v=decodeURIComponent(m[1]);if(I18N_SUPPORTED.indexOf(v)>=0)cur=v;}catch(_){}}
+    else{try{const s=localStorage.getItem('cbnote.lang');if(s&&I18N_SUPPORTED.indexOf(s)>=0)cur=s;}catch(_){}}
+    el.value=cur;
+    el.addEventListener('change',function(){setLanguage(this.value);});
+}
+document.documentElement.lang=LANG;
+// A.4 Toast 通知
+var TOAST_TTL={error:8000,warn:6000,ok:3500,info:4000};
+var toastStackEl=null;
+function toastStack(){
+    if(!toastStackEl)toastStackEl=document.getElementById('toastStack');
+    return toastStackEl;
+}
+function showToast(msg,type,ttl){
+    const kind=(type==='error'||type==='warn'||type==='ok')?type:'info';
+    const box=toastStack();
+    if(!box)return;
+    const text=String(msg==null?'':msg).trim();
+    if(!text)return;
+    const icon=kind==='ok'?ICON_SUCCESS:(kind==='info'?ICON_NOTE:ICON_ERROR);
+    const el=document.createElement('div');
+    el.className='toast t-'+kind;
+    const iconEl=document.createElement('span');
+    iconEl.className='toast-icon';
+    iconEl.innerHTML=icon;
+    const bodyEl=document.createElement('div');
+    bodyEl.className='toast-body';
+    bodyEl.textContent=text;
+    const closeEl=document.createElement('button');
+    closeEl.className='toast-close';
+    closeEl.type='button';
+    closeEl.textContent='×';
+    closeEl.setAttribute('aria-label',t("cd86"));
+    closeEl.addEventListener('click',function(){removeToast(el);});
+    el.appendChild(iconEl);
+    el.appendChild(bodyEl);
+    el.appendChild(closeEl);
+    box.appendChild(el);
+    requestAnimationFrame(function(){
+        requestAnimationFrame(function(){el.classList.add('show');});
+    });
+    const life=(ttl==null)?(TOAST_TTL[kind]||4000):ttl;
+    if(life>0)el._toastTimer=setTimeout(function(){removeToast(el);},life);
+    return el;
+}
+function removeToast(el){
+    if(!el||!el.parentNode)return;
+    if(el._toastTimer){clearTimeout(el._toastTimer);el._toastTimer=null;}
+    el.classList.remove('show');
+    setTimeout(function(){
+        if(el.parentNode)el.parentNode.removeChild(el);
+    },200);
+}
+// 网络层只返回错误类型、状态码和协议字段，显示时再按当前语言翻译。
+function apiErrorMessage(error){
+    if(!error||!error.kind)return String((error&&error.message)||error||t("f604"));
+    if(error.kind==='network')return t("badc");
+    if(error.kind==='timeout')return t("ed1e");
+    if(error.kind==='invalid')return t("f604");
+    if(error.code==='SOURCE_TOO_LONG'&&apiRights)return t("5331").replace('200',apiRights.sourceMaxLen);
+    if(error.code==='MISSING_SOURCE'&&apiRights&&apiRights.sourceRequiredFor.join(',')!=='2,4'){
+        return t("af7b")+' *';
+    }
+    return apiErrDescribe({message:error.serverMessage,code:error.code,detail:error.detail},
+        error.kind==='http'?error.status:null);
+}
+const API_ERR_TEXT={
+    __proto__:null,
+    PAYLOAD_TOO_LARGE:"f0d9",
+    TOO_LARGE:"f0d9",
+    TOO_SHORT:"2e54",
+    BAD_MAGIC:"1d41",
+    NOT_CBND:"e52d",
+    BAD_VERSION:"a464",
+    BAD_TEMPO:"2469",
+    BAD_MARKER:"ba7a",
+    BAD_TYPE:"06d1",
+    BAD_INSTRUMENT:"033f",
+    BAD_KEY:"2e28",
+    BAD_CONTENT:"46d5",
+    TICK_TOO_LARGE:"50c9",
+    TOO_COMPLEX:"cd10",
+    TOO_MANY_NOTES:"6b56",
+    EMPTY_NOTES:"dca4",
+    NO_NOTES:"dca4",
+    TRUNCATED:"5ce9",
+    LENGTH_MISMATCH:"0f8c",
+    BAD_EXTENSION:"e7e0",
+    EMPTY_BODY:"4969",
+    CLIENT_ABORTED:"9494",
+    UPLOAD_FAILED:"a997",
+    MISSING_NAME:"cb9b",
+    BAD_NAME:"362d",
+    BAD_SHA256:"6ab8",
+    WRITE_FAILED:"e4af",
+    FILE_EXISTS:"348c",
+    REPLACE_FAILED:"1dfa",
+    MISSING_SOURCE_TYPE:"1ea4",
+    INVALID_SOURCE_TYPE:"422d",
+    MISSING_LICENSE_TYPE:"a56a",
+    INVALID_LICENSE_TYPE:"c114",
+    MISSING_SOURCE:"4620",
+    SOURCE_TOO_LONG:"5331",
+    DUPLICATE_IN_LIBRARY:"0fd0",
+    DUPLICATE_IN_REVIEW:"0288",
+    DUPLICATE:"af82",
+    NOT_DUPLICATE:"5b45",
+    RATE_LIMITED:"5557",
+    QUOTA_EXCEEDED:"153b",
+    LOGIN_RATE_LIMITED:"f56b",
+    NOT_FOUND:"6f3f",
+    SONG_NOT_FOUND:"766b",
+    FILE_MISSING:"e3d4",
+    READ_FAILED:"1211",
+    MISSING_ID:"fbda",
+    MISSING_QUERY:"7fc9",
+    BAD_ID:"457c",
+    BAD_DATE:"d932",
+    MISSING_DATE:"f5e0",
+    INTERNAL:"780a",
+    UNAUTHORIZED:"7438",
+    ADMIN_DISABLED:"f254",
+    ADMIN_IP_FORBIDDEN:"e648",
+    HTTPS_REQUIRED:"d8a3",
+    NO_SUCH_ADMIN_API:"93d4",
+    NOT_DELETED:"0a81",
+    TRASH_FAILED:"4851",
+    ARCHIVE_FAILED:"40d3",
+    RESTORE_FAILED:"1841",
+    PURGE_FAILED:"3f7f",
+    TITLE_TOO_LONG:"9bdf",
+    TOO_MANY_ITEMS:"0e24",
+    ITEM_TOO_LONG:"d7c4",
+    EMPTY_ITEMS:"7626",
+    UNKNOWN_CONFIG_KEY:"c16d",
+    CONFIG_NOT_A_NUMBER:"699a",
+    CONFIG_OUT_OF_RANGE:"1adb",
+    MISSING_CONFIG_PATCH:"028e",
+    NO_CHANGE:"a2c6"
+};
+function apiStatusText(status){
+    switch(Number(status)){
+        case 400:return t("d3c4");
+        case 401:return t("7438");
+        case 403:return t("887e");
+        case 404:return t("6f3f");
+        case 405:return t("9b54");
+        case 408:return t("ed1e");
+        case 409:return t("bd84");
+        case 413:return t("f01d");
+        case 415:return t("e8de");
+        case 429:return t("5557");
+        case 500:return t("780a");
+        case 502:case 503:case 504:return t("d9f7");
+        default:return status?t("515a",{status:status}):t("f604");
+    }
+}
+function apiErrText(err,status){
+    if(!err)return apiStatusText(status);
+    const rawMsg=err.message;
+    if(rawMsg&&API_ERR_TEXT[rawMsg])return t(API_ERR_TEXT[rawMsg]);
+    const rawCode=err.code;
+    if(rawCode&&API_ERR_TEXT[rawCode])return t(API_ERR_TEXT[rawCode]);
+    const st=(status!=null)?status:(/^\d+$/.test(String(rawCode||''))?rawCode:null);
+    const base=apiStatusText(st);
+    if(rawMsg&&!/^\d+$/.test(String(rawMsg)))return base+t("f6d1",{why:rawMsg});
+    return base;
+}
+function apiErrDescribe(err,status){
+    let text=apiErrText(err,status);
+    const detail=err&&err.detail;
+    if(detail&&typeof detail==='object'){
+        if(typeof detail.remainingAttempts==='number'){
+            text+=t("6422",{n:detail.remainingAttempts});
+        }else if(typeof detail.retryAfterMs==='number'&&detail.retryAfterMs>0){
+            text+=t("eb3c",{s:Math.ceil(detail.retryAfterMs/1000)});
+        }else if(typeof detail.maxBytes==='number'){
+            text+=t("6e19",{m:Math.round(detail.maxBytes/1024)});
+        }
+    }
+    return text;
+}
+function reportError(msg,opts){
+    const o=opts||{};
+    const text=String(msg==null?'':msg);
+    if(!o.silent){
+        const el=(typeof o.el==='string')?document.getElementById(o.el):o.el;
+        if(el){
+            el.innerHTML='<span class="error">'+ICON_ERROR+' '
+                +escapeHtml((o.prefix||'')+text)+'</span>';
+        }
+    }
+    showToast((o.prefix||'')+(o.toast!=null?o.toast:text),'error');
+}
+// E.5 赞助二维码
+(function(){
+    const img=document.getElementById('sponsorQr');
+    if(!img)return;
+    try{
+        img.src=URL.createObjectURL(new Blob([base91Decode(SPONSOR_QR_B91)],{type:'image/png'}));
+    }catch(e){
+        console.warn(t("3952"),e);
+        img.style.display='none';
+    }
+})();
+// F 预览播放器
+// F.3 预览索引与高亮
+function buildPreviewIndexes(notes,chainCmds){
+    previewNotesByTick=indexNotesByTick(notes);
+    chainCmdByTick=indexCommandsByTick(chainCmds||[]);
+}
+// F.4 跳转与进度条
+function seekToTick(newTick){
+    if(previewSongLength===0)return;
+    if(newTick<0)newTick=0;
+    if(newTick>previewSongLength)newTick=previewSongLength;
+    const wasPlaying=isPlaying;
+    if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
+    previewCurrentTick=newTick;
+    const tickDuration=previewTimePerTick/previewSpeed;
+    playbackStartTime=performance.now()-previewCurrentTick*tickDuration;
+    updateProgressVisual(previewCurrentTick);
+    if(wasPlaying&&previewCurrentTick<previewSongLength){
+        playNoteAtTick(previewCurrentTick);
+        isPlaying=true;
+        scheduleNextTick();
+    }else if(previewCurrentTick>=previewSongLength){
+        stopPreview();
+        document.getElementById('progressFill').style.width='0%';
+    }
+}
+function initProgressBar(){
+    const progressBar=document.getElementById('progressBar');
+    if(!progressBar)return;
+    function beginDrag(clientX){
+        if(previewSongLength===0)return;
+        isDragging=true;
+        isDraggingProgress=true;
+        document.body.classList.add('dragging');
+        progressBar.classList.add('dragging');
+        if(isPlaying){
+            wasPlayingBeforeDrag=true;
+            if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
+        }else wasPlayingBeforeDrag=false;
+        const rect=progressBar.getBoundingClientRect();
+        const x=clientX-rect.left;
+        const percent=Math.min(1,Math.max(0,x/rect.width));
+        dragTargetTick=Math.floor(percent*previewSongLength);
+        updateProgressVisual(dragTargetTick);
+    }
+    function moveDrag(clientX){
+        if(!isDragging)return;
+        const rect=progressBar.getBoundingClientRect();
+        const x=clientX-rect.left;
+        const percent=Math.min(1,Math.max(0,x/rect.width));
+        dragTargetTick=Math.floor(percent*previewSongLength);
+        updateProgressVisual(dragTargetTick);
+    }
+    function endDrag(){
+        if(!isDragging)return;
+        isDragging=false;
+        isDraggingProgress=false;
+        document.body.classList.remove('dragging');
+        progressBar.classList.remove('dragging');
+        const target=dragTargetTick;
+        seekToTick(target);
+        wasPlayingBeforeDrag=false;
+    }
+    progressBar.addEventListener('click',(e)=>{
+        if(previewSongLength===0)return;
+        const rect=progressBar.getBoundingClientRect();
+        const x=e.clientX-rect.left;
+        const percent=Math.min(1,Math.max(0,x/rect.width));
+        const newTick=Math.floor(percent*previewSongLength);
+        seekToTick(newTick);
+    });
+    progressBar.addEventListener('mousedown',(e)=>{e.preventDefault();beginDrag(e.clientX);});
+    window.addEventListener('mousemove',(e)=>{if(!isDragging)return;e.preventDefault();moveDrag(e.clientX);});
+    window.addEventListener('mouseup',()=>{endDrag();});
+    progressBar.addEventListener('touchstart',(e)=>{if(previewSongLength===0)return;const touch=e.touches[0];beginDrag(touch.clientX);},{passive:true});
+    progressBar.addEventListener('touchmove',(e)=>{if(!isDragging)return;e.preventDefault();const touch=e.touches[0];moveDrag(touch.clientX);},{passive:false});
+    progressBar.addEventListener('touchend',()=>{endDrag();},{passive:true});
+    progressBar.addEventListener('touchcancel',()=>{endDrag();},{passive:true});
+}
+function updateProgressVisual(tick){
+    if(previewSongLength===0)return;
+    const clampedTick=Math.max(0,Math.min(tick,previewSongLength));
+    const progress=(clampedTick/previewSongLength)*100;
+    if(elProgressFill)elProgressFill.style.width=`${Math.min(100,progress)}%`;
+    if(elTickDisplay)elTickDisplay.textContent=`Tick: ${clampedTick} / ${previewSongLength}`;
+}
+// F.5 播放控制
+function startPreview(){
+    if(!prepareAudioPlayback())return false;
+    if(previewCurrentTick>=previewSongLength){previewCurrentTick=0;updateProgressVisual(0);}
+    if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
+    stopPreviewClean();
+    isPlaying=true;
+    const playBtn=document.getElementById('playBtn');
+    playBtn.innerHTML=`${ICON_PAUSE} ${t("44f9")}`;
+    playBtn.classList.add('running');
+    syncPreviewControls();
+    const tickDuration=previewTimePerTick/previewSpeed;
+    playbackStartTime=performance.now()-previewCurrentTick*tickDuration;
+    if(dropStatEnabled){dropStatAccum=0;dropStatLastCheck=0;}
+    playNoteAtTick(previewCurrentTick);
+    scheduleNextTick();
+    ensureWaterfallRunning();
+    if(classicSelectionFeedback?.key==='classicPlayManually'){
+        classicSelectionFeedback=null;
+        renderClassicSelectionStatus();
+    }
+    return true;
+}
+function pausePreview(){
+    if(!pausePreviewClock())return;
+    const playBtn=document.getElementById('playBtn');
+    playBtn.innerHTML=`${ICON_PLAY} ${t("29ab")}`;
+    playBtn.classList.remove('running');
+}
+function stopPreview(){
+    cancelPendingPreview();
+    stopPreviewClean();
+    previewCurrentTick=0;
+    updateProgressVisual(0);
+    const playBtn=document.getElementById('playBtn');
+    playBtn.innerHTML=`${ICON_PLAY} ${t("29ab")}`;
+    playBtn.classList.remove('running');
+    syncPreviewControls();
+    document.querySelectorAll('.cmd-block.playing').forEach(b=>b.classList.remove('playing'));
+    window._lastHighlighted=null;
+    if(typeof clearWaterfall==='function')clearWaterfall();
+}
+function updateSpeed(){
+    const newSpeed=parseFloat(document.getElementById('previewSpeed').value);
+    document.getElementById('speedValue').innerText=newSpeed.toFixed(2)+'x';
+    if(isPlaying&&previewTimer){
+        let fractionalTick=previewCurrentTick;
+        const oldTickDuration=previewTimePerTick/previewSpeed;
+        const rawFraction=(performance.now()-playbackStartTime)/oldTickDuration;
+        if(isFinite(rawFraction)&&rawFraction>=0)fractionalTick=rawFraction;
+        clearTimeout(previewTimer);
+        previewTimer=null;
+        previewSpeed=newSpeed;
+        const newTickDuration=previewTimePerTick/previewSpeed;
+        playbackStartTime=performance.now()-fractionalTick*newTickDuration;
+        scheduleNextTick();
+    }else previewSpeed=newSpeed;
+}
+// G 工具函数
+// G.3 文本复制
+function copyToClipboard(text,btn,block){
+    const done=()=>{
+        // 写入剪贴板期间可能已经改名或换曲，旧请求不能标记新指令。
+        if(block&&(!block.isConnected||block.querySelector('pre')?.textContent!==text))return;
+        if(btn&&!btn.classList.contains('copied')){btn.classList.add('copied');btn.innerHTML=`${ICON_CHECK} <span data-i18n="8dc2">${t("8dc2")}</span>`;}
+        if(block&&!block.classList.contains('copied'))block.classList.add('copied');
+    };
+    const fail=()=>showToast(t("aad6"),'error');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(()=>{if(fallbackCopy(text))done();else fail();});
+    }else{if(fallbackCopy(text))done();else fail();}
+}
+function fallbackCopy(text){
+    try{
+        const ta=document.createElement('textarea');
+        ta.value=text;
+        ta.setAttribute('readonly','');
+        ta.style.position='fixed';
+        ta.style.top='-9999px';
+        ta.style.opacity='0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0,text.length);
+        const ok=document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+    }catch(e){return false;}
+}
+// H 指令生成与渲染
+// H.0 计分板设置（只影响生成的指令；.cbnd 只存音符，所以导出 cbnd 不受影响）
+function refreshScoreboardExamples({name,resetCmd,cycleCmd}=getScoreboardCommands()){
+    document.getElementById('chatAddObj').textContent='/scoreboard objectives add '+name+' dummy';
+    document.getElementById('chatSetZero').textContent='/'+resetCmd;
+    document.getElementById('pulseReset').textContent=resetCmd;
+    document.querySelector('#cycleCmd pre').textContent=cycleCmd;
+}
+// H.2 渲染结果
+let lastChainCmds=[];
+let chainRenderToken=0;
+function renderCommandLabels(block,c){
+    const detail=block.querySelector('.cmd-detail');
+    const hint=block.lastElementChild;
+    if(c.isLoop){
+        const loopInfo=c.totalLoops>0?t("c3a1",{n:c.totalLoops}):t("faa3");
+        block.querySelector('b').textContent=t("2b48");
+        detail.textContent=`| ${t("8e3c")} | ${loopInfo} | ${t("e60b",{tick:c.loopStart})}`;
+        hint.textContent=t("1227",{end:c.loopEnd,threshold:c.loopThreshold,start:c.loopStart});
+    }else{
+        const times=c.ticks.slice(0,20).join(', ')+(c.ticks.length>20?t("09af",{n:c.tickCount}):'');
+        detail.textContent=`| ${c.instrumentName} (ID=${c.instrument}) | pitch=${c.pitch} | ${t("5bf6",{n:c.tickCount})}`;
+        hint.textContent=t("e93f",{list:times});
+    }
+}
+function fillCommandBlock(block,c,i){
+    if(!block.id){
+        block.className='cmd-block';
+        block.id=`cmd-block-${i}`;
+        block.innerHTML=`<div class="cmd-header"><span class="seq-num">#${c.seq}</span><span><b></b></span><span class="cmd-detail" style="color:var(--text-secondary)"></span><button class="copy-btn" data-idx="${i}">${ICON_COPY} <span data-i18n="658f">${t("658f")}</span></button></div><pre></pre><div style="font-size:11px;color:var(--text-secondary)"></div>`;
+    }
+    if(!c.isLoop)block.querySelector('b').innerHTML=`${ICON_NOTE} ${c.noteName} → ${c.shiftedNoteName}`;
+    const pre=block.querySelector('pre');
+    if(pre.textContent!==c.cmd){
+        pre.textContent=c.cmd;
+        if(block.classList.contains('copied')){
+            block.classList.remove('copied');
+            const btn=block.querySelector('.copy-btn');
+            btn.classList.remove('copied');
+            btn.innerHTML=`${ICON_COPY} <span data-i18n="658f">${t("658f")}</span>`;
+        }
+    }
+    renderCommandLabels(block,c);
+    if(window._lastHighlighted?.includes(i))block.classList.add('playing');
+}
+function renderChainListChunked(chainCmds,reuse=false){
+    const listEl=document.getElementById('chainList');
+    const token=++chainRenderToken;
+    if(!chainCmds.length){
+        listEl.innerHTML='<div class="cmd-block" data-i18n="fce7">'+t("fce7")+'</div>';
+        return;
+    }
+    // 失焦提交计分板名时保留正在点击的复制按钮，连同正文一起刷新元数据。
+    if(!reuse||listEl.firstElementChild?.id!=='cmd-block-0')listEl.replaceChildren();
+    while(listEl.children.length>chainCmds.length)listEl.lastElementChild.remove();
+    let i=0;
+    for(;i<listEl.children.length;i++)fillCommandBlock(listEl.children[i],chainCmds[i],i);
+    if(i===chainCmds.length)return;
+    const CHUNK=200;
+    (function next(){
+        if(token!==chainRenderToken)return;
+        const frag=document.createDocumentFragment();
+        const end=Math.min(i+CHUNK,chainCmds.length);
+        for(;i<end;i++){
+            const div=document.createElement('div');
+            fillCommandBlock(div,chainCmds[i],i);
+            frag.appendChild(div);
+        }
+        listEl.appendChild(frag);
+        if(i<chainCmds.length)requestAnimationFrame(next);
+    })();
+}
+function readCommandOptions(platform,settings=currentShareParams(),loop=currentLoop){
+    return {
+        platform:platform||settings.plat,
+        octaveShift:settings.oct,
+        soundMode:settings.mode,
+        customSoundKey:settings.mode==='custom'?settings.custom:null,
+        enableVelocity:!!settings.vel,
+        scoreboardName:settings.sb,
+        loop
+    };
+}
+function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTick,customSoundKey){
+    const options=readCommandOptions();
+    options.octaveShift=octaveShift;
+    options.soundMode=harpOnly?(customSoundKey?'custom':'harp'):'multi';
+    options.customSoundKey=customSoundKey;
+    return renderScore(notes,songLength,songName,timePerTick,options);
+}
+let lastCompilation=null;
+function renderScoreStats(){
+    const {options,notes,instrumentNames,songName}=lastCompilation;
+    const {platform,octaveShift}=options;
+    const name=notes===currentNotes?displaySongName(currentFileType,songName):songName;
+    const durationSec=(previewSongLength/20).toFixed(1);
+    const platformTag=platform==='java'?t("7009"):t("dc3e"),octaveNote=platform==='java'?t("bdf5"):'';
+    const groupCount=lastChainCmds.length-(lastChainCmds.at(-1)?.isLoop?1:0);
+    const loopTag=previewLoopActive()?t("ef33",{tick:currentLoop.startTick}):'';
+    const stats=document.getElementById('stats');
+    stats.removeAttribute('data-i18n');
+    stats.innerHTML=`<span class="success">${ICON_SUCCESS} ${t("38d0")} ${platformTag} | ${escapeHtml(name||'')} | ${t("0cee",{n:notes.length})} | ${t("bc5d",{s:durationSec})} | ${t("1eb8",{n:groupCount})} | ${t("0eb1",{list:instrumentNames})} | ${t("91ef",{n:octaveShift})}${octaveNote}${loopTag}</span>`;
+}
+// 新曲谱才重置播放游标和计时器。参数变更只替换受影响的数据。
+function renderScore(notes,songLength,songName,timePerTick,options,compiled){
+    if(!notes||!notes.length)return false;
+    const result=compiled||compileScore(notes,options);
+    window._lastHighlighted=null;
+    previewSongLength=songLength;
+    previewCurrentTick=0;
+    previewTimePerTick=timePerTick??50;
+    updateProgressVisual(0);
+    wavProgressReset();
+    const instruments=[...new Set(notes.map(n=>n.instrument))];
+    const instrumentNames=instruments.map(id=>INSTRUMENT_SOUND_MAP[id]||id).join(', ');
+    lastCompilation={notes,options,prepared:result.prepared,songName,instrumentNames};
+    applyCompiledCommands(result,true);
+    syncPreviewControls();
+    ensureAudioChain();
+    wizRender();
+    return true;
+}
+function applyCompiledCommands(result,newSong){
+    const {prepared,options}=lastCompilation;
+    const {chainCmds}=result;
+    const notesChanged=newSong||previewNotes!==prepared.previewNotes;
+    const commandsChanged=newSong||lastChainCmds.length!==chainCmds.length||
+        chainCmds.some((c,i)=>c.cmd!==lastChainCmds[i].cmd);
+    const restoreHighlight=!newSong&&(isPlaying||window._lastHighlighted);
+    previewNotes=prepared.previewNotes;
+    previewHarpOnly=options.soundMode==='harp'||options.soundMode==='custom';
+    cachedOctaveShift=prepared.effectiveOctaveShift;
+    lastChainCmds=chainCmds;
+    if(notesChanged){
+        buildPreviewIndexes(previewNotes,chainCmds);
+        initWaterfall(previewNotes,previewSongLength);
+    }else{
+        chainCmdByTick=indexCommandsByTick(chainCmds);
+    }
+    refreshScoreboardExamples(result);
+    renderChainListChunked(chainCmds,!newSong);
+    if(restoreHighlight)highlightPlayingCommand(previewCurrentTick);
+    renderScoreStats();
+    if(commandsChanged){
+        importSeq=0;
+        importCopiedSet.clear();
+        updateImportNav();
+    }
+}
+// I 文件处理
+// I.2 本地、曲库和重新对齐共用导入流程，文案仅在页面层生成。
+function displaySongName(fileType,songName){
+    if(fileType==='midi')return t("d89f");
+    if(fileType==='cbnd')return t("7e63");
+    return songName;
+}
+function syncFileInput(file){
+    const input=document.getElementById('fileInput');
+    document.getElementById('fileInputHint')?.remove();
+    if(file&&input.files[0]===file)return;
+    input.value='';
+    if(!file)return;
+    try{
+        const data=new DataTransfer();
+        data.items.add(file);
+        input.files=data.files;
+    }catch(_){}
+    if(input.files[0]!==file){
+        input.value='';
+        const hint=document.createElement('div'),label=document.createElement('span');
+        hint.id='fileInputHint';
+        label.dataset.i18n='f986';
+        label.textContent=t('f986');
+        hint.append(label,file.name);
+        input.after(hint);
+    }
+}
+function restoreFileInput(){syncFileInput(currentFile?.localFile);}
+function failFileLoad(load,msg,toast=msg){
+    if(load!==activeFileLoad)return false;
+    restoreFileInput();
+    const stats=document.getElementById('stats');
+    stats.removeAttribute('data-i18n');
+    let el=stats;
+    if(currentFile){
+        el=document.getElementById('importError')||document.createElement('div');
+        el.id='importError';
+        el.setAttribute('role','alert');
+        stats.after(el);
+    }
+    reportError(msg,{el,toast});
+    return false;
+}
+// Only presentation state is held here. The score, source bytes and file identity are
+// owned together by scores, including when rendering fails after successful parsing.
+function snapshotClassicView(){
+    const list=document.getElementById('chainList');
+    const nodes=Array.from(list.childNodes),stats=document.getElementById('stats');
+    const previous={lastCompilation,redstoneCache,previewNotes,previewSongLength,previewCurrentTick,
+        previewTimePerTick,previewHarpOnly,cachedOctaveShift,lastChainCmds,previewNotesByTick,
+        chainCmdByTick,importSeq,importCopiedSet,chainRenderToken,html:stats.innerHTML,
+        highlight:window._lastHighlighted,play:document.getElementById('playBtn').disabled,
+        stop:document.getElementById('stopBtn').disabled,settings:currentShareParams()};
+    return ()=>{
+        ({lastCompilation,redstoneCache,previewNotes,previewSongLength,previewCurrentTick,
+            previewTimePerTick,previewHarpOnly,cachedOctaveShift,lastChainCmds,previewNotesByTick,
+            chainCmdByTick,importSeq,importCopiedSet,chainRenderToken}=previous);
+        list.replaceChildren(...nodes);
+        stats.innerHTML=previous.html;
+        window._lastHighlighted=previous.highlight;
+        document.getElementById('playBtn').disabled=previous.play;
+        document.getElementById('stopBtn').disabled=previous.stop;
+        writeShareParams(previous.settings);
+        refreshScoreboardExamples();
+        initWaterfall(previewNotes,previewSongLength);
+        updateProgressVisual(previewCurrentTick);
+        wizRender();
+        updateImportNav();
+    };
+}
+function loadScore(arrayBuffer,fileType,enableSnap,{
+    load=beginFileLoad(),fileName='song',origin='local',songId='',localFile=null,shareParams=null,realign=false
+}={}){
+    if(load!==activeFileLoad)return false;
+    const snapEl=document.getElementById('enableSnap');
+    let imported;
+    try{
+        const settings=currentShareParams();
+        imported=normalizeShareParams(shareParams,settings);
+        const snap=enableSnap??Boolean((imported||settings).snap);
+        const candidate=scores.prepare({load,buffer:arrayBuffer,type:fileType,snap,realign,
+            file:fileIdentity(fileName,origin,songId,localFile),options:readCommandOptions(null,imported||settings)});
+        const restore=snapshotClassicView();
+        if(!scores.commit(candidate,({score,options,compiled})=>{
+            redstoneCache=null;
+            importCopiedSet=new Set();
+            if(imported)writeShareParams(imported);
+            renderScore(score.notes,score.songLength,currentSongName,score.timePerTick,options,compiled);
+        },restore))return false;
+    }catch(e){
+        if(realign&&load===activeFileLoad)snapEl.checked=scores.current.snap;
+        return failFileLoad(load,(e.code==='SCORE_EMPTY'?'':t("88fc"))+scoreErrorText(e));
+    }
+    if(isPlaying||previewPaused)stopPreview();
+    document.getElementById('importError')?.remove();
+    snapEl.checked=scores.current.snap;
+    snapEl.disabled=fileType!=='midi';
+    if(!realign){
+        restoreFileInput();
+        resetSongShare();
+        shareParamsImported=!!imported;
+        window.dispatchEvent(new CustomEvent('cbnote:file-loaded',{
+            detail:{origin:currentFileOrigin,name:originalFileName,id:currentSongId}
+        }));
+    }
+    return true;
+}
+function processMidi(arrayBuffer,enableSnap){
+    if(currentFileType==='midi'&&arrayBuffer===currentFileArrayBuffer){
+        return loadScore(arrayBuffer,'midi',enableSnap,{load:activeFileLoad,realign:true});
+    }
+    return loadScore(arrayBuffer,'midi',enableSnap);
+}
+document.getElementById('enableSnap').addEventListener('change',function(){
+    if(currentFileType==='midi'&&currentFileArrayBuffer)processMidi(currentFileArrayBuffer,this.checked);
+});
+function handleFile(arrayBuffer,fileType,fileName='song',load,localFile){
+    return loadScore(arrayBuffer,fileType,undefined,{load,fileName,localFile});
+}
+// I.3 相同参数不重复刷新。仅 Java 移调或切换平台需要重新映射试听音符。
+function updateRenderAndRestoreState(){
+    if(!currentNotes.length)return;
+    const options=readCommandOptions();
+    if(matchesCompilation(lastCompilation,currentNotes,options))return;
+    if(!lastCompilation||lastCompilation.notes!==currentNotes){
+        return renderScore(currentNotes,previewSongLength,currentSongName,previewTimePerTick,options);
+    }
+    const {options:previous,prepared}=lastCompilation;
+    return updateScoreOptions(options,({score,compiled,options},reparsed)=>{
+        if(reparsed){
+            redstoneCache=null;
+            importCopiedSet=new Set();
+            renderScore(score.notes,score.songLength,currentSongName,score.timePerTick,options,compiled);
+        }else{
+            lastCompilation={...lastCompilation,options,prepared:compiled.prepared};
+            applyCompiledCommands(compiled,false);
+        }
+        updateBlockLayoutHint();
+        const soundChanged=options.soundMode!==previous.soundMode;
+        if(compiled.prepared!==prepared||soundChanged)wavProgressReset();
+        if(options.octaveShift!==previous.octaveShift||soundChanged)updateRedstoneInfo();
+    },snapshotClassicView);
+}
+// J 事件绑定
+// J.1 文件选择
+document.getElementById('fileInput').addEventListener('change',(e)=>{
+    const file=e.target.files[0];
+    if(!file)return;
+    const load=beginFileLoad();
+    const fileName=file.name.toLowerCase();
+    const fileType=fileName.endsWith('.nbs')?'nbs':(fileName.endsWith('.mid')||fileName.endsWith('.midi')?'midi':fileName.endsWith('.cbnd')?'cbnd':null);
+    if(!fileType)return failFileLoad(load,t("ad78"));
+    if(!currentFile)document.getElementById('stats').textContent=t("6ba1");
+    const failure=()=>failFileLoad(load,t("b65c"));
+    try{
+        const reader=new FileReader();
+        const cancel=()=>reader.abort?.();
+        load.signal?.addEventListener('abort',cancel,{once:true});
+        reader.onloadend=()=>load.signal?.removeEventListener('abort',cancel);
+        reader.onload=event=>handleFile(event.target.result,fileType,file.name,load,file);
+        reader.onerror=reader.onabort=failure;
+        reader.readAsArrayBuffer(file);
+    }catch(_){failure();}
+});
+// J.2 播放控制
+document.getElementById('playBtn').addEventListener('click',function(){
+    if(!previewNotes.length){showToast(t("3ae0"),'warn');return;}
+    if(isPlaying)pausePreview();
+    else playPreviewOnClick();
+});
+document.getElementById('stopBtn').addEventListener('click',stopPreview);
+document.getElementById('previewSpeed').addEventListener('input',updateSpeed);
+// J.3 移调与音色模式
+document.getElementById('octaveShift').addEventListener('change',updateRenderAndRestoreState);
+function bindScoreboardInput(){
+    const el=document.getElementById('scoreboardName');
+    function update(){
+        el.value=getScoreboardName();
+        if(!currentNotes.length)refreshScoreboardExamples();
+        else if(el.value!==lastCompilation?.options.scoreboardName)updateRenderAndRestoreState();
+    }
+    window.flushScoreboardUpdate=update;
+    el.addEventListener('change',update);
+    el.addEventListener('blur',update);
+}
+bindScoreboardInput();
+document.querySelectorAll('input[name="soundMode"]').forEach(radio=>{
+    radio.addEventListener('change',function(){
+        const customInput=document.getElementById('customSoundInput');
+        if(this.value==='custom'){customInput.style.display='inline-block';customInput.disabled=false;}
+        else{customInput.style.display='none';customInput.disabled=true;}
+        updateRenderAndRestoreState();
+    });
+});
+document.getElementById('customSoundInput').addEventListener('blur',function(){
+    if(document.querySelector('input[name="soundMode"]:checked').value==='custom'){
+        const filtered=sanitizeCustomSound(this.value);
+        this.value=filtered;
+        updateRenderAndRestoreState();
+    }
+});
+document.querySelectorAll('input[name="targetPlatform"]').forEach(radio=>{
+    radio.addEventListener('change',function(){
+        const platform=this.value;
+        if(!currentNotes.length)refreshScoreboardExamples();
+        if(platform==='java'){
+            const customRadio=document.querySelector('input[name="soundMode"][value="custom"]');
+            customRadio.disabled=true;
+            if(document.querySelector('input[name="soundMode"]:checked').value==='custom'){
+                document.querySelector('input[name="soundMode"][value="multi"]').checked=true;
+                document.getElementById('customSoundInput').style.display='none';
+                document.getElementById('customSoundInput').disabled=true;
+            }
+        }else{
+            document.querySelector('input[name="soundMode"][value="custom"]').disabled=false;
+        }
+        updateRenderAndRestoreState();
+    });
+});
+document.getElementById('enableVelocity').addEventListener('change',function(){updateRenderAndRestoreState();});
+// J.4 复制与导出
+document.getElementById('copyCycle').addEventListener('click',()=>{
+    if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
+    const cmd=document.querySelector('#cycleCmd pre')?.innerText||'';
+    copyToClipboard(cmd,null,null);
+});
+document.getElementById('copyAll').addEventListener('click',()=>{
+    if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
+    if(!lastChainCmds.length){showToast(t("107b"),'warn');return;}
+    copyToClipboard(lastChainCmds.map(c=>c.cmd).join('\n\n'),null,null);
+    showToast(t("c7fc",{n:lastChainCmds.length}),'ok');
+});
+// K 页面初始化
+window.addEventListener('DOMContentLoaded',function(){
+    applyI18n();
+    initLangSelect();
+    window.addEventListener('error',function(ev){
+        if(!ev||!ev.message)return;
+        showToast(t("c485")+ev.message,'error');
+    });
+    window.addEventListener('unhandledrejection',function(ev){
+        const r=ev&&ev.reason;
+        const m=(r&&r.message)?r.message:String(r||t("ce51"));
+        showToast(t("edaa")+m,'error');
+    });
+    try{initApiPanel();}catch(e){apiClient=null;console.warn(t("a964"),e);}
+    if(!apiClient){
+        document.getElementById('openPlaylistBtn').disabled=true;
+        apiSetOnline(false);
+    }
+    document.getElementById('playBtn').innerHTML=`${ICON_PLAY} ${t("29ab")}`;
+    document.getElementById('stopBtn').innerHTML=`${ICON_STOP} ${t("4b7f")}`;
+    var modal=document.getElementById('updateModal');
+    var closeBtn=document.getElementById('modalCloseBtn');
+    const initialMode=document.querySelector('input[name="soundMode"]:checked').value;
+    const customInput=document.getElementById('customSoundInput');
+    if(initialMode==='custom'){customInput.style.display='inline-block';customInput.disabled=false;}
+    else{customInput.style.display='none';customInput.disabled=true;}
+    document.getElementById('customSoundInput').disabled=(initialMode!=='custom');
+    if(noticeDisabled()){
+        modal.classList.add('hidden');
+        document.body.style.overflow='';
+    }else{
+        modal.classList.remove('hidden');
+        document.body.style.overflow='hidden';
+        try{ if(typeof initAnnouncements==='function')initAnnouncements(); }catch(e){ console.warn(t("b395"),e); }
+    }
+    if(closeBtn)closeBtn.addEventListener('click',function(){setTimeout(function(){if(typeof maybeOpenPendingShare==='function')maybeOpenPendingShare();},0);});
+    closeBtn.addEventListener('click',function(){
+        modal.classList.add('hidden');
+        document.body.style.overflow='';
+    });
+    if(typeof initShareUi==='function')initShareUi();
+    cachedOctaveShift=parseInt(document.getElementById('octaveShift').value)||0;
+    refreshScoreboardExamples();
+    elProgressFill=document.getElementById('progressFill');
+    elTickDisplay=document.getElementById('tickDisplay');
+    initProgressBar();
+    document.getElementById('chainList').addEventListener('click',function(e){
+        const btn=e.target.closest('.copy-btn');
+        if(!btn)return;
+        if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
+        const idx=parseInt(btn.dataset.idx,10);
+        const block=document.getElementById(`cmd-block-${idx}`);
+        if(block&&lastChainCmds[idx])copyToClipboard(lastChainCmds[idx].cmd,block.querySelector('.copy-btn'),block);
+    });
+    preloadAllSamples();
+    initWaterfall(null,0);
+    document.getElementById('waterfallCanvas').addEventListener('click',function(){
+        if(lowPerformanceMode)exitLowPerformanceMode();
+    });
+    if(apiClient){loadPlaylist();initSharedSong();}
+    initImportCanvas();
+    const loadingEl=document.getElementById('loadingOverlay');
+    if(loadingEl){
+        requestAnimationFrame(()=>{
+            loadingEl.classList.add('hidden');
+            document.body.classList.remove('loading');
+            setTimeout(()=>loadingEl.remove(),400);
+        });
+    }
+});
+// L 瀑布图
+// L.1 瀑布图常量与状态
+const WF_BASE_HEIGHT=220;
+const WF_INSTRUMENT_COLORS=['#3C6B9A','#538359','#A06D6E','#ADAD3C','#996B98','#7C5950','#A5A167','#B13CB1','#658F99','#B1B1B1','#3C8CAB','#B14447','#B06847','#3CB13C','#A53C64','#696969'];
+function getInstrumentColor(id){return WF_INSTRUMENT_COLORS[id%WF_INSTRUMENT_COLORS.length]||'#888888';}
+let waterfallCtx=null,waterfallCanvas=null,waterfallWidth=0,waterfallHeight=WF_BASE_HEIGHT,waterfallRafId=null,waterfallAllNotes=[],waterfallWindowTicks=10,resizeObserver=null,waterfallMinKey=0,waterfallMaxKey=127,waterfallBuckets=new Map(),waterfallNeedsDraw=false,waterfallDisplayTick=null,lowPerformanceMode=false,dropStatEnabled=true,dropStatAccum=0,dropStatLastCheck=0;
+const LOW_PERF_DROP_THRESHOLD=5;
+const LOW_PERF_CHECK_INTERVAL=1000;
+// L.2 初始化瀑布图
+function initWaterfall(notes,songLength){
+    const canvas=document.getElementById('waterfallCanvas');
+    if(!canvas)return;
+    waterfallCanvas=canvas;
+    waterfallCtx=canvas.getContext('2d');
+    waterfallHeight=WF_BASE_HEIGHT;
+    waterfallAllNotes=notes||[];
+    waterfallBuckets=notes===previewNotes?previewNotesByTick:indexNotesByTick(waterfallAllNotes);
+    if(waterfallAllNotes.length>0){
+        let minKey=Infinity,maxKey=-Infinity;
+        for(const n of waterfallAllNotes){if(n.key<minKey)minKey=n.key;if(n.key>maxKey)maxKey=n.key;}
+        minKey=minKey-3;
+        maxKey=maxKey+3;
+        if(minKey<0)minKey=0;
+        if(maxKey-minKey<6){const mid=(minKey+maxKey)/2;minKey=mid-3;maxKey=mid+3;if(minKey<0)minKey=0;}
+        waterfallMinKey=minKey;
+        waterfallMaxKey=maxKey;
+    }else{waterfallMinKey=0;waterfallMaxKey=127;}
+    const dpr=window.devicePixelRatio||1;
+    const rect=canvas.getBoundingClientRect();
+    const displayWidth=rect.width||canvas.parentElement.clientWidth||600;
+    canvas.width=displayWidth*dpr;
+    canvas.height=WF_BASE_HEIGHT*dpr;
+    canvas.style.width=displayWidth+'px';
+    canvas.style.height=WF_BASE_HEIGHT+'px';
+    waterfallWidth=displayWidth;
+    const legendEl=document.getElementById('wfLegend');
+    if(legendEl&&waterfallAllNotes.length>0){
+        const uniqueInstruments=[...new Set(waterfallAllNotes.map(n=>n.instrument))].slice(0,16);
+        legendEl.innerHTML=uniqueInstruments.map(id=>{
+            const name=INSTRUMENT_SOUND_MAP[id]||id;
+            const color=getInstrumentColor(id);
+            return`<span class="legend-item"><span class="legend-dot" style="background:${color};"></span>${name}</span>`;
+        }).join('');
+        if(uniqueInstruments.length===0)legendEl.innerHTML='<span style="color:var(--text-muted);font-size:11px;">'+t("3a25")+'</span>';
+    }else if(legendEl)legendEl.innerHTML='<span data-i18n="12bd" style="color:var(--text-muted);font-size:11px;">'+t("12bd")+'</span>';
+    const noteCountEl=document.getElementById('wfNoteCount');
+    if(noteCountEl)noteCountEl.textContent=t("0cee",{n:waterfallAllNotes.length});
+    drawWaterfall();
+    if(window.ResizeObserver){
+        if(resizeObserver)resizeObserver.disconnect();
+        const wrapper=document.getElementById('waterfallWrapper');
+        resizeObserver=new ResizeObserver(()=>{resizeWaterfall();});
+        resizeObserver.observe(wrapper);
+    }
+    window.removeEventListener('resize',resizeWaterfall);
+    window.addEventListener('resize',resizeWaterfall);
+    window.removeEventListener('orientationchange',resizeWaterfall);
+    window.addEventListener('orientationchange',resizeWaterfall);
+    requestWaterfallDraw();
+}
+// L.3 绘制瀑布图
+let wfColorCache=null;
+function getWfColors(){
+    if(wfColorCache)return wfColorCache;
+    const s=getComputedStyle(document.documentElement);
+    wfColorCache={
+        bg:s.getPropertyValue('--bg-waterfall').trim()||'#0a151a',
+        grid:s.getPropertyValue('--border-waterfall-grid').trim()||'#1a2a32',
+        current:s.getPropertyValue('--border-waterfall-current').trim()||'#57b984',
+        noteStroke:s.getPropertyValue('--waterfall-note-stroke').trim()||'#ffffff',
+        progressTrack:s.getPropertyValue('--bg-progress-track').trim()||'#2a3d3f'
+    };
+    return wfColorCache;
+}
+function drawWaterfall(){
+    if(lowPerformanceMode){drawLowPerfMessage();return;}
+    const ctx=waterfallCtx;
+    const canvas=waterfallCanvas;
+    if(!ctx||!canvas)return;
+    const C=getWfColors();
+    const bgColor=C.bg;
+    const gridColor=C.grid;
+    const currentLineColor=C.current;
+    const noteStrokeColor=C.noteStroke;
+    const progressTrackColor=C.progressTrack;
+    const VISUAL_DELAY_TICKS=0.5;
+    const DRAG_SMOOTH_K=0.25;
+    const DRAG_SNAP_THRESHOLD=60;
+    let targetTick;
+    let useSmooth=false;
+    if(isDraggingProgress&&dragTargetTick!==undefined){targetTick=dragTargetTick-VISUAL_DELAY_TICKS;useSmooth=true;}
+    else if(isPlaying){const tickDuration=previewTimePerTick/previewSpeed;targetTick=(performance.now()-playbackStartTime)/tickDuration-VISUAL_DELAY_TICKS;}
+    else targetTick=previewCurrentTick-VISUAL_DELAY_TICKS;
+    if(targetTick>previewSongLength)targetTick=previewSongLength;
+    if(!useSmooth)waterfallDisplayTick=targetTick;
+    else if(waterfallDisplayTick===null)waterfallDisplayTick=targetTick;
+    else{
+        const diff=targetTick-waterfallDisplayTick;
+        if(Math.abs(diff)>DRAG_SNAP_THRESHOLD)waterfallDisplayTick=targetTick;
+        else{
+            waterfallDisplayTick+=diff*DRAG_SMOOTH_K;
+            if(Math.abs(targetTick-waterfallDisplayTick)<0.01)waterfallDisplayTick=targetTick;
+        }
+    }
+    const displayTick=waterfallDisplayTick;
+    const displayWidth=waterfallWidth;
+    const displayHeight=waterfallHeight;
+    const dpr=window.devicePixelRatio||1;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.scale(dpr,dpr);
+    ctx.fillStyle=bgColor;
+    ctx.fillRect(0,0,displayWidth,displayHeight);
+    const minKey=waterfallMinKey;
+    const maxKey=waterfallMaxKey;
+    const keyRange=maxKey-minKey;
+    const byKey=new Map();
+    ctx.strokeStyle=gridColor;
+    ctx.lineWidth=0.5;
+    const startGrid=Math.ceil(minKey/12)*12;
+    for(let k=startGrid;k<=maxKey;k+=12){
+        const x=((k-minKey)/keyRange)*displayWidth;
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,displayHeight);
+        ctx.stroke();
+    }
+    ctx.strokeStyle=currentLineColor;
+    ctx.lineWidth=2;
+    ctx.setLineDash([4,8]);
+    ctx.beginPath();
+    ctx.moveTo(0,displayHeight-2);
+    ctx.lineTo(displayWidth,displayHeight-2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=progressTrackColor;
+    ctx.font='10px monospace';
+    ctx.fillText('@ ZeroRaltal',4,14);
+    const windowTicks=waterfallWindowTicks;
+    const noteHeight=16;
+    const noteWidthBase=Math.max(4,(displayWidth/keyRange)*0.7);
+    const TOP_BUFFER_TICKS=3;
+    const drawStart=Math.floor(displayTick);
+    const drawEnd=Math.ceil(displayTick+windowTicks+TOP_BUFFER_TICKS);
+    const FADE_COLOR='#cccccc';
+    for(let t=drawStart;t<=drawEnd;t++){
+        const arr=waterfallBuckets.get(t);
+        if(!arr)continue;
+        const ratio=(t-displayTick)/windowTicks;
+        const y=displayHeight*(1-ratio)-noteHeight/2;
+        const noteBottom=y+noteHeight;
+        const noteCenter=y+noteHeight/2;
+        if(noteBottom<0)continue;
+        if(noteCenter>displayHeight)continue;
+        const isFading=noteBottom>=displayHeight;
+        byKey.clear();
+        for(let i=0;i<arr.length;i++){
+            const n=arr[i];
+            let group=byKey.get(n.key);
+            if(!group){group=[];byKey.set(n.key,group);}
+            group.push(n);
+        }
+        for(const[key,notes]of byKey){
+            const x=((key-minKey)/keyRange)*displayWidth;
+            const clampedX=Math.max(0,Math.min(x,displayWidth));
+            const drawX=clampedX-noteWidthBase/2;
+            if(isFading){
+                ctx.globalAlpha=1.0;
+                ctx.fillStyle=FADE_COLOR;
+                ctx.fillRect(drawX,y,noteWidthBase,noteHeight);
+                ctx.strokeStyle=FADE_COLOR;
+                ctx.lineWidth=0.5;
+                ctx.strokeRect(drawX,y,noteWidthBase,noteHeight);
+            }else if(notes.length===1){
+                const n=notes[0];
+                const color=getInstrumentColor(n.instrument);
+                const alpha=0.7+(n.velocity||80)/200;
+                ctx.globalAlpha=Math.min(1,alpha*0.85);
+                ctx.fillStyle=color;
+                ctx.fillRect(drawX,y,noteWidthBase,noteHeight);
+                ctx.globalAlpha=1.0;
+                ctx.strokeStyle=noteStrokeColor;
+                ctx.lineWidth=0.5;
+                ctx.strokeRect(drawX,y,noteWidthBase,noteHeight);
+            }else{
+                const colors=[];
+                const seen=new Set();
+                for(let k=0;k<notes.length;k++){
+                    const c=getInstrumentColor(notes[k].instrument);
+                    if(!seen.has(c)){seen.add(c);colors.push(c);}
+                }
+                ctx.globalAlpha=1.0;
+                drawStripedRect(ctx,drawX,y,noteWidthBase,noteHeight,colors);
+                ctx.globalAlpha=1.0;
+                ctx.strokeStyle=noteStrokeColor;
+                ctx.lineWidth=0.5;
+                ctx.strokeRect(drawX,y,noteWidthBase,noteHeight);
+            }
+        }
+    }
+}
+// L.4 低性能模式绘制
+function drawLowPerfMessage(){
+    const ctx=waterfallCtx;
+    const canvas=waterfallCanvas;
+    if(!ctx||!canvas)return;
+    const rootStyles=getComputedStyle(document.documentElement);
+    const bgColor=rootStyles.getPropertyValue('--bg-waterfall').trim()||'#0a151a';
+    const textColor=rootStyles.getPropertyValue('--text-primary').trim()||'#ffffff';
+    const accentColor=rootStyles.getPropertyValue('--border-waterfall-current').trim()||'#57b984';
+    const displayWidth=waterfallWidth;
+    const displayHeight=waterfallHeight;
+    const dpr=window.devicePixelRatio||1;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.scale(dpr,dpr);
+    ctx.fillStyle=bgColor;
+    ctx.fillRect(0,0,displayWidth,displayHeight);
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.font='14px monospace';
+    ctx.fillStyle=textColor;
+    ctx.fillText(t("e7f1"),displayWidth/2,displayHeight/2-14);
+    ctx.fillStyle=accentColor;
+    ctx.fillText(t("0456"),displayWidth/2,displayHeight/2+14);
+    ctx.textAlign='start';
+    ctx.textBaseline='alphabetic';
+}
+function enterLowPerformanceMode(){
+    if(lowPerformanceMode)return;
+    lowPerformanceMode=true;
+    dropStatEnabled=false;
+    dropStatAccum=0;
+    document.querySelectorAll('.cmd-block.playing').forEach(el=>el.classList.remove('playing'));
+    window._lastHighlighted=null;
+    if(waterfallRafId){cancelAnimationFrame(waterfallRafId);waterfallRafId=null;}
+    drawWaterfall();
+}
+function exitLowPerformanceMode(){
+    if(!lowPerformanceMode)return;
+    lowPerformanceMode=false;
+    ensureWaterfallRunning();
+}
+// L.5 条纹矩形与循环
+function drawStripedRect(ctx,x,y,w,h,colors){
+    const n=colors.length;
+    if(n===1){ctx.fillStyle=colors[0];ctx.fillRect(x,y,w,h);return;}
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x,y,w,h);
+    ctx.clip();
+    const cx=x+w/2;
+    const cy=y+h/2;
+    ctx.translate(cx,cy);
+    ctx.rotate(-Math.PI/4);
+    const totalSpan=(w+h)/Math.SQRT2+4;
+    const stripeWidth=totalSpan/n;
+    const drawLen=totalSpan+w+h;
+    if(stripeWidth<1.5){ctx.fillStyle=colors[0];ctx.fillRect(-drawLen/2,-drawLen/2,drawLen,drawLen);ctx.restore();return;}
+    const startX=-totalSpan/2;
+    for(let i=0;i<n;i++){ctx.fillStyle=colors[i];ctx.fillRect(startX+i*stripeWidth,-drawLen/2,stripeWidth,drawLen);}
+    ctx.restore();
+}
+function waterfallLoop(timestamp){
+    if(!waterfallCanvas){waterfallRafId=null;return;}
+    drawWaterfall();
+    if(lowPerformanceMode){waterfallRafId=null;return;}
+    if(isPlaying||isDraggingProgress)waterfallRafId=requestAnimationFrame(waterfallLoop);
+    else if(waterfallNeedsDraw){waterfallNeedsDraw=false;waterfallRafId=requestAnimationFrame(waterfallLoop);}
+    else waterfallRafId=null;
+}
+function ensureWaterfallRunning(){if(waterfallRafId)return;if(!waterfallCanvas)return;waterfallRafId=requestAnimationFrame(waterfallLoop);}
+function requestWaterfallDraw(){waterfallNeedsDraw=true;ensureWaterfallRunning();}
+function clearWaterfall(){if(waterfallCtx&&waterfallCanvas){waterfallNeedsDraw=true;ensureWaterfallRunning();}}
+function resizeWaterfall(){
+    const canvas=waterfallCanvas;
+    if(!canvas||!waterfallCtx)return;
+    const parent=canvas.parentElement;
+    const displayWidth=parent?parent.clientWidth:window.innerWidth-40;
+    const displayHeight=WF_BASE_HEIGHT;
+    const dpr=window.devicePixelRatio||1;
+    canvas.width=displayWidth*dpr;
+    canvas.height=displayHeight*dpr;
+    canvas.style.width=displayWidth+'px';
+    canvas.style.height=displayHeight+'px';
+    waterfallCtx.setTransform(1,0,0,1,0,0);
+    waterfallWidth=displayWidth;
+    drawWaterfall();
+}
+// M 主题切换
+let importColorCache=null;
+(function initTheme(){
+    const STORAGE_KEY='cbnote_theme';
+    const select=document.getElementById('themeSelect');
+    if(!select)return;
+    const mq=window.matchMedia('(prefers-color-scheme: dark)');
+    const systemTheme=()=>mq.matches?'dark':'light';
+    function applyTheme(choice){
+        const theme=choice==='auto'?systemTheme():choice;
+        const root=document.documentElement;
+        root.setAttribute('data-theme',theme);
+        select.value=choice;
+        try{localStorage.setItem(STORAGE_KEY,choice);}catch(_){}
+        wfColorCache=null;
+        importColorCache=null;
+        if(typeof requestWaterfallDraw==='function')requestWaterfallDraw();
+        if(typeof drawImportCanvas==='function')drawImportCanvas();
+    }
+    function loadTheme(){
+        let saved;
+        try{saved=localStorage.getItem(STORAGE_KEY);}catch(_){}
+        if(saved==='classic'||saved==='dark-yellow')saved='dark';
+        if(saved==='light-blue')saved='light';
+        if(saved==='dark'||saved==='light'||saved==='auto')return saved;
+        return 'auto';
+    }
+    select.addEventListener('change',function(){applyTheme(this.value);});
+    const onSystemChange=function(){if(select.value==='auto')applyTheme('auto');};
+    if(mq.addEventListener)mq.addEventListener('change',onSystemChange);
+    else if(mq.addListener)mq.addListener(onSystemChange);
+    applyTheme(loadTheme());
+})();
+// N CBND 文件操作
+// N.5 公告
+const ANN_PAGE_SIZE=5;
+let annOffset=0;
+let annTotal=0;
+let annLoading=false;
+let annLoaded=false;
+function annRenderOne(a){
+    const parts=[];
+    // 公告由服务端下发，内容按原样作为 HTML 渲染：标签直接生效，不转义
+    const head=(a.date?a.date+' ':'')+(a.title||'');
+    parts.push('<h3>'+(head||'&nbsp;')+'</h3>');
+    for(const it of (a.items||[])){
+        const html=String(it.html||'');
+        parts.push('<h3'+(it.highlight?' class="ann-hl"':'')+'>'+html+'</h3>');
+    }
+    return '<div class="ann-item">'+parts.join('\n')+'</div>';
+}
+async function annLoad(reset){
+    if(annLoading)return;
+    if(reset){
+        annOffset=0;
+        annLoaded=false;
+    }
+    annLoading=true;
+    const statusEl=document.getElementById('annStatus');
+    const moreBtn=document.getElementById('annMoreBtn');
+    if(statusEl)statusEl.textContent=reset?'':t("2e7e");
+    try{
+        const d=await apiClient.announcements({limit:ANN_PAGE_SIZE,offset:annOffset});
+        annTotal=d.total;
+        const sub=document.getElementById('annSubtitle');
+        if(sub&&reset)sub.innerHTML=d.subtitle||'';
+        const list=document.getElementById('annList');
+        if(list){
+            if(reset)list.innerHTML='';
+            if(!d.items||d.items.length===0){
+                if(reset){
+                    list.innerHTML='<h3 style="color:var(--text-muted); font-weight:400;">'+t("8934")+'</h3>';
+                }
+            }else{
+                list.insertAdjacentHTML('beforeend',d.items.map(annRenderOne).join(''));
+                annOffset+=d.items.length;
+            }
+        }
+        if(statusEl){
+            statusEl.textContent=annOffset>0?t("65de",{shown:annOffset,total:annTotal}):'';
+        }
+        if(moreBtn){
+            moreBtn.style.display=(annOffset<annTotal)?'':'none';
+        }
+        annLoaded=true;
+    }catch(e){
+        const raw=apiErrorMessage(e);
+        if(reset)document.getElementById('annList').textContent='';
+        if(statusEl)statusEl.textContent=t("b395")+raw;
+        if(moreBtn)moreBtn.style.display='';
+        showToast(t("4798")+raw,'error');
+    }finally{
+        annLoading=false;
+    }
+}
+function initAnnouncements(){
+    if(noticeDisabled())return;
+    if(!apiClient){
+        document.getElementById('annList').textContent=t("5880");
+        return;
+    }
+    const moreBtn=document.getElementById('annMoreBtn');
+    if(moreBtn){
+        moreBtn.addEventListener('click',function(){annLoad(!annLoaded);});
+    }
+    annLoad(true);
+}
+// O 在线歌单
+// O.1 加载歌单
+let apiSourceLabel='';
+function updatePlaylistSource(label){
+    apiSourceLabel=label||'';
+    const el=document.getElementById('playlistSource');
+    if(!el)return;
+    if(label){
+        el.textContent=t("9d5f",{src:label});
+        el.style.display='';
+    }else{
+        el.textContent='';
+        el.style.display='none';
+    }
+}
+// O.2 渲染快捷歌曲
+let lastLatestSongs=null;
+function renderLatestSongs(songs){
+    lastLatestSongs=songs||null;
+    const container=document.getElementById('latestSongs');
+    if(!container)return;
+    if(!songs||songs.length===0){
+        container.innerHTML='<span style="color:var(--text-muted); font-size:13px;">'+t("69c5")+'</span>';
+        return;
+    }
+    container.replaceChildren(...songs.map(song=>classicSongCard(song,true)));
+}
+const classicSelectionSource = (id, options) => apiClient.download(id, options);
+let classicSelection=null,classicSelectionFeedback=null,classicCardSequence=0;
+function renderClassicSelectionStatus(){
+    document.querySelectorAll('[data-selection-panel]').forEach(panel=>{
+        const inModal=!!panel.closest('#playlistModal');
+        const feedback=classicSelectionFeedback?.inModal===inModal?classicSelectionFeedback:null;
+        panel.querySelector('[role="status"]').textContent=feedback?t(feedback.key,feedback.vars):'';
+        panel.querySelector('.pl-selection-cancel').hidden=classicSelection?.inModal!==inModal;
+    });
+}
+function classicSelectionStatus(inModal,key,vars={}){
+    classicSelectionFeedback={inModal,key,vars};
+    renderClassicSelectionStatus();
+}
+function cancelClassicSelection(inModal){
+    if(classicSelection?.inModal!==inModal)return;
+    if(classicSelection.load===activeFileLoad)beginFileLoad();
+}
+document.querySelectorAll('.pl-selection-cancel').forEach(button=>{
+    button.onclick=()=>cancelClassicSelection(!!button.closest('#playlistModal'));
+});
+async function selectClassicSong(song,inModal){
+    if(!classicSelectionSource||!apiClient)return;
+    const id=String(song.id);
+    if(classicSelection?.id===id)return;
+    // Activate Web Audio during the click. The score may arrive after activation expires.
+    prepareAudioPlayback();
+    const load=beginFileLoad(),name=song.name;
+    const selection={load,inModal,id};
+    classicSelection=selection;
+    restoreFileInput();
+    classicSelectionStatus(inModal,'classicLoadingSong',{name});
+    const cancel=()=>{
+        if(classicSelection!==selection)return;
+        classicSelection=null;
+        classicSelectionStatus(inModal,'classicCancelledSong');
+    };
+    load.signal?.addEventListener('abort',cancel,{once:true});
+    try{
+        const buffer=await classicSelectionSource(id,{signal:load.signal});
+        if(load!==activeFileLoad||load.signal?.aborted)return;
+        const loaded=loadScore(buffer,'cbnd',undefined,{load,fileName:name,origin:'online',songId:id});
+        if(load!==activeFileLoad||load.signal?.aborted)return;
+        if(!loaded){
+            classicSelectionStatus(inModal,'classicSongFailed',{name,reason:t('classicSongInvalid')});
+            return;
+        }
+        classicSelection=null;
+        if(inModal)closePlaylist();
+        classicSelectionFeedback=null;
+        void playPreviewOnClick(()=>classicSelectionStatus(false,'classicPlayManually',{name}));
+    }catch(error){
+        if(load!==activeFileLoad||load.signal?.aborted)return;
+        const reason=downloadErrorText(error);
+        classicSelectionStatus(inModal,'classicSongFailed',{name,reason});
+        failFileLoad(load,t('classicSongFailed',{name,reason}));
+    }finally{
+        load.signal?.removeEventListener('abort',cancel);
+        if(classicSelection===selection)classicSelection=null;
+        renderClassicSelectionStatus();
+    }
+}
+function classicSongCard(song,recommendation=false){
+    const node=(tag,className,text)=>{
+        const el=document.createElement(tag);
+        el.className=className;
+        if(text!=null)el.textContent=String(text);
+        return el;
+    };
+    const card=node('article','playlist-item pl-song-card');
+    const title=node('span','pl-card-name',song.name);
+    card.dataset.id=String(song.id);
+    card.dataset.type=song.type||'cbnd';
+    card.dataset.name=song.name;
+    card.toggleAttribute('data-read-only',!classicSelectionSource);
+    const main=node('div','pl-song-main');
+    const play=node('button','pl-song-play');
+    play.type='button';
+    play.disabled=!classicSelectionSource;
+    if(classicSelectionSource)play.innerHTML=ICON_PLAY;
+    play.append(title);
+    const details=node('button','pl-song-detail-toggle ghost-btn');
+    details.type='button';
+    details.setAttribute('aria-expanded','false');
+    const panel=node('div','pl-song-detail');
+    panel.id='classicSongDetail'+(++classicCardSequence);
+    panel.hidden=true;
+    details.setAttribute('aria-controls',panel.id);
+    const head=node('div','pl-card-head','#'+song.id);
+    const badge=recommendation?node('span','badge',song.type||'cbnd'):null;
+    main.append(play);
+    if(badge)main.append(badge);
+    main.append(details);
+    card.append(main,panel);
+    const detailStatus=node('div','pl-card-source');
+    detailStatus.setAttribute('role','status');
+    const values=node('div','pl-card-detail-values');
+    panel.append(head,values,detailStatus);
+    let info=song,detailState='',checking=false,checked=false;
+    card.refreshLabels=()=>{
+        details.textContent=t('classicSongDetails');
+        details.setAttribute('aria-label',t('classicDetailsFor',{name:song.name}));
+        play.title=t(classicSelectionSource?'classicPlaySong':'classicPlayUnavailable',{name:song.name});
+        play.setAttribute('aria-label',play.title);
+        head.replaceChildren('#'+song.id);
+        if(info.supportsLoop)head.append(node('span','pl-badge',t('6095')));
+        const meta=node('div','pl-card-meta');
+        if(info.durationSec!=null)meta.append(node('span','',fmtDuration(info.durationSec)));
+        if(info.instrumentGroups!=null)meta.append(node('span','',info.instrumentGroups+' CB'));
+        if(info.tempo!=null)meta.append(node('span','',info.tempo+' t/s'));
+        if(info.downloads!=null)meta.append(node('span','','↓'+info.downloads));
+        const rights=node('div','pl-card-rights');
+        const source=plSourceLabel(info.sourceType),license=plLicenseLabel(info.licenseType);
+        if(source)rights.append(node('span','pl-badge pl-source',source));
+        if(license)rights.append(node('span','pl-badge pl-license',license));
+        values.replaceChildren(meta,rights);
+        if(info.source)values.append(node('div','pl-card-source',t('61e2')+': '+info.source));
+        if(info.geo)values.append(node('div','pl-card-geo',t('cab1',{where:String(info.geo).trim()}).trim()));
+        detailStatus.textContent=detailState?t(detailState):'';
+    };
+    details.onclick=async()=>{
+        panel.hidden=!panel.hidden;
+        details.setAttribute('aria-expanded',String(!panel.hidden));
+        if(panel.hidden||!recommendation||info.durationSec!=null||checking||checked||!apiClient?.detail)return;
+        checking=true;
+        detailState='17b1';
+        card.refreshLabels();
+        try{
+            const data=await apiClient.detail(song.id);
+            if(String(data.id)!==String(song.id))throw Error();
+            info={...song,...data,name:data.name||song.name,source:data.source||song.source,geo:data.geo||song.geo};
+            checked=true;
+            detailState='';
+        }catch(_){detailState='classicDetailUnavailable';}
+        finally{
+            checking=false;
+            if(card.isConnected)card.refreshLabels();
+        }
+    };
+    function playSelection(){selectClassicSong(song,!recommendation);}
+    play.onclick=playSelection;
+    card.onclick=event=>{
+        if(event.target.closest('button,.pl-song-detail')||window.getSelection()?.toString().trim())return;
+        playSelection();
+    };
+    card.refreshLabels();
+    return card;
+}
+// O.3 在线选歌和分享下载复用同一条路径。详情缺失不影响 CBND 下载。
+async function loadOnlineSong(id,displayName,shared=false,load=beginFileLoad()){
+    restoreFileInput();
+    const options={signal:load.signal};
+    try{
+        let meta=null;
+        if(shared){
+            try{meta=await apiClient.detail(id,options);}catch(_){}
+            if(load!==activeFileLoad)return false;
+        }
+        const buffer=await apiClient.download(id,options);
+        if(load!==activeFileLoad)return false;
+        const name=String(meta?.name||displayName||'').trim()||('song-'+id);
+        const shareParams=shared?decodeShareParams(new URLSearchParams(location.search).get('pmt')):null;
+        if(!loadAndParseBuffer(buffer,'cbnd',name,'online',!shared,{load,songId:String(id),shareParams}))return false;
+        if(shared){
+            pendingShareSong={meta,songId:id};
+            maybeOpenPendingShare();
+        }
+        return true;
+    }catch(e){
+        if(load!==activeFileLoad||load.signal?.aborted)return false;
+        const reason=downloadErrorText(e);
+        return failFileLoad(load,t(shared?"0579":"38d2",{reason}));
+    }
+}
+function loadSongFromPlaylist(path,type,name){
+    const id=songIdFromFile(path);
+    return id&&type==='cbnd'?loadOnlineSong(id,name):Promise.resolve(false);
+}
+function initSharedSong(){
+    const id=sharedSongId();
+    return id&&apiClient?loadOnlineSong(id,'',true):Promise.resolve(false);
+}
+// 经典页的分享控件和弹窗。
+function writeShareParams(settings){
+    document.getElementById('octaveShift').value=String(settings.oct);
+    document.querySelector('input[name="targetPlatform"][value="'+settings.plat+'"]').checked=true;
+    document.querySelector('input[name="soundMode"][value="custom"]').disabled=settings.plat==='java';
+    document.querySelector('input[name="soundMode"][value="'+settings.mode+'"]').checked=true;
+    const custom=document.getElementById('customSoundInput');
+    custom.disabled=settings.mode!=='custom';
+    custom.style.display=custom.disabled?'none':'inline-block';
+    if(!custom.disabled)custom.value=settings.custom;
+    document.getElementById('enableVelocity').checked=!!settings.vel;
+    document.getElementById('scoreboardName').value=settings.sb;
+}
+function closeShareCard(modal){
+    modal.classList.add('hidden');
+    document.body.style.overflow='';
+}
+function openShareModal(meta,songId){
+    const modal=document.getElementById('shareModal');
+    const card=document.getElementById('shareCard');
+    const note=document.getElementById('shareParamsNote');
+    if(!modal||!card)return;
+    card.innerHTML=shareCardHtml(meta,songId);
+    if(note)note.classList.toggle('hidden',!shareParamsImported);
+    modal.classList.remove('hidden');
+    document.body.style.overflow='hidden';
+}
+function maybeOpenPendingShare(){
+    if(!pendingShareSong)return;
+    const modal=document.getElementById('updateModal');
+    if(modal&&!modal.classList.contains('hidden'))return;
+    const p=pendingShareSong;
+    pendingShareSong=null;
+    openShareModal(p.meta,p.songId);
+}
+function initShareUi(){
+    const btn=document.getElementById('shareBtn');
+    if(btn){
+        btn.addEventListener('click',function(){
+            const origin=currentFileOrigin;
+            if(!currentSongId||origin!=='online'){
+                if(origin==='local'||origin==='online')showToast(t("54ac"),'warn');
+                else showToast(t("4704"),'warn');
+                return;
+            }
+            const file=currentFile;
+            const link=buildShareLink(currentSongId);
+            const markCopied=function(){
+                btn.classList.add('copied');
+                btn.textContent=t("3887");
+                if(shareBtnTimer)clearTimeout(shareBtnTimer);
+                shareBtnTimer=setTimeout(function(){
+                    btn.classList.remove('copied');
+                    btn.textContent=t("4f85");
+                },2500);
+            };
+            const writeClip=function(){
+                if(navigator.clipboard&&navigator.clipboard.writeText){
+                    return navigator.clipboard.writeText(link).then(function(){return true;}).catch(function(){
+                        return file===currentFile&&fallbackCopy(link);
+                    });
+                }
+                return Promise.resolve(fallbackCopy(link));
+            };
+            markCopied();
+            writeClip().then(function(ok){if(file===currentFile&&!ok){showToast(t("aad6"),'error');}});
+        });
+    }
+    const modal=document.getElementById('shareModal');
+    const closeBtn=document.getElementById('shareCloseBtn');
+    const close=function(){if(modal)modal.classList.add('hidden');document.body.style.overflow='';};
+    if(closeBtn)closeBtn.addEventListener('click',close);
+    if(modal)modal.addEventListener('click',function(e){if(e.target===this)close();});
+}
+// O.3 解析并渲染（autoPlay 传 false 时加载后不自动播放）
+function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,{
+    load=beginFileLoad(),songId=songIdFromFile(fileName),shareParams=null
+}={}){
+    if(!loadScore(arrayBuffer,fileType,undefined,{
+        load,fileName,origin:origin==='online'?'online':'local',songId,shareParams
+    }))return false;
+    if(autoPlay!==false&&previewNotes.length){
+        const file=currentFile;
+        setTimeout(()=>{
+            if(load===activeFileLoad&&file===currentFile&&!isPlaying)startPreview();
+        },100);
+    }
+    return true;
+}
+// O.4 歌单弹窗事件
+// O.5 可选在线功能。未加载客户端时本地导入、试听与导出照常工作。
+function initApiPanel(){
+    if(typeof CBNoteLibrary==='undefined')return;
+    apiClient=createPageLibraryClient();
+    apiPages=apiClient.createPager();
+    apiProbe=CBNoteLibrary.createLatest();
+    apiRights=CBNoteLibrary.DEFAULT_RIGHTS;
+    window.addEventListener('cbnote:file-loaded',apiOnFileLoaded);
+    window.addEventListener('online',loadPlaylist);
+    window.addEventListener('offline',function(){
+        apiProbe.cancel();
+        apiSetOnline(false);
+    });
+    document.getElementById('apiUploadBtn').addEventListener('click',apiUploadCurrentSong);
+    document.getElementById('apiUploadSourceType').addEventListener('change',apiSyncSourceRow);
+    apiSyncSourceRow();
+    initPlaylistEvents();
+    apiInitSortBar();
+    plHookResize();
+}
+// P 复制弹窗
+function initImportCanvas(){
+    importCanvas=document.getElementById('importCanvas');
+    if(!importCanvas)return;
+    importCtx=importCanvas.getContext('2d');
+    importCanvas.addEventListener('click',()=>{
+        if(!lastChainCmds||lastChainCmds.length===0)return;
+        if(importCopiedSet.size>=lastChainCmds.length){
+            importCopiedSet.clear();
+            importSeq=0;
+            importFlashUntil=performance.now()+150;
+            drawImportCanvas();
+            setTimeout(drawImportCanvas,160);
+            updateImportNav();
+            return;
+        }
+        const idx=importSeq;
+        copyToClipboard(lastChainCmds[idx].cmd,null,null);
+        importCopiedSet.add(importSeq);
+        importFlashUntil=performance.now()+150;
+        drawImportCanvas();
+        setTimeout(drawImportCanvas,160);
+        importSeq++;
+        if(importSeq>=lastChainCmds.length)importSeq=0;
+        updateImportNav();
+    });
+    resizeImportCanvas();
+    window.addEventListener('resize',resizeImportCanvas);
+}
+function resizeImportCanvas(){
+    if(!importCanvas)return;
+    const dpr=window.devicePixelRatio||1;
+    const rect=importCanvas.getBoundingClientRect();
+    const w=rect.width||200;
+    const h=rect.height||200;
+    importCanvas.width=Math.round(w*dpr);
+    importCanvas.height=Math.round(h*dpr);
+    drawImportCanvas();
+}
+function getImportColors(){
+    if(importColorCache)return importColorCache;
+    const s=getComputedStyle(document.documentElement);
+    importColorCache={
+        bg:s.getPropertyValue('--bg-mode').trim()||'#0a151a',
+        flash:s.getPropertyValue('--border-accent').trim()||'#57b984',
+        accent:s.getPropertyValue('--border-accent').trim()||'#57b984',
+        text:s.getPropertyValue('--text-primary').trim()||'#ffffff',
+        muted:s.getPropertyValue('--text-muted').trim()||'#5f8b78',
+        done:s.getPropertyValue('--muted').trim()||'#8b8674'
+    };
+    return importColorCache;
+}
+function drawImportCanvas(){
+    if(!importCanvas||!importCtx)return;
+    const dpr=window.devicePixelRatio||1;
+    const w=importCanvas.width/dpr;
+    const h=importCanvas.height/dpr;
+    const ctx=importCtx;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,importCanvas.width,importCanvas.height);
+    ctx.scale(dpr,dpr);
+    const C=getImportColors();
+    const bgColor=C.bg;
+    const flashColor=C.flash;
+    const accentColor=C.accent;
+    const textColor=C.text;
+    const mutedColor=C.muted;
+    const doneColor=C.done;
+    const isFlashing=performance.now()<importFlashUntil;
+    ctx.fillStyle=bgColor;
+    ctx.fillRect(0,0,w,h);
+    if(isFlashing){
+        ctx.globalAlpha=0.18;
+        ctx.fillStyle=flashColor;
+        ctx.fillRect(0,0,w,h);
+        ctx.globalAlpha=1.0;
+    }
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    const total=lastChainCmds?lastChainCmds.length:0;
+    if(total===0){
+        ctx.fillStyle=mutedColor;
+        ctx.font='16px monospace';
+        ctx.fillText(t("5091"),w/2,h/2);
+        return;
+    }
+    const cx=w/2;
+    const cy=h/2-10;
+    const radius=Math.min(w,h)*0.30;
+    const lineWidth=Math.max(8,Math.min(w,h)*0.05);
+    const allCopied=importCopiedSet.size>=total;
+    const isCurrentCopied=importCopiedSet.has(importSeq);
+    const greyed=allCopied||isCurrentCopied;
+    const ringColor=greyed?doneColor:accentColor;
+    const numColor=greyed?doneColor:textColor;
+    const countColor=greyed?doneColor:mutedColor;
+    const hintColor=greyed?doneColor:accentColor;
+    ctx.beginPath();
+    ctx.arc(cx,cy,radius,0,Math.PI*2);
+    ctx.strokeStyle='rgba(128,128,128,0.25)';
+    ctx.lineWidth=lineWidth;
+    ctx.stroke();
+    const progress=importCopiedSet.size/total;
+    if(progress>0){
+        ctx.beginPath();
+        ctx.arc(cx,cy,radius,-Math.PI/2,-Math.PI/2+Math.PI*2*progress);
+        ctx.strokeStyle=ringColor;
+        ctx.lineWidth=lineWidth;
+        ctx.lineCap='round';
+        ctx.stroke();
+    }
+    ctx.fillStyle=numColor;
+    ctx.font='bold '+Math.round(Math.min(w,h)*0.18)+'px monospace';
+    ctx.fillText('#'+importSeq,cx,cy-4);
+    ctx.fillStyle=countColor;
+    ctx.font=Math.round(Math.min(w,h)*0.055)+'px monospace';
+    ctx.fillText(t("79ce",{n:importCopiedSet.size,total:total}),cx,cy+Math.round(Math.min(w,h)*0.13));
+    let hintText;
+    if(allCopied)hintText=t("745c");
+    else if(isCurrentCopied)hintText=t("09e3");
+    else hintText=t("61ac")+importSeq;
+    ctx.fillStyle=hintColor;
+    ctx.font=Math.round(Math.min(w,h)*0.055)+'px monospace';
+    ctx.fillText(hintText,cx,h-Math.round(Math.min(w,h)*0.08));
+}
+function updateImportNav(){
+    const prev=document.getElementById('importPrevBtn');
+    const next=document.getElementById('importNextBtn');
+    if(!lastChainCmds||lastChainCmds.length===0){
+        prev.disabled=true;
+        next.disabled=true;
+        drawImportCanvas();
+        return;
+    }
+    if(importSeq<0)importSeq=0;
+    if(importSeq>=lastChainCmds.length)importSeq=lastChainCmds.length-1;
+    prev.disabled=(importSeq<=0);
+    next.disabled=(importSeq>=lastChainCmds.length-1);
+    drawImportCanvas();
+}
+document.getElementById('importToGameBtn').addEventListener('click',()=>{
+    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("f578"),'warn');return;}
+    const modal=document.getElementById('importModal');
+    modal.classList.remove('hidden');
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(()=>{resizeImportCanvas();updateImportNav();});
+});
+document.getElementById('importCloseBtn').addEventListener('click',()=>{
+    document.getElementById('importModal').classList.add('hidden');
+    document.body.style.overflow='';
+});
+document.getElementById('importModal').addEventListener('click',function(e){
+    if(e.target===this){
+        this.classList.add('hidden');
+        document.body.style.overflow='';
+    }
+});
+document.getElementById('importPrevBtn').addEventListener('click',()=>{
+    if(!lastChainCmds||lastChainCmds.length===0)return;
+    if(importSeq>0)importSeq--;
+    else importSeq=lastChainCmds.length-1;
+    updateImportNav();
+});
+document.getElementById('importNextBtn').addEventListener('click',()=>{
+    if(!lastChainCmds||lastChainCmds.length===0)return;
+    if(importSeq<lastChainCmds.length-1)importSeq++;
+    else importSeq=0;
+    updateImportNav();
+});
+// Q.1 命令方块布局与界面提示
+function currentBlockLayout(){
+    const v=(typeof WIZ==='object'&&WIZ)?WIZ.layout:'';
+    return (v==='vertical'||v==='horizontal')?v:'default';
+}
+// 高度取决于目标平台的实际指令分段。仅在选择垂直布局或相关参数变化时求值。
+function updateBlockLayoutHint(){
+    if(lastCompilation){
+        lastCompilation.verticalBlocks=currentBlockLayout()==='vertical'?
+            buildCommandLayout(getExportData(WIZ.edition),{layout:'vertical'}).total:0;
+    }
+    renderBlockLayoutHint();
+}
+function renderBlockLayoutHint(){
+    const el=document.getElementById('blockLayoutHint');
+    if(!el)return;
+    const total=lastCompilation?.verticalBlocks||0;
+    const topY=-60+total-1;
+    const msg=topY>319?t("886b",{h:total+4,maxHeight:319}):'';
+    el.textContent=msg;
+    el.style.display=msg?'block':'none';
+}
+// S 交互反馈与弹窗保护
+// S.1 按钮按压反馈
+document.addEventListener('pointerdown',function(e){
+    const btn=e.target.closest('button,.playlist-item');
+    if(!btn)return;
+    if(btn.tagName==='BUTTON'&&btn.disabled)return;
+    if(btn.hasAttribute('data-wiz'))return;
+    clearTimeout(btn._pressedTimer);
+    btn.classList.add('pressed');
+    btn._pressedTimer=setTimeout(function(){btn.classList.remove('pressed');},250);
+},true);
+// S.2 alert/confirm/prompt 播放保护
+(function installDialogGuards(){
+    const nativeAlert=window.alert.bind(window);
+    const nativeConfirm=window.confirm.bind(window);
+    const nativePrompt=window.prompt.bind(window);
+    let inDialog=false;
+    function wrap(fn){
+        return function(message,defaultValue){
+            if(inDialog)return fn(message,defaultValue);
+            inDialog=true;
+            const wasPlaying=isPlaying;
+            const savedTick=previewCurrentTick;
+            if(wasPlaying)pausePreview();
+            let result;
+            try{result=fn(message,defaultValue);}
+            finally{
+                inDialog=false;
+                if(wasPlaying&&previewNotes&&previewNotes.length>0){
+                    if(savedTick<previewSongLength)startPreview();
+                }
+            }
+            return result;
+        };
+    }
+    window.alert=wrap(nativeAlert);
+    window.confirm=wrap(nativeConfirm);
+    window.prompt=wrap(nativePrompt);
+})();
+// T 导出下拉框与按钮
+function visibleCompilation(){return lastCompilation;}
+function currentCommandPlatform(){return document.querySelector('input[name="targetPlatform"]:checked').value;}
+// T.3 各导出的具体实现
+// 下载与投稿共用一份编码入口，始终从基岩版分组写出。
+function buildCurrentCBNDBytes(){return scoreCBND();}
+// T.3.1 导出为 NBS（音符工程文件）
+async function doExportWAV(){
+    if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
+    const btn=document.getElementById('exportBtn');
+    if(btn){btn.disabled=true;btn.dataset.i18n="76ff";btn.textContent=t("76ff");}
+    try{
+        const name=originalFileName||'song';
+        const ab=await renderWAVBytes();
+        downloadBinary(new Uint8Array(ab),`${name}.wav`,'audio/wav');
+    }finally{
+        if(btn){btn.disabled=false;btn.dataset.i18n="e863";btn.textContent=t("e863");}
+    }
+}
+// T.4 导出向导：按类型分三级选，选完才出导出按钮
+const WIZ={kind:'',edition:'',form:'',layout:''};
+function wizTypeValue(){
+    if(WIZ.kind==='cbnd'||WIZ.kind==='nbs'||WIZ.kind==='wav'||WIZ.kind==='text')return WIZ.kind;
+    if(!WIZ.kind||!WIZ.edition||!WIZ.form)return '';
+    const ed=WIZ.edition==='java'?'java':'be';
+    if(WIZ.kind==='cmd'){
+        if(!WIZ.layout)return '';
+        return WIZ.form==='world'?'mcworld':'structure_'+ed;
+    }
+    return WIZ.form==='world'?'rs_mcworld':'rs_structure_'+ed;
+}
+function wizRender(){
+    const kind=WIZ.kind;
+    const area=document.getElementById('exportArea');
+    if(area)area.style.display=(currentNotes&&currentNotes.length)?'':'none';
+    const l2=document.getElementById('wizL2'),l3=document.getElementById('wizL3');
+    const needEdition=(kind==='cmd'||kind==='rs');
+    if(l2)l2.hidden=!needEdition;
+    const needForm=needEdition&&!!WIZ.edition;
+    if(l3){
+        l3.hidden=!needForm;
+        const j=document.getElementById('wizL3Java'),b=document.getElementById('wizL3Bedrock');
+        if(j)j.style.display=(WIZ.edition==='java')?'':'none';
+        if(b)b.style.display=(WIZ.edition==='bedrock')?'':'none';
+    }
+    const wavWrap=document.getElementById('wavProgressWrap');
+    if(wavWrap)wavWrap.style.display=(kind==='wav')?'flex':'none';
+    const rateRow=document.getElementById('wavRateRow');
+    if(rateRow)rateRow.style.display=(kind==='wav')?'flex':'none';
+    const l4=document.getElementById('wizL4');
+    if(l4)l4.hidden=!(needForm&&kind==='cmd'&&WIZ.form);
+    document.querySelectorAll('#exportArea [data-wiz]').forEach(function(b){
+        const v=b.getAttribute('data-wiz');
+        let on=false;
+        if(b.closest('#wizL1'))on=(v===WIZ.kind);
+        else if(b.closest('#wizL2'))on=(v===WIZ.edition);
+        else if(b.closest('#wizL3'))on=(v===WIZ.form);
+        else if(b.closest('#wizL4'))on=(v===WIZ.layout);
+        b.classList.toggle('pressed',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    const value=wizTypeValue();
+    const sel=document.getElementById('exportTypeSelect');
+    if(sel&&sel.value!==value)sel.value=value;
+    const btn=document.getElementById('exportBtn');
+    if(btn)btn.disabled=!value;
+    const btnRow=document.getElementById('exportBtnRow');
+    if(btnRow)btnRow.hidden=!value;
+    const nameEl=document.getElementById('exportFileName');
+    if(nameEl)nameEl.textContent=value?exportFileNameFor(value):'';
+    const rs=document.getElementById('rsControl');
+    if(rs)rs.style.display=(value.indexOf('rs_')===0)?'flex':'none';
+    if(value.indexOf('rs_')===0&&typeof updateRedstoneInfo==='function')updateRedstoneInfo();
+    updateBlockLayoutHint();
+}
+function wizSelect(level,value){
+    if(level===1){
+        if(WIZ.kind===value){WIZ.kind='';WIZ.edition='';WIZ.form='';}
+        else{WIZ.kind=value;WIZ.edition='';WIZ.form='';}
+        WIZ.layout='';
+    }else if(level===2){
+        if(WIZ.edition===value){WIZ.edition='';WIZ.form='';}
+        else{WIZ.edition=value;WIZ.form='';}
+        WIZ.layout='';
+    }else if(level===3){
+        WIZ.form=(WIZ.form===value)?'':value;
+        WIZ.layout='';
+    }else if(level===4){
+        WIZ.layout=(WIZ.layout===value)?'':value;
+    }
+    wizRender();
+}
+document.querySelectorAll('#exportArea [data-wiz]').forEach(function(b){
+    b.addEventListener('click',function(){
+        const v=b.getAttribute('data-wiz');
+        if(b.closest('#wizL1'))wizSelect(1,v);
+        else if(b.closest('#wizL2'))wizSelect(2,v);
+        else if(b.closest('#wizL3'))wizSelect(3,v);
+        else if(b.closest('#wizL4'))wizSelect(4,v);
+    });
+});
+function wizSetFromType(type){
+    type=String(type||'');
+    WIZ.kind='';WIZ.edition='';WIZ.form='';WIZ.layout='';
+    if(type==='cbnd'||type==='nbs'||type==='wav'||type==='text'){WIZ.kind=type;}
+    else if(type==='structure_be'||type==='structure_java'){WIZ.kind='cmd';WIZ.edition=type==='structure_java'?'java':'bedrock';WIZ.form='structure';}
+    else if(type==='mcworld'){WIZ.kind='cmd';WIZ.edition='bedrock';WIZ.form='world';}
+    else if(type==='rs_structure_be'||type==='rs_structure_java'){WIZ.kind='rs';WIZ.edition=type==='rs_structure_java'?'java':'bedrock';WIZ.form='structure';}
+    else if(type==='rs_mcworld'){WIZ.kind='rs';WIZ.edition='bedrock';WIZ.form='world';}
+    if(WIZ.kind==='cmd'&&WIZ.edition&&WIZ.form)WIZ.layout='default';
+    wizRender();
+}
+document.getElementById('exportTypeSelect').addEventListener('change',function(){
+    wizSetFromType(this.value);
+});
+document.getElementById('exportBtn').addEventListener('click',async function(){
+    if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
+    const type=document.getElementById('exportTypeSelect').value;
+    if(!type)return;
+    if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
+    try{
+        switch(type){
+            case 'cbnd':await doExportCBND();break;
+            case 'nbs':doExportNBS();break;
+            case 'wav':await doExportWAV();break;
+            case 'structure_be':await exportBedrockNBTStructure();break;
+            case 'structure_java':await exportJavaNBTStructure();break;
+            case 'mcworld':await exportMcWorld();break;
+            case 'text':doExportText();break;
+            case 'rs_structure_be':await doExportRedstone('bedrock_structure');break;
+            case 'rs_structure_java':await doExportRedstone('java_structure');break;
+            case 'rs_mcworld':await doExportRedstone('bedrock_world');break;
+        }
+    }catch(e){
+        console.error(e);
+        showToast(t("1005")+scoreErrorText(e),'error');
+    }
+});
+// U 控制台签名
+console.warn(`\n  _____ _____  ____    ___  \n |__  /| ____||  _ \\  / _ \\ \n   / / |  _|  | |_) || | | |\n  / /_ | |___ |  _ < | |_| |\n /____||_____||_| \\_\\ \\___/ \n  ____         _  _          _ \n |  _ \\  __ _ | || |_  __ _ | |\n | |_) |/ _' || || __|/ _' || |\n |  _ < ||_| || || |_ ||_| || |\n |_| \\_\\\\__,_||_| \\__|\\__,_||_|\n\n`);
+// V.7 红石导出入口
+// 只保留当前曲谱最近一次布局。平台、计分板名、力度和语言不影响方块位置。
+let redstoneCache=null;
+function getRedstoneOptions(){
+    const style=rsNormalizeStyle(document.getElementById('rsStyle').value);
+    const mode=document.querySelector('input[name="soundMode"]:checked').value;
+    return {
+        msPerTick:previewTimePerTick||50,
+        octaveShift:parseInt(document.getElementById('octaveShift').value,10)||0,
+        soundMode:mode==='harp'?'harp':'multi',
+        supportBlock:rsNormalizeBlockId(document.getElementById('rsSupportBlock').value),
+        style,
+        rowSpan:style==='default'?rsNormalizeRowSpan(document.getElementById('rsRowLen').value):64,
+        notesPerRow:style==='nbs'?rsNormalizeNotesPerRow(document.getElementById('rsNotesPerRow').value):20
+    };
+}
+function getRedstoneGeometry(){
+    if(!currentNotes.length)return null;
+    const options=getRedstoneOptions();
+    if(!redstoneCache||redstoneCache.notes!==currentNotes||
+        Object.keys(options).some(key=>options[key]!==redstoneCache.options[key])){
+        const layout=buildRedstoneLayout(currentNotes,options);
+        redstoneCache={notes:currentNotes,options,layout};
+    }
+    return redstoneCache.layout;
+}
+function buildCurrentRedstoneLayout(){
+    const layout=getRedstoneGeometry();
+    if(!layout)return null;
+    // 按导出时的语言和时钟生成告示牌，不写回缓存或影响并行的其他导出。
+    const text=getRedstoneSignText();
+    return {...layout,blocks:layout.blocks.map(b=>b.t==='sign'?{...b,text}:b)};
+}
+function updateRedstoneInfo(){
+    const el=document.getElementById('rsInfo');
+    if(!currentNotes.length||!wizTypeValue().startsWith('rs_')){el.textContent='';return;}
+    try{
+        renderRedstoneInfo(getRedstoneGeometry());
+    }catch(e){el.textContent='';}
+}
+function renderRedstoneInfo(L){
+    const el=document.getElementById('rsInfo');
+    const raw=document.getElementById('rsSupportBlock').value.trim();
+    document.getElementById('rsBlockWarn').style.display=raw?'inline':'none';
+    if(!L){el.textContent=t("0507");return;}
+    var s=L.stats;
+    if(s.nbsClassic){
+        el.textContent=t("8bd7",{n:s.noteCount,r:s.repeaters,d:s.dustCells,layers:s.layers,size:L.size.join('x'),max:s.maxSim,cap:s.slotsPerStep,block:s.supportBlock,skipped:(s.skipped>0?t("2a88",{n:s.skipped}):'')});
+        return;
+    }
+    el.textContent=t("f078",{n:s.noteCount,r:s.steps,d:s.dustCells,rows:s.rows,size:L.size.join('x'),rowWidth:(s.rowWidthsOk?t("7aae",{w:s.rowSpan}):t("18e9",{n:s.rowPadShort})),block:s.supportBlock,skipped:(s.skipped>0?t("2a88",{n:s.skipped}):''),dropped:(s.dropped>0?t("d14c",{n:s.dropped}):'')});
+}
+document.getElementById('rsRowLen').addEventListener('change',updateRedstoneInfo);
+document.getElementById('rsSupportBlock').addEventListener('input',updateRedstoneInfo);
+function syncRedstoneStyleUI(){
+    var stEl=document.getElementById('rsStyle');
+    var isNbs=rsNormalizeStyle(stEl?stEl.value:'')===RS_STYLE_NBS;
+    var npWrap=document.getElementById('rsNotesPerRowWrap');
+    if(npWrap)npWrap.style.display=isNbs?'inline-flex':'none';
+    var rowWrap=document.getElementById('rsRowLenWrap');
+    if(rowWrap)rowWrap.style.display=isNbs?'none':'inline-flex';
+    updateRedstoneInfo();
+}
+{
+    var stEl=document.getElementById('rsStyle');
+    if(stEl)stEl.addEventListener('change',syncRedstoneStyleUI);
+    var npEl=document.getElementById('rsNotesPerRow');
+    if(npEl)npEl.addEventListener('change',updateRedstoneInfo);
+    syncRedstoneStyleUI();
+}
+// W 在线歌单的页面状态和事件。HTTP、协议校验、缓存由 CBNoteLibrary 管理。
+let apiClient=null,apiPages=null,apiProbe=null;
+let apiOnline=null,apiLastError=null;
+let apiQuotaTimer=null;
+let apiCurPage=1,apiSort='time',apiOrder='desc';
+let apiDisplayedPage=null,apiSearchTimer=null;
+// W.1 分页和排序
+function apiLoadSort(){
+    try{
+        const s=localStorage.getItem('cbnd_api_sort');
+        const o=localStorage.getItem('cbnd_api_order');
+        if(s&&CBNoteLibrary.SORT_FIELDS.includes(s))apiSort=s;
+        if(o==='desc'||o==='asc')apiOrder=o;
+    }catch(_){}
+}
+function apiSaveSort(){
+    try{
+        localStorage.setItem('cbnd_api_sort',apiSort);
+        localStorage.setItem('cbnd_api_order',apiOrder);
+    }catch(_){}
+}
+const PL_SOURCE_LABEL={
+    1:'f1f9',2:'a3bc',3:'aaef',4:'487f'
+};
+const PL_LICENSE_LABEL={
+    1:'6316',2:'77d4',3:'668d',4:'f142',5:'6986',6:'db51',7:'3dcc',8:'9913'
+};
+function plSourceLabel(v){
+    const k=PL_SOURCE_LABEL[Number(v)];
+    return k?t(k):'';
+}
+function plLicenseLabel(v){
+    const k=PL_LICENSE_LABEL[Number(v)];
+    return k?t(k):'';
+}
+function plIsPortrait(){
+    return window.innerHeight>window.innerWidth;
+}
+function plCalcPageSize(){
+    return plIsPortrait()?5:12;
+}
+let plResizeTimer=null;
+let plLastSize=0;
+function plHookResize(){
+    const modal=document.getElementById('playlistModal');
+    function onResize(){
+        if(modal.classList.contains('hidden'))return;
+        const size=plCalcPageSize();
+        if(size===plLastSize)return;
+        plLastSize=size;
+        apiPages.cancel();
+        clearTimeout(plResizeTimer);
+        plResizeTimer=setTimeout(function(){apiRenderPage(1);},200);
+    }
+    window.addEventListener('resize',onResize);
+    window.addEventListener('orientationchange',onResize);
+}
+async function apiRenderPage(page){
+    if(document.getElementById('playlistModal').classList.contains('hidden'))return;
+    clearTimeout(plResizeTimer);
+    clearTimeout(apiSearchTimer);
+    const size=plLastSize=plCalcPageSize();
+    const query=document.getElementById('playlistSearch').value.trim();
+    const params={page,size,query,sort:apiSort,order:apiOrder};
+    const jump=document.getElementById('playlistJump');
+    // 请求发出后可能先回显缓存，再收到完整新页。保留等待期间用户新填的跳转目标。
+    let expectedJump=jump.value;
+    function syncJump(){
+        if(jump.value!==expectedJump)return;
+        expectedJump=String(apiCurPage);
+        if(jump.value!==expectedJump)jump.value=expectedJump;
+    }
+    let cached;
+    try{
+        const result=await apiPages.page(params,{
+            onCached(data){
+                cached=data;
+                apiPaintPage(params,data);
+                syncJump();
+            }
+        });
+        if(result.stale){
+            apiSetOnline(false);
+            showToast(t('cachedList'),'warn');
+            return;
+        }
+        if(!apiOnline){
+            // 新的列表已确认服务可用，不再接受较早的探测结果。
+            apiProbe.cancel();
+            apiSetOnline(true);
+            apiRenderRandom();
+        }
+        if(page>result.totalPages&&!result.items.length&&result.total){
+            return apiRenderPage(result.totalPages);
+        }
+        if(result!==cached){
+            apiPaintPage(params,result);
+            syncJump();
+        }
+    }catch(e){
+        if(e.kind==='cancelled')return;
+        if(e.kind==='network'||e.kind==='timeout')apiSetOnline(false,e);
+        const message=t("8486")+apiErrorMessage(e);
+        if(apiDisplayedPage){
+            // 失败时保留上一页，并恢复与它匹配的查询、排序和页码。
+            const prev=apiDisplayedPage.params;
+            apiSort=prev.sort;
+            apiOrder=prev.order;
+            document.getElementById('playlistSearch').value=prev.query;
+            document.getElementById('apiSortField').value=apiSort;
+            syncJump();
+            apiRefreshSortDir();
+            apiSaveSort();
+        }else{
+            document.getElementById('playlistList').textContent=message;
+        }
+        showToast(message,'error');
+    }
+}
+// 翻译只更新已展示页的文案，不修改查询、分页、请求和输入控件。
+function apiRefreshPageLabels(){
+    if(!apiDisplayedPage)return;
+    const {params,data}=apiDisplayedPage;
+    const listEl=document.getElementById('playlistList');
+    if(!data.items.length){
+        listEl.innerHTML='<div style="color:var(--text-muted); padding:20px; text-align:center;">'
+            +(params.query?t("59b8")+'<br><span style="font-size:12px;color:var(--text-secondary);">'+t("0362")+'</span>':t("9380"))+'</div>';
+    }else{
+        listEl.querySelectorAll('.pl-song-card').forEach(card=>card.refreshLabels());
+    }
+    document.getElementById('playlistPageInfo').textContent=t("8d79",{page:apiCurPage,total:data.totalPages});
+}
+function apiPaintPage(params,data){
+    const listEl=document.getElementById('playlistList');
+    apiDisplayedPage={params,data};
+    const {items,totalPages}=data;
+    const page=apiCurPage=Math.min(params.page,totalPages);
+    if(items.length)listEl.replaceChildren(...items.map(song=>classicSongCard(song)));
+    apiRefreshPageLabels();
+    const prev=document.getElementById('playlistPrev');
+    const next=document.getElementById('playlistNext');
+    if(prev)prev.disabled=(page<=1);
+    if(next)next.disabled=(page>=totalPages);
+}
+function fmtDuration(sec){
+    if(sec==null||isNaN(sec))return '';
+    const m=Math.floor(sec/60), s=Math.round(sec%60);
+    return m+':'+String(s).padStart(2,'0');
+}
+function closePlaylist(){
+    cancelClassicSelection(true);
+    if(classicSelectionFeedback?.inModal){
+        classicSelectionFeedback=null;
+        renderClassicSelectionStatus();
+    }
+    apiPages.cancel();
+    clearTimeout(apiSearchTimer);
+    clearTimeout(plResizeTimer);
+    document.getElementById('playlistModal').classList.add('hidden');
+    document.body.style.overflow='';
+}
+function initPlaylistEvents(){
+    const search=document.getElementById('playlistSearch');
+    function navigate(page){
+        // 搜索防抖中或请求尚未返回就关闭时，旧页码只适用于原来的查询和排序。
+        const prev=apiDisplayedPage&&apiDisplayedPage.params;
+        const same=prev&&prev.query===search.value.trim()&&prev.sort===apiSort
+            &&prev.order===apiOrder&&prev.size===plCalcPageSize();
+        apiRenderPage(same?page:1);
+    }
+    document.getElementById('openPlaylistBtn').addEventListener('click',function(){
+        document.getElementById('playlistModal').classList.remove('hidden');
+        document.body.style.overflow='hidden';
+        navigate(apiCurPage);
+    });
+    document.getElementById('closePlaylistBtn').addEventListener('click',closePlaylist);
+    document.getElementById('playlistPrev').addEventListener('click',function(){
+        if(apiCurPage>1)navigate(apiCurPage-1);
+    });
+    document.getElementById('playlistNext').addEventListener('click',function(){
+        navigate(apiCurPage+1);
+    });
+    document.getElementById('playlistJumpBtn').addEventListener('click',function(){
+        const page=parseInt(document.getElementById('playlistJump').value,10);
+        if(page>=1)navigate(page);
+    });
+    function submitSearch(){
+        apiRenderPage(1);
+    }
+    search.addEventListener('input',function(){
+        // 输入已经改变，防抖等待期间也不能让旧响应覆盖列表。
+        apiPages.cancel();
+        clearTimeout(apiSearchTimer);
+        apiSearchTimer=setTimeout(submitSearch,250);
+    });
+    search.addEventListener('keydown',function(e){
+        if(e.key==='Enter'&&!e.isComposing)submitSearch();
+    });
+}
+function apiRefreshSortDir(){
+    const btn=document.getElementById('apiSortDir');
+    if(btn)btn.textContent=(apiOrder==='desc'?t("cf0a"):t("7171"));
+}
+function apiInitSortBar(){
+    const bar=document.getElementById('apiSortBar');
+    const sel=document.getElementById('apiSortField');
+    const dirBtn=document.getElementById('apiSortDir');
+    if(!bar||!sel||!dirBtn)return;
+    apiLoadSort();
+    sel.value=apiSort;
+    apiRefreshSortDir();
+    function applySort(){
+        apiSaveSort();
+        apiRefreshSortDir();
+        apiRenderPage(1);
+    }
+    sel.addEventListener('change',function(){
+        apiSort=this.value;
+        applySort();
+    });
+    dirBtn.addEventListener('click',function(){
+        apiOrder=apiOrder==='desc'?'asc':'desc';
+        applySort();
+    });
+}
+// W.2 服务状态和随机推荐。空库仍可使用搜索与投稿。
+function apiSetOnline(online,error=null){
+    apiOnline=online;
+    apiLastError=error;
+    document.getElementById('apiSortBar').style.display=online||apiDisplayedPage?'flex':'none';
+    updatePlaylistSource(online?new URL(apiClient.baseUrl).host:'');
+    if(!online&&!lastLatestSongs)renderLatestSongs([]);
+    apiUpdateUploadBox();
+    apiRenderStatus();
+}
+async function apiRenderRandom(){
+    try{
+        renderLatestSongs(await apiProbe.run(signal=>apiClient.random(5,{signal})));
+    }catch(e){
+        if(e.kind==='cancelled')return;
+        if(!lastLatestSongs)renderLatestSongs([]);
+        console.warn(t("e4a8"),e);
+    }
+}
+async function loadPlaylist(){
+    try{
+        const {count}=await apiProbe.run(signal=>apiClient.health({signal}));
+        apiSetOnline(true);
+        if(count)await apiRenderRandom();
+        else renderLatestSongs([]);
+    }catch(e){
+        if(e.kind==='cancelled')return;
+        apiSetOnline(false,e);
+        showToast(t("42b8")+apiErrorMessage(e),'error');
+    }
+}
+// W.3 导入成功通知和投稿区
+
+function apiOnFileLoaded(event){
+    pendingShareSong=null;
+    const name=event.detail.name;
+    bindUploadDraft(/^\d+$/.test(name)?'':name);
+    apiUpdateUploadBox();
+}
+function apiSyncUploadButton(){
+    document.getElementById('apiUploadBtn').disabled=!!activeUpload;
+}
+function apiClearUploadFeedback(){
+    document.getElementById('apiUploadStatus').textContent='';
+}
+function apiDuplicateMessage(result){
+    return t(result.where==='review'?'0288':(API_ERR_TEXT[result.message]||'0fd0'));
+}
+function preflightCancelledText(){
+    return {
+        'zh-CN':'投稿预检已取消，未发送文件。请重试。',
+        'zh-TW':'投稿預檢已取消，未傳送檔案。請重試。',
+        en:'The submission check was cancelled. No file was sent. Please try again.',
+        ja:'投稿前の確認がキャンセルされました。ファイルは送信されていません。もう一度お試しください。'
+    }[LANG];
+}
+function apiUpdateUploadBox(){
+    const box=document.getElementById('apiUploadBox');
+    if(!box)return;
+    const show=(currentFileOrigin==='local') && (apiOnline===true);
+    box.style.display=show?'':'none';
+    if(show){
+        apiStartQuotaCountdown();
+        apiLoadRights();
+    }else{
+        apiStopQuotaCountdown();
+    }
+}
+function apiRenderStatus(){
+    if(apiOnline===null)return;
+    const el=document.getElementById('apiStatus');
+    if(!el)return;
+    if(apiOnline){
+        el.innerHTML='';
+        el.style.display='none';
+        return;
+    }
+    const why=apiLastError?t("f6d1",{why:escapeHtml(apiErrorMessage(apiLastError))}):'';
+    el.style.display='';
+    el.innerHTML='<span style="color:var(--text-muted);">'+t("82d8")+why+'</span>';
+}
+// W.4 来源与许可。规则拉取失败沿用默认值，下次展示或提交时可重试。
+let apiRights=null,apiRightsRequest=null,apiRightsLoaded=false;
+function apiSyncSourceRow(){
+    const sel=document.getElementById('apiUploadSourceType');
+    const row=document.getElementById('apiUploadSourceRow');
+    const input=document.getElementById('apiUploadSource');
+    const chosen=sel.value!=='';
+    row.style.display=chosen?'flex':'none';
+    input.maxLength=apiRights.sourceMaxLen;
+    input.required=apiRights.sourceRequiredFor.includes(Number(sel.value));
+    input.placeholder=apiRights.sourceRequiredFor.join(',')==='2,4'?t("0969"):t("af7b")+(input.required?' *':'');
+    input.disabled=!chosen;
+}
+function apiLoadRights(){
+    if(apiRightsLoaded||!apiOnline)return;
+    if(!apiRightsRequest){
+        apiRightsRequest=apiClient.quota().then(function(data){
+            apiRightsLoaded=true;
+            apiRights=data.rights;
+            apiSyncSourceRow();
+        }).catch(function(){
+            apiRightsRequest=null;
+        });
+    }
+    return apiRightsRequest;
+}
+</script>
+</html>
