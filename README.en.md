@@ -199,21 +199,9 @@ Only `index.html` is needed for offline use. The [HTTP contract](docs/library-ap
 - Cards in each section have a consistent size and top-aligned titles of up to two lines. Use the arrow on a card to show the full title and available credits, license and upload region below its row. Use the arrow again or press Esc to collapse. Viewing details does not download or play a score.
 - The catalog and search results use their existing metadata. When a recommendation only includes a summary, expanding it requests `GET /api/song/{id}`. The song remains playable if the details request fails.
 - Press `/` to focus the search box, then press Enter to search immediately.
-- Browsing loads song metadata and available covers. Select a song to load the score and start playback. A failed request leaves the current score and search results intact.
+- Recommendations, lists and search results show locally drawn vinyl records. Each label pattern is seeded by the song ID. Browsing loads song metadata without requesting cover images. Select a song to load the score and start playback. A failed request leaves the current score and search results intact.
 - When a search returns nothing the page suggests translating the title into Simplified Chinese and retrying (the library is mostly Chinese titles).
 - When the service is down (tunnel closed, timeout) the status bar explains why instead of failing silently.
-
-### Optional song cover API
-
-The server can add a boolean `hasCover` field to each song in `/api/random`, `/api/songs` and `/api/search`.
-
-| Server response | Client behavior |
-| --- | --- |
-| `hasCover: true` | Lazily request `GET /api/song/{id}/cover` on the same API host. Song 42 uses `/api/song/42/cover` |
-| `hasCover: false` or omitted | Show a question mark without requesting a cover |
-| Failed request, HTTP 404 or invalid image | Keep the question mark and allow song selection |
-
-Return HTTP 200 with image bytes and the corresponding image `Content-Type` (WebP, JPEG or PNG, for example). Keep the subject centered for the landscape crop in recommendations and the square crop in the catalog. This repository contains the frontend. The server can adopt this contract independently.
 
 ### Community upload
 
@@ -255,7 +243,7 @@ While the service is online, select **Submit to library** next to **Score** to s
 
 ### Interfaces and offline builds
 
-Download either [Studio](index.html) or the [classic interface](classic/index.html) and open that one file in a browser. Library access, covers and optional remote textures need a connection.
+Download either [Studio](index.html) or the [classic interface](classic/index.html) and open that one file in a browser. Library access and optional remote textures need a connection.
 
 Edit [Studio](dev.html) or [classic](classic/dev.html) with the repository directories intact. Both use the same [score core](docs/core.md), [library client](docs/library-client.md) and build script. Integrators can load `core.js` or `src/library-client.js` independently. The [HTTP contract](docs/library-api.md) is unchanged.
 

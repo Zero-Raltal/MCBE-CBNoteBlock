@@ -52,12 +52,12 @@
         .seq-num{display:inline-block;background:var(--ink);color:var(--sheet);font-family:var(--font-mono);font-size:.625rem;padding:1px 6px;border-radius:0;margin-right:2px;font-variant-numeric:tabular-nums}
         .cmd-header b{font-family:var(--font-ui);font-weight:600;font-size:.75rem}
         button.copy-btn{margin:0 0 0 auto;padding:3px 8px;font-size:.6875rem;font-family:var(--font-mono);font-weight:500;background:transparent;border:1px solid var(--rule);color:var(--ink-2)}
-        button.copy-btn:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+        button.copy-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
         .cmd-block.copied button.copy-btn{background:transparent;border-color:var(--ink-2);color:var(--muted)}
         .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
         .btn-row button{margin:0}
         .playlist-item{display:inline-flex;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--rule);border-radius:0;padding:5px 10px;font-size:.8125rem;color:var(--ink);cursor:pointer}
-        .playlist-item:hover,.playlist-item.pressed{border-color:var(--ink);background:var(--field)}
+        .playlist-item:hover:where(html:not(.touch-ui) *){border-color:var(--ink);background:var(--field)}
         .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(8,8,7,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
         [data-theme="light"] .modal-overlay{background:rgba(23,22,15,.42)}
         .modal-overlay.hidden{display:none}
@@ -66,7 +66,7 @@
         .modal-box h2{font-size:1rem}
         .modal-box h3{text-align:left;font-size:.95rem;font-weight:400;line-height:1.6;margin:8px 0}
         .modal-close-btn{background:var(--ink);color:var(--sheet);border-color:var(--ink);padding:8px 22px;font-size:.8125rem;margin:12px 0 0}
-        .modal-close-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+        .modal-close-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
         .ann-subtitle{margin:6px 0 14px}
         .ann-item{padding:14px 0}
         .ann-item+.ann-item{border-top:1px solid var(--rule)}
@@ -90,7 +90,7 @@
         .share-modal-box{max-width:440px;width:min(440px,96vw);text-align:left;padding:18px 20px}
         .share-card{margin:12px 0}
         .share-card .playlist-item{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:12px 13px;cursor:default}
-        .share-card .playlist-item:hover{border-color:var(--rule);background:var(--sheet)}
+        .share-card .playlist-item:hover:where(html:not(.touch-ui) *){border-color:var(--rule);background:var(--sheet)}
         .share-params-note{margin:0 0 12px;padding:7px 10px;border:1px solid var(--rule);background:var(--wash);color:var(--ink);font-size:.75rem;line-height:1.5}
         .share-params-note.hidden{display:none}
         .share-modal-box .modal-close-btn{display:block;width:100%;margin-top:14px}
@@ -105,11 +105,11 @@
         body.dragging,body.dragging *{user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;cursor:default!important}
         .import-modal-box{position:relative;width:fit-content;max-width:calc(100vw - 40px);padding:44px 20px 20px;text-align:center}
         .import-close-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;margin:0;font-size:.8125rem;line-height:1;background:transparent;color:var(--ink);border:1px solid var(--ink)}
-        .import-close-btn:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        .import-close-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--ink);color:var(--sheet)}
         #importCanvas{display:block;width:min(70vw,280px);height:min(70vw,280px);margin:0 auto 18px;border-radius:0;border:1px solid var(--rule);cursor:pointer;touch-action:manipulation}
         .import-nav{display:flex;gap:10px;justify-content:center}
         .import-nav-btn{min-width:88px;padding:7px 18px;margin:0;font-size:.8125rem;background:transparent;color:var(--ink);border:1px solid var(--ink)}
-        .import-nav-btn:hover:not(:disabled){background:var(--ink);color:var(--sheet)}
+        .import-nav-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--ink);color:var(--sheet)}
         .import-nav-btn:disabled{opacity:.3;cursor:not-allowed}
         #audioWarning{position:fixed;bottom:clamp(100px,16vh,156px);left:50%;transform:translateX(-50%);z-index:99985;
             max-width:min(480px,92vw);width:max-content;background:#312917;color:#ffe4ad;border:1px solid #82693a;
@@ -126,7 +126,7 @@
         .toast.t-info .toast-icon{color:var(--ink-2)}
         .toast-body{flex:1 1 auto;min-width:0}
         .toast-close{flex:0 0 auto;background:none;border:0;cursor:pointer;color:var(--muted);font-size:.9375rem;line-height:1;padding:0;margin:0}
-        .toast-close:hover:not(:disabled){background:none;color:var(--ink)}
+        .toast-close:hover:where(html:not(.touch-ui) *):not(:disabled){background:none;color:var(--ink)}
         .upload-row{display:flex;flex-direction:column;gap:6px;margin-top:12px}
         .upload-row label{color:var(--ink-2);font-size:12px}
         .upload-row select+label{margin-top:6px}
@@ -181,7 +181,7 @@
         h1,h2,h3,p,pre{margin:0}
         h2{font-weight:600;font-size:13px}
         a,.link{color:var(--accent);text-decoration:none}
-        a:hover,.link:hover{text-decoration:underline}
+        a:hover:where(html:not(.touch-ui) *),.link:hover:where(html:not(.touch-ui) *){text-decoration:underline}
         i[data-icon]{display:inline-flex;flex:none;align-items:center;justify-content:center;font-style:normal;pointer-events:none}
         svg{flex:none}
         i svg{width:16px;height:16px}
@@ -198,13 +198,13 @@
             background:var(--raised);border:1px solid var(--rule);border-radius:9px;padding:6px 12px;
             white-space:nowrap;cursor:pointer;transition:background-color .16s,border-color .16s,transform .12s;
         }
-        button:hover:not(:disabled),.view-popover summary:hover{background-color:var(--hover);border-color:var(--rule-strong)}
+        button:hover:where(html:not(.touch-ui) *):not(:disabled),.view-popover summary:hover:where(html:not(.touch-ui) *){background-color:var(--hover);border-color:var(--rule-strong)}
         button:disabled,input:disabled,select:disabled{opacity:.4;cursor:default}
         :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
         input:not([type=checkbox],[type=range],[type=radio]):focus,select:focus,textarea:focus{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px}
-        button:active:not(:disabled){transform:scale(.98)}
+        button:active:not(:disabled):where(html:not(.touch-ui) *,:focus-visible,#scene,#walkHud *){transform:scale(.98)}
         button.primary{background:var(--blue);border-color:#ffffff38;color:#fff;font-weight:600;box-shadow:inset 0 1px #ffffff47,0 4px 14px #0a84ff57}
-        button.primary:hover:not(:disabled){background:#2997ff;border-color:#ffffff4d}
+        button.primary:hover:where(html:not(.touch-ui) *):not(:disabled){background:#2997ff;border-color:#ffffff4d}
         button.pill{border-radius:999px;padding-inline:14px}
         kbd{font:10px var(--font-mono);opacity:.75;margin-left:6px;padding:1px 5px;border-radius:5px;background:#0004}
         .icon-btn,.link{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:transparent;border-color:transparent}
@@ -228,7 +228,7 @@
         #resultBar,.chain-heading,.cmd-line,.source-footer,.audio-link,.compact-file{display:flex;align-items:center;min-width:0}
         .topbar{position:fixed;top:14px;inset-inline:var(--inset);height:52px;z-index:22;justify-content:space-between;gap:12px;padding:0 12px}
         .top-left{gap:13px;flex:1}
-        .topbar button,.audio-link,.mode-switch button,#exitSample{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
+        .topbar button,.top-actions a,.audio-link,.mode-switch button,#exitSample{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
         .brand{gap:9px;white-space:nowrap;flex:none}
         .brand-block{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:white;
             background:linear-gradient(155deg,#36a6ff,#0a84ff 55%,#0058c7);box-shadow:inset 0 1px #fff6,0 4px 12px #0a84ff59}
@@ -238,8 +238,8 @@
         #tagline{color:var(--muted);font-size:12px;padding-left:12px;margin-left:4px;border-left:1px solid var(--rule)}
         .top-actions{gap:4px;flex:none}
         .top-actions :is(button:not(.primary),a){background:transparent;border:1px solid transparent;color:var(--ink-2);padding:6px 10px;border-radius:9px}
-        .top-actions :is(button:not(.primary),a):hover{background:var(--raised);color:var(--ink);text-decoration:none}
-        .audio-link{white-space:nowrap}
+        .top-actions :is(button:not(.primary),a):hover:where(html:not(.touch-ui) *){background:var(--raised);color:var(--ink);text-decoration:none}
+        .audio-link,#classicLink{white-space:nowrap}
         .audio-link i:last-child svg{width:12px;height:12px}
         #exportBtn{margin-left:9px;padding:7px 14px;font-size:13px;border-radius:11px}
         #panelToggle{padding:5px 9px;flex-shrink:0}
@@ -269,13 +269,13 @@
         #chooseFile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;white-space:normal;
             width:100%;padding:23px 12px;border:1px dashed color-mix(in srgb,var(--ink),transparent 60%);border-radius:13px;
             background:color-mix(in srgb,var(--ink) 4%,transparent)}
-        #chooseFile:hover{background:var(--raised);border-color:var(--ink-2)}
+        #chooseFile:hover:where(html:not(.touch-ui) *){background:var(--raised);border-color:var(--ink-2)}
         #chooseFile i{color:var(--accent);margin-bottom:4px}
         #chooseFile svg{width:28px;height:28px}
         #chooseFile strong{font-size:15px;font-weight:600}
         #chooseFile span{font-size:12px;color:var(--ink-2)}
         #sourceBox{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 10px;background:var(--raised)}
-        #sourceBox:hover{border-color:var(--rule-strong);background-color:var(--hover)}
+        #sourceBox:hover:where(html:not(.touch-ui) *){border-color:var(--rule-strong);background-color:var(--hover)}
         #sourceBox>i{color:var(--accent)}
         #sourceBox svg{width:21px;height:21px}
         #sourceBox>span:first-of-type{min-width:0;flex:1}
@@ -295,7 +295,7 @@
             cursor:pointer;font-size:12px;border:1px solid var(--rule);border-radius:10px;min-width:0;background:var(--raised);color:var(--ink-2)}
         #buildMode input,#toneModes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
         :is(#buildMode,#toneModes) label:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
-        :is(#buildMode,#toneModes) label:hover{background:var(--hover)}
+        :is(#buildMode,#toneModes) label:hover:where(html:not(.touch-ui) *){background:var(--hover)}
         :is(#buildMode,#toneModes) label:has(:checked){background:var(--ink);border-color:transparent;color:var(--sheet)}
         #buildMode label{gap:5px;flex-direction:column;padding:9px 1px}
         #buildMode i{width:22px;height:19px;color:var(--accent)}
@@ -358,12 +358,12 @@
         #resultBar:has(#displayMenu[open]){z-index:18}
         .mode-switch{background:var(--well);border:1px solid #ffffff16;padding:3px;gap:2px;border-radius:11px}
         .mode-switch button{font-weight:500;padding:5px 12px;background:transparent;border:0;color:var(--muted);border-radius:8px}
-        .mode-switch button:hover:not(:disabled){background:var(--raised);color:var(--ink)}
-        .mode-switch [aria-selected=true],.mode-switch [aria-selected=true]:hover:not(:disabled){
+        .mode-switch button:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--raised);color:var(--ink)}
+        .mode-switch [aria-selected=true],.mode-switch [aria-selected=true]:hover:where(html:not(.touch-ui) *):not(:disabled){
             background:var(--selected);box-shadow:0 1px 4px #0004,inset 0 1px #ffffff21;color:var(--ink)}
         #mediaFormat label{position:relative;cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;
             gap:7px;padding:5px 14px;flex:1;color:var(--muted);border-radius:8px}
-        #mediaFormat label:hover{background:var(--raised);color:var(--ink)}
+        #mediaFormat label:hover:where(html:not(.touch-ui) *){background:var(--raised);color:var(--ink)}
         #mediaFormat label:has(:checked){background:var(--selected);color:var(--ink);box-shadow:var(--shine)}
         #mediaFormat input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
         #mediaFormat label:has(:focus-visible){outline:2px solid var(--focus)}
@@ -413,6 +413,30 @@
         .stage{position:absolute;inset:var(--stage-top) var(--inset) var(--lower) var(--left);pointer-events:none}
         .stage>*{pointer-events:auto}
         #modelView,#viewEmpty{position:fixed;inset:0;overflow:hidden;background:var(--sky)}
+        #walkToggle[aria-pressed=true]{background:var(--accent);color:white}
+        #modelView.walking #scene{cursor:crosshair}
+        #modelView.walking :is(#axis,#sceneInfo,#gestureHint){display:none}
+        #walkHud{position:absolute;inset:0;z-index:5;pointer-events:none;user-select:none;-webkit-user-select:none}
+        #walkCross{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 1px #000)}
+        #walkCross:before,#walkCross:after{content:'';position:absolute;inset:8px 0;background:white;border-radius:1px;box-shadow:0 0 1px #111}
+        #walkCross:after{transform:rotate(90deg)}
+        #walkInfo,#walkTouchHelp{position:absolute;right:var(--inset);bottom:var(--lower);max-width:calc(100% - var(--left) - var(--inset));font-size:12px;line-height:1.45;padding:6px 11px;color:white;background:#101421cf;text-align:center}
+        #walkHud:not(.touch) .walk-touch,#walkHud.touch #walkInfo{display:none}
+        #walkTouchHelp{bottom:auto;top:var(--stage-top);left:var(--left);margin:auto;width:fit-content;animation:walkHint 4s both}
+        @keyframes walkHint{0%,80%{opacity:1}100%{opacity:0}}
+        #walkHud{--control-size:clamp(56px,15vmin,74px);--control-edge:clamp(14px,4.5vmin,32px);--control-lift:clamp(24px,5.8dvh,64px)}
+        #walkPad,#walkActions{position:absolute;bottom:calc(var(--lower) + var(--control-lift));touch-action:none;-webkit-tap-highlight-color:transparent}
+        #walkPad{left:calc(var(--left) + var(--control-edge));width:clamp(106px,31vmin,144px);aspect-ratio:1;border:2px solid #ffffff85;border-radius:50%;background:#0b152e66;display:grid;place-items:center;pointer-events:auto}
+        #walkKnob{width:45%;aspect-ratio:1;border-radius:50%;background:#f4f8ffdf;box-shadow:0 2px 7px #09172b52;pointer-events:none}
+        #walkActions{right:calc(var(--inset) + var(--control-edge));width:calc(2 * var(--control-size) + 12px);height:calc(2 * var(--control-size) + 12px);pointer-events:none}
+        #walkActions button{position:absolute;right:0;bottom:0;width:var(--control-size);height:var(--control-size);padding:0;border-radius:50%;background:#0a1429c9;color:#fff;border:1.5px solid #fffd;font-size:13px;font-weight:600;touch-action:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+        #walkActions #walkJump{bottom:calc(var(--control-size) + 12px)}
+        #walkActions #walkUse{right:calc(var(--control-size) + 12px);bottom:calc(var(--control-size) * .35)}
+        #walkHud.flying #walkJump{background:#07549cdf;border-color:#aff0ff}
+        #walkHud #walkActions button:is(:active,.active),#walkPad.active{background:#1664c7ed;border-color:white}
+        #walkHud.touch~#blockTip.pinned{top:var(--stage-top);max-height:calc(100% - var(--stage-top) - var(--lower) - 200px)}
+        @media(max-height:560px){#walkHud{--control-size:48px;--control-lift:9px;--control-edge:14px}#walkPad{width:92px}#walkTouchHelp{display:none}#walkHud.touch~#blockTip.pinned{width:min(340px,calc(100% - var(--left) - 276px));right:calc(var(--inset) + 136px);max-height:calc(100% - var(--stage-top) - var(--lower) - 8px)}}
+        @media(max-width:520px) and (max-height:650px){#walkHud{--control-size:48px;--control-lift:8px;--control-edge:8px}#walkPad{width:92px}#walkHud.touch~#blockTip.pinned{width:calc(100% - 2 * var(--inset));right:var(--inset);max-height:calc(100% - var(--stage-top) - var(--lower) - 122px)}}
         #scene{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px;touch-action:none}
         #scene:active{cursor:grabbing}
         #hoverFrame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -425,6 +449,12 @@
             padding:5px 11px;white-space:nowrap;color:var(--ink-2);z-index:4}
         #blockTip{position:absolute;top:var(--stage-top);right:var(--inset);max-width:min(300px,90%);
             white-space:pre-wrap;pointer-events:none;font:11px/1.55 var(--font-mono);padding:10px 13px;z-index:5}
+        #blockTip.pinned{pointer-events:auto;width:min(375px,calc(100% - 2 * var(--inset)));max-width:calc(100% - 2 * var(--inset));max-height:calc(100% - var(--stage-top) - var(--lower) - 48px);overflow:auto;overscroll-behavior:contain;white-space:normal;font:12px/1.55 var(--font-ui);overflow-wrap:anywhere;z-index:6}
+        #blockTip .tip-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+        #blockTip .tip-head strong{font-size:13px}
+        #blockTip .tip-meta{color:var(--ink-2);white-space:pre-wrap}
+        #blockTip pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;max-height:22vh;overflow:auto;overscroll-behavior:contain;margin:8px 0 0;padding:8px 10px;border-radius:7px;background:var(--field);font:12px/1.5 var(--font-mono)}
+        #blockTip .tip-seek{display:block;width:100%;margin-top:10px;min-height:36px}
         #textureWarning{position:absolute;z-index:5;bottom:calc(var(--lower) + 34px);right:var(--inset);
             width:max-content;max-width:min(440px,calc(100% - var(--left) - var(--inset)));padding:10px 13px;
             font-size:12.5px;line-height:1.55;color:var(--ink);pointer-events:auto}
@@ -467,7 +497,7 @@
         .popover-body select{font-size:12px;padding:5px 8px}
         .texture-line{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--ink-2);white-space:normal}
         .texture-line a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
-        .texture-line a:hover{color:var(--ink)}
+        .texture-line a:hover:where(html:not(.touch-ui) *){color:var(--ink)}
         #vanillaProgress{margin:5px 0 8px;color:var(--muted);font-variant-numeric:tabular-nums}
         #vanillaProgress button{padding:3px 8px;font-size:11.5px;flex:none}
         #textureActions{display:flex;gap:6px;flex-wrap:wrap}
@@ -537,6 +567,7 @@
         .cmd-block,.toast{border-radius:9px}
         .modal-box .modal-close-btn{border-radius:9px}
         #toastStack{bottom:105px}
+        body:has(#modelView.walking #walkHud.touch) #toastStack{top:min(30dvh,calc(var(--dock) + 145px));bottom:auto;flex-direction:column}
 
         #playMenu summary{display:flex;align-items:center;padding:6px 8px}
         #playMenu .popover-body{inset:auto 0 calc(100% + 14px) auto;max-height:calc(100dvh - 125px);width:min(252px,90vw)}
@@ -751,7 +782,7 @@
             display:flex;align-items:center;justify-content:center;gap:9px;min-height:51px;padding:10px 14px;
             background:linear-gradient(#198dff,#0071e5);color:#fff;font-size:14px;font-weight:600;
             border:1px solid #ffffff25;border-radius:13px;box-shadow:var(--shine),0 5px 14px #0067da2b}
-        .empty #openLibrary:hover{background:linear-gradient(#2997ff,#087aff)}
+        .empty #openLibrary:hover:where(html:not(.touch-ui) *){background:linear-gradient(#2997ff,#087aff)}
         .empty #openLibrary small{display:block;margin-left:auto;font-size:12px;font-weight:500;opacity:.95}
         .empty #openLibrary i:last-child{display:flex}
         .empty #openLibrary i:first-child svg{width:20px;height:20px}
@@ -790,7 +821,7 @@
         .library-top .library-width,.library-section{justify-content:space-between;gap:16px}
         .library-top .library-width{padding:16px 0}
         #library .icon-btn{border:1px solid var(--rule);background:var(--raised);width:34px;height:34px;border-radius:10px}
-        #library button:not(.playlist-item,.song-expand):not(:disabled):hover{background:var(--hover)}
+        #library button:not(.playlist-item,.song-expand):not(:disabled):hover:where(html:not(.touch-ui) *){background:var(--hover)}
         .library-name{gap:13px}
         #library #closePlaylistBtn{width:39px;height:39px;border-radius:12px}
         #closePlaylistBtn svg{width:20px;height:20px}
@@ -837,7 +868,7 @@
         #library .playlist-item{position:relative;display:flex;min-width:0;width:100%;border-radius:14px;border:1px solid var(--edge);
             color:var(--ink);background:var(--raised);white-space:normal;padding:0;overflow:hidden;text-align:left;
             transition:background-color .16s,border-color .16s}
-        #library .playlist-item:hover{background:var(--hover);border-color:var(--rule-strong)}
+        #library .playlist-item:hover:where(html:not(.touch-ui) *){background:var(--hover);border-color:var(--rule-strong)}
         #library .playlist-item:focus-visible{outline-offset:2px}
         #library #latestSongs .playlist-item:focus-visible{outline-offset:-3px}
         #library .playlist-item[aria-busy=true]{cursor:wait;opacity:.75}
@@ -849,32 +880,27 @@
         #library .song-expand:before{content:"i";grid-area:1/1;width:17px;height:17px;border:1.5px solid currentColor;
             border-radius:50%;font:bold 14px/17px Georgia,serif;text-align:center;box-sizing:content-box}
         #library .song-expand[aria-expanded=true]:before{content:"×";font-family:inherit}
-        #library .song-expand:is(:hover,[aria-expanded=true]):after{content:"";grid-area:1/1;width:32px;height:32px;border-radius:50%;background:var(--hover)}
+        #library .song-expand:is(:hover:where(html:not(.touch-ui) *),[aria-expanded=true]):after{content:"";grid-area:1/1;width:32px;height:32px;border-radius:50%;background:var(--hover)}
         #library .song-tile:has([aria-expanded=true]) .playlist-item{border-color:var(--ink-2)}
         #library #latestSongs .song-expand{top:auto;bottom:1px;translate:none;height:var(--pick-caption);width:36px;
             right:3px;padding-bottom:calc(var(--pick-caption) - 2 * var(--caption-inset) - 20px)}
         #library #latestSongs .song-expand:focus-visible{outline-offset:-2px}
-        .song-art{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;flex:none;
-            background:color-mix(in srgb,var(--ink) 6%,var(--sheet));color:var(--muted)}
-        .song-art .cover-missing{width:32px;height:32px;opacity:.8}
-        #playlistList .cover-missing{width:26px;height:26px;transform:translateY(-7px)}
-        .song-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
-        .song-art.has-cover img{opacity:1}
-        .song-art.has-cover .cover-missing,#playlistList .playlist-item:is(:hover,:focus-visible) .cover-missing{visibility:hidden}
-        .song-art.has-cover::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -26px 35px -25px #0009;pointer-events:none}
-        #latestSongs .song-art{width:100%;aspect-ratio:var(--pick-ratio)}
-        #latestSongs .song-art:not(.has-cover){border-bottom:1px solid var(--rule)}
-        #latestSongs .song-art:not(.has-cover) .song-number{background:transparent;color:var(--muted);padding:0}
-        #latestSongs .song-art:not(.has-cover) .song-play{background:var(--raised);color:var(--ink);border-color:var(--rule-strong)}
-        #latestSongs .playlist-item:is(:hover,:focus-visible) .song-art:not(.has-cover) .song-play{background:var(--ink);color:var(--sheet)}
-        #playlistList .song-art:not(.has-cover) .song-duration{background:transparent;color:var(--ink-2);right:0;bottom:4px;left:0}
+        .song-art{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;flex:none;pointer-events:none}
+        .vinyl{position:absolute;height:96%;aspect-ratio:1;border-radius:50%;border:1px solid #08090b;
+            background:repeating-radial-gradient(circle,transparent 0 1.4px,#05060b70 1.6px 2px,#fff1 2.2px 2.5px),
+                repeating-conic-gradient(from -68deg,#101115 0deg,#282a31 19deg,#5b5e66 28deg,#2c2e36 38deg,#121318 64deg,#08090c 114deg,#24262c 148deg,#101115 180deg);
+            box-shadow:inset 0 0 0 1px #ffffff40,inset 0 0 0 3px #101115,0 2px 4px #0004}
+        .vinyl svg{position:absolute;inset:27%;width:46%;height:46%;border-radius:50%;box-shadow:0 0 0 2px #0a0b0e,0 0 0 3px #ffffff21}
+        .vinyl:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid #ffffff18;box-shadow:inset 0 0 0 1px #0004}
+        #latestSongs .song-art{width:100%;aspect-ratio:var(--pick-ratio);background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 11%,var(--sheet)),color-mix(in srgb,var(--ink) 4%,var(--sheet)));border-bottom:1px solid var(--rule)}
+        #latestSongs .vinyl{height:87%}
         .song-play,.song-duration,.song-number{display:inline-flex;justify-content:center;align-items:center;
             position:absolute;color:#fff;z-index:1;background:#0b0d15c9;border-radius:6px;padding:2px 6px;line-height:1.45;
             font-size:11px;font-weight:550;font-variant-numeric:tabular-nums}
         .song-play{bottom:10px;right:10px;width:31px;height:31px;border-radius:50%;color:white;background:#12141cbd;border:1px solid #fff5}
         .song-play:before{content:"";border-left:9px solid;border-block:6px solid transparent;margin-left:3px;border-radius:2px}
-        .playlist-item:is(:hover,:focus-visible) .song-play{background:#fff;color:#14161c}
-        .song-duration{bottom:6px;right:6px}
+        .playlist-item:is(:hover:where(html:not(.touch-ui) *),:focus-visible) .song-play{background:#fff;color:#14161c}
+        .song-duration{bottom:0;right:0}
         .song-number{left:9px;bottom:11px}
         .song-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty;
             width:100%;overflow-wrap:anywhere;font-size:14.5px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
@@ -882,8 +908,8 @@
         #playlistList .playlist-item{padding:var(--tile-pad) 46px var(--tile-pad) var(--tile-pad);gap:12px;align-items:center}
         #playlistList .song-art{width:var(--cover-size);aspect-ratio:1;border-radius:9px}
         #playlistList .song-play{top:50%;left:50%;transform:translate(-50%,-50%);opacity:0}
-        #playlistList .playlist-item:is(:hover,:focus-visible) .song-play{opacity:1}
-        #playlistList .playlist-item:is(:hover,:focus-visible) .song-duration{opacity:0}
+        #playlistList .playlist-item:is(:hover:where(html:not(.touch-ui) *),:focus-visible) .song-play{opacity:1}
+        #playlistList .playlist-item:is(:hover:where(html:not(.touch-ui) *),:focus-visible) .song-duration{opacity:0}
         .song-copy{display:flex;flex-direction:column;align-self:stretch;justify-content:space-between;
             padding:4px 0 6px;gap:4px;min-width:0;flex:1}
         .song-facts{line-height:1.45;gap:10px;font-size:12px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -968,7 +994,6 @@
             .catalog-heading{gap:1px;align-items:flex-start;flex-direction:column}
             #libraryMatches{font-size:11px}
             #library #playlistJump{width:46px}
-            #latestSongs .song-art .cover-missing{width:25px;height:25px;transform:translateY(-5px)}
             .song-facts{gap:7px}
         }
         @media(max-height:500px) and (orientation:landscape){
@@ -980,6 +1005,56 @@
             #libraryScroll .library-width{padding-top:10px}
             #latestSongs .song-name{font-size:13px}
             #catalog{margin-top:12px;padding-top:12px}
+        }
+        :where(button,a[href],summary,select,label.check,#buildMode label,#toneModes label,#mediaFormat label,#importCanvas):not(:where(#scene,#walkHud *)){
+            -webkit-tap-highlight-color:transparent}
+        html.touch-ui .touch-pressed:not(:disabled){
+            box-shadow:inset 0 0 0 100vmax color-mix(in srgb,var(--ink) 13%,transparent),inset 0 0 0 1px var(--rule-strong)}
+        html.touch-ui :is(.primary,#openLibrary,#importCanvas,.playlist-item).touch-pressed:not(:disabled){filter:brightness(.86)}
+        @media(prefers-reduced-motion:no-preference){
+            html.touch-ui :where(button,a[href],summary,label.check,#buildMode label,#toneModes label,#mediaFormat label):not(:where(#scene,#walkHud *)){
+                transition:background-color .16s,border-color .16s,scale .13s ease-out,box-shadow .12s ease-out,filter .12s ease-out}
+            html.touch-ui .touch-pressed:not(:disabled){scale:.98;transition-duration:45ms}
+            html.touch-ui :is(.playlist-item,#chooseFile,#sourceBox).touch-pressed{scale:.992}
+        }
+        @media(pointer:coarse){
+            .top-actions :is(button,a),.topbar #panelToggle{min-height:38px;min-width:36px}
+            .topbar .compact-file{min-height:38px}
+            .inspector :is(button:not(.link),select,input:not([type=radio],[type=checkbox])),
+            .popover-body :is(button,select,input:not([type=checkbox])),dialog:not(#library) :is(button,select),
+            .modal-box button,#homeNewsAction,#library :is(.icon-btn,#shuffleSongs,#apiSortField,.library-jump button,#playlistJump){min-height:40px}
+            .dialog-title .icon-btn,#library .icon-btn,.import-close-btn{min-width:40px}
+            #library #clearSearch{min-height:36px;min-width:38px;right:1px}
+            .import-close-btn{top:3px;right:4px}
+            .toast-close{min-width:38px;min-height:38px;margin:-9px -10px -9px 0}
+            .inspector .link,.source-footer a{min-height:36px;margin-block:-7px}
+            .inspector label.check,.popover-body label.check{min-height:40px;margin-block:1px;border-radius:7px}
+            label.check input{width:18px;height:18px;flex:none}
+            #toneModes label,#outputBox button,#outputBox input{min-height:36px;min-width:36px}
+            :is(#rsSummary,#advancedPane,#setupCommands) summary{padding-block:9px;border-radius:7px}
+            .transport #stopBtn,#playMenu summary{min-width:36px;justify-content:center}
+            .transport #stopBtn,.transport #playBtn,#playMenu summary,#speedPreset,#progressBar{min-height:36px}
+            #progressBar{touch-action:pan-y pinch-zoom}
+            #progressBar.dragging #progressFill::after{box-shadow:0 0 0 5px var(--wash);width:18px;height:18px;right:-9px;top:-6px}
+            #views button,#mediaFormat label{min-height:32px}
+            .tool-row>button,#camera,.view-popover summary,#exitSample{min-height:34px;min-width:34px}
+            #resultBar{padding-block:1px}
+            #resultBar .mode-switch{padding-block:2px}
+            #cameraTools>button{flex:none}
+            dialog,.modal-box{overscroll-behavior:contain}
+        }
+        @media(max-width:390px){
+            #cameraTools{gap:3px}
+            #cameraTools>button,#cameraTools #snapshot,#displayMenu summary{padding-inline:4px;flex:none}
+            #cameraTools select#camera{padding-inline:3px}
+            .sample #exitSample{flex:none}
+            .sample:has(#refreshModel:not([hidden])) #exitSample i{display:none}
+        }
+        @media(pointer:coarse) and (max-width:390px){
+            .transport{gap:3px;padding-inline:5px}
+            .transport #stopBtn,#playMenu summary{min-width:32px}
+            #progressBar{margin-inline:6px}
+            .top-actions :is(button,a){min-width:32px}
         }
         @media(prefers-reduced-transparency:reduce){
             .glass-bar,.panel,.glass-chip,dialog{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1043,6 +1118,7 @@
             <button class="compact-file" id="replaceScore" data-i18n-title="replace" hidden><i data-icon="file"></i><span></span></button>
         </div>
         <nav class="top-actions" data-i18n-aria="tools">
+            <a id="classicLink" href="./classic/index.html" data-i18n-title="backOld" data-i18n-aria="backOld"><i data-icon="back"></i><span data-i18n="backOld"></span></a>
             <a class="audio-link" href="./Audio2Midi.html" target="_blank" rel="noopener" data-i18n-title="toMidi">
                 <i data-icon="wave"></i><span data-i18n="toMidi"></span><i data-icon="out"></i>
             </a>
@@ -1065,7 +1141,7 @@
                         <button id="shareBtn" class="link" data-i18n="4f85" hidden></button>
                     </div>
                 </div>
-                <input type="file" id="fileInput" accept=".mid,.midi,.nbs,.cbnd" hidden>
+                <input type="file" id="fileInput" hidden>
                 <div id="scoreEntry">
                     <button id="chooseFile">
                         <i data-icon="upload"></i>
@@ -1124,7 +1200,7 @@
                             <label for="structureFormat" data-i18n="format"></label>
                             <select id="structureFormat">
                                 <option value="structure" data-i18n="structureFile"></option>
-                                <option value="world" data-i18n="worldFile"></option>
+                                <option value="world" data-i18n="worldFile" selected></option>
                                 <option value="text" data-i18n="commandText"></option>
                             </select>
                         </div>
@@ -1256,9 +1332,9 @@
         <div id="paramScrim" hidden></div>
         <div id="resultBar" class="glass-bar" hidden>
             <nav class="mode-switch" id="views" role="tablist" data-i18n-aria="views">
-                <button id="tab3d" role="tab" aria-controls="modelView" aria-selected="true"><i data-icon="box"></i><span data-i18n="view3d"></span></button>
+                <button id="tabNotes" role="tab" aria-controls="waterfallWrapper" aria-selected="true"><i data-icon="wave"></i><span data-i18n="rollView"></span></button>
+                <button id="tab3d" role="tab" aria-controls="modelView" tabindex="-1" aria-selected="false"><i data-icon="box"></i><span data-i18n="view3d"></span></button>
                 <button id="tabCode" role="tab" aria-controls="outputBox" tabindex="-1" aria-selected="false"><i data-icon="terminal"></i><span data-i18n="commandsView"></span></button>
-                <button id="tabNotes" role="tab" aria-controls="waterfallWrapper" tabindex="-1" aria-selected="false"><i data-icon="wave"></i><span data-i18n="rollView"></span></button>
             </nav>
             <div id="mediaFormat" class="mode-switch" role="radiogroup" data-i18n-aria="format" hidden>
                 <label><input type="radio" name="mediaFormat" id="asWav" value="wav" checked><i data-icon="wave"></i><span>WAV</span></label>
@@ -1278,6 +1354,7 @@
                     <option value="top" data-i18n="top"></option>
                     <option value="perspective" data-i18n="perspective"></option>
                 </select>
+                <button id="walkToggle" type="button" aria-pressed="false" data-i18n-title="walkTitle"><span data-i18n="walkEnter"></span><span data-i18n="walkExit" hidden></span></button>
                 <button id="fit" data-i18n-title="fit" data-i18n="fitShort"></button>
                 <button id="snapshot" data-i18n-title="snapshot" data-i18n="photo"></button>
                 <details class="view-popover" id="displayMenu">
@@ -1287,6 +1364,9 @@
                         <label class="check"><input type="checkbox" id="groundToggle" checked><span data-i18n="ground"></span></label>
                         <label class="check"><input type="checkbox" id="gridToggle"><span data-i18n="gridShort"></span></label>
                         <label class="check"><input type="checkbox" id="softLight" checked><span data-i18n="softLight"></span></label>
+                        <label class="check"><input type="checkbox" id="noteColors" checked><span data-i18n="noteColors"></span></label>
+                        <label class="check"><input type="checkbox" id="noteClicks" checked><span data-i18n="noteClicks"></span></label>
+                        <label class="check"><input type="checkbox" id="repeaterDelay" checked><span data-i18n="repeaterDelay"></span></label>
                         <label class="check" id="supportControl"><input type="checkbox" id="showSupports" checked><span data-i18n="baseBlocks"></span></label>
                         <label class="check"><input type="checkbox" id="axisToggle"><span data-i18n="axes"></span></label>
                         <div class="divider"></div>
@@ -1347,7 +1427,7 @@
                 <div id="chainList" class="note-grid"></div>
                 <p id="noCommands" class="hint" data-i18n="noCommands" hidden></p>
             </section>
-            <section id="modelView" role="tabpanel" aria-labelledby="tab3d">
+            <section id="modelView" role="tabpanel" aria-labelledby="tab3d" hidden>
                 <canvas id="scene" tabindex="0" data-i18n-aria="view3d" aria-describedby="gestureHint"></canvas>
                 <canvas id="hoverFrame" aria-hidden="true" hidden></canvas>
                 <div id="sceneInfo" class="glass-chip" aria-live="polite" hidden>
@@ -1356,6 +1436,17 @@
                 </div>
                 <canvas id="axis" width="152" height="152" aria-hidden="true" hidden></canvas>
                 <div id="gestureHint" class="glass-chip" data-i18n="gesture"></div>
+                <div id="walkHud" hidden>
+                    <div id="walkCross" aria-hidden="true"></div>
+                    <div id="walkInfo" class="glass-chip" data-i18n="walkHelp"></div>
+                    <div id="walkPad" class="walk-touch" data-i18n-aria="walkMove" role="group"><div id="walkKnob"></div></div>
+                    <div id="walkActions" class="walk-touch">
+                        <button type="button" id="walkJump" data-i18n="walkJump"></button>
+                        <button type="button" id="walkDown" data-i18n="walkDown" hidden></button>
+                        <button type="button" id="walkUse" data-i18n="walkUse"></button>
+                    </div>
+                    <div class="glass-chip walk-touch" id="walkTouchHelp" data-i18n="walkTouchHelp"></div>
+                </div>
                 <div id="blockTip" class="panel" hidden></div>
                 <div id="textureWarning" class="glass-chip" hidden>
                     <span id="textureWarningText" role="status"></span>
@@ -1659,7 +1750,8 @@ const STUDIO_WORDS={
     missingNotes:['Missing notes: {n} · Check circuit','将缺少 {n} 个音符 · 查看电路设置','將缺少 {n} 個音符 · 查看電路設定','音符が {n} 個不足 · 回路設定を確認'],
     tooTall:['Height limit exceeded · Check layout','超出建造高度 · 查看排列方式','超出建造高度 · 查看排列方式','高さ制限を超過 · 配置を確認'],
     commandsView:['Commands','指令清单','指令清單','コマンド'],
-    rollView:['Waterfall','瀑布试听','瀑布試聽','試聴'],
+    rollView:['Waterfall','瀑布图','瀑布圖','ウォーターフォール'],
+    backOld:['Back to classic','返回旧版','返回舊版','旧版に戻る'],
     setupCommands:['Set up the command blocks','放置命令方块','放置指令方塊','コマンドブロックの設置'],
     chatSetup:['Chat · Create and reset the objective','聊天栏 · 创建并初始化计分板','聊天欄 · 建立並初始化計分板','チャット · スコアボードを初期化'],
     pulseSetup:['Impulse · Reset','脉冲 · 重置进度','脈衝 · 重設進度','インパルス · リセット'],
@@ -1702,6 +1794,9 @@ const STUDIO_WORDS={
     textureArchive:['Choose one resource pack or multiple PNGs.','请选择一个资源包或多张 PNG。','請選擇一個資源包或多張 PNG。','リソースパックを 1 つ、または PNG を複数選択してください。'],
     textureZipError:['Cannot read this archive. Select block PNGs directly.','无法读取这个压缩包，请直接选择方块 PNG。','無法讀取這個壓縮檔，請直接選擇方塊 PNG。','このアーカイブは読み込めません。ブロックの PNG を選択してください。'],
     ground:['Ground','地面','地面','地面'],
+    noteColors:['Note block colors','音符盒颜色','音階盒顏色','音符ブロックの色'],
+    noteClicks:['Note block click counts','音符盒点击次数','音階盒點擊次數','音符ブロックのクリック回数'],
+    repeaterDelay:['Repeater delay','中继器档位','中繼器檔位','リピーターの遅延段階'],
     softLight:['Soft lighting','柔和光照','柔和光照','ソフトライト'],
     gridShort:['Grid','网格','格線','グリッド'],
     axes:['Coordinate axes','坐标轴','座標軸','座標軸'],
@@ -1780,6 +1875,10 @@ const STUDIO_WORDS={
     angle:['Camera','相机视角','攝影機視角','カメラ'],
     iso:['Ortho','正交斜视','正交斜視','平行投影'],
     follow:['Follow playback','镜头跟随播放','鏡頭跟隨播放','再生を追従'],
+    blockSeek:['Jump to tick {n}','跳转到此 Tick（{n}）','跳至此 Tick（{n}）','この Tick に移動（{n}）'],
+    blockPosition:['Block #{n}','方块序号 #{n}','方塊編號 #{n}','ブロック番号 #{n}'],
+    blockPitch:['Pitch: {pitch} · {n} clicks','音高：{pitch} · 点击 {n} 次','音高：{pitch} · 點擊 {n} 次','音高：{pitch} · {n} 回クリック'],
+    blockSound:['Instrument: {name}','音色：{name}','音色：{name}','音色：{name}'],
     jumpTo:['Click to seek','点击跳到此处','點選以跳到這裡','クリックで移動'],
     top:['Top','纯俯视','純俯視','真上'],
     perspective:['Perspective','3D 透视','3D 透視','3D 透視投影'],
@@ -1787,6 +1886,18 @@ const STUDIO_WORDS={
     zoomIn:['Zoom in','放大','放大','拡大'],
     zoomOut:['Zoom out','缩小','縮小','縮小'],
     fit:['Fit to view (F)','全览 (F)','顯示全貌 (F)','全体表示 (F)'],
+    walkEnter:['Walk','漫游','漫遊','歩く'],
+    walkExit:['Exit','退出','退出','戻る'],
+    walkTitle:['Toggle first-person view','切换第一人称漫游','切換第一人稱漫遊','一人称視点を切り替え'],
+    walkHelp:['WASD move · Shift run · Space jump · Double-tap Space to fly · Click / E use · Esc exit','WASD 移动 · Shift 奔跑 · 空格跳跃 · 双击空格飞行 · 点击 / E 交互 · Esc 退出','WASD 移動 · Shift 奔跑 · 空白鍵跳躍 · 連按兩次飛行 · 點擊 / E 互動 · Esc 退出','WASD 移動 · Shift 走る · Space ジャンプ · 2 回で飛行 · クリック / E 操作 · Esc 終了'],
+    flyHelp:['Flying · Space up · Shift down · Double-tap Space to land · E use · Esc exit','飞行中 · 空格上升 · Shift 下降 · 双击空格退出飞行 · E 交互 · Esc 退出','飛行中 · 空白鍵上升 · Shift 下降 · 連按兩次空白鍵結束飛行 · E 互動 · Esc 退出','飛行中 · Space 上昇 · Shift 下降 · Space 2 回で解除 · E 操作 · Esc 終了'],
+    walkDown:['Down','下降','下降','下降'],
+    walkUp:['Up','上升','上升','上昇'],
+    walkMove:['Move','移动','移動','移動'],
+    walkTouchHelp:['Move with stick · Swipe to look · Double-tap Jump to fly','摇杆移动 · 滑动转向 · 双击跳跃键飞行','搖桿移動 · 滑動轉向 · 連按兩次跳躍鍵飛行','スティック移動 · スワイプで視点移動 · ジャンプ2回で飛行'],
+    flyTouchHelp:['Hold Up or Down · Double-tap Up to stop flying','长按升降 · 双击上升键退出飞行','長按升降 · 連按兩次上升鍵結束飛行','長押しで昇降 · 上昇を2回押して飛行解除'],
+    walkJump:['Jump','跳跃','跳躍','ジャンプ'],
+    walkUse:['Use','交互','互動','操作'],
     gesture:['Drag to orbit · Right-drag to pan · Scroll to zoom · Double-click to focus','左键旋转 · 右键平移 · 滚轮缩放 · 双击聚焦','拖曳旋轉　右鍵平移　滾輪縮放　按兩下聚焦','ドラッグで回転　右ドラッグで移動　ホイールでズーム　ダブルクリックで注視'],
     timeline:['Seek','播放进度','播放進度','再生位置'],
     resetSpeed:['Reset speed','重置播放速度','重設播放速度','速度をリセット'],
@@ -1807,6 +1918,7 @@ const STUDIO_WORDS={
     chain:['Chain','连锁命令方块','連鎖指令方塊','チェーン'],
     glass:['Glass','玻璃','玻璃','ガラス'],
     sign:['Sign','告示牌','告示牌','看板'],
+    lever:['Lever','拉杆','拉桿','レバー'],
     button:['Button','按钮','按鈕','ボタン'],
     wool:['Wool','羊毛','羊毛','羊毛'],
     torch:['Redstone torch','红石火把','紅石火把','レッドストーントーチ'],
@@ -2167,6 +2279,7 @@ function seekToTick(newTick){
     const wasPlaying=isPlaying;
     if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
     previewCurrentTick=newTick;
+    redstoneStartPulse=false;
     syncPreviewControls();
     const tickDuration=previewTimePerTick/previewSpeed;
     playbackStartTime=performance.now()-previewCurrentTick*tickDuration;
@@ -2218,6 +2331,7 @@ function updateProgressVisual(tick){
     const clampedTick=Math.max(0,Math.min(tick,previewSongLength));
     const progress=(clampedTick/previewSongLength)*100;
     if(elProgressFill)elProgressFill.style.width=`${Math.min(100,progress)}%`;
+    if(redstoneStartPulse&&clampedTick>=10)redstoneStartPulse=false;
     if(studio)studio.progress(clampedTick);
     if(elTickDisplay)elTickDisplay.textContent=`Tick: ${clampedTick} / ${previewSongLength}`;
 }
@@ -2227,12 +2341,14 @@ function syncPlaybackButtons(){
     const play=document.getElementById('playBtn');
     play.textContent=play.title=t(isPlaying?'44f9':'29ab');
 }
+let redstoneStartPulse=false;
 function startPreview(){
     if(!prepareAudioPlayback())return false;
     if(previewCurrentTick>=previewSongLength){previewCurrentTick=0;updateProgressVisual(0);}
     if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
     stopPreviewClean();
     isPlaying=true;
+    redstoneStartPulse=redstonePreview&&previewCurrentTick===0;
     updateProgressVisual(previewCurrentTick);
     syncPlaybackButtons();
     const tickDuration=previewTimePerTick/previewSpeed;
@@ -2245,10 +2361,12 @@ function startPreview(){
 }
 function pausePreview(){
     if(!pausePreviewClock())return;
+    redstoneStartPulse=false;
     studio?.progress(previewCurrentTick);
     syncPlaybackButtons();
 }
 function stopPreview(){
+    redstoneStartPulse=false;
     cancelPendingPreview();
     stopPreviewClean();
     previewCurrentTick=0;
@@ -2424,7 +2542,19 @@ function studioOptions(platform=renderPlatform(),settings=currentShareParams()){
         enableVelocity:cmd&&!!settings.vel
     };
 }
-function prepareResults(notes,loop,compiled,options=studioOptions()){
+let redstonePreview=false;
+function redstonePosition(tick,ms){return tick>0?1+Math.round(tick*ms/RS_MS_PER_TICK):0;}
+function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=scores.view?.score.timePerTick||50){
+    if(currentGoal()==='rs'){
+        const {notes:renderNotes,msPerTick}=CBNoteCore.buildRedstonePlayback(notes,{
+            msPerTick:sourceMs,style:document.getElementById('rsStyle').value,
+            octaveShift:options.octaveShift,soundMode:options.soundMode
+        });
+        const indexes=buildPreviewIndexes(renderNotes,[]);
+        ensureAudioChain();
+        return {renderNotes,effectiveOctaveShift:0,harpOnly:false,chainCmds:[],indexes,msPerTick,
+            loopStart:loop?.enabled?redstonePosition(loop.startTick,sourceMs):null};
+    }
     const {prepared,chainCmds:generated}=compiled||compileScore(notes,{...options,loop});
     const chainCmds=currentGoal()==='cmd'?generated:[];
     const {previewNotes:renderNotes,effectiveOctaveShift}=prepared;
@@ -2439,10 +2569,12 @@ function renderResults(prepared,songLength,timePerTick){
     previewNotesByTick=indexes.notesByTick;
     chainCmdByTick=indexes.commandsByTick;
     previewNotes=renderNotes;
-    previewSongLength=songLength;
+    redstonePreview=prepared.msPerTick!=null;
+    previewLoopStart=prepared.loopStart??null;
+    previewSongLength=redstonePreview?Math.max((renderNotes.at(-1)?.tick??0)+1,1+Math.ceil(songLength*timePerTick/prepared.msPerTick)):songLength;
     previewHarpOnly=harpOnly;
     previewCurrentTick=0;
-    previewTimePerTick=timePerTick;
+    previewTimePerTick=prepared.msPerTick??timePerTick;
     cachedOctaveShift=effectiveOctaveShift;
     importSeq=0;
     importCopiedSet=new Set();
@@ -2468,14 +2600,17 @@ function refreshResultViews(){
 }
 // I 文件处理
 // I.3 重新渲染并恢复状态
-function updateRenderAndRestoreState(){
+function updateRenderAndRestoreState(preferred){
     if(!currentNotes.length)return;
+    const rs=currentGoal()==='rs',sourceMs=scores.current.score.timePerTick;
+    const position=rs===redstonePreview?previewCurrentTick:rs?redstonePosition(previewCurrentTick,sourceMs):
+        Math.round(Math.max(0,previewCurrentTick-1)*RS_MS_PER_TICK/sourceMs);
     let reset;
     if(updateScoreOptions(studioOptions(),({score,compiled})=>{
         const prepared=prepareResults(score.notes,score.loop,compiled);
         renderResults(prepared,score.songLength,score.timePerTick);
-        reset=studio?.prepareView();
-    },saveScoreState,{resetPlayer:true})){
+        reset=studio?.prepareView(preferred);
+    },saveScoreState,{resetPlayer:true,position})){
         studio?.updateLayout(reset);
         syncPlaybackButtons();
     }
@@ -2776,19 +2911,24 @@ function drawWaterfall(){
     const noteHeight=16;
     const noteWidthBase=Math.max(4,(displayWidth/keyRange)*0.7);
     const TOP_BUFFER_TICKS=3;
-    const drawStart=Math.floor(displayTick);
+    // 按实际播放时间保留触底反馈，避免高画布或倍速播放时一帧跨过底线。
+    const flashMs=120,msPerTick=previewTimePerTick/previewSpeed;
+    const flashing=isPlaying&&!isDraggingProgress&&msPerTick>0;
+    const flashes=new Map();
+    const drawStart=Math.floor(displayTick-(flashing?flashMs/msPerTick:0));
     const drawEnd=Math.ceil(displayTick+windowTicks+TOP_BUFFER_TICKS);
-    const FADE_COLOR='#cccccc';
     for(let t=drawStart;t<=drawEnd;t++){
         const arr=waterfallBuckets.get(t);
         if(!arr)continue;
         const ratio=(t-displayTick)/windowTicks;
         const y=displayHeight*(1-ratio)-noteHeight/2;
         const noteBottom=y+noteHeight;
-        const noteCenter=y+noteHeight/2;
         if(noteBottom<0)continue;
-        if(noteCenter>displayHeight)continue;
-        const isFading=noteBottom>=displayHeight;
+        if(flashing&&t<=displayTick){
+            const strength=1-(displayTick-t)*msPerTick/flashMs;
+            if(strength>0)for(const n of arr)flashes.set(n.key,strength);
+        }
+        if(y>=displayHeight)continue;
         byKey.clear();
         for(let i=0;i<arr.length;i++){
             const n=arr[i];
@@ -2800,14 +2940,7 @@ function drawWaterfall(){
             const x=((key-minKey)/keyRange)*displayWidth;
             const clampedX=Math.max(0,Math.min(x,displayWidth));
             const drawX=clampedX-noteWidthBase/2;
-            if(isFading){
-                ctx.globalAlpha=1.0;
-                ctx.fillStyle=FADE_COLOR;
-                ctx.fillRect(drawX,y,noteWidthBase,noteHeight);
-                ctx.strokeStyle=FADE_COLOR;
-                ctx.lineWidth=0.5;
-                ctx.strokeRect(drawX,y,noteWidthBase,noteHeight);
-            }else if(notes.length===1){
+            if(notes.length===1){
                 const n=notes[0];
                 const color=getInstrumentColor(n.instrument);
                 const alpha=0.7+(n.velocity||80)/200;
@@ -2833,6 +2966,21 @@ function drawWaterfall(){
                 ctx.strokeRect(drawX,y,noteWidthBase,noteHeight);
             }
         }
+    }
+    if(flashes.size){
+        ctx.save();
+        const glow=ctx.createLinearGradient(0,displayHeight,0,displayHeight-24);
+        glow.addColorStop(0,currentLineColor);
+        glow.addColorStop(1,'transparent');
+        for(const [key,strength] of flashes){
+            const x=Math.max(0,Math.min((key-minKey)/keyRange,1))*displayWidth-noteWidthBase/2;
+            ctx.globalAlpha=strength;
+            ctx.fillStyle=glow;
+            ctx.fillRect(x,displayHeight-24,noteWidthBase,24);
+            ctx.fillStyle=noteStrokeColor;
+            ctx.fillRect(x,displayHeight-5,noteWidthBase,5);
+        }
+        ctx.restore();
     }
 }
 // L.4 低性能模式绘制
@@ -3235,11 +3383,11 @@ function initShareUi(){
 // 刷新界面期间保留旧曲谱的引用，不复制音符、指令和索引。播放计时器在切换成功后才停止。
 function saveScoreState(){
     const old={lastChainCmds,previewNotes,previewSongLength,previewHarpOnly,previewCurrentTick,
-        previewTimePerTick,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet};
+        previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet};
     const restoreView=studio?.saveView();
     return ()=>{
         ({lastChainCmds,previewNotes,previewSongLength,previewHarpOnly,previewCurrentTick,
-            previewTimePerTick,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet}=old);
+            previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet}=old);
         refreshResultViews();
         restoreView?.();
         updateProgressVisual(previewCurrentTick);
@@ -3263,7 +3411,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
         });
         if(!candidate)return false;
         const {score,compiled,options}=candidate;
-        const prepared=prepareResults(score.notes,score.loop,compiled,options);
+        const prepared=prepareResults(score.notes,score.loop,compiled,options,score.timePerTick);
         const restore=saveScoreState();
         if(!scores.commit(candidate,()=>{
             if(imported)writeShareParams(imported);
@@ -3506,15 +3654,47 @@ function updateBlockLayoutHint(){
     el.style.display=msg?'block':'none';
 }
 // S 交互反馈与弹窗保护
-// S.1 按钮按压反馈
-document.addEventListener('pointerdown',function(e){
-    const btn=e.target.closest('button,.playlist-item');
-    if(!btn)return;
-    if(btn.tagName==='BUTTON'&&btn.disabled)return;
-    clearTimeout(btn._pressedTimer);
-    btn.classList.add('pressed');
-    btn._pressedTimer=setTimeout(function(){btn.classList.remove('pressed');},250);
-},true);
+// S.1 只跟踪触摸高光，不接管点击、滚动、缩放或控件自己的指针捕获。
+(function installTouchFeedback(){
+    const root=document.documentElement;
+    const passive={capture:true,passive:true};
+    let press=null;
+    function clear(){
+        if(!press)return;
+        clearTimeout(press.timer);
+        press.node.classList.remove('touch-pressed');
+        press=null;
+    }
+    function restoreHover(e){
+        if(root.classList.contains('touch-ui')&&(e.pointerType==='mouse'||e.pointerType==='pen'))root.classList.remove('touch-ui');
+    }
+    document.addEventListener('pointerover',restoreHover,passive);
+    document.addEventListener('pointerdown',e=>{
+        clear();
+        if(e.pointerType!=='touch'){restoreHover(e);return;}
+        root.classList.add('touch-ui');
+        if(!e.isPrimary||e.target.closest('#scene,#walkHud'))return;
+        const node=e.target.closest('button,a[href],summary,select,label.check,#buildMode label,#toneModes label,#mediaFormat label,#importCanvas');
+        if(!node||node.matches(':disabled,[aria-disabled=true],[aria-busy=true]')||node.control?.disabled)return;
+        press={node,id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now()};
+        node.classList.add('touch-pressed');
+    },passive);
+    document.addEventListener('pointermove',e=>{
+        if(e.pointerType!=='touch')return restoreHover(e);
+        if(press&&press.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)clear();
+    },passive);
+    document.addEventListener('pointerup',e=>{
+        if(!press||press.id!==e.pointerId)return;
+        // 快点也能看到短暂反馈，长按则随抬手立即释放。
+        const remaining=85-(performance.now()-press.start);
+        if(remaining>0)press.timer=setTimeout(clear,remaining);
+        else clear();
+    },passive);
+    document.addEventListener('pointercancel',e=>{if(press?.id===e.pointerId)clear();},passive);
+    document.addEventListener('scroll',clear,passive);
+    document.addEventListener('visibilitychange',clear);
+    window.addEventListener('blur',clear);
+})();
 // S.2 alert/confirm/prompt 播放保护
 (function installDialogGuards(){
     const nativeAlert=window.alert.bind(window);
@@ -3610,15 +3790,16 @@ function autoRowSpan(notes,msPerTick){
     return rsNormalizeRowSpan(Math.sqrt(cells*RS_ROW_STRIDE*1.5));
 }
 function getRedstoneOptions(){
+    const sourceMs=scores.view?.score.timePerTick||50;
     var el=document.getElementById('rsRowLen');
-    var rowSpan=el&&el.value==='auto'?autoRowSpan(currentNotes,previewTimePerTick):rsNormalizeRowSpan(el?el.value:64);
+    var rowSpan=el&&el.value==='auto'?autoRowSpan(currentNotes,sourceMs):rsNormalizeRowSpan(el?el.value:64);
     var sbEl=document.getElementById('rsSupportBlock');
     var supportBlock=rsNormalizeBlockId(sbEl?sbEl.value:'');
     var stEl=document.getElementById('rsStyle');
     var style=rsNormalizeStyle(stEl?stEl.value:'');
     var npEl=document.getElementById('rsNotesPerRow');
     var notesPerRow=rsNormalizeNotesPerRow(npEl?npEl.value:'');
-    return{msPerTick:previewTimePerTick||50,rowSpan:rowSpan,supportBlock:supportBlock,
+    return{msPerTick:sourceMs,rowSpan:rowSpan,supportBlock:supportBlock,
            signText:getRedstoneSignText(),style:style,notesPerRow:notesPerRow};
 }
 function buildCurrentRedstoneLayout(){
@@ -3730,28 +3911,37 @@ function libraryText(name,cls,text){
     if(text!=null)node.textContent=text;
     return node;
 }
-// 推荐、歌单与搜索共用封面约定。旧接口未提供 hasCover 时不产生额外请求。
-function createSongArt(song){
-    const art=libraryText('span','song-art');
-    art.innerHTML='<svg class="cover-missing" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
-        +'<path d="M6.6 7.7a5.4 5.4 0 1 1 8.4 4.4c-2 1.2-3 2-3 4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>'
-        +'<circle cx="12" cy="21" r="1.65" fill="currentColor"/></svg>';
-    if(song.hasCover){
-        const image=new Image();
-        image.alt='';
-        image.loading='lazy';
-        image.decoding='async';
-        image.referrerPolicy='no-referrer';
-        image.draggable=false;
-        image.onload=()=>{
-            if(image.naturalWidth&&image.naturalHeight)art.classList.add('has-cover');
-            else image.remove();
-        };
-        image.onerror=()=>image.remove();
-        art.append(image);
-        image.src=apiClient.coverUrl(song.apiId);
+const labelInks=[
+    ['#c73e32','#ff9c53','#fff0b4'],['#18587e','#45c3cb','#d2fff4'],['#61348d','#bc8bf1','#fff0d3'],
+    ['#ab275c','#ff8291','#ffe9c4'],['#185e50','#7bcd85','#fff0a9'],['#9d4a16','#fcbf43','#fff6cc'],
+    ['#364baf','#78a2ff','#ebedff'],['#843647','#e28763','#fff1ca']
+];
+function recordLabel(id){
+    // Only the stable library ID affects the label, never sort order or title.
+    let seed=2166136261;
+    for(const c of String(id))seed=Math.imul(seed^c.charCodeAt(0),16777619);
+    function pick(n){
+        seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+        return Math.floor((seed>>>0)/4294967296*n);
     }
-    art.append(libraryText('span','song-play'));
+    const [base,ink,paper]=labelInks[pick(labelInks.length)];
+    const count=4+pick(5),offset=pick(12)*30/count,shape=pick(5);
+    const paths=['M0 -3Q-10 -11 0 -17Q10 -11 0 -3','M0 -4L-5 -10L0 -17L5 -10Z',
+        'M0 -4Q-8 -14 0 -17L5 -13Z','M-3 -4V-16H3V-4Z','M0 -3L-5 -16Q0 -13 5 -16Z'];
+    const wide=count<6?1.2:count===8 ? .78 : 1;
+    let pattern='';
+    for(let i=0;i<count;i++){
+        const angle=(offset+i*360/count).toFixed(2);
+        pattern+='<path transform="rotate('+angle+') scale('+wide+' 1)" fill="'+(count%2===0&&i%2?ink:paper)+'" d="'+paths[shape]+'"/>';
+    }
+    return '<svg aria-hidden="true" viewBox="-20 -20 40 40"><circle r="20" fill="'+base+'"/>'
+        +'<circle r="18.5" fill="none" stroke="'+ink+'"/>'+pattern
+        +'<circle r="5.5" fill="'+ink+'"/><circle r="2.7" fill="#111218" stroke="'+paper+'"/></svg>';
+}
+function createSongArt(id){
+    const art=libraryText('span','song-art'),disc=libraryText('span','vinyl');
+    disc.innerHTML=recordLabel(id);
+    art.append(disc,libraryText('span','song-play'));
     return art;
 }
 function renderSongDetails(panel,song,status){
@@ -3840,7 +4030,7 @@ function libraryCard(song,pick){
     const title=t('openAndPlay',{name:song.name});
     card.title=title+' · #'+song.apiId;
     card.setAttribute('aria-label',title+' · #'+song.apiId);
-    const art=createSongArt(song);
+    const art=createSongArt(song.apiId);
     card.append(art);
     const name=libraryText('span','song-name',song.name);
     name.dir='auto';
@@ -4236,21 +4426,29 @@ function sampleCircuit(){
 function previewCommandLayout(world){
     const commands=currentNotes.length?lastChainCmds:null;
     const grid=commandGrid(commands?.length??38,world?16:8);
-    // 每次生成都会创建新的 Tick 数组。模型只引用这一版的数组，不保留指令文本。
+    const setup=commands?getScoreboardCommands():null;
     const blocks=Array.from({length:grid.total},(_,i)=>({
         ...grid.posOf(i),facing:grid.facingAt(i),t:i===0?'impulse':i===1?'repeat':'chain',
-        index:i-2,ticks:commands?.[i-2]?.ticks
+        index:i-2,ticks:commands?.[i-2]?.ticks,
+        command:i===0?setup?.resetCmd:i===1?setup?.cycleCmd:commands?.[i-2]?.cmd
     }));
+    if(world){
+        // 存档的 (-1,0) 区块：相对首个命令方块 (0,-60,0)，三种排列均向西附加拉杆和立式告示牌。
+        // 保留阵列尺寸和命令序号；取景按实际几何包围盒包含这两个方块。
+        blocks.push({t:'lever',x:-1,y:0,z:0,facing:'west',open:false},
+            {t:'sign',x:-1,y:0,z:1,rot:4,text:getRedstoneSignText()});
+    }
     return {blocks,size:grid.size};
 }
 
 // 自动预览的内存预算不约束用户主动发起的导出。长休止及极密和弦也会扩展成大量方块。
 function fitsRedstonePreview(notes){
     if(notes.length>60000)return false;
+    const sourceMs=scores.view?.score.timePerTick||50;
     const times=new Map(),classic=document.getElementById('rsStyle').value==='nbs';
     let last=0,voices=0;
     for(const n of notes){
-        const t=Math.round(n.tick*previewTimePerTick/100),v=(times.get(t)||0)+1;
+        const t=Math.round(n.tick*sourceMs/RS_MS_PER_TICK),v=(times.get(t)||0)+1;
         times.set(t,v);
         voices=Math.max(voices,v);
         last=Math.max(last,t);
@@ -4264,11 +4462,14 @@ const blockPalette={
     solid:0xaaa9a3,support:0xaaa9a3,noteblock:0x965631,
     impulse:0xe89254,repeat:0x9678f0,chain:0x43bda6,
     wire:0x861514,repeater:0xc1bdb5,glass:0x91cce1,wool:0xb8374e,
-    ladder:0xd6a666,sign:0xdea562,button:0x566e92,torch:0xee5c42
+    ladder:0xd6a666,sign:0xbb955e,button:0x858481,torch:0xee5c42
 };
 const instrumentColors=[0x976448,0xde9d58,0x6c7e8f,0xf3d39b,0x9ccbd5,0xe0e2ee,0x7da9c7,0xf5bb37,
     0x52baf1,0xefe4c9,0xbed1da,0x705044,0xe67731,0x2bb48e,0xdcb440,0xf8cc61];
-const surface={solid:0,note:1,command:2,wire:3,glass:4,light:5,slab:6,sign:7};
+const overlayControls=['noteColors','noteClicks','repeaterDelay'];
+const noteDigits=[31599,11415,29671,29647,23497,31183,31215,29257,31727,31695];
+const noteTints=WF_INSTRUMENT_COLORS.map(color=>parseInt(color.slice(1),16));
+const surface={solid:0,note:1,command:2,wire:3,glass:4,light:5,slab:6,sign:7,handle:8};
 function supportColor(block){
     if(!block)return blockPalette.solid;
     const i=RS_INS_BLOCKS.findIndex(item=>item.java===block||item.be===block);
@@ -4280,7 +4481,7 @@ function supportColor(block){
     return blockPalette.solid;
 }
 function sceneGeometry(layout,maxY,supports,separation=0){
-    const blocks=[],boxes=[],ticks=new Map();
+    const blocks=[],boxes=[],details=[],moving=[],ticks=new Map(),power=new Map();
     const wires=new Set(),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
     const [width,,depth]=layout.size;
     const cell=(x,y,z)=>(y*(depth+2)+z+1)*(width+2)+x+1;
@@ -4305,9 +4506,16 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             max[0]=Math.max(max[0],cx+w/2);max[1]=Math.max(max[1],cy+h/2);max[2]=Math.max(max[2],cz+d/2);
             boxes.push({cx,cy,cz,w,h,d,c,material,index,rotation});
         };
+        if(b.rsStart!=null){
+            for(let tick=b.rsStart;tick<b.rsEnd;tick++){
+                let ids=power.get(tick);
+                if(!ids)power.set(tick,ids=[]);
+                ids.push(index);
+            }
+        }
         if(type==='noteblock'){
-            cube(1,1,1,blockPalette.noteblock,surface.note);
-            atTick(b.tick,index);
+            cube(1,1,1,noteTints[b.ins]??noteTints[0],surface.note,0,0,0,b.note??0);
+            atTick(b.rsTick??b.tick,index);
         }else if(type==='wire'){
             // 连线在每个单元中心相接，只连接实际相邻的导线、按钮和中继器。
             let n=0;
@@ -4318,7 +4526,8 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             }
             cube(n ? .28 : .4,.048,n ? .28 : .4,0x991a14,surface.wire);
         }else if(type==='repeater'){
-            cube(.96,.13,.96,blockPalette.repeater,surface.slab);
+            // 正负号区分中继器所在轴，档位印在正面两支火把旁的空白区域。
+            cube(.96,.13,.96,blockPalette.repeater,surface.slab,0,0,0,(dx?-1:1)*(b.delay||1));
             cube(dx ? .76 : .13,.025,dz ? .76 : .13,0xbd2530,surface.wire,0,.13);
             for(const distance of [-.31,.05+.085*((b.delay||1)-1)]){
                 cube(.115,.22,.115,0x884533,surface.solid,dx*distance,.13,dz*distance);
@@ -4329,26 +4538,64 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             if(b.ticks)for(const tick of b.ticks)atTick(tick,index);
         }else if(type==='instrument')cube(1,1,1,instrumentColors[b.ins]);
         else if(type==='sign'){
-            if(b.wallFacing)cube(.09,.53,.94,blockPalette.sign,surface.sign,-.445,.27);
-            else{
-                cube(.12,.6,.12,0x81543b);
-                cube(.10,.52,.97,blockPalette.sign,surface.sign,0,.45);
+            // 牌面 24×12×2、立柱 2×14×2，模型每格 24 单位。导出的立式牌 0 南、4 西、8 北、12 东。
+            const facing=b.wallFacing||['south','west','north','east'][Math.round((b.rot||0)/4)&3];
+            const [sx,sz]=dirs[facing],wall=!!b.wallFacing,offset=wall?-11/24:0;
+            const front=sx?(sx>0?0:1):(sz>0?4:5);
+            if(!wall){
+                details.push(boxes.length);
+                cube(2/24,14/24,2/24,0x997448,surface.sign,0,0,0,-1);
             }
+            details.push(boxes.length);
+            cube(sx?2/24:1,12/24,sz?2/24:1,blockPalette.sign,surface.sign,
+                sx*offset,wall?5/24:14/24,sz*offset,front);
         }else if(type==='torch'){
             cube(.15,.58,.15,0x945545);
             cube(.25,.22,.25,b.lit?0xff4846:0x872728,surface.light,0,.58);
         }else if(type==='button'){
-            if(b.face==='wall')cube(dx ? .14 : .4,.27,dz ? .14 : .4,blockPalette.button,0,-dx*.43,.36,-dz*.43);
-            else cube(.42,.14,.3,blockPalette.button);
+            details.push(boxes.length);
+            moving.push(boxes.length);
+            if(b.face==='wall')cube(dx?2/16:6/16,4/16,dz?2/16:6/16,blockPalette.button,0,-dx*7/16,6/16,-dz*7/16);
+            else cube(dx?4/16:6/16,2/16,dz?4/16:6/16,blockPalette.button,0,0,b.face==='ceiling'?14/16:0);
+            const button=boxes.at(-1);
+            button.pushAxis=b.face==='wall'?(dx?'x':'z'):'y';
+            button.rest=button['c'+button.pushAxis];
+            button.direction=b.face==='wall'?dx||dz:b.face==='ceiling'?-1:1;
+            button.pose=0;
+        }else if(type==='lever'){
+            details.push(boxes.length);
+            // 西向墙面拉杆：6×8×3 的石座和绕底部轴心旋转的 2×10×2 整根手柄。
+            cube(3/16,8/16,6/16,0x787775,0,6.5/16,4/16);
+            details.push(boxes.length);
+            cube(2/16,10/16,2/16,0xaa7844,surface.handle,0,3/16);
+            const handle=boxes.at(-1);
+            handle.pivot=[x+14/16,y*(1+separation)+.5];
+            moving.push(boxes.length-1);
+            setControlPose(handle,b.open?1:0);
         }else if(type==='ladder'){
             for(const side of [-.32,.32])cube(.07,1,.08,blockPalette.ladder,0,.44,0,side);
             for(let r=0;r<3;r++)cube(.08,.06,.7,blockPalette.ladder,0,.43,.14+r*.33);
         }else if(type==='glass')cube(1,1,1,blockPalette.glass,surface.glass);
         else cube(1,1,1,baseType(b)?baseColor:blockPalette[type]||baseColor);
     }
-    return {blocks,boxes,ticks,min,max,separation};
+    detailIndices.set(boxes,details);
+    return {blocks,boxes,moving,ticks,power,min,max,separation};
 }
 
+function setControlPose(box,pose){
+    if(box.pose===pose)return;
+    box.pose=pose;
+    if(box.material===surface.handle){
+        const angle=box.rotation=Math.PI*(.25+.5*pose);
+        box.cos=Math.cos(angle);box.sin=Math.sin(angle);
+        box.cx=box.pivot[0]-box.sin*box.h/2;
+        box.cy=box.pivot[1]+box.cos*box.h/2;
+    }else{
+        const axis=box.pushAxis;
+        box[axis==='x'?'w':axis==='y'?'h':'d']=(2-pose)/16;
+        box['c'+axis]=box.rest-box.direction*pose/32;
+    }
+}
 const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function cameraFrame(cam,bounds,width,height,rect){
@@ -4374,19 +4621,146 @@ function cameraFrame(cam,bounds,width,height,rect){
     };
     return {width,height,right,up,normal,center,invDistance,scale,ox,oy,radius,project,rect};
 }
+// 第一人称共用正交预览的场景和材质，成像平面位于眼前一格。
+function createWalker(geo){
+    // 空间索引只在进入漫游时创建；移动只检查脚下和周围一圈格子。
+    const columns=new Map(),stride=Math.ceil(geo.max[2]-geo.min[2])+64;
+    const cell=(x,z)=>x*stride+z;
+    let target;
+    for(const b of geo.boxes){
+        const block=geo.blocks[b.index];
+        if(block.t==='button'||block.t==='lever'&&b.material!==surface.handle){target=b;continue;}
+        if(b.w<.9||b.d<.9||b.h<.1)continue;
+        const key=cell(Math.floor(b.cx),Math.floor(b.cz));
+        let col=columns.get(key);
+        if(!col)columns.set(key,col=[]);
+        col.push(b);
+    }
+    target??=geo.boxes[0];
+    const tx=target.cx,ty=target.cy,tz=target.cz;
+    const west=geo.blocks[target.index].t==='lever';
+    const nearbyBoxes=geo.boxes.filter(b=>Math.abs(b.cx-tx)<5&&Math.abs(b.cz-tz)<5);
+    const radius=.28,height=1.8;
+    const player={x:tx,y:0,z:tz,yaw:0,pitch:0,vy:0,grounded:true,flying:false};
+    let grace=0,buffer=0;
+    function jump(){
+        if(player.flying)return;
+        if(!player.grounded&&grace<=0){buffer=.14;return;}
+        buffer=grace=0;
+        player.vy=8.05;player.grounded=false;
+    }
+    function fly(on){
+        player.flying=on;player.vy=0;player.grounded=false;
+        buffer=grace=0;
+    }
+    function nearby(x,z,visit){
+        for(let i=Math.floor(x-radius);i<=Math.floor(x+radius);i++){
+            for(let j=Math.floor(z-radius);j<=Math.floor(z+radius);j++){
+                const col=columns.get(cell(i,j));
+                if(col)for(const b of col)visit(b.cy-b.h/2,b.cy+b.h/2);
+            }
+        }
+    }
+    function fits(x,y,z){
+        let free=true;
+        nearby(x,z,(lo,hi)=>{if(y+height>lo+.0001&&y<hi-.0001)free=false;});
+        return free;
+    }
+    function reset(){
+        fly(false);
+        // 从开关前方进入，若被其他线路占用则换方向寻找能站立的位置。
+        let best=Infinity;
+        for(let i=0;i<(west?12:36);i++){
+            const n=i%12,distance=i<12?3:i<24?2:1.5;
+            const a=(west?-.5:-1)*Math.PI+(n%2?-1:1)*Math.ceil(n/2)*Math.PI/6;
+            const x=tx+Math.sin(a)*distance,z=tz+Math.cos(a)*distance;
+            let y=0;
+            nearby(x,z,(_,hi)=>{y=Math.max(y,hi);});
+            const pitch=Math.atan2(y+1.62-ty,distance);
+            const score=n*.045+Math.abs(ty-y-(west ? .6 : 0))+(3-distance)*.26;
+            if(score>=best)continue;
+            const candidate={x,y,z,yaw:a,pitch,vy:0,grounded:true};
+            const view=walkFrame(candidate,2,2,{x:1,y:1,w:2,h:2});
+            const visible=pickBlock(view,nearbyBoxes,1,1)===target.index;
+            const rank=score+(visible?0:10);
+            if(rank<best){best=rank;Object.assign(player,candidate);}
+            if(visible&&west)break;
+        }
+    }
+    function slide(x,z){
+        if(x<geo.min[0]-16||x>geo.max[0]+16||z<geo.min[2]-16||z>geo.max[2]+16)return;
+        let step=player.y;
+        nearby(x,z,(lo,hi)=>{
+            if(lo<player.y+height-.0001&&hi>step)step=hi;
+        });
+        if(step>player.y+.0001&&(!player.grounded||step>player.y+.55||!fits(x,step,z)))return;
+        player.x=x;player.z=z;player.y=step;
+    }
+    function advance(dt,side,forward,run,vertical=0){
+        const length=Math.max(1,Math.hypot(side,forward));
+        const speed=(player.flying?7:run?6.3:4.3)/length,sa=Math.sin(player.yaw),ca=Math.cos(player.yaw);
+        const vx=(ca*side-sa*forward)*speed,vz=(-sa*side-ca*forward)*speed;
+        // 整帧均分，避免 60ms 拆分后只余浮点误差，误把高度未变当成撞顶。
+        const steps=Math.max(1,Math.ceil(dt/.012)),h=dt/steps;
+        for(let i=0;i<steps;i++){
+            if(vx)slide(player.x+vx*h,player.z);
+            if(vz)slide(player.x,player.z+vz*h);
+            buffer=Math.max(0,buffer-h);
+            grace=player.grounded ? .085 : Math.max(0,grace-h);
+            player.vy=player.flying?vertical*5:Math.max(-30,player.vy-25*h);
+            const y=player.y;
+            let floor=0,ceiling=geo.max[1]+32;
+            nearby(player.x,player.z,(lo,hi)=>{
+                if(hi<=y+.0001)floor=Math.max(floor,hi);
+                if(lo>=y+height-.0001)ceiling=Math.min(ceiling,lo-height);
+            });
+            const next=y+player.vy*h;
+            player.grounded=!player.flying&&player.vy<0&&next<=floor;
+            if(next<=floor||next>=ceiling)player.vy=0;
+            player.y=clamp(next,floor,ceiling);
+            if(player.grounded&&buffer>0)jump();
+        }
+    }
+    reset();
+    return Object.assign(player,{reset,advance,jump,fly});
+}
+function walkFrame(player,width,height,rect){
+    const {yaw,pitch,x,y,z}=player;
+    const sa=Math.sin(yaw),ca=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+    const right=[ca,0,-sa],up=[-sa*sp,cp,-ca*sp],normal=[sa*cp,sp,ca*cp];
+    const eye=[x,y+1.62,z],center=eye.map((v,i)=>v-normal[i]);
+    const ox=rect.x,oy=rect.y,scale=Math.min(rect.w*.88,rect.h*.73);
+    function project(px,py,pz){
+        const dx=px-x,dy=py-eye[1],dz=pz-z;
+        const k=-(dx*normal[0]+dy*normal[1]+dz*normal[2]),m=scale/(k||1e-9);
+        return [ox+(dx*ca-dz*sa)*m,oy-(dx*up[0]+dy*cp+dz*up[2])*m,1-k];
+    }
+    return {walk:true,eye,center,width,height,normal,right,up,scale,invDistance:1,ox,oy,rect,project,radius:96};
+}
 // 反投影到视线，与实际几何包围盒求交。正交和透视共用，鼠标静止时无轮询。
 function pickBlock(frame,boxes,x,y){
     const {right,up,normal,center,scale,ox,oy,invDistance}=frame;
     const offset=right.map((v,i)=>(v*(x-ox)+up[i]*(oy-y))/scale);
     const start=center.map((v,i)=>v+offset[i]);
     const inverse=normal.map((v,i)=>1/(v-invDistance*offset[i]||1e-12));
-    let id=-1,nearest=-Infinity;
+    let id=-1,nearest=frame.walk?1-6/Math.hypot(1,...offset):-Infinity;
+    const near=frame.walk?1-.045:Infinity;
     for(const b of boxes){
+        if(b.material===surface.handle){
+            // 把拾取射线转回手柄局部坐标，防止空白处也能拨动拉杆。
+            const x=b.cx-start[0],y=b.cy-start[1],u=1/inverse[0],v=1/inverse[1];
+            const ix=1/(b.cos*u+b.sin*v||1e-12),iy=1/(b.cos*v-b.sin*u||1e-12);
+            const a=(b.cos*x+b.sin*y)*ix,c=(b.cos*y-b.sin*x)*iy,e=(b.cz-start[2])*inverse[2];
+            const w=Math.abs(b.w*ix)/2,h=Math.abs(b.h*iy)/2,d=Math.abs(b.d*inverse[2])/2;
+            const hi=Math.min(a+w,c+h,e+d);
+            if(hi<=near&&hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
+            continue;
+        }
         const a=(b.cx-start[0])*inverse[0],w=Math.abs(b.w*inverse[0])*.5;
         const c=(b.cy-start[1])*inverse[1],h=Math.abs(b.h*inverse[1])*.5;
         const e=(b.cz-start[2])*inverse[2],d=Math.abs(b.d*inverse[2])*.5;
         const hi=Math.min(a+w,c+h,e+d);
-        if(hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
+        if(hi<=near&&hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
     }
     return id;
 }
@@ -4760,11 +5134,111 @@ function blockTextureName(block){
         case 'solid':case 'support':return (block.block||RS_DEFAULT_SUPPORT_BLOCK).replace(/^minecraft:/,'');
         case 'glass':return 'glass';
         case 'wool':return (block.color||'white')+'_wool';
-        case 'button':return 'stone';
+        case 'sign':return 'oak_planks';
+        case 'button':case 'lever':return 'stone';
         default:return null;
     }
 }
+// 牌文是正面木纹的一部分；四行沿用导出器的 § 格式解析，背面与立柱不印字。
+function paintSignText(ctx,text){
+    const colors=['#000','#00a','#0a0','#0aa','#a00','#a0a','#fa0','#aaa','#555','#55f','#5f5','#5ff','#f55','#f5f','#ff5','#fff'];
+    ctx.scale(previewTileSize/128,previewTileSize/64);
+    ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=2;
+    rsSignTextToBedrockLines(text).forEach((line,row)=>{
+        const parts=rsSignLegacyToSegments(line);
+        let width=0;
+        for(const part of parts){
+            part.font=(part.italic?'italic ':'')+(part.bold?'bold ':'')+'13px Consolas, monospace';
+            ctx.font=part.font;
+            width+=part.width=ctx.measureText(part.text).width;
+        }
+        ctx.save();ctx.translate(64,11+row*14);ctx.scale(Math.min(1,118/(width||1)),1);
+        let x=-width/2;
+        for(const part of parts){
+            ctx.font=part.font;
+            ctx.fillStyle=colors[parseInt(RS_SIGN_COLOR_CODE[part.color],16)]||'#151008';
+            ctx.strokeStyle=part.color?'#281808':'#ffe9bc99';
+            ctx.strokeText(part.text,x,0);ctx.fillText(part.text,x,0);x+=part.width;
+        }
+        ctx.restore();
+    });
+}
+// 仅给当前场景附加小模型的面，避免把动态文字写回资源包。两种渲染器和截图共用。
+const detailIndices=new WeakMap(),detailPacks=new WeakMap();
+function detailPack(boxes,blocks,pack){
+    const indices=detailIndices.get(boxes);
+    if(!indices?.length)return pack;
+    const cached=detailPacks.get(boxes);
+    if(cached&&cached.source===pack)return cached.result;
+    let result=pack;
+    const size=previewTileSize,ids=new Map();
+    function tile(key,paint){
+        if(!ids.has(key)){
+            const image=document.createElement('canvas');image.width=image.height=size;
+            const ctx=image.getContext('2d');ctx.imageSmoothingEnabled=false;
+            paint(ctx);
+            ids.set(key,4*result.tiles.push(image));
+        }
+        return ids.get(key);
+    }
+    for(const index of indices){
+        const box=boxes[index],block=blocks[box.index],sign=block.t==='sign';
+        if(result===pack){
+            result=pack?{...pack,tiles:pack.tiles.slice()}:makePreviewPack(new Map());
+            result.details=new Map();
+        }
+        const name=blockTextureName(block),source=pack?.tiles[pack.ids.get(name)-1];
+        if(box.material===surface.handle){
+            const side=tile('leverStick',ctx=>{
+                const browns=['#604021','#79542d','#997041','#b48950','#79502a','#967142','#9e723e','#76512c','#84776a','#a19788'];
+                for(let y=0;y<10;y++)for(let x=0;x<2;x++){
+                    ctx.fillStyle=browns[y===0?8+x:(y*3+x*2)%8];
+                    ctx.fillRect(x*size/2,Math.round(y*size/10),size/2,Math.ceil(size/10));
+                }
+            });
+            const cap=tile('leverCap',ctx=>{ctx.fillStyle='#84776a';ctx.fillRect(0,0,size,size);});
+            result.details.set(box,[side,side,cap,cap,side,side]);
+        }else if(sign){
+            const wood=tile('wood',ctx=>{
+                if(source){ctx.drawImage(source,0,size/4,size,size/2,0,0,size,size);return;}
+                // 无资源包时生成连续的横向木纹，而非用条纹冒充文字。
+                const w=size/24,h=size/12;
+                for(let y=0;y<12;y++)for(let x=0;x<24;x++){
+                    const grain=Math.sin(x*.63+y*17)*6+Math.sin(y*23)*8+(y%6===5?-18:0);
+                    ctx.fillStyle=`rgb(${187+grain},${149+grain},${94+grain})`;
+                    ctx.fillRect(Math.round(x*w),Math.round(y*h),Math.ceil(w),Math.ceil(h));
+                }
+            });
+            const front=box.rotation;
+            const faces=Array(6).fill(front<0?wood+1:wood);
+            if(front>=0&&block.text)faces[front]=tile('sign:'+block.text,ctx=>{
+                ctx.drawImage(result.tiles[wood/4-1],0,0);paintSignText(ctx,block.text);
+            });
+            result.details.set(box,faces);
+        }else{
+            // 用小盒在所在方块各面上的投影作 UV；例如落地按钮顶面只取 [5,11) × [6,10)。
+            const {w,h,d}=box,x=box.cx-block.x,z=box.cz-block.z;
+            const y=(block.face==='wall'||block.t==='lever') ? .5 : block.face==='ceiling'?1-h/2:h/2;
+            const rects=[[1-z,1-y,d,h],[z,1-y,d,h],[x,z,w,d],[x,1-z,w,d],[x,1-y,w,h],[1-x,1-y,w,h]];
+            result.details.set(box,rects.map(([u,v,a,b])=>tile('stone:'+ [u,v,a,b],ctx=>{
+                const left=u-a/2,top=v-b/2;
+                if(source)ctx.drawImage(source,left*size,top*size,a*size,b*size,0,0,size,size);
+                else{
+                    const w=size/(16*a),h=size/(16*b);
+                    for(let j=0;j<16*b;j++)for(let i=0;i<16*a;i++){
+                        const shade=Math.round(132+Math.sin((i+16*left)*13+(j+16*top)*37)*12);
+                        ctx.fillStyle=`rgb(${shade},${shade},${shade})`;
+                        ctx.fillRect(Math.round(i*w),Math.round(j*h),Math.ceil(w),Math.ceil(h));
+                    }
+                }
+            })));
+        }
+    }
+    detailPacks.set(boxes,{source:pack,result});
+    return result;
+}
 function boxTextureFaces(pack,box,block){
+    if(block.t==='sign'||block.t==='button'||block.t==='lever')return pack.details?.get(box)||null;
     if(block.t==='repeater'&&box.material!==surface.slab)return null;
     const name=blockTextureName(block);
     if(!name)return null;
@@ -4809,12 +5283,65 @@ function makeGrassTile(){
     }
     return tile;
 }
+// 方块按电路顺序生成。保留原顺序和实例编号，分段缓存包围盒，仅提交与视窗相交的连续段。
+function makeViewBatches(boxes){
+    const step=128,batches=[];
+    for(let start=0,end;start<boxes.length;start=end){
+        end=Math.min(boxes.length,start+step);
+        let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
+        for(let i=start;i<end;i++){
+            const b=boxes[i];
+            // 长排地基换行时切段，避免一个包围盒跨过整张电路。
+            if(i>start&&(b.cx<x0-16||b.cx>x1+16||b.cz<z0-16||b.cz>z1+16)){
+                end=i;break;
+            }
+            if(b.material===surface.handle){
+                x0=Math.min(x0,b.pivot[0]-.7);x1=Math.max(x1,b.pivot[0]+.1);
+                y0=Math.min(y0,b.pivot[1]-.52);y1=Math.max(y1,b.pivot[1]+.52);
+            }
+            x0=Math.min(x0,b.cx-b.w/2);x1=Math.max(x1,b.cx+b.w/2);
+            y0=Math.min(y0,b.cy-b.h/2);y1=Math.max(y1,b.cy+b.h/2);
+            z0=Math.min(z0,b.cz-b.d/2);z1=Math.max(z1,b.cz+b.d/2);
+        }
+        batches.push({start,end,x0,x1,y0,y1,z0,z1});
+    }
+    return function visible(f,shadow,draw,margin=0){
+        const {right,up,normal,center,invDistance,scale,ox,oy,width,height,radius}=f;
+        const pad=margin+2+1e-6*(radius*scale+Math.abs(ox)+Math.abs(oy));
+        // 将四条屏幕边界反变换到世界空间，透视除法前做测试。阴影单独裁剪，保留画外投影。
+        function plane(axis,sign,offset){
+            const d=offset+pad,k=d*invDistance;
+            const x=sign*scale*axis[0]-k*normal[0],y=sign*scale*axis[1]-k*normal[1],z=sign*scale*axis[2]-k*normal[2];
+            const w=d-x*center[0]-y*center[1]-z*center[2];
+            return shadow?{x,y:.37*x+.28*z,z,w:w-.01*y}:{x,y,z,w};
+        }
+        const planes=[plane(right,1,ox),plane(right,-1,width-ox),plane(up,-1,oy),plane(up,1,height-oy)];
+        if(f.walk){
+            const [x,y,z]=normal,d=dot3(f.eye,normal);
+            const depth=(k,w)=>shadow?{x:x*k,y:(.37*x+.28*z)*k,z:z*k,w:w-.01*y*k}:{x:x*k,y:y*k,z:z*k,w};
+            planes.push(depth(-1,d-.045),depth(1,96-d));
+        }
+        let start=-1,end=0;
+        for(const b of batches){
+            let outside=false;
+            for(const {x,y,z,w} of planes){
+                if(x*(x<0?b.x0:b.x1)+y*(y<0?b.y0:b.y1)+z*(z<0?b.z0:b.z1)+w<0){outside=true;break;}
+            }
+            if(!outside){
+                if(start<0)start=b.start;
+                end=b.end;
+            }else if(start>=0){draw(start,end);start=-1;}
+        }
+        if(start>=0)draw(start,end);
+    };
+}
 function makeGLRenderer(gl){
+    const overlays=overlayControls.map(id=>document.getElementById(id));
     const uniforms=`
         uniform vec3 uRight,uUp,uNormal,uCenter;
         uniform vec2 uViewport,uOffset;
         uniform float uScale,uPerspective,uRadius;
-        uniform bool uLight,uGrid,uGround;
+        uniform bool uLight,uGrid,uGround,uWalk;
     `;
     const shape=`
         const vec2 corners[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
@@ -4834,7 +5361,7 @@ function makeGLRenderer(gl){
         gl.linkProgram(p);
         if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
         const u={};
-        for(const name of ['Right','Up','Normal','Center','Viewport','Offset','Scale','Perspective','Radius','Grid','Light','Shadow','Ground','GrassSize']){
+        for(const name of ['Right','Up','Normal','Center','Viewport','Offset','Scale','Perspective','Radius','Grid','Light','Shadow','Ground','GrassSize','Walk']){
             u[name]=gl.getUniformLocation(p,'u'+name);
         }
         return {p,u};
@@ -4884,6 +5411,15 @@ function makeGLRenderer(gl){
         out vec2 tex,packUV;
         void main(){
             int face=gl_VertexID/6;
+            bool handle=props.x==8.;
+            vec3 eye=uNormal;
+            mat2 turnXY=mat2(1.);
+            if(handle){
+                float ca=cos(props.y),sa=sin(props.y);
+                turnXY=mat2(ca,sa,-sa,ca);
+                eye.xy=eye.xy*turnXY;
+            }
+            if(!uShadow&&uPerspective==0.)face=face*2+(eye[face]<0.?1:0);
             tex=corners[gl_VertexID%6];
             int code=int(face<3?facesA[face]:facesB[face-3]);
             layer=float(code/4-1);
@@ -4896,7 +5432,9 @@ function makeGLRenderer(gl){
             if(face<2){v=vec3(.5*s,uv.y,-uv.x*s);normal=vec3(s,0,0);}
             else if(face<4){v=vec3(uv.x,.5*s,-uv.y*s);normal=vec3(0,s,0);}
             else{v=vec3(uv.x*s,uv.y,.5*s);normal=vec3(0,0,s);}
-            vec3 point=center+v*size;
+            vec3 delta=v*size;
+            if(handle){delta.xy=turnXY*delta.xy;normal.xy=turnXY*normal.xy;}
+            vec3 point=center+delta;
             if(uShadow){
                 point.xz+=point.y*vec2(.37,.28);
                 point.y=-.01;
@@ -4905,7 +5443,8 @@ function makeGLRenderer(gl){
             vec3 local=point-uCenter;
             float depth=dot(local,uNormal),k=1.-depth*uPerspective;
             vec2 pixel=vec2(dot(local,uRight),dot(local,uUp))*uScale;
-            gl_Position=vec4((pixel+uOffset*k)*2./uViewport-k,-depth/(2.*uRadius),k);
+            float z=uWalk?((96.+.045)*k-2.*96.*.045)/(96.-.045):-depth/(2.*uRadius);
+            gl_Position=vec4((pixel+uOffset*k)*2./uViewport-k,z,k);
         }`,`
         in vec2 tex,packUV;
         flat in vec3 normal,base,origin;
@@ -4914,6 +5453,16 @@ function makeGLRenderer(gl){
         uniform highp sampler2DArray uTiles;
         out vec4 color;
         const vec3 directions[6]=vec3[6](${commandVectors.map(v=>'vec3('+v.join(',')+')').join(',')});
+        // 每个数字用五行三列的像素字形；音符盒复用朝向字段传递点击次数。
+        const int digits[10]=int[10](${noteDigits.join(',')});
+        uniform bvec3 uOverlays;
+        bool noteInk(vec2 p,int n){
+            float halfWidth=n<10?1.5:3.5;
+            ivec2 q=ivec2(floor(vec2(p.x+halfWidth,2.5-p.y)));
+            if(q.x<0||q.x>=int(2.*halfWidth)||q.x==3||q.y<0||q.y>=5)return false;
+            int digit=n<10||q.x>=4?n%10:n/10;
+            return ((digits[digit]>>(14-q.y*3-q.x%4))&1)==1;
+        }
         float noise(vec2 p){
             vec3 v=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
             v+=dot(v,v.yzx+19.19);
@@ -4930,7 +5479,8 @@ function makeGLRenderer(gl){
             float grain=noise(pixel+floor(origin.xz)*13.);
             float amount=clamp((uScale-6.)/18.,0.,1.);
             bool top=normal.y>.5;
-            vec3 c=base;
+            vec3 wood=vec3(.588,.337,.192);
+            vec3 c=material==1.?wood:base;
             float ambient=mix(.94,1.,clamp(origin.y*.9,0.,1.));
             float sun=top?1.03:(abs(normal.x)>.5 ? .73 : .86);
             if(!uLight)sun=top?1.17:(abs(normal.x)>.5 ? .54 : .76);
@@ -4982,21 +5532,41 @@ function makeGLRenderer(gl){
                 sun=1.1;
             }else if(material==6.){
                 c*=.99+grain*.035;
-            }else if(material==7.){
-                if(!top&&abs(p.y)<.26&&abs(p.x)<.35&&mod(pixel.y,3.)<1.)c*=.37;
-                else c*=.84+.25*grain;
             }
             if(layer<0.&&(material<3.||material==6.)){
                 float seam=1.-.23*smoothstep(.45,.49,edge);
                 float bevel=top?min(tex.x,1.-tex.y):1.-tex.y;
-                c= mix(base,c,amount)*seam+amount*.052*(1.-smoothstep(0.,.044,bevel));
+                c=mix(material==1.?wood:base,c,amount)*seam+amount*.052*(1.-smoothstep(0.,.044,bevel));
             }
             c=c*sun*ambient*vec3(1.,.989,.948)+vec3(.013,.01,.01);
-            if(lit>0.)c=mix(c,vec3(.30,.95,1.),.56)+.18;
+            if(material==1.&&uOverlays.x){
+                float relief=.64+.68*dot(c,vec3(.30,.59,.11));
+                c=mix(c,base*relief*(top?1.:sun),.84);
+            }
+            if(lit>0.){
+                if(material==3.)c=vec3(1.,.09,.035);
+                else if(material==5.)c=vec3(1.,.37,.08);
+                else if(material==6.)c=mix(c,vec3(1.,.21,.08),.22);
+                else if(material==1.)c=edge>.41?vec3(.54,1.,1.):c*1.24+vec3(.01,.085,.085);
+                else if(material!=0.)c=mix(c,vec3(.30,.95,1.),.56)+.18;
+            }
+            float faceScale=uWalk?uScale*gl_FragCoord.w:uScale;
+            if(top&&faceScale>=13.){
+                vec2 uv=vec2(p.y,-p.x);
+                if(material==1.&&uOverlays.y){
+                    vec2 glyph=uv*10.;
+                    if(noteInk(glyph,int(rotation)))c=vec3(1.,.985,.925);
+                    else if(noteInk(glyph+vec2(-.22,.22),int(rotation)))c*=.24;
+                }else if(material==6.&&uOverlays.z&&faceScale>=19.){
+                    vec2 glyph=(uv+(rotation<0.?vec2(.28,0.):vec2(0.,.28)))*16.;
+                    if(noteInk(glyph,int(abs(rotation))))c=vec3(.16,.09,.08);
+                }
+            }
             color=vec4(c,1.);
         }`);
     const shadowStencil=gl.getContextAttributes()?.stencil;
     const grass=makeGrassTile(),floorTile=gl.createTexture(),tiles=gl.createTexture(),faceData=gl.createBuffer();
+    model.u.Overlays=gl.getUniformLocation(model.p,'uOverlays');
     function samplePixels(target){
         gl.generateMipmap(target);
         gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.NEAREST_MIPMAP_LINEAR);
@@ -5021,28 +5591,53 @@ function makeGLRenderer(gl){
         }
         // 每个实例增加 6 个短整数，整套材质仍在同一次绘制中使用。
         const codes=new Uint16Array(boxes.length*6);
-        boxes.forEach((box,i)=>{
+        if(pack.ids.size===0&&pack.details){
+            for(const i of detailIndices.get(boxes))codes.set(pack.details.get(boxes[i]),i*6);
+        }else boxes.forEach((box,i)=>{
             const faces=boxTextureFaces(pack,box,blocks[box.index]);
             if(faces)codes.set(faces,i*6);
         });
         gl.bufferData(gl.ARRAY_BUFFER,codes,gl.STATIC_DRAW);
-        for(const id of [5,6]){
-            gl.enableVertexAttribArray(id);
-            gl.vertexAttribPointer(id,3,gl.UNSIGNED_SHORT,false,12,(id-5)*6);
-            gl.vertexAttribDivisor(id,1);
+        gl.enableVertexAttribArray(5);gl.enableVertexAttribArray(6);
+    }
+    const data=gl.createBuffer(),flags=gl.createBuffer(),stride=11;
+    const instances=gl.createVertexArray();
+    gl.bindVertexArray(instances);
+    for(let i=0;i<7;i++){
+        if(i<5)gl.enableVertexAttribArray(i);
+        gl.vertexAttribDivisor(i,1);
+    }
+    // 每面复用四个角点。正交相机只需朝向镜头的三面；透视保留全部六面交由硬件剔除。
+    const indices=[];
+    for(let face=0;face<6;face++)for(const i of [0,1,2,0,2,5])indices.push(face*6+i);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(indices),gl.STATIC_DRAW);
+    let cached=null,lastActive=null,lit,cachedPack,first,visible,base=-1;
+    const motion=new Float32Array(stride),poses=new Map();
+    function pointAt(start){
+        if(start===base)return;
+        base=start;
+        const offset=start*stride*4;
+        gl.bindBuffer(gl.ARRAY_BUFFER,data);
+        gl.vertexAttribPointer(0,3,gl.FLOAT,false,stride*4,offset);
+        gl.vertexAttribPointer(1,3,gl.FLOAT,false,stride*4,offset+12);
+        gl.vertexAttribPointer(2,3,gl.FLOAT,false,stride*4,offset+24);
+        gl.vertexAttribPointer(3,2,gl.FLOAT,false,stride*4,offset+36);
+        gl.bindBuffer(gl.ARRAY_BUFFER,flags);
+        gl.vertexAttribPointer(4,1,gl.UNSIGNED_BYTE,false,1,start);
+        if(cachedPack){
+            gl.bindBuffer(gl.ARRAY_BUFFER,faceData);
+            gl.vertexAttribPointer(5,3,gl.UNSIGNED_SHORT,false,12,start*12);
+            gl.vertexAttribPointer(6,3,gl.UNSIGNED_SHORT,false,12,start*12+6);
         }
     }
-    const data=gl.createBuffer(),flags=gl.createBuffer();
-    const stride=11;
-    gl.bindBuffer(gl.ARRAY_BUFFER,data);
-    function attr(index,n,offset,step){
-        gl.enableVertexAttribArray(index);
-        gl.vertexAttribPointer(index,n,gl.FLOAT,false,step*4,offset*4);
-        gl.vertexAttribDivisor(index,1);
+    function submit(f,shadow){
+        const count=shadow||f.invDistance?36:18;
+        visible(f,shadow,(start,end)=>{
+            pointAt(start);
+            gl.drawElementsInstanced(gl.TRIANGLES,count,gl.UNSIGNED_BYTE,0,end-start);
+        });
     }
-    attr(0,3,0,stride);attr(1,3,3,stride);attr(2,3,6,stride);attr(3,2,9,stride);
-    gl.bindBuffer(gl.ARRAY_BUFFER,flags);attr(4,1,0,1);
-    let cached=null,lastActive=null,lit,cachedPack;
     function use({p,u},f,light,grid,ground){
         gl.useProgram(p);
         gl.uniform2f(u.Viewport,f.width,f.height);
@@ -5053,16 +5648,22 @@ function makeGLRenderer(gl){
         gl.uniform3fv(u.Center,f.center);
         gl.uniform1f(u.Scale,f.scale);gl.uniform1f(u.Perspective,f.invDistance);
         gl.uniform1f(u.Radius,f.radius);
+        gl.uniform1i(u.Walk,!!f.walk);
         gl.uniform1i(u.Light,light);gl.uniform1i(u.Grid,grid);gl.uniform1i(u.Ground,ground);
     }
-    return function render(f,{boxes,blocks},active,light,grid,ground,pack=null){
-        if(cachedPack!==pack)uploadTiles(pack);
+    return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
+        pack=detailPack(boxes,blocks,pack);
+        if(cachedPack!==pack){uploadTiles(pack);base=-1;}
         if(cachedPack!==pack||(pack&&cached!==boxes))bindFaces(boxes,blocks,pack);
         cachedPack=pack;
         if(cached!==boxes){
+            visible=makeViewBatches(boxes);
             const values=new Float32Array(boxes.length*stride);
-            let j=0;
+            // 同一方块的子几何连续排列；以方块编号直接定位待更新的高亮字节。
+            first=new Uint32Array(blocks.length+1);
+            let j=0,id=0;
             for(const b of boxes){
+                while(id<=b.index)first[id++]=j/stride;
                 values[j++]=b.cx;values[j++]=b.cy;values[j++]=b.cz;
                 values[j++]=b.w;values[j++]=b.h;values[j++]=b.d;
                 values[j++]=(b.c>>16)/255;values[j++]=((b.c>>8)&255)/255;values[j++]=(b.c&255)/255;
@@ -5070,41 +5671,86 @@ function makeGLRenderer(gl){
             }
             gl.bindBuffer(gl.ARRAY_BUFFER,data);
             gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
-            lit=new Float32Array(boxes.length);
+            while(id<first.length)first[id++]=boxes.length;
+            lit=new Uint8Array(boxes.length);
             gl.bindBuffer(gl.ARRAY_BUFFER,flags);
             gl.bufferData(gl.ARRAY_BUFFER,lit,gl.DYNAMIC_DRAW);
-            cached=boxes;lastActive=null;
+            cached=boxes;lastActive=null;base=-1;
+            poses.clear();
+            if(moving)for(const i of moving)poses.set(i,boxes[i].pose);
+        }else if(moving?.length){
+            for(const i of moving){
+                const b=boxes[i];
+                if(poses.get(i)===b.pose)continue;
+                poses.set(i,b.pose);
+                motion.set([b.cx,b.cy,b.cz,b.w,b.h,b.d,(b.c>>16)/255,((b.c>>8)&255)/255,(b.c&255)/255,b.material,b.rotation]);
+                gl.bindBuffer(gl.ARRAY_BUFFER,data);
+                gl.bufferSubData(gl.ARRAY_BUFFER,i*stride*4,motion);
+            }
         }
         if(active!==lastActive){
-            for(let i=0;i<boxes.length;i++)lit[i]=active.has(boxes[i].index)?1:0;
-            gl.bindBuffer(gl.ARRAY_BUFFER,flags);gl.bufferSubData(gl.ARRAY_BUFFER,0,lit);
+            let lo=lit.length,hi=0;
+            function mark(id,value){
+                lit.fill(value,first[id],first[id+1]);
+                lo=Math.min(lo,first[id]);hi=Math.max(hi,first[id+1]);
+            }
+            if(lastActive)for(const id of lastActive)if(!active.has(id))mark(id,0);
+            for(const id of active)if(!lastActive?.has(id))mark(id,1);
+            if(lo<hi){
+                gl.bindBuffer(gl.ARRAY_BUFFER,flags);
+                gl.bufferSubData(gl.ARRAY_BUFFER,lo,lit,lo,hi-lo);
+            }
             lastActive=active;
         }
         gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
         gl.clear(gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
         gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+        gl.bindVertexArray(null);
         use(floor,f,light,grid,ground);
         gl.uniform1f(floor.u.GrassSize,pack?.grass?1:8);
         gl.drawArrays(gl.TRIANGLES,0,6);
+        gl.bindVertexArray(instances);
         use(model,f,light,grid,ground);
+        gl.uniform3i(model.u.Overlays,overlays[0].checked,overlays[1].checked,overlays[2].checked);
         if(ground&&shadowStencil){
             // 将方块投到地面。同一像素只混合一次，重叠的影子不会累积成黑块。
             gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
             gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);
             gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);
             gl.uniform1i(model.u.Shadow,1);
-            gl.drawArraysInstanced(gl.TRIANGLES,0,36,boxes.length);
+            submit(f,true);
             gl.disable(gl.STENCIL_TEST);gl.disable(gl.BLEND);
         }
         gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
         gl.uniform1i(model.u.Shadow,0);
-        gl.drawArraysInstanced(gl.TRIANGLES,0,36,boxes.length);
+        submit(f,false);
     };
 }
 
 // 关闭硬件加速时使用同一份三维模型和相机，在 Canvas 上绘制可见面。
 function makeCanvasRenderer(ctx){
+    const [noteColors,noteClicks,repeaterDelay]=overlayControls.map(id=>document.getElementById(id));
     const rgb=(c,v)=>'rgb('+[c>>16,(c>>8)&255,c&255].map(n=>Math.round(n*v)).join(',')+')';
+    // 漫游坐标保留齐次分量 k，裁剪后才除；插值同时带上贴图 UV。
+    function walkPoint(f,x,y,z){
+        const p=[x-f.eye[0],y-f.eye[1],z-f.eye[2]],k=-dot3(p,f.normal);
+        return [f.ox*k+f.scale*dot3(p,f.right),f.oy*k-f.scale*dot3(p,f.up),k];
+    }
+    function clipped(f,pts){
+        for(let i=0;i<6&&pts.length;i++){
+            const distance=p=>i===0?p[2]-.045:i===1?96-p[2]:i===2?p[0]:i===3?f.width*p[2]-p[0]:i===4?p[1]:f.height*p[2]-p[1];
+            let a=pts[pts.length-1],da=distance(a);
+            const out=[];
+            for(const b of pts){
+                const db=distance(b);
+                if((da<0)!==(db<0))out.push(a.map((v,j)=>v+(b[j]-v)*da/(da-db)));
+                if(db>=0)out.push(b);
+                a=b;da=db;
+            }
+            pts=out;
+        }
+        return pts.map(([x,y,k,u,v])=>[x/k,y/k,k,u,v]);
+    }
     function polygon(points,fill,stroke){
         ctx.beginPath();
         for(const p of points)ctx.lineTo(p[0],p[1]);
@@ -5113,7 +5759,7 @@ function makeCanvasRenderer(ctx){
         if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
     }
     const defaultGrass=makeGrassTile(),shades=new WeakMap();
-    let groundTile,grass;
+    let groundTile,grass,cachedBoxes,visible;
     // 角点按屏幕上的左上、右上、右下、左下排列，方向与着色器一致。
     const imageCorners=[[7,3,1,5],[2,6,4,0],[2,3,7,6],[4,5,1,0],[6,7,5,4],[3,2,0,1]];
     function shaded(tile,light,active){
@@ -5133,8 +5779,26 @@ function makeCanvasRenderer(ctx){
     }
     function texturedFace(f,corners,face,code,pack,light,active){
         const tile=shaded(pack.tiles[(code>>2)-1],light,active);
+        drawTile(f,corners,face,code%4,tile);
+    }
+    function drawTile(f,corners,face,code,tile){
         const ids=imageCorners[face];
         const [a,b,c,d]=ids.map((_,i)=>corners[ids[(i+code)%4]]);
+        if(f.walk){
+            const pts=clipped(f,[[...a,0,0],[...b,1,0],[...c,1,1],[...d,0,1]]);
+            // 裁剪后不再是完整矩形，按三角形解出 UV 到屏幕的仿射变换。
+            for(let i=2;i<pts.length;i++){
+                const o=pts[0],p=pts[i-1],q=pts[i];
+                const u=p[3]-o[3],v=p[4]-o[4],s=q[3]-o[3],t=q[4]-o[4],det=u*t-v*s;
+                if(Math.abs(det)<1e-12)continue;
+                const dx=j=>((p[j]-o[j])*t-(q[j]-o[j])*v)/det;
+                const dy=j=>((q[j]-o[j])*u-(p[j]-o[j])*s)/det;
+                ctx.save();polygon([o,p,q]);ctx.clip();ctx.imageSmoothingEnabled=f.scale/o[2]<12;
+                ctx.transform(dx(0),dx(1),dy(0),dy(1),o[0],o[1]);ctx.drawImage(tile,-o[3],-o[4],1,1);
+                ctx.restore();
+            }
+            return;
+        }
         // 正交投影是一次仿射变换。透视投影沿对角线将四边形分成两片。
         function paint(o,x,y,reverse){
             ctx.save();
@@ -5150,9 +5814,81 @@ function makeCanvasRenderer(ctx){
         paint(a,b,d,false);
         if(f.invDistance)paint(c,d,b,true);
     }
+    // 按点击数复用透明字模，使用与贴图相同的顶面顶点和透视分片。
+    const noteTiles=[];
+    function noteTile(clicks){
+        if(noteTiles[clicks])return noteTiles[clicks];
+        const tile=document.createElement('canvas');
+        tile.width=tile.height=80;
+        const brush=tile.getContext('2d'),digits=String(clicks);
+        for(const shift of [2,0]){
+            brush.fillStyle=shift?'#000b':'#fffbea';
+            for(let i=0;i<digits.length;i++){
+                const mask=noteDigits[digits[i]],left=(digits.length===1?28:12)+32*i;
+                for(let j=0;j<15;j++)if(mask&(1<<(14-j)))brush.fillRect(left+j%3*8+shift,20+Math.floor(j/3)*8+shift,8,8);
+            }
+        }
+        return noteTiles[clicks]=tile;
+    }
+    function noteFace(f,b,face,corners,quad,lit,lightness){
+        if(noteColors.checked){
+            ctx.globalAlpha=lit ? .64 : .81;
+            polygon(quad,rgb(b.c,lightness*.88));
+            ctx.globalAlpha=1;
+        }
+        if(face===2&&noteClicks.checked&&f.scale>=13)drawTile(f,corners,2,3,noteTile(b.rotation));
+    }
+    const delayTiles=new Map();
+    function delayFace(f,b,corners){
+        if(!repeaterDelay.checked||f.scale<19)return;
+        const value=b.rotation;
+        if(!delayTiles.has(value)){
+            const tile=document.createElement('canvas');
+            tile.width=tile.height=160;
+            const ctx=tile.getContext('2d'),mask=noteDigits[Math.abs(value)];
+            ctx.fillStyle='#291714';
+            const left=value<0?20:65,top=value<0?55:100;
+            for(let j=0;j<15;j++)if(mask&(1<<(14-j)))ctx.fillRect(left+j%3*10,top+Math.floor(j/3)*10,10,10);
+            delayTiles.set(value,tile);
+        }
+        drawTile(f,corners,2,3,delayTiles.get(value));
+    }
     function drawFloor(f,grid,ground){
         const r=Math.max(f.width,f.height)*.65;
         ctx.fillStyle='#b7cedc';ctx.fillRect(0,0,f.width,f.height);
+        if(f.walk){
+            // 无侧倾时同一屏幕行上的射线与地面相交于同一深度，沿行可精确平铺纹理。
+            const {eye,right,up,normal,scale,ox,oy}=f;
+            if(ground){
+                const step=groundTile===defaultGrass?16:groundTile.width;
+                ctx.save();ctx.fillStyle=grass;
+                for(let y=0;y<f.height;y++){
+                    const v=(oy-y-.5)/scale,k=eye[1]/(normal[1]-v*up[1]);
+                    if(!(k>=.045&&k<=96))continue;
+                    const x=eye[0]+k*(v*up[0]-normal[0]),z=eye[2]+k*(v*up[2]-normal[2]);
+                    const a=right[0]*scale/(step*k),b=right[2]*scale/(step*k);
+                    grass.setTransform(new DOMMatrix([a,-b,b,a,ox-step*(a*x+b*z),y+.5+step*(b*x-a*z)]));
+                    ctx.imageSmoothingEnabled=k*step>scale;
+                    ctx.fillRect(0,y,f.width,1);
+                }
+                ctx.restore();
+            }
+            if(grid){
+                const x=Math.floor(eye[0]),z=Math.floor(eye[2]);
+                function line(a,b,n){
+                    const pts=clipped(f,[a,b]);
+                    if(pts.length<2)return;
+                    ctx.strokeStyle=n%4?'#15212d55':'#17231d99';
+                    ctx.beginPath();for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.stroke();
+                }
+                ctx.lineWidth=.8;
+                for(let i=-48;i<=48;i++){
+                    line(walkPoint(f,x+i,0,z-48),walkPoint(f,x+i,0,z+48),x+i);
+                    line(walkPoint(f,x-48,0,z+i),walkPoint(f,x+48,0,z+i),z+i);
+                }
+            }
+            return;
+        }
         if(ground){
             const [x,y,z]=f.center,a=f.project(x,0,z),b=f.project(x+1,0,z),c=f.project(x,0,z+1);
             const step=groundTile===defaultGrass?16:groundTile.width;
@@ -5188,30 +5924,42 @@ function makeCanvasRenderer(ctx){
             line([x-size,0,z+i],[x+size,0,z+i],(z+i)%(step*4)===0);
         }
     }
-    return function render(f,{boxes,blocks},active,light,grid,ground,pack=null){
+    return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
+        pack=detailPack(boxes,blocks,pack);
         const next=pack?.grass||defaultGrass;
         if(groundTile!==next){groundTile=next;grass=ctx.createPattern(next,'repeat');}
         const ratio=ctx.canvas.width/f.width;
         ctx.setTransform(ratio,0,0,ratio,0,0);
         drawFloor(f,grid,ground);
-        const list=[];
-        for(const b of boxes){
-            const [x,y,d]=f.project(b.cx,b.cy,b.cz);
-            const pad=f.scale*1.8;
-            if(x<-pad||x>f.width+pad||y<-pad||y>f.height+pad)continue;
-            list.push([b,d]);
-        }
+        if(cachedBoxes!==boxes){cachedBoxes=boxes;visible=makeViewBatches(boxes);}
+        const list=[],pad=f.walk?0:f.scale*1.8;
+        const project=f.walk?(x,y,z)=>walkPoint(f,x,y,z):f.project;
+        visible(f,false,(start,end)=>{
+            for(let i=start;i<end;i++){
+                const b=boxes[i];
+                if(f.walk){
+                    const [x,y,k]=project(b.cx,b.cy,b.cz),r=.5*Math.hypot(b.w,b.h,b.d);
+                    const margin=r*(f.scale+Math.max(f.ox,f.width-f.ox,f.oy,f.height-f.oy));
+                    if(k+r<.045||k-r>96||x<-margin||x>f.width*k+margin||y<-margin||y>f.height*k+margin)continue;
+                    list.push([b,-((b.cx-f.eye[0])**2+(b.cy-f.eye[1])**2+(b.cz-f.eye[2])**2)]);
+                    continue;
+                }
+                const [x,y,d]=f.project(b.cx,b.cy,b.cz);
+                if(x<-pad||x>f.width+pad||y<-pad||y>f.height+pad)continue;
+                list.push([b,d]);
+            }
+        },pad);
         if(ground&&f.scale>3){
             ctx.beginPath();
             for(const [b] of list){
                 if(b.h<.9)continue;
                 const halfX=b.w/2,halfZ=b.d/2,cx=b.cx+.37*b.cy,cz=b.cz+.28*b.cy;
                 const pts=[[cx-halfX,cz-halfZ],[cx+halfX,cz-halfZ],[cx+halfX,cz+halfZ],[cx-halfX,cz+halfZ]];
-                for(const [x,z] of pts){
-                    const [px,py]=f.project(x,0,z);
-                    if(x===pts[0][0]&&z===pts[0][1])ctx.moveTo(px,py);
-                    else ctx.lineTo(px,py);
-                }
+                const shadow=pts.map(([x,z])=>project(x,0,z));
+                const outline=f.walk?clipped(f,shadow):shadow;
+                if(!outline.length)continue;
+                ctx.moveTo(outline[0][0],outline[0][1]);
+                for(let j=1;j<outline.length;j++)ctx.lineTo(outline[j][0],outline[j][1]);
                 ctx.closePath();
             }
             ctx.fillStyle=light?'#15130c55':'#15130c80';ctx.fill();
@@ -5223,29 +5971,51 @@ function makeCanvasRenderer(ctx){
             const center=[b.cx,b.cy,b.cz],s=[b.w,b.h,b.d];
             const mapped=pack&&boxTextureFaces(pack,b,blocks[b.index]);
             const corners=[];
-            for(let i=0;i<8;i++)corners.push(f.project(b.cx+b.w*(i&1 ? .5 : -.5),b.cy+b.h*(i&2 ? .5 : -.5),b.cz+b.d*(i&4 ? .5 : -.5)));
+            const handle=b.material===surface.handle;
+            let localEye;
+            if(handle){
+                const [u,v,w]=f.normal.map((a,j)=>a+(f.center[j]-center[j])*f.invDistance);
+                localEye=[b.cos*u+b.sin*v,b.cos*v-b.sin*u,w];
+            }
+            for(let i=0;i<8;i++){
+                const x=b.w*(i&1 ? .5 : -.5),y=b.h*(i&2 ? .5 : -.5),z=b.cz+b.d*(i&4 ? .5 : -.5);
+                corners.push(handle?project(b.cx+b.cos*x-b.sin*y,b.cy+b.sin*x+b.cos*y,z):project(b.cx+x,b.cy+y,z));
+            }
             for(let axis=0;axis<3;axis++){
-                const eye=f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
+                const eye=handle?localEye[axis]:f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
                 if(Math.abs(eye)<=.5*s[axis]*f.invDistance+1e-8)continue;
-                const lightness=(light?[.72,1.03,.86]:[.54,1.17,.76])[axis],c=active.has(b.index)?0x57f7ff:b.c;
+                const lit=active.has(b.index),note=b.material===surface.note;
+                const powered=lit&&(b.material===surface.wire||b.material===surface.light);
+                const lightness=powered?1:(light?[.72,1.03,.86]:[.54,1.17,.76])[axis];
+                const c=!lit||b.material===surface.solid?(note&&!noteColors.checked?blockPalette.noteblock:b.c):powered?(b.material===surface.light?0xff5e14:0xff1709):b.material===surface.slab?0xe5a199:0x57f7ff;
                 const face=axis*2+(eye<0?1:0);
+                const plane=faces[axis*2+(eye>0?1:0)].map(j=>corners[j]);
+                const quad=f.walk?clipped(f,plane):plane;
+                if(quad.length<3)continue;
                 if(mapped?.[face]){
-                    texturedFace(f,corners,face,mapped[face],pack,lightness,active.has(b.index));
+                    texturedFace(f,corners,face,mapped[face],pack,lightness,lit&&b.material!==surface.slab);
+                    if(note)noteFace(f,b,face,corners,quad,lit,lightness);
+                    else if(b.material===surface.slab){
+                        if(lit)polygon(quad,'#ff351438');
+                        if(face===2)delayFace(f,b,corners);
+                    }
                     continue;
                 }
-                const quad=faces[axis*2+(eye>0?1:0)].map(j=>corners[j]);
                 const glass=b.material===surface.glass;
                 polygon(quad,glass?null:rgb(c,lightness),glass?'#95c8e5':'#0a102845');
+                if(b.material===surface.slab&&face===2)delayFace(f,b,corners);
                 if(f.scale<10)continue;
-                const local=(u,v)=>quad[0].slice(0,2).map((n,i)=>n+(quad[1][i]-n)*u+(quad[3][i]-n)*v);
+                const local=(u,v)=>plane[0].map((n,i)=>n+(plane[1][i]-n)*u+(plane[3][i]-n)*v);
+                const detail=(pts,fill,stroke)=>polygon(f.walk?clipped(f,pts):pts,fill,stroke);
                 function inset(x,y,w,h,color){
-                    polygon([local(x,y),local(x+w,y),local(x+w,y+h),local(x,y+h)],color);
+                    detail([local(x,y),local(x+w,y),local(x+w,y+h),local(x,y+h)],color);
                 }
                 if(b.material===surface.note){
                     inset(.1,.1,.8,.8,'#5a2b1b');inset(.15,.15,.7,.7,rgb(c,lightness));
                     for(let y=0;y<5;y++)for(let x=0;x<5;x++){
                         if((x+y)%2===0)inset(.19+x*.124,.19+y*.124,.124,.124,'#431c15b0');
                     }
+                    noteFace(f,b,face,corners,quad,lit,lightness);
                 }else if(b.material===surface.command){
                     inset(.12,.12,.76,.76,'#0e12377a');inset(.18,.18,.64,.64,rgb(c,lightness*1.2));
                     inset(.27,.27,.46,.46,'#10243b90');
@@ -5256,11 +6026,11 @@ function makeCanvasRenderer(ctx){
                             const angle=i*Math.PI/7;
                             return local(.5+.13*Math.cos(angle),.5+.13*Math.sin(angle));
                         });
-                        polygon(ring,face?color:null,color);
+                        detail(ring,face?color:null,color);
                     }else{
                         const [u,v]=dir.filter((_,i)=>i!==axis);
                         const arrow=(a,b)=>local(.5+u*a-v*b,.5+v*a+u*b);
-                        polygon([arrow(.18,0),arrow(-.1,.19),arrow(-.1,-.19)],color);
+                        detail([arrow(.18,0),arrow(-.1,.19),arrow(-.1,-.19)],color);
                     }
                 }
             }
@@ -5268,13 +6038,43 @@ function makeCanvasRenderer(ctx){
     };
 }
 
-function createStructureView(isStale,materials){
+function initDisplaySettings(){
+    const el=id=>document.getElementById(id),menu=el('displayMenu');
+    const switches=menu.querySelectorAll('input[type=checkbox]:not(#onlineTextures)');
+    const key='cbnote.display.v1',spacing=el('explode');
+    let data={};
+    try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'&&!Array.isArray(saved))data=saved;}catch(_){}
+    for(const box of switches)if(typeof data[box.id]==='boolean')box.checked=data[box.id];
+    if(Number.isFinite(data.explode)&&data.explode>=0&&data.explode<=12)spacing.value=data.explode;
+    el('explodeValue').value=spacing.value;
+    el('axis').hidden=!el('axisToggle').checked;
+    function save(){
+        for(const box of switches)data[box.id]=box.checked;
+        data.explode=spacing.valueAsNumber;
+        try{localStorage.setItem(key,JSON.stringify(data));}catch(_){}
+    }
+    menu.addEventListener('change',e=>{
+        if(e.target===spacing||e.target.type==='checkbox')save();
+    });
+    return {save,
+        layer(mode,height){
+            const n=data['layer:'+mode];
+            return Number.isInteger(n)&&n>=0&&n<height-1?String(n):'all';
+        },
+        setLayer(mode,value){
+            data['layer:'+mode]=value===''||value==='all'?null:Number(value);
+            save();
+        }
+    };
+}
+function createStructureView(isStale,materials,display,walkPanel){
     const el=id=>document.getElementById(id);
     const wrapper=el('modelView'),stage=el('inputBox'),tip=el('blockTip'),message=el('renderMessage');
     const follow=el('follow'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let target=null,followClock=0,hitTimer=0;
+    let target=null,followClock=0;
     function endFollow(){
-        follow.checked=false;target=null;
+        if(follow.checked){follow.checked=false;display.save();}
+        target=null;
     }
     const axis=el('axis').getContext('2d');
     let canvas=el('scene'),render,gl;
@@ -5291,7 +6091,177 @@ function createStructureView(isStale,materials){
     const empty={blocks:[],boxes:[],ticks:new Map(),min:[0,0,0],max:[12,3,16]};
     const cam={yaw:0,pitch:0,perspective:false,zoom:1,panX:0,panY:0,fit:0};
     let layout=null,geo=empty,frame=null,pendingZoom=null,raf=0,hover=-1,lastTick=null,lastPlaying=false,active=new Set();
-    let mode='',prevSize='',noteTimer=0,drawTime=0,pickingTimer=0;
+    let mode='',prevSize='',noteTimer=0,pickingTimer=0;
+    let sounding=null,powered=null;
+    let motionTime=0,pressed=false,controlTap=false;
+    const walkButton=el('walkToggle'),hud=el('walkHud'),pad=el('walkPad'),knob=el('walkKnob'),cross=el('walkCross');
+    const keys=new Set();
+    let player=null,clock=0,stick=null,side=0,forward=0,look=null,locked=false;
+    let lastJump=-Infinity,touchUp=false,touchDown=false;
+    function flightUI(){
+        const flying=!!player?.flying;
+        hud.classList.toggle('flying',flying);
+        el('walkDown').hidden=!flying;
+        el('walkJump').setAttribute('aria-pressed',String(flying));
+        for(const [id,key] of [['walkJump',flying?'walkUp':'walkJump'],['walkInfo',flying?'flyHelp':'walkHelp'],['walkTouchHelp',flying?'flyTouchHelp':'walkTouchHelp']]){
+            el(id).dataset.i18n=key;el(id).textContent=t(key);
+        }
+        if(player&&hud.classList.contains('touch')){
+            for(const hint of el('walkTouchHelp').getAnimations())hint.currentTime=0;
+        }
+    }
+    function jumpPress(){
+        const now=performance.now();
+        if(now-lastJump<=320){
+            lastJump=-Infinity;
+            player.fly(!player.flying);flightUI();
+        }else{
+            lastJump=now;
+            player.jump();
+        }
+        request();
+    }
+    function resetInput(){
+        lastJump=-Infinity;touchUp=touchDown=false;
+        keys.clear();stick=null;look=null;side=forward=0;clock=0;
+        knob.style.transform='';pad.classList.remove('active');
+    }
+    function toggleWalk(on,touch=false){
+        if(on===!!player||on&&geo===empty)return;
+        hideTip();resetInput();held.clear();target=null;pendingZoom=null;
+        player=on?createWalker(geo):null;
+        flightUI();
+        wrapper.classList.toggle('walking',on);hud.hidden=!on;
+        hud.classList.toggle('touch',touch);
+        walkPanel(on&&touch);
+        walkButton.setAttribute('aria-pressed',String(on));
+        walkButton.firstElementChild.hidden=on;walkButton.lastElementChild.hidden=!on;
+        for(const id of ['camera','followRow','zoomIn','zoomOut'])el(id).hidden=on;
+        canvas.setAttribute('aria-describedby',on?touch?'walkTouchHelp':'walkInfo':'gestureHint');
+        if(on){
+            canvas.focus({preventScroll:true});
+            if(!touch&&canvas.requestPointerLock){
+                try{canvas.requestPointerLock()?.catch(()=>{});}catch(_){}
+            }
+        }else{
+            if(document.pointerLockElement===canvas)document.exitPointerLock();
+            if(follow.checked)frame=null;
+        }
+        request();
+    }
+    walkButton.onclick=e=>toggleWalk(!player,e.pointerType==='touch'||!e.pointerType&&navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches);
+    document.addEventListener('pointerlockchange',()=>{
+        const wasLocked=locked;locked=document.pointerLockElement===canvas;
+        if(locked&&!player)document.exitPointerLock();
+        else if(wasLocked&&!locked&&player)toggleWalk(false);
+    });
+    function rotateWalk(dx,dy,sensitivity){
+        if(!player||!dx&&!dy)return;
+        player.yaw-=dx*sensitivity;player.pitch=clamp(player.pitch+dy*sensitivity,-1.53,1.53);
+        if(!pinned)hideTip();
+        request();
+    }
+    document.addEventListener('mousemove',e=>{if(locked)rotateWalk(e.movementX,e.movementY,.0026);});
+    function interact(point){
+        if(!player)return;
+        // 刚进入漫游时首帧可能还在排队，不能丢掉此时按下的交互键。
+        if(!frame?.walk){
+            if(raf)cancelAnimationFrame(raf);
+            draw();
+            if(!frame?.walk)return;
+        }
+        canvas.focus({preventScroll:true});
+        const wasPinned=pinned;
+        // 转向和交互可能落在同一帧，拾取使用最新视线而不是上次绘制的方向。
+        frame=walkFrame(player,frame.width,frame.height,frame.rect);
+        hideTip();inspect(point||{x:frame.ox,y:frame.oy},true);
+        if(wasPinned&&!pinned)hideTip();
+    }
+    function advanceWalk(now){
+        const dt=clock?Math.min(.06,(now-clock)/1000):1/60;clock=now;
+        const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
+        const x=side+axis('KeyD','KeyA'),z=forward+axis('KeyW','KeyS');
+        const dx=axis('ArrowRight','ArrowLeft'),dy=axis('ArrowDown','ArrowUp');
+        if(dx||dy)rotateWalk(dx,dy,dt*1.8);
+        const shift=keys.has('ShiftLeft')||keys.has('ShiftRight');
+        const vertical=Number(touchUp||keys.has('Space'))-Number(touchDown||shift);
+        if(x||z||(player.flying?vertical:!player.grounded)){
+            if(!pinned)hideTip();
+            player.advance(dt,x,z,shift,vertical);
+            request();
+        }
+    }
+    const walkKeys=new Set(['KeyW','KeyS','KeyA','KeyD','ArrowRight','ArrowLeft','ArrowDown','ArrowUp','ShiftLeft','ShiftRight','KeyE','KeyJ','Space','Escape','KeyR']);
+    document.addEventListener('keydown',e=>{
+        if(!player||!walkKeys.has(e.code)||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open],.modal-overlay:not(.hidden)'))return;
+        if(!locked&&e.target.closest('input,select,textarea,[contenteditable],summary,a'))return;
+        if(!locked&&e.code==='Space'&&e.target.closest('button')&&e.target!==walkButton&&e.target!==el('fit'))return;
+        if(e.code==='Escape'&&el('displayMenu').open)return;
+        e.preventDefault();e.stopPropagation();
+        if(e.repeat)return;
+        if(e.code==='Escape'){if(pinned)hideTip();else toggleWalk(false);return;}
+        if(e.code==='KeyE'){interact();return;}
+        if(e.code==='KeyJ'){if(pinned)tip.querySelector('.tip-seek')?.click();return;}
+        if(e.code==='Space'){keys.add('Space');jumpPress();return;}
+        else if(e.code==='KeyR'){resetInput();player.reset();flightUI();hideTip();}
+        else keys.add(e.code);
+        request();
+    },true);
+    document.addEventListener('keyup',e=>keys.delete(e.code),true);
+    window.addEventListener('blur',resetInput);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInput();});
+    function moveStick(e){
+        if(!player||e.pointerId!==stick)return;
+        const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+        const travel=r.width*.28,d=Math.max(travel,Math.hypot(dx,dy));
+        side=dx/d;forward=-dy/d;
+        if(Math.hypot(side,forward)<.105)side=forward=0;
+        knob.style.transform='translate('+side*travel+'px,'+-forward*travel+'px)';
+        request();
+    }
+    pad.onpointerdown=e=>{
+        if(stick!==null||!player)return;
+        e.preventDefault();stick=e.pointerId;pad.setPointerCapture(stick);pad.classList.add('active');moveStick(e);
+    };
+    pad.onpointermove=moveStick;
+    pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+        if(e.pointerId!==stick)return;
+        stick=null;side=forward=0;knob.style.transform='';pad.classList.remove('active');
+    };
+    // 持续推摇杆时，第二根手指不一定会触发兼容 click。
+    function walkAction(id,action,release=()=>{}){
+        const button=el(id);
+        button.onpointerdown=e=>{
+            if(!player||e.button!==0)return;
+            e.preventDefault();button.setPointerCapture(e.pointerId);
+            button.classList.add('active');action();
+        };
+        button.onpointerup=button.onlostpointercapture=button.onpointercancel=()=>{
+            button.classList.remove('active');release();
+        };
+        button.onclick=e=>{if(!e.detail&&player&&!e.pointerType){action();release();}};
+    }
+    walkAction('walkJump',()=>{canvas.focus({preventScroll:true});touchUp=true;jumpPress();},()=>{touchUp=false;});
+    walkAction('walkDown',()=>{touchDown=true;request();},()=>{touchDown=false;});
+    walkAction('walkUse',()=>interact());
+    function animateControls(now){
+        if(!geo.moving?.length)return;
+        const speed=reduced.matches?1:Math.max(0,now-motionTime)/100;
+        motionTime=now;
+        for(const id of geo.moving){
+            const b=geo.boxes[id],handle=b.material===surface.handle;
+            const goal=handle?Number(isPlaying):Number(pressed);
+            if(goal===b.pose)continue;
+            const step=handle?speed:speed*2;
+            setControlPose(b,b.pose+clamp(goal-b.pose,-step,step));
+            if(b.pose!==goal)request();
+        }
+    }
+    function syncControls(tick){
+        const next=isPlaying&&redstoneStartPulse&&tick<10;
+        if(next===pressed&&lastPlaying===isPlaying&&lastTick!==null)return;
+        pressed=next;motionTime=performance.now();request();
+    }
     function notify(key){
         message.textContent=key?t(key):'';
         if(key)message.dataset.i18n=key;
@@ -5304,33 +6274,34 @@ function createStructureView(isStale,materials){
         cam.perspective=a==='perspective';
         if(reset){
             const longX=layout&&layout.size[0]>layout.size[2];
-            cam.yaw=a==='top'?(longX?0:Math.PI*.5):Math.PI*.25;
+            const world=layout?.blocks.at(-2)?.t==='lever';
+            cam.yaw=a==='top'?(longX?0:Math.PI*.5):world?-Math.PI*.65:Math.PI*.25;
             cam.pitch=a==='top'?Math.PI*.5:Math.PI*40/180;
         }
         cam.fit=0;cam.panX=cam.panY=0;cam.zoom=1;
         hideTip();request();
     }
     function setLayout(next,key,force){
-        clearTimeout(hitTimer);
         const size=next?.size.join('x')||'';
         const reset=force||size!==prevSize||key!==mode;
         layout=next;mode=key;prevSize=size;
-        el('followRow').hidden=false;
+        el('followRow').hidden=!!player;
         el('follow').disabled=!currentNotes.length||!next;
         el('explode').disabled=!next||next.size[1]<2;
-        if(force||!next)endFollow();
+        if(force||!next)target=null;
         // 纵向命令链可能高达数万格，此时用数字输入，避免创建大量选项。
-        const layer=el('sliceLayer'),old=layer.value,input=el('sliceHeight');
+        const layer=el('sliceLayer'),input=el('sliceHeight');
         const height=next?.size[1]||0;
         layer.hidden=height>512;
         input.hidden=!layer.hidden;
         el('sliceLabel').htmlFor=layer.hidden?'sliceHeight':'sliceLayer';
         input.max=String(Math.max(0,height-1));
-        if(reset)input.value='';
+        const saved=display.layer(mode,height);
+        input.value=saved==='all'?'':saved;
         layer.replaceChildren(new Option(t('allLayers'),'all'));
         if(!layer.hidden){
             for(let y=height-2;y>=0;y--)layer.add(new Option(t('through',{n:y}),String(y)));
-            if(!reset&&old)layer.value=old;
+            layer.value=saved;
         }
         layer.disabled=height<=1;
         if(reset)setCamera();
@@ -5339,7 +6310,7 @@ function createStructureView(isStale,materials){
     function rebuild(){
         hideTip();
         clearTimeout(noteTimer);
-        target=null;frame=null;active=new Set();lastTick=null;
+        target=null;frame=null;active=new Set();lastTick=null;sounding=powered=null;
         const max=el('sliceHeight').hidden?el('sliceLayer').value:el('sliceHeight').value||'all';
         const g=layout?sceneGeometry(layout,max==='all'?Infinity:Number(max),el('showSupports').checked,el('explode').valueAsNumber):empty;
         geo=g.boxes.length?g:empty;
@@ -5347,6 +6318,11 @@ function createStructureView(isStale,materials){
         updateBlockCount();
         el('zoomIn').disabled=el('zoomOut').disabled=geo===empty;
         el('snapshot').disabled=geo===empty||isStale();
+        walkButton.disabled=geo===empty;
+        if(player){
+            if(geo===empty)toggleWalk(false);
+            else{resetInput();player=createWalker(geo);flightUI();}
+        }
         el('follow').disabled=!currentNotes.length||geo===empty;
         notify(layout?(geo===empty?'noModel':''):wrapper.hidden?'':'previewLimit');
         if(isPlaying||previewPaused||previewCurrentTick)progress(previewCurrentTick);
@@ -5365,7 +6341,11 @@ function createStructureView(isStale,materials){
         hideTip();
         request();
     }
+    let axisYaw,axisPitch,axisTheme;
     function drawAxis(){
+        const theme=document.documentElement.dataset.theme;
+        if(axisYaw===cam.yaw&&axisPitch===cam.pitch&&axisTheme===theme)return;
+        axisYaw=cam.yaw;axisPitch=cam.pitch;axisTheme=theme;
         const {right,up,normal}=frame;
         axis.clearRect(0,0,152,152);
         axis.lineCap='round';axis.textAlign='center';axis.textBaseline='middle';
@@ -5398,45 +6378,56 @@ function createStructureView(isStale,materials){
             w:Math.max(100,(stageRect.width-(stageRect.width>580?116:70))*.96),
             h:Math.max(60,(padBottom-padTop)*.91)
         };
-        if(follow.checked&&target&&cam.fit){
-            hideTip();
+        if(!player&&follow.checked&&target&&cam.fit){
+            if(!pinned)hideTip();else el('hoverFrame').hidden=true;
             const [x,y]=target;
-            const step=reduced.matches||drawTime>32?1:clamp((start-followClock)/110,.1,.65);
-            cam.panX+=(x-cam.panX)*step;cam.panY+=(y-cam.panY)*step;
+            // 按实际帧间隔衰减；远距离跳转时不让发声方块长时间停在视窗外。
+            const dx=cam.panX-x,dy=cam.panY-y;
+            const lag=reduced.matches?0:Math.min(Math.exp(-(start-followClock)/95),
+                rect.w*.4/Math.max(1,Math.abs(dx)),rect.h*.4/Math.max(1,Math.abs(dy)));
             followClock=start;
-            if(Math.abs(x-cam.panX)+Math.abs(y-cam.panY)>.8)request();
-            else target=null;
+            if((Math.abs(dx)+Math.abs(dy))*lag>.8){
+                cam.panX=x+dx*lag;cam.panY=y+dy*lag;request();
+            }else{cam.panX=x;cam.panY=y;target=null;}
         }
         const firstFrame=!frame;
-        frame=cameraFrame(cam,geo,width,height,rect);
-        if(pendingZoom){
+        if(player){
+            advanceWalk(start);
+            rect.w=stageRect.width;rect.h=Math.max(90,padBottom-padTop);
+            frame=walkFrame(player,width,height,rect);
+            if(cross.style.left!==rect.x+'px')cross.style.left=rect.x+'px';
+            if(cross.style.top!==rect.y+'px')cross.style.top=rect.y+'px';
+        }else frame=cameraFrame(cam,geo,width,height,rect);
+        if(!player&&pendingZoom){
             const {factor,x,y}=pendingZoom;
             pendingZoom=null;
             applyZoom(factor,x,y);
             frame=cameraFrame(cam,geo,width,height,rect);
         }
         // 新几何的坐标投影就绪后，再将跟随目标移到这一版的发声方块。
-        if(firstFrame&&follow.checked)focusCurrent();
+        if(!player&&firstFrame&&follow.checked)focusCurrent();
+        animateControls(start);
         const ground=el('groundToggle').checked;
         try{
             render(frame,geo,active,el('softLight').checked,el('gridToggle').checked,ground,materials.forView(geo.blocks,ground));
         }catch(error){
             console.warn(error);notify('failed3d');return;
         }
-        drawAxis();
-        drawTime=performance.now()-start;
+        if(!player)drawAxis();
     }
     function request(){
         if(!wrapper.hidden&&!raf)raf=requestAnimationFrame(draw);
     }
     function resize(){cam.fit=0;target=null;hideTip();request();}
-    let lastDraw=0;
     function focusPlaying(ids){
-        if(!frame||!ids?.length||!cam.fit)return;
+        if(player||!frame||!ids?.length||!cam.fit)return;
         const block=geo.blocks[ids[0]];
         const point=blockCenter(block);
         const zoom=Math.max(cam.zoom,Math.min(44,frame.rect.w/10)/cam.fit);
-        target=[(frame.ox-point[0])*zoom/cam.zoom,(frame.oy-point[1])*zoom/cam.zoom];
+        if(!target)followClock=performance.now();
+        // 一帧内可能经过多个 Tick；投影对应的是上一帧的比例，而非待绘制的 zoom。
+        const ratio=cam.fit*zoom/frame.scale;
+        target=[(frame.ox-point[0])*ratio,(frame.oy-point[1])*ratio];
         cam.zoom=zoom;
         request();
     }
@@ -5445,31 +6436,44 @@ function createStructureView(isStale,materials){
         // 暂停时固定当前刻的高亮，继续播放时重新计时。两次更新可能处于同一刻。
         const playbackChanged=lastPlaying!==isPlaying;
         if(!playbackChanged&&tick===lastTick)return;
+        if(geo.moving?.length)syncControls(tick);
         lastTick=tick;
         lastPlaying=isPlaying;
         const playing=geo.ticks.get(tick);
-        if(!playing){
-            if(!isPlaying)clearHighlight();
-            return;
+        // 电路状态按当前刻查表，音符闪烁则可越过空拍；只合并提交同一帧的最终状态。
+        if(playing||!isPlaying||isDraggingProgress){
+            clearTimeout(noteTimer);
+            sounding=playing||null;
+            if(playing&&follow.checked)focusPlaying(playing);
+            if(playing&&isPlaying)noteTimer=setTimeout(()=>{
+                sounding=null;updateActive();
+            },135);
         }
-        // 低速设备优先留出音频调度时间。只在亮灯变化时更新显存。
-        const now=performance.now();
-        if(isPlaying&&!playbackChanged&&drawTime>32&&now-lastDraw<Math.min(350,drawTime*3))return;
-        lastDraw=now;
-        active=new Set(playing);
-        if(follow.checked)focusPlaying(playing);
-        request();
-        clearTimeout(noteTimer);
-        if(isPlaying)noteTimer=setTimeout(clearHighlight,135);
+        const power=geo.power?.get(tick)||null;
+        if(playing||!isPlaying||isDraggingProgress||powered!==power){
+            powered=power;updateActive();
+        }
+    }
+    function updateActive(){
+        const next=new Set(sounding);
+        if(powered)for(const id of powered)next.add(id);
+        if(active.size===next.size){
+            let same=true;
+            for(const id of next)if(!active.has(id)){same=false;break;}
+            if(same)return;
+        }
+        active=next;request();
     }
     function clearHighlight(){
         clearTimeout(noteTimer);
-        lastTick=null;
+        if(geo.moving?.length){
+            pressed=false;motionTime=performance.now();request();
+        }
+        lastTick=null;sounding=powered=null;
         if(active.size){active=new Set();request();}
     }
     function clearSelection(){
-        // 停止也要取消为区分单击和双击而延迟的定位。
-        clearTimeout(hitTimer);
+        hideTip();
         clearHighlight();
     }
     function focusCurrent(){
@@ -5501,7 +6505,10 @@ function createStructureView(isStale,materials){
     function blockCenter(b){
         return frame.project(b.x+.5,b.y*(1+geo.separation)+.5,b.z+.5);
     }
+    let pinned=false;
     function hideTip(){
+        pinned=false;
+        tip.classList.remove('pinned');
         el('hoverFrame').hidden=true;
         clearTimeout(pickingTimer);
         hover=-1;tip.hidden=true;
@@ -5532,25 +6539,63 @@ function createStructureView(isStale,materials){
     }
     function blockTick(b){
         if(!currentNotes.length||!b)return;
-        if(b.t==='noteblock')return b.tick;
-        const ticks=b.ticks;
-        if(ticks?.length)return ticks.find(tick=>tick>=previewCurrentTick)??ticks[0];
+        if(b.t==='noteblock')return b.rsTick??b.tick;
     }
-    function inspect(p){
+    function showDetails(b,title,tick){
+        pinned=true;
+        tip.classList.add('pinned');
+        tip.replaceChildren();
+        const add=(tag,cls,text,parent=tip)=>{
+            const node=document.createElement(tag);
+            node.className=cls;node.textContent=text;parent.append(node);return node;
+        };
+        const head=add('div','tip-head','');
+        add('strong','',title,head);
+        const close=add('button','link',t('cd86'),head);
+        close.onclick=()=>{hideTip();canvas.focus({preventScroll:true});};
+        if(b.t==='noteblock'){
+            add('div','',t('blockSound',{name:INSTRUMENT_SOUND_MAP[b.ins]||RS_INS_JAVA_NAMES[b.ins]}));
+            add('div','',t('blockPitch',{pitch:getNoteName(b.note+RS_KEY_MIN),n:b.note}));
+        }
+        const seq=b.index!=null?t('blockPosition',{n:b.index+3})+' · ':'';
+        add('div','tip-meta',seq+'X '+b.x+'   Y '+b.y+'   Z '+b.z+(tick==null?'':'   ·   Tick '+tick));
+        if(b.command)add('pre','',b.command);
+        if(b.t==='sign'&&b.text)add('pre','',b.text.replace(/§./g,''));
+        if(b.t==='noteblock'&&tick!=null&&!isStale()){
+            const jump=add('button','primary tip-seek',t('blockSeek',{n:tick}));
+            if(player&&locked)jump.textContent+=' · J';
+            jump.onclick=()=>{
+                if(isStale()||wrapper.hidden)return;
+                seekToTick(tick);
+                if(!tick&&!isPlaying)progress(0);
+            };
+        }
+        tip.hidden=false;tip.scrollTop=0;
+    }
+    function inspect(p,select=false){
         if(!frame||!geo.blocks.length)return;
         hover=pickBlock(frame,geo.boxes,p.x,p.y);
         if(hover<0){hideTip();return;}
         const b=geo.blocks[hover];
-        outlineBlock(b);
+        if(select&&(b.t==='lever'||b.t==='button')&&currentNotes.length){
+            controlTap=true;hideTip();
+            el('playBtn').click();
+            return;
+        }
+        if(!player)outlineBlock(b);
         let title=t(b.t==='solid'?'support':b.t);
-        if(b.t==='noteblock')title+=' · '+RS_INS_JAVA_NAMES[b.ins]+' / '+getNoteName(b.note+RS_KEY_MIN)+' ('+b.note+')';
+        if(!select&&b.t==='noteblock')title+=' · '+RS_INS_JAVA_NAMES[b.ins]+' / '+getNoteName(b.note+RS_KEY_MIN)+' ('+b.note+')';
         if(b.t==='instrument')title+=' · '+RS_INS_BLOCKS[b.ins].java.replace('minecraft:','');
         if(b.block)title+=' · '+b.block.replace('minecraft:','');
         if(b.delay)title+=' · '+b.delay+' rt';
         if(b.t==='chain')title+=' #'+(b.index+1);
         if(b.facing&&commandAxes[commandFacingId(b.facing)])title+=' · '+commandAxes[commandFacingId(b.facing)];
         const tick=blockTick(b);
-        if(tick!=null)title+=' · Tick '+tick+' · '+t('jumpTo');
+        if(select&&(b.t==='noteblock'||b.t==='sign'||b.index!=null)){
+            showDetails(b,title,tick);
+            return;
+        }
+        if(tick!=null)title+=' · Tick '+tick;
         tip.textContent=title+'\nX '+b.x+'   Y '+b.y+'   Z '+b.z;
         tip.hidden=false;
     }
@@ -5560,17 +6605,35 @@ function createStructureView(isStale,materials){
     }
     const held=new Map();
     let drag=0;
-    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+    document.addEventListener('contextmenu',e=>{
+        if(e.target===canvas||player&&(document.pointerLockElement===canvas||wrapper.contains(e.target)))e.preventDefault();
+    },true);
     canvas.addEventListener('pointerdown',e=>{
-        clearTimeout(hitTimer);
+        if(player){
+            if(look||e.button!==0&&e.button!==2)return;
+            if(e.button===2)e.preventDefault();
+            canvas.focus({preventScroll:true});
+            if(e.pointerType==='touch')hud.classList.add('touch');
+            if(locked){interact();return;}
+            look={id:e.pointerId,x:e.clientX,y:e.clientY,travel:0};
+            canvas.setPointerCapture(e.pointerId);return;
+        }
         held.set(e.pointerId,pointer(e));canvas.setPointerCapture(e.pointerId);
+        controlTap=false;
         drag=held.size>1?10:0;
         hideTip();
     });
     canvas.addEventListener('pointermove',e=>{
+        if(player){
+            if(look?.id!==e.pointerId||locked)return;
+            const x=e.clientX-look.x,y=e.clientY-look.y;
+            look.x=e.clientX;look.y=e.clientY;look.travel+=Math.hypot(x,y);
+            if(look.travel>3)rotateWalk(x,y,e.pointerType==='touch'?.005:.004);
+            return;
+        }
         const p=pointer(e),old=held.get(e.pointerId);
         if(!old){
-            if(!held.size&&e.pointerType==='mouse'){
+            if(!pinned&&!held.size&&e.pointerType==='mouse'){
                 clearTimeout(pickingTimer);pickingTimer=setTimeout(()=>inspect(p),85);
             }
             return;
@@ -5587,22 +6650,28 @@ function createStructureView(isStale,materials){
         }else if(drag>2)orbit(dx,dy);
         held.set(e.pointerId,p);request();
     });
-    canvas.addEventListener('pointerleave',hideTip);
-    canvas.addEventListener('lostpointercapture',e=>held.delete(e.pointerId));
+    canvas.addEventListener('pointerleave',()=>{if(!pinned)hideTip();});
+    wrapper.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&pinned){hideTip();canvas.focus({preventScroll:true});}
+    });
+    canvas.addEventListener('lostpointercapture',e=>{
+        if(look?.id===e.pointerId)look=null;
+        held.delete(e.pointerId);
+    });
     canvas.addEventListener('pointerup',e=>{
+        if(player){
+            if(look?.id===e.pointerId&&look.travel<6)interact(pointer(e));
+            if(look?.id===e.pointerId)look=null;
+            return;
+        }
         if(held.size===1&&drag<5&&e.button===0){
-            inspect(pointer(e));
-            const tick=blockTick(geo.blocks[hover]),song=currentFileArrayBuffer;
-            if(tick!=null)hitTimer=setTimeout(()=>{
-                if(song!==currentFileArrayBuffer||wrapper.hidden)return;
-                seekToTick(tick);
-                if(!tick&&!isPlaying)progress(0);
-            },240);
+            inspect(pointer(e),true);
         }
         held.delete(e.pointerId);
     });
     canvas.addEventListener('dblclick',e=>{
-        clearTimeout(hitTimer);endFollow();
+        if(player||controlTap)return;
+        endFollow();
         const p=pointer(e);inspect(p);
         if(hover===-1){setCamera();return;}
         const b=geo.blocks[hover],q=blockCenter(b);
@@ -5613,9 +6682,11 @@ function createStructureView(isStale,materials){
     canvas.addEventListener('wheel',e=>{
         e.preventDefault();
         const p=pointer(e);
+        if(player)return;
         zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?15:1),-160,160)*.0025),p.x,p.y);
     },{passive:false});
     canvas.addEventListener('keydown',e=>{
+        if(player)return;
         const move={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
         if(move){
             endFollow();
@@ -5628,14 +6699,20 @@ function createStructureView(isStale,materials){
         e.preventDefault();
     });
     el('camera').addEventListener('change',()=>setCamera());
-    el('fit').addEventListener('click',()=>{endFollow();setCamera();});
+    el('fit').addEventListener('click',()=>{
+        if(player){resetInput();player.reset();flightUI();hideTip();canvas.focus({preventScroll:true});request();return;}
+        endFollow();setCamera();
+    });
     el('zoomIn').addEventListener('click',()=>zoom(1.28));
     el('zoomOut').addEventListener('click',()=>zoom(1/1.28));
-    for(const id of ['gridToggle','groundToggle','softLight'])el(id).addEventListener('change',request);
+    for(const id of ['gridToggle','groundToggle','softLight',...overlayControls])el(id).addEventListener('change',request);
     el('axisToggle').onchange=function(){el('axis').hidden=!this.checked;request();};
-    el('sliceLayer').addEventListener('change',()=>{setCamera(false);rebuild();});
+    el('sliceLayer').addEventListener('change',function(){
+        display.setLayer(mode,this.value);setCamera(false);rebuild();
+    });
     el('sliceHeight').addEventListener('change',function(){
         if(this.value!=='')this.value=Math.round(clamp(this.valueAsNumber,0,Number(this.max)));
+        display.setLayer(mode,this.value);
         setCamera(false);rebuild();
     });
     el('showSupports').addEventListener('change',rebuild);
@@ -5664,7 +6741,7 @@ function createStructureView(isStale,materials){
     });
     const observer=new ResizeObserver(resize);
     observer.observe(stage);observer.observe(wrapper);
-    return {setLayout,resize,progress,clearHighlight,clearSelection,request,notify,localize};
+    return {setLayout,resize,progress,clearHighlight,clearSelection,request,notify,localize,exitWalk:()=>toggleWalk(false)};
 }
 
 function initStudio(){
@@ -5675,11 +6752,12 @@ function initStudio(){
     const edition=()=>document.getElementById('targetPlatform').value;
     const mobile=matchMedia('(max-width:720px)');
     const hasBuild=()=>currentGoal()!=='media'&&!isTextExport()&&(hasScore()||sample);
-    let view='',sample=false,scene,stale=false,renderTimer=0;
+    let view='',buildView='waterfallWrapper',sample=false,scene,stale=false,renderTimer=0;
     let lastFile=null,lastGoal='',desktopCollapsed=false;
     loadStudioIcons();
 
     // 材质仅留在当前页面内存。切换曲谱、重建结构或恢复 WebGL 上下文时仍可复用。
+    const display=initDisplaySettings();
     const materials=createPreviewMaterials(()=>scene?.request());
     let textureRequest=0,textureState='';
     function textureUI(){
@@ -5721,7 +6799,7 @@ function initStudio(){
     // 文本指令和音频转换不需要 WebGL。第一次查看结构时才创建渲染器。
     function ensureScene(){
         if(scene!==undefined)return;
-        try{scene=createStructureView(()=>stale,materials);}
+        try{scene=createStructureView(()=>stale,materials,display,walkPanel);}
         catch(error){
             console.warn(error);
             scene=null;
@@ -5742,31 +6820,39 @@ function initStudio(){
         scene?.resize();
         if(view==='waterfallWrapper')resizeWaterfall();
     }
+    let touchWalk=false;
+    function walkPanel(on){
+        if(on===touchWalk)return;
+        touchWalk=on;
+        if(!mobile.matches)collapse(on||desktopCollapsed);
+    }
     function togglePanel(){
         const shut=!space.classList.contains('collapsed');
         if(!mobile.matches)desktopCollapsed=shut;
         collapse(shut);
     }
+    if(location.pathname.endsWith('/dev.html'))el('classicLink').href='./classic/dev.html';
     el('panelToggle').onclick=togglePanel;
     el('paramScrim').onclick=()=>collapse(true);
-    mobile.addEventListener('change',()=>collapse(mobile.matches||desktopCollapsed));
+    mobile.addEventListener('change',()=>collapse(mobile.matches||touchWalk||desktopCollapsed));
 
     function defaultView(){
         if(sample)return 'modelView';
         if(!hasScore())return '';
-        if(isTextExport())return 'outputBox';
-        return currentGoal()==='media'?'waterfallWrapper':'modelView';
+        return 'waterfallWrapper';
     }
     function viewUI(next=view){
         const loaded=hasScore(),empty=!loaded&&!sample;
         const entering=space.classList.contains('empty')!==empty;
         el('tab3d').hidden=!hasBuild();
+        for(const id of overlayControls)el(id).parentElement.hidden=currentGoal()!=='rs';
         el('tabCode').hidden=currentGoal()!=='cmd'||!loaded;
         el('tabNotes').hidden=!loaded;
         const tabs=Array.from(el('views').children);
         const allowed=tabs.filter(btn=>!btn.hidden);
         view=allowed.some(btn=>btn.getAttribute('aria-controls')===next)?next:defaultView();
         const model=view==='modelView',roll=view==='waterfallWrapper';
+        if(loaded&&hasBuild()&&(model||roll))buildView=view;
         for(const btn of tabs){
             const id=btn.getAttribute('aria-controls'),selected=id===view;
             btn.setAttribute('aria-selected',String(selected));
@@ -5777,6 +6863,7 @@ function initStudio(){
         space.classList.toggle('sample',sample);
         space.classList.toggle('model',model);
         el('viewEmpty').hidden=!empty;
+        el('classicLink').hidden=!empty;
         const library=el('openLibrary'),entry=el('scoreEntry');
         if(empty&&library.parentNode!==entry)entry.append(library);
         if(!empty&&library.parentNode===entry)el('news').before(library);
@@ -5800,6 +6887,8 @@ function initStudio(){
         el('commandTools').hidden=view!=='outputBox';
         el('rollTools').hidden=!roll;
         if(!model){
+            scene?.exitWalk();
+            scene?.clearSelection();
             el('displayMenu').open=false;
             materials.forView(null,false);
         }
@@ -5981,9 +7070,9 @@ function initStudio(){
         bar.setAttribute('aria-disabled',String(disabled));
         bar.setAttribute('aria-valuemax',previewSongLength);
         el('endTime').textContent=time(previewSongLength);
-        if(newFile||tickSource!==currentNotes){
-            noteTicks=Array.from(new Set(currentNotes.map(n=>n.tick))).sort((a,b)=>a-b);
-            tickSource=currentNotes;
+        if(newFile||tickSource!==previewNotes){
+            noteTicks=Array.from(previewNotesByTick.keys()).sort((a,b)=>a-b);
+            tickSource=previewNotes;
         }
         const list=el('jumpTo');
         list.replaceChildren(list.options[0]);
@@ -6032,7 +7121,7 @@ function initStudio(){
         ctx.scale(ratio,ratio);
         const bins=new Uint32Array(Math.max(1,Math.floor(width/3)));
         let peak=1;
-        for(const n of currentNotes){
+        for(const n of previewNotes){
             const idx=clamp(Math.floor(n.tick*bins.length/previewSongLength),0,bins.length-1);
             peak=Math.max(peak,++bins[idx]);
         }
@@ -6063,6 +7152,10 @@ function initStudio(){
     function outputUI(){
         const goal=currentGoal(),media=goal==='media',cmd=goal==='cmd',java=edition()==='java';
         const selector=el('structureFormat');
+        if(formatEdition!==edition()){
+            formatEdition=edition();
+            if(!isTextExport())selector.value=goalFormats[formatEdition][media?'cmd':goal];
+        }
         selector.options[1].hidden=selector.options[1].disabled=java;
         selector.options[2].hidden=selector.options[2].disabled=!cmd;
         if(selector.selectedOptions[0].disabled)selector.value='structure';
@@ -6108,10 +7201,11 @@ function initStudio(){
         el('trackName').textContent=hasScore()?originalFileName:t('sample');
         el('modelLabel').textContent=t(rs?'6d25':'eed7');
         const stats=rs&&layout?layout.stats:null;
-        const info=layout||(!stale&&command&&hasScore()?commandGrid(lastChainCmds.length,el('structureFormat').value==='world'?16:8):null);
+        const world=el('structureFormat').value==='world';
+        const info=layout||(!stale&&command&&hasScore()?commandGrid(lastChainCmds.length,world?16:8):null);
         el('structureStats').hidden=!info;
         el('sizeReadout').textContent=info?info.size.join(' × '):'';
-        el('blockReadout').textContent=info?t('blocks',{n:info.total.toLocaleString()}):'';
+        el('blockReadout').textContent=info?t('blocks',{n:(info.total+(!layout&&world?2:0)).toLocaleString()}):'';
         el('rsRowLen').options[0].textContent=t('automatic')+(stats&&!stats.nbsClassic?' · '+stats.rowSpan:'');
         el('rsSummary').hidden=!stats||!hasScore();
         updateRedstoneInfo(rs?layout:null);
@@ -6138,7 +7232,8 @@ function initStudio(){
         const classic=currentGoal()==='rs';
         el(classic?'rsStyle':'cmdLayout').value=classic?'nbs':'default';
         syncRedstoneStyleUI();
-        refresh(true,'modelView');
+        if(classic&&hasScore())updateRenderAndRestoreState('modelView');
+        else refresh(true,'modelView');
         if(mobile.matches)collapse(true);
         el('tab3d').focus({preventScroll:true});
     };
@@ -6159,7 +7254,7 @@ function initStudio(){
             layoutDetails(layout&&{size:layout.size,total:layout.blocks.length,stats:layout.stats});
             modelReady=!!(scene&&layout&&view==='modelView');
             el('sceneInfo').hidden=!modelReady;
-            if(scene&&view==='modelView')scene.setLayout(layout,rs?el('rsStyle').value:el('cmdLayout').value,force);
+            if(scene&&view==='modelView')scene.setLayout(layout,rs?'rs:'+el('rsStyle').value:'cmd:'+el('cmdLayout').value,force);
             else if(scene&&!hasBuild())scene.setLayout(null,'',true);
             showLayoutStatus(!modelReady&&view==='modelView'?'limited':'');
         }catch(error){
@@ -6180,7 +7275,7 @@ function initStudio(){
         const before={view,sample,filter:el('findCommand').value,output:el('outputBox').scrollTop,
             inspector:el('inspector').scrollTop,collapsed:space.classList.contains('collapsed')};
         return ()=>{
-            if(lastFile===currentFileArrayBuffer&&tickSource===currentNotes)return;
+            if(lastFile===currentFileArrayBuffer&&tickSource===previewNotes)return;
             lastFile=currentFileArrayBuffer;
             sample=before.sample;
             el('findCommand').value=before.filter;
@@ -6197,12 +7292,17 @@ function initStudio(){
         const fromSample=sample&&loaded;
         if(loaded||currentGoal()==='media')sample=false;
         if(newFile) {
+            ++chainRenderToken;
+            renderedCommands=null;
+            el('chainList').replaceChildren();
             el('outputBox').scrollTop=0;
             el('findCommand').value='';
             el('inspector').scrollTop=0;
         }
         refreshControls(newFile);
-        viewUI(preferred||(newFile||changed||applyingConfig||fromSample?defaultView():view));
+        if(newFile)buildView='waterfallWrapper';
+        const next=newFile||fromSample?defaultView():changed&&hasBuild()?buildView:view;
+        viewUI(preferred||next);
         if(newFile&&mobile.matches)collapse(true);
         if(loaded)paintTimeline();
         return newFile||changed||applyingConfig;
@@ -6223,7 +7323,7 @@ function initStudio(){
         const fileType=currentFileOrigin==='online'?t('library'):(currentFileType||'').toUpperCase();
         el('sourceMeta').textContent=loaded?[fileType,t('0cee',{n:currentNotes.length}),time(previewSongLength)].join(' · '):'';
         el('sourceBox').title=loaded?originalFileName+' · '+t('replace'):t('openOrDrop');
-        el('rollStats').textContent=loaded?[t('instruments',{n:count}),t('0cee',{n:currentNotes.length}),time(previewSongLength)].join(' · '):'';
+        el('rollStats').textContent=loaded?[t('instruments',{n:count}),t('0cee',{n:previewNotes.length}),time(previewSongLength)].join(' · '):'';
         el('recentSongs').hidden=!recent.some(item=>item.data!==currentFileArrayBuffer);
         document.querySelector('.transport').hidden=!loaded;
         syncCustomSound();
@@ -6247,23 +7347,32 @@ function initStudio(){
         if(hasScore())updateRenderAndRestoreState();
         else refresh();
     }
-    const goalFormats={cmd:'structure',rs:'structure'};
+    const goalFormats={bedrock:{cmd:'world',rs:'world'},java:{cmd:'structure',rs:'structure'}};
+    let formatEdition=edition();
     let commandSound=false;
     el('buildMode').onchange=()=>{
         const goal=currentGoal();
-        if(lastGoal!=='media')goalFormats[lastGoal]=el('structureFormat').value;
+        if(lastGoal!=='media')goalFormats[formatEdition][lastGoal]=el('structureFormat').value;
         if(lastGoal==='cmd')commandSound=document.querySelector('input[name=soundMode][value=custom]').checked;
-        if(goal!=='media')el('structureFormat').value=goalFormats[goal];
+        if(goal!=='media')el('structureFormat').value=goalFormats[edition()][goal];
         if(commandSound&&customSoundAllowed())document.querySelector('input[name=soundMode][value=custom]').checked=true;
         refreshGoal();
     };
-    el('mediaFormat').onchange=refreshGoal;
+    el('mediaFormat').onchange=()=>{
+        // 三种格式共用音符、索引和时钟，CBND 只需关闭试听移调。
+        if(hasScore())cachedOctaveShift=isCompactScore()?0:Number(el('octaveShift').value);
+        outputUI();
+    };
     el('structureFormat').onchange=()=>{
         const result=isTextExport()?'outputBox':hasScore()?'modelView':view;
         refresh(true,result);
     };
     el('cmdLayout').onchange=()=>refresh(false,'modelView');
-    for(const id of ['rsStyle','rsRowLen','rsNotesPerRow']){
+    el('rsStyle').addEventListener('change',()=>{
+        if(hasScore())updateRenderAndRestoreState('modelView');
+        else refresh(false,'modelView');
+    });
+    for(const id of ['rsRowLen','rsNotesPerRow']){
         el(id).addEventListener('change',()=>refresh(false,'modelView'));
     }
     el('autoRefresh').onchange=function(){
@@ -6275,7 +7384,7 @@ function initStudio(){
 
     // 配置按表单中的已知选项和取值校验，曲谱与文件路径不进入配置文件。
     const selectKeys=['targetPlatform','structureFormat','rsStyle','rsRowLen','rsNotesPerRow','cmdLayout','octaveShift','camera'];
-    const switches=['autoRefresh','enableVelocity','enableSnap','softLight','groundToggle','gridToggle','showSupports','axisToggle'];
+    const switches=['autoRefresh','enableVelocity','enableSnap','softLight','groundToggle','gridToggle','showSupports','axisToggle',...overlayControls];
     const ranges=['previewSpeed','explode','wavSampleRate'];
     let editingConfig=false,applyingConfig=false;
     function settings(){
@@ -6294,6 +7403,7 @@ function initStudio(){
         // 兼容旧配置，原有文件未记录转换格式与采样率。
         if(!Object.hasOwn(data,'mediaFormat'))data.mediaFormat='wav';
         if(!Object.hasOwn(data,'wavSampleRate'))data.wavSampleRate=48000;
+        for(const id of overlayControls)if(!Object.hasOwn(data,id))data[id]=el(id).checked;
         if(!['cmd','rs','media'].includes(data.buildMode)||!['wav','nbs','cbnd'].includes(data.mediaFormat))return false;
         if(data.buildMode!=='cmd'&&(data.soundMode==='custom'||data.structureFormat==='text'))return false;
         const keys=Object.keys(settings());
@@ -6330,7 +7440,8 @@ function initStudio(){
         for(const id of switches)el(id).checked=data[id];
         const custom=data.soundMode==='custom';
         commandSound=custom;
-        if(data.buildMode!=='media')goalFormats[data.buildMode]=data.structureFormat;
+        formatEdition=data.targetPlatform;
+        if(data.buildMode!=='media')goalFormats[formatEdition][data.buildMode]=data.structureFormat;
         for(const radio of all('input[name=soundMode]'))radio.checked=radio.value===data.soundMode;
         el('customSoundInput').disabled=!custom;
         el('customSoundInput').style.display=custom?'inline-block':'none';
@@ -6340,6 +7451,7 @@ function initStudio(){
         syncCustomSound();
         el('axis').hidden=!data.axisToggle;
         el('explodeValue').value=data.explode;
+        display.save();
         syncRedstoneStyleUI();refreshScoreboardExamples();updateSpeed();
         applyingConfig=true;
         try{

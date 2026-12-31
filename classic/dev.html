@@ -87,6 +87,10 @@
         .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:14px;position:relative}
         .masthead::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--rule)}
         .mast-title{min-width:0}
+        .mast-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+        #studioLink{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--ink);font-size:.8125rem;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap}
+        #studioLink:hover{background:var(--ink);color:var(--sheet)}
+        #studioLink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         .mast-note{margin:6px 0 0;font-size:.8rem;color:var(--warn);letter-spacing:0}
         .mast-meta{display:flex;border:1px solid var(--rule);background:var(--sheet)}
         .meta-cell{display:flex;align-items:center;gap:6px;padding:5px 10px;border-left:1px solid var(--rule)}
@@ -477,7 +481,13 @@
 <div class="page">
     <header class="masthead">
         <div class="mast-title">
-            <h1 data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</h1>
+            <div class="mast-heading">
+                <h1 data-i18n="6852">Minecraft 音乐生成器 by-ZeroRaltal</h1>
+                <a id="studioLink" href="../index.html">
+                    <span data-i18n="backToStudio">回到新版</span>
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h15m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
             <p class="mast-note" data-i18n="2d6c">转载/二改请保留MIT声明，感谢理解!</p>
         </div>
         <div class="mast-meta">
@@ -815,7 +825,9 @@ const ICON_ERROR=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentC
 const ICON_CHECK=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:middle"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
 // A.3 多语言
 const I18N_SUPPORTED=['en','zh-CN','zh-TW','ja'];
+if(location.pathname.endsWith('/dev.html'))document.getElementById('studioLink').href='../dev.html';
 const CLASSIC_SELECTION_TEXT={
+    backToStudio:['Back to Studio','回到新版','回到新版','新版に戻る'],
     classicPlaySong:['Play {name}','播放 {name}','播放 {name}','{name} を再生'],
     classicSongDetails:['Details','详情','詳情','詳細'],
     classicDetailsFor:['Details for {name}','查看 {name} 的详情','查看 {name} 的詳情','{name} の詳細'],

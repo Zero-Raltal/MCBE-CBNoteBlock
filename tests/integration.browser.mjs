@@ -490,6 +490,7 @@ for(const file of ['dev.html','index.html']){
     test(file+' 下一帧前的连续镜头缩放可叠加，复位时清空待处理输入',async t=>{
         const {page}=await start(t,file);
         await input(page,pulses(8));
+        await page.click('#tab3d');
         await page.waitForSelector('#scene:visible');
         const observed=await page.evaluate(async()=>{
             const project=cameraFrame,canvas=document.querySelector('#scene');

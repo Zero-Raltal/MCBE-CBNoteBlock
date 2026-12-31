@@ -1108,10 +1108,10 @@ async function buildWAVFile(notes,samples,options={}){
 // V 红石布局。几何计算仅依赖原始音符与显式配置。
 const RS_INS_JAVA_NAMES=Object.freeze(Object.values(JAVA_SOUND_MAP));
 const RS_KEY_MIN=42,RS_KEY_MAX=66;
-const RS_MAX_DELAY=4;
+const RS_MAX_DELAY=4,RS_MS_PER_TICK=100;
 const RS_ROW_STRIDE=3;
 const RS_BASE_Y=0,RS_POWER_Y=1,RS_CIRCUIT_Y=2;
-const RS_MAX_CHAIN=11;
+const RS_MAX_CHAIN=11,RS_SLOTS_PER_STEP=2*RS_MAX_CHAIN;
 const RS_ROW_SPAN_MIN=16,RS_ROW_SPAN_MAX=256,RS_ROW_SPAN_STEP=16;
 const RS_SIGN_ROTATION=4;
 const RS_CHAIN_MAX_MID=15;
@@ -1156,66 +1156,130 @@ const RS_NBS_REPEATER_DIR=Object.freeze(['south','west','north','east']);
 // 两种样式按相同规则移调、选择乐器并合并红石 tick。
 function groupRedstoneNotes(notes,opt){
     const shift=(opt.octaveShift||0)*12;
-    const rsPerTick=opt.msPerTick/100;
+    const rsPerTick=opt.msPerTick/RS_MS_PER_TICK;
     const byTick=new Map();
     let noteCount=0;
     for(const n of notes){
         const key=foldKeyIntoRange(n.key+shift,RS_KEY_MIN,RS_KEY_MAX);
         if(key<RS_KEY_MIN||key>RS_KEY_MAX)continue;
         const ins=effectiveInstrument(n.instrument,opt.soundMode==='harp');
-        const tick=Math.max(0,Math.round((n.tick|0)*rsPerTick));
+        // 按钮为 0，首个中继器至少延时 1 tick。这里直接用输出端的累计时间分组。
+        const tick=1+Math.max(0,Math.round((n.tick|0)*rsPerTick));
         if(!byTick.has(tick))byTick.set(tick,[]);
         const note={ins:Math.max(0,Math.min(15,ins|0)),note:key-RS_KEY_MIN};
-        if(opt.includeTicks)note.tick=n.tick;
+        if(opt.includeTicks){note.tick=n.tick;note.velocity=n.velocity??100;}
         byTick.get(tick).push(note);
         noteCount++;
     }
-    return {byTick,targets:[...byTick.keys()].sort((a,b)=>a-b),noteCount};
+    const targets=[...byTick.keys()].sort((a,b)=>a-b);
+    let maxSim=1,droppedNotes=0;
+    const nbs=rsNormalizeStyle(opt.style)===RS_STYLE_NBS;
+    for(const list of byTick.values()){
+        maxSim=Math.max(maxSim,list.length);
+        if(!nbs&&list.length>RS_SLOTS_PER_STEP){
+            droppedNotes+=list.length-RS_SLOTS_PER_STEP;
+            list.length=RS_SLOTS_PER_STEP;
+        }
+    }
+    return {byTick,targets,noteCount,maxSim,droppedNotes};
+}
+const RS_NBS_SLOTS_PER_LAYER=4;
+// 插入的延时列也可以接收沙音。按需遍历，试听不必铺开长休止符。
+function* redstoneColumns(targets){
+    let previous=0;
+    for(const tick of targets){
+        while(tick-previous>RS_MAX_DELAY){previous+=RS_MAX_DELAY;yield previous;}
+        yield tick;
+        previous=tick;
+    }
+}
+function arrangeNbsSlots(plan){
+    const {byTick,targets,maxSim}=plan;
+    const isSand=n=>RS_INS_JAVA_NAMES[n.ins]==='snare';
+    const bad=[];
+    let layers=Math.ceil(maxSim/RS_NBS_SLOTS_PER_LAYER);
+    for(const tick of targets){
+        const list=byTick.get(tick);
+        let sandCount=0;
+        for(let i=0;i<list.length;i++){
+            if(!isSand(list[i]))continue;
+            sandCount++;
+            if(i%RS_NBS_SLOTS_PER_LAYER>=2)bad.push({list,i});
+        }
+        layers=Math.max(layers,Math.ceil(sandCount/2));
+    }
+    if(!bad.length)return layers;
+    // 旧布局按全谱列序优先填空槽，再换同层、其他层的非沙音。仅保存占用的槽。
+    const free=[],byLayer=[];
+    let next=0;
+    for(const tick of redstoneColumns(targets)){
+        if(!byTick.has(tick))byTick.set(tick,[]);
+        const list=byTick.get(tick);
+        for(let layer=0;layer<layers;layer++)for(let k=0;k<2;k++){
+            const i=layer*RS_NBS_SLOTS_PER_LAYER+k;
+            if(list[i]){
+                if(!isSand(list[i])){
+                    const slot={list,i};
+                    free.push(slot);
+                    (byLayer[layer]??=[]).push(slot);
+                }
+                continue;
+            }
+            const src=bad[next++];
+            list[i]=src.list[src.i];src.list[src.i]=null;
+            if(next===bad.length)return layers;
+        }
+    }
+    // 两个候选表共享槽对象，已换入沙音的槽不再可用。
+    const take=slots=>{
+        while(slots?.length){
+            const slot=slots.pop();
+            if(!isSand(slot.list[slot.i]))return slot;
+        }
+    };
+    free.reverse();
+    for(const slots of byLayer)slots?.reverse();
+    for(;next<bad.length;next++){
+        const {list,i}=bad[next];
+        const dst=take(byLayer[Math.floor(i/RS_NBS_SLOTS_PER_LAYER)])||take(free);
+        const tmp=dst.list[dst.i];dst.list[dst.i]=list[i];list[i]=tmp;
+    }
+    return layers;
+}
+// 与布局共用折叠、量化、容量限制及换槽，不创建方块，也不展开无音符的长延时。
+function buildRedstonePlayback(notes,options){
+    const opt={msPerTick:50,...options,includeTicks:true};
+    const plan=groupRedstoneNotes(notes,opt);
+    if(rsNormalizeStyle(opt.style)===RS_STYLE_NBS)arrangeNbsSlots(plan);
+    const result=[];
+    const ticks=plan.byTick.size===plan.targets.length?plan.targets:[...plan.byTick.keys()].sort((a,b)=>a-b);
+    for(const tick of ticks)for(const n of plan.byTick.get(tick)){
+        if(n)result.push({tick,sourceTick:n.tick,key:RS_KEY_MIN+n.note,instrument:n.ins,velocity:n.velocity});
+    }
+    return {notes:result,msPerTick:RS_MS_PER_TICK};
+}
+// 导出用石质按钮，输出持续 1 秒；中继器在延时结束后才与下游导线一起通电。
+// 预览才附加这些字段，避免改变普通布局的序列化和导出。
+function markRedstoneTime(block,tick){
+    if(block.t==='noteblock')block.rsTick=tick;
+    else if(block.t==='wire'||block.t==='repeater'){
+        block.rsStart=tick;
+        block.rsEnd=tick+1000/RS_MS_PER_TICK;
+    }
 }
 function buildNbsClassicLayout(notes,opt){
     const supportBlock=rsNormalizeBlockId(opt.supportBlock);
     const notesPerRow=rsNormalizeNotesPerRow(opt.notesPerRow);
-    const {byTick,targets,noteCount:inputCount}=groupRedstoneNotes(notes,opt);
+    const plan=groupRedstoneNotes(notes,opt);
+    const {byTick,targets,noteCount:inputCount,maxSim}=plan;
     if(!inputCount)return null;
-    // V.1.3 相邻触发点间每 4 个红石 tick 补一列，余下延时放在发声列。
+    const SLOTS_PER_LAYER=RS_NBS_SLOTS_PER_LAYER;
+    const layers=arrangeNbsSlots(plan);
     const perCol=[];
-    let previous=-1;
-    for(const tick of targets){
-        let rep=tick-previous;
-        while(rep>4){perCol.push({list:[],rep:4});rep-=4;}
-        perCol.push({list:byTick.get(tick),rep});
+    let previous=0;
+    for(const tick of redstoneColumns(targets)){
+        perCol.push({list:byTick.get(tick)||[],rep:tick-previous,tick});
         previous=tick;
-    }
-    // V.1.4 每层有 4 个槽位，其中 2 个能支撑沙子。列表仅包含本次布局的临时音符。
-    const SLOTS_PER_LAYER=4;
-    const isSand=n=>n&&RS_INS_JAVA_NAMES[n.ins]==='snare';
-    let maxSim=1,layers=1;
-    for(const {list} of perCol){
-        maxSim=Math.max(maxSim,list.length);
-        const sandCount=list.filter(isSand).length;
-        layers=Math.max(layers,Math.ceil(list.length/SLOTS_PER_LAYER),Math.ceil(sandCount/2));
-    }
-    // V.1.5 沙音挪进安全槽位
-    {
-        const slots=[];
-        for(let ci=0;ci<perCol.length;ci++){
-            const list=perCol[ci].list;
-            for(let L=0;L<layers;L++)for(let k=0;k<SLOTS_PER_LAYER;k++){
-                slots.push({ci,L,k,note:list[L*SLOTS_PER_LAYER+k]||null});
-            }
-        }
-        const safe=(s)=>s.k<2;
-        const bad=slots.filter((s)=>isSand(s.note)&&!safe(s));
-        if(bad.length){
-            const free=slots.filter((s)=>safe(s)&&!isSand(s.note));
-            for(const bs of bad){
-                const tgt=free.find((f)=>!f.note)||free.find((f)=>f.L===bs.L)||free[0];
-                if(!tgt)break;
-                const tmp=tgt.note;tgt.note=bs.note;bs.note=tmp;
-                free.splice(free.indexOf(tgt),1);
-            }
-            for(const s of slots)perCol[s.ci].list[s.L*SLOTS_PER_LAYER+s.k]=s.note;
-        }
     }
     // V.1.6 尺寸（照搬 schematicLength/Width/Height）
     const wid=notesPerRow*2+3;
@@ -1223,7 +1287,13 @@ function buildNbsClassicLayout(notes,opt){
     const len=Math.max(6,Math.ceil((perCol.length+2)/notesPerRow)*RS_NBS_LAYER_H+1);
     // V.1.7 铺设
     const blocks=[];
-    const put=(x,y,z,t,extra)=>blocks.push(Object.assign({x,y,z,t,row:0,part:'body'},extra||{}));
+    // 各层共用主线输入为零点；按钮到各层的同步支路作为启动段。
+    let outputTick=0;
+    const put=(x,y,z,t,extra)=>{
+        const block=Object.assign({x,y,z,t,row:0,part:'body'},extra||{});
+        if(opt.includeTicks)markRedstoneTime(block,outputTick);
+        blocks.push(block);
+    };
     const nb=(a,b,c,t,extra)=>put(wid-1-b,c,a,t,extra);
     const walk=(a,b,c)=>nb(a,b,c,'solid',{block:supportBlock});
     const circ=(a,b,c)=>walk(a,b,c);
@@ -1270,6 +1340,7 @@ function buildNbsClassicLayout(notes,opt){
     const stepTime=[];
     for(let a=0;a<perCol.length;a++){
         const col=perCol[a];
+        outputTick=col.tick;
         const list=col.list;
         const y1=yy+dir;
         const dirData=3*(dir===1?1:0)+(dir===-1?1:0);
@@ -1386,34 +1457,16 @@ function buildRedstoneLayout(notes,options){
     if(rsNormalizeStyle(opt.style)===RS_STYLE_NBS)return buildNbsClassicLayout(notes,opt);
     const rowSpanTarget=rsNormalizeRowSpan(opt.rowSpan);
     const supportBlock=rsNormalizeBlockId(opt.supportBlock);
-    const {byTick,targets,noteCount:inputCount}=groupRedstoneNotes(notes,opt);
+    const {byTick,targets,noteCount:inputCount,maxSim,droppedNotes}=groupRedstoneNotes(notes,opt);
     if(!inputCount)return null;
-    let maxSim=1;
-    for(const t of targets)maxSim=Math.max(maxSim,byTick.get(t).length);
-    // V.2.3 时间轴
-    const slotsPerStep=2*RS_MAX_CHAIN;
+    // V.2.3 时间轴。分行时只拆分等长延时，补齐的空列仅追加在谱尾。
+    const slotsPerStep=RS_SLOTS_PER_STEP;
     const steps=[];
     let cursor=0;
-    let droppedNotes=0;
-    for(let ti=0;ti<targets.length;ti++){
-        const t=targets[ti];
-        const group=byTick.get(t);
-        let remaining=(t+1)-cursor;
-        if(remaining<1)remaining=1;
-        for(;;){
-            const d=Math.min(RS_MAX_DELAY,remaining);
-            const isFinal=(remaining===d);
-            let mine=null,cl=0;
-            if(isFinal){
-                mine=group.slice(0,slotsPerStep);
-                if(group.length>slotsPerStep)droppedNotes+=group.length-slotsPerStep;
-                cl=Math.max(1,Math.min(RS_MAX_CHAIN,Math.ceil(mine.length/2)));
-            }
-            steps.push({delay:d,notes:mine,cl:cl});
-            cursor+=d;
-            remaining-=d;
-            if(isFinal)break;
-        }
+    for(const tick of redstoneColumns(targets)){
+        const group=byTick.get(tick)||null;
+        steps.push({delay:tick-cursor,notes:group,cl:group?Math.ceil(group.length/2):0});
+        cursor=tick;
     }
     // V.2.4 分行
     const stepRow=[];
@@ -1491,7 +1544,12 @@ function buildRedstoneLayout(notes,options){
     // V.2.5 铺设几何
     const blocks=[];
     let rowOfPut=0, partOfPut='body';
-    const put=(x,y,z,t,extra)=>{blocks.push(Object.assign({x,y,z,t,row:rowOfPut,part:partOfPut},extra||{}));};
+    let outputTick=0;
+    const put=(x,y,z,t,extra)=>{
+        const block=Object.assign({x,y,z,t,row:rowOfPut,part:partOfPut},extra||{});
+        if(opt.includeTicks)markRedstoneTime(block,outputTick);
+        blocks.push(block);
+    };
     const solidAt=(x,z)=>{
         put(x,RS_POWER_Y,z,'support',{block:supportBlock});
         put(x,RS_BASE_Y,z,'support',{block:supportBlock});
@@ -1524,6 +1582,8 @@ function buildRedstoneLayout(notes,options){
             zChainEnd=null;
         }
         if(stepRow[si]!==curRowIdx){curRowIdx=stepRow[si];rowOfPut=curRowIdx;}
+        // 转角仍接在上一行末端；到本步中继器才增加延时。
+        outputTick+=st.delay;
         put(X0,RS_CIRCUIT_Y,zR,'repeater',{facing:dir>0?'north':'south',delay:st.delay});
         solidAt(X0,zR);
         lastRep=zR;
@@ -1681,7 +1741,7 @@ var CBNoteCore=Object.freeze({
     parseScore,validateScore,parseMIDI,parseNBS,parseCBND,exportToCBND,buildNBSFile,
     prepareNotes,compilePrepared,compileScore,scoreboardCommands,sanitizeScoreboardName,sanitizeCustomSound,validateCustomSound,
     groupNotesByInstrumentAndPitch,generateCommands,generateJavaCommands,buildJavaCommand,
-    indexNotesByTick,indexCommandsByTick,commandGeometry,buildCommandLayout,buildRedstoneLayout,
+    indexNotesByTick,indexCommandsByTick,commandGeometry,buildCommandLayout,buildRedstoneLayout,buildRedstonePlayback,
     previewNoteParams,buildWAVFile
 });
 if(typeof module!=='undefined'&&module.exports)module.exports=CBNoteCore;

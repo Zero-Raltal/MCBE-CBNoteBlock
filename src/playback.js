@@ -256,12 +256,15 @@ function performTick(){
     }
     scheduleNextTick();
 }
+// 布局试听可指定换算后的循环起点；原谱和导出仍使用源刻号。
+let previewLoopStart=null;
 function previewLoopActive(){
-    return !!(currentLoop&&currentLoop.enabled&&currentLoop.startTick>=0&&currentLoop.startTick<previewSongLength);
+    const start=previewLoopStart??currentLoop?.startTick;
+    return !!(currentLoop?.enabled&&start>=0&&start<previewSongLength);
 }
 function resumePreviewLoopAtEnd(){
     if(!previewLoopActive())return false;
-    const start=currentLoop.startTick,tickDuration=previewTimePerTick/previewSpeed;
+    const start=previewLoopStart??currentLoop.startTick,tickDuration=previewTimePerTick/previewSpeed;
     previewCurrentTick=start;
     playbackStartTime=performance.now()-start*tickDuration;
     updateProgressVisual(start);

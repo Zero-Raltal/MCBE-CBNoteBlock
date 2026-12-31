@@ -81,11 +81,11 @@ function soundModeLabel(mode){
     return t(mode==='similar'?'4446':'3a2e');
 }
 // 参数调整沿用同一份文件和投稿草稿。失败时恢复已确认的映射和对齐设置。
-function updateScoreOptions(options,render,saveView,{resetPlayer=false}={}){
+function updateScoreOptions(options,render,saveView,{resetPlayer=false,position=previewCurrentTick}={}){
     const previous=scores.current;
     if(!previous)return false;
     const snap=document.getElementById('enableSnap');
-    const wasPlaying=isPlaying,position=previewCurrentTick;
+    const wasPlaying=isPlaying;
     try{
         const candidate=scores.reconfigure(options,snap.checked);
         const reparsed=candidate.score!==previous.score;

@@ -1906,8 +1906,6 @@ def check_library(page):
                 sourceType=2, licenseType=3, geo='测试地区', source='<b>source</b>')
     other = dict(id=9, name='Long title ' * 10 + 'end', sec=14, group=1, tempo=20, loop=True,
                  hasCover=True, source='x' * 200)
-    # A one-pixel image tests decoding without fetching third-party covers.
-    pixel = bytes.fromhex('47494638396101000100800000000000ffffff2c00000000010001000002024401003b')
     picks = [dict(id=7, name=song['name'], hasCover=True), dict(id=8, name='Old server'),
              dict(id=10, name='Not found', hasCover=True), dict(id=11, name='Unavailable', hasCover=False)]
     requests, held, pending_details = [], [], []
@@ -1918,13 +1916,7 @@ def check_library(page):
         url = urlsplit(route.request.url)
         path, params = url.path, parse_qs(url.query)
         requests.append((route.request.method, path, params))
-        if path == '/api/song/7/cover':
-            route.fulfill(body=pixel, headers=headers, content_type='image/gif')
-        elif path == '/api/song/9/cover':
-            route.fulfill(body=b'corrupt', headers=headers, content_type='image/webp')
-        elif path == '/api/song/10/cover':
-            route.fulfill(status=404, body=b'', headers=headers)
-        elif path == '/api/song/7':
+        if path == '/api/song/7':
             route.fulfill(json=dict(ok=True, data=song), headers=headers)
         elif path == '/api/song/8':
             pending_details.append(route)
@@ -1981,15 +1973,9 @@ def check_library(page):
     page.click('#shuffleSongs')
     page.wait_for_selector('#latestSongs .playlist-item')
     page.mouse.move(1, 1)
-    for section in ('#latestSongs', '#playlistList'):
-        page.wait_for_selector(section + ' [data-song="7"] .has-cover img')
-        assert page.is_hidden(section + ' [data-song="7"] .cover-missing')
-    for sid in (8, 9, 10, 11):
-        selector = f'#library [data-song="{sid}"]'
-        page.wait_for_selector(selector + ' img', state='detached')
-        assert page.is_visible(selector + ' .cover-missing')
-    cover_paths = {path for _, path, _ in requests if path.endswith('/cover')}
-    assert cover_paths == {f'/api/song/{n}/cover' for n in (7, 9, 10)}
+    assert page.locator('#library .playlist-item .vinyl').count() == len(picks) + 2
+    assert page.locator('#library img').count() == 0
+    assert not any(path.endswith('/cover') for _, path, _ in requests)
     assert page.locator('#library canvas').count() == 0
     assert page.is_visible('#playlistSearch') and page.is_visible('#apiSortField')
     assert page.locator('#playlistList .playlist-item').count() == 2
@@ -2028,7 +2014,7 @@ def check_library(page):
     page.keyboard.press('Escape')
     assert page.is_visible('#library') and page.is_hidden('#songDetails')
     assert page.locator(second).evaluate('el=>el===document.activeElement')
-    assert not any(path.startswith('/api/song/') and not path.endswith('/cover') for _, path, _ in requests)
+    assert not any(path.startswith('/api/song/') for _, path, _ in requests)
     # Expanding a recommendation fetches just metadata. A slow response from
     # an earlier selection must never replace the active details.
     pick = '#latestSongs [data-song="7"] + .song-expand'
@@ -2107,7 +2093,7 @@ def check_library(page):
     page.press('#playlistSearch', 'Enter')
     page.wait_for_selector('#playlistList [data-song="7"]')
     assert held and page.evaluate("apiQuery==='#7'")
-    page.wait_for_selector('#playlistList [data-song="7"] .has-cover img')
+    page.wait_for_selector('#playlistList [data-song="7"] .vinyl')
     assert page.evaluate('window.slowSignal.aborted')
     with page.expect_response('**/api/search?q=slow*'):
         held[0].fulfill(json=dict(ok=True, items=[other], total=1, totalPages=1), headers=headers)
