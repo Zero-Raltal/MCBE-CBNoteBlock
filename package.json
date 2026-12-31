@@ -1,0 +1,24 @@
+{
+  "name": "mcbe-cbnoteblock",
+  "private": true,
+  "scripts": {
+    "test": "npm run build:check && npm run test:classic && npm run test:library && npm run test:studio && npm run test:integration && npm run test:resources",
+    "test:baseline": "node tests/browser.test.mjs --baseline",
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "test:core": "node --test tests/core.test.mjs tests/session.test.mjs tests/java-clock.test.mjs",
+    "test:compare": "node tests/compare.mjs && node tests/exports.test.mjs --compare",
+    "bench": "node tests/bench.mjs",
+    "test:classic": "node --test tests/*.test.mjs",
+    "test:library": "node --test tests/library-client.test.cjs tests/library-browser.test.cjs",
+    "test:studio": "python3 tests/studio.py",
+    "test:integration": "node --test tests/composition.mjs tests/integration.browser.mjs",
+    "test:resources": "node --test tests/prefetch-guard.test.cjs && python3 tests/texture-recovery.py . && python3 tests/audio-browser.py . --report .test-output/audio-browser.json && python3 tests/pager-browser.py . && python3 tests/studio-selection.py && python3 tests/classic-selection.py classic/index.html --report .test-output/classic-selection.json",
+    "test:upstream": "node tests/compare-mapping.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "playwright-core": "1.64.1",
+    "terser": "5.51.4"
+  }
+}
