@@ -76,7 +76,14 @@
         .ann-more-wrap button{margin:0}
         .ann-sponsor{text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
         .ann-sponsor h3{text-align:center;font-weight:700}
-        #sponsorQr{background:#fff;border-radius:0;image-rendering:pixelated}
+        .sponsor-code{display:grid;place-items:center;margin-top:8px;isolation:isolate}
+        #sponsorQr{grid-area:1/1;background:#fff;border-radius:0;image-rendering:pixelated}
+        #sponsorQr[aria-hidden]{filter:blur(5px);opacity:.15;pointer-events:none;user-select:none}
+        [data-theme=light] #sponsorQr[aria-hidden]{opacity:.42}
+        #sponsorNote{grid-area:1/1;z-index:1;font-size:14px;line-height:1.6;text-wrap:balance;color:var(--ink)}
+        #sponsorNote p{margin:0}
+        #showSponsor{margin:2px 0 0;padding:8px 12px;min-height:40px;border:0;background:none;color:color-mix(in srgb,var(--accent) 78%,var(--ink));font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+        #showSponsor:hover{text-decoration-thickness:2px}
         /* 分享链接中的歌曲信息 */
         .pl-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.625rem;color:var(--muted);font-variant-numeric:tabular-nums}
         .pl-card-name{font-size:.9375rem;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
@@ -741,9 +748,12 @@
         #homeNewsAction:hover:where(html:not(.touch-ui) *){text-decoration:underline}
         #homeNotice{color:var(--muted)}
         .score-landscape{grid-area:1/1/2/-1;overflow:hidden;position:relative;pointer-events:none}
-        .score-landscape{--haze:#35506c;--ridge:#355774;--grove:#24405a;--hill:#1b354a;--lawn:#16313c;--leaves:#286051;--mist:#455f7c;--sky-top:#0e2340;--sun:#fff7ce}
+        .score-landscape{--haze:#35506c;--ridge:#355774;--grove:#24405a;--hill:#1b354a;--lawn:#16313c;--leaves:#286051;--mist:#455f7c;--sky-top:#0e2340;--sun:#e1f3ff}
         [data-theme=light] .score-landscape{--haze:#fff2ca;--ridge:#b3d9d2;--grove:#81bdb3;--hill:#49988c;--lawn:#86bd62;--leaves:#428767;--mist:#fffdf3;--sky-top:#73c9ed;--sun:#fffde0}
         .score-landscape svg{width:100%;height:100%;position:absolute;inset:0;shape-rendering:crispEdges}
+        .score-landscape .scenery{width:max(100%,calc(4 * var(--banner)));left:50%;transform:translateX(-50%)}
+        .score-landscape .day,[data-theme=light] .score-landscape .night{display:none}
+        [data-theme=light] .score-landscape .day{display:inline}
         .score-landscape .instruments{inset:auto max(3%,calc((100% - 1180px)/2)) 1% auto;width:min(45%,610px);height:96%}
         .studio:has(.workspace.empty) .topbar{padding-inline:max(4.5vw,calc((100% - 1110px)/2))}
         @media(max-width:980px){.studio:has(.workspace.empty) .topbar{padding-inline:16px}.score-landscape .instruments{right:0;width:41%}}
@@ -769,7 +779,7 @@
         @media(max-width:720px){
             .workspace.empty{--landing:calc(100% - 32px);--banner:clamp(226px,35dvh,320px)}
             .score-landscape .instruments{height:calc(100% - 145px)}
-            .score-landscape .high-cloud{translate:52px 0}
+
             .ann-line{line-height:1.6}
             .ann-line+.ann-line{margin-top:5px}
             #updateModal{padding:12px 16px}
@@ -793,6 +803,14 @@
             #homeFeed{max-height:clamp(64px,calc(100dvh - var(--banner) - 312px),240px)}
         }
         @media(max-width:370px){.empty #scoreEntry button i{display:none}.empty .source-area{padding:12px}.score-landscape .instruments{height:calc(100% - 132px)}}
+        @media(max-width:720px) and (orientation:portrait){
+            .workspace.empty{--art-height:min(55vw,268px);--banner:calc(var(--art-height) + 148px)}
+            .workspace.empty:has(#recentSongs:not([hidden])){--banner:calc(var(--art-height) + 188px)}
+            .score-landscape .instruments{height:var(--art-height)}
+            .score-landscape .ensemble{transform:translate(-7px,10px) scale(1.04,.89)}
+            .score-landscape .sky-light{transform:translate(14px,1px)}
+            .score-landscape .left-flowers{transform:translate(-17px,1px)}
+        }
         @media(max-height:540px) and (orientation:landscape){
             .workspace.empty{--banner:clamp(160px,47vh,214px)}
             .score-landscape .instruments{height:94%;inset:auto 0 0 auto;width:40%}
@@ -1079,7 +1097,13 @@
         <div id="annStatus" class="ann-status" role="status"></div>
         <div class="ann-sponsor">
             <h3 data-i18n="1734">赞助开发者</h3>
-            <img id="sponsorQr" alt="赞助开发者" data-i18n-alt="1734" width="128" height="128" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            <div class="sponsor-code">
+                <img id="sponsorQr" aria-hidden="true" alt="赞助开发者" data-i18n-alt="1734" width="128" height="128" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                <div id="sponsorNote">
+                    <p id="sponsorMessage" data-i18n="sponsorMessage">开发资金充足，暂时不需要赞助</p>
+                    <button type="button" id="showSponsor" aria-describedby="sponsorMessage" aria-controls="sponsorQr" data-i18n="showSponsor">继续赞助</button>
+                </div>
+            </div>
         </div>
     </div>
 </dialog>
@@ -1130,22 +1154,14 @@
     </header>
     <div class="workspace empty">
         <div class="score-landscape">
-            <svg aria-hidden="true" viewBox="0 0 480 120" preserveAspectRatio="none">
+            <svg class="scenery" aria-hidden="true" viewBox="0 0 480 120" preserveAspectRatio="none">
                 <defs>
                     <linearGradient id="daylight" x2="0" y2="1"><stop stop-color="var(--sky-top)"/><stop offset=".77" stop-color="var(--haze)"/></linearGradient>
                     <path id="cloudbank" d="M0 9h8V6h6V3h8V0h13v3h6v3h11v3h8v2H0ZM8 14h23v1H8z"/>
                     <g id="fir"><path d="M0 0h2v4h2v4h2v3H4v2h3v4h2v3H2v4H0v-4h-7v-3h2v-4h3v-2h-2V8h2V4h2Z"/><path fill="#112942" opacity=".2" d="M1 0h1v4h2v4h2v3H4v2h3v4h2v3H1z"/></g>
-                    <g id="copse"><use href="#fir"/><use href="#fir" transform="translate(13 9) scale(.8)"/><use href="#fir" transform="translate(26 -6) scale(1.3)"/><use href="#fir" x="44" y="4"/></g>
                 </defs>
                 <path fill="url(#daylight)" d="M0 0h480v120H0z"/>
-                <g fill="var(--mist)"><use href="#cloudbank" x="-17" y="18"/><use href="#cloudbank" x="152" y="5"/><use href="#cloudbank" x="228" y="36"/><use href="#cloudbank" x="406" y="22"/><use class="high-cloud" href="#cloudbank" transform="translate(318 12) scale(.55)"/><use href="#cloudbank" transform="translate(25 44) scale(1.2)"/></g>
-                <path fill="var(--ridge)" d="M0 55h21v-9h16v7h8v5h10v7h10v6h44V54h55v8h29v7h24v-6h18v-6h16v-7h13v-6h16v6h10v6h10v5h15v7h36v7h52v-9h14v-8h15v-6h13v-9h16v-6h19v83H0z"/>
-                <path fill="var(--grove)" d="M0 71h19v7h40v14h69V74h92v4h23v8h29v-4h22v-7h18v-6h18v-6h15v6h18v6h21v7h52v-8h17v-7h27v53H0z"/>
-                <g fill="var(--hill)"><use href="#copse" x="4" y="58"/><use href="#copse" x="170" y="66"/><use href="#copse" x="294" y="72"/><use href="#copse" x="411" y="70"/><use href="#copse" x="455" y="52"/>
-                    <path d="M0 76h20v4h23v7h54V70h74v12h24v5h17v6h15v5h18v6h32v-6h10v-7h20v-5h54v11h68v-9h15v-6h13v-7h23v45H0z"/></g>
-                <path fill="var(--leaves)" d="M0 89h23v7h59v5h40v-4h20v-5h21v6h16v5h29v5h26v5h20v-4h35v-6h44v-4h40v9h46v-7h28v-5h12v-6h21v30H0z"/>
-                <path fill="var(--lawn)" d="M0 98h17v7h21v4h40v-3h47v-3h22v-3h11v6h29v6h26v5h40v-4h21v-4h18v-5h23v-4h30v-4h32v6h35v3h35v-5h33v20H0z"/>
-                <path fill="#fff9ab" opacity=".5" d="M6 104h8v1H6zM29 109h5v1h-5zM68 115h16v1H68zM107 109h7v1h-7zM122 107h5v1h-5zM144 103h6v1h-6zM170 113h8v1h-8zM292 111h9v1h-9zM316 115h18v1h-18zM443 109h5v1h-5zM451 106h13v1h-13z"/>
+                <g id="horizon"></g>
             </svg>
             <svg class="instruments" viewBox="0 0 200 110">
                 <defs>
@@ -1163,8 +1179,15 @@
                     <path id="melody" d="M5 0h3v1h2v2h2v3h-2V5H8v8H7v1H2v-1H0V9h2V8h3Z"/>
                     <g id="sprig"><path fill="#32714a" d="M3 1h1v9H3V8H1V6H0V5h2v1h1zM4 5h2V3h2v2H6v1H4z"/><path fill="currentColor" d="M1 0h1v-1h3v1h1v2H5v1H2V2H1Z"/><path fill="#ffce47" d="M3 0h1v2H3z"/></g>
                 </defs>
-                <path fill="var(--sun)" d="M153 6h17v17h-17z"/>
-                <g transform="translate(37.5 26) scale(.81 .7)">
+                <g class="sky-light" fill="var(--sun)" aria-hidden="true">
+                    <g class="day"><path opacity=".2" d="M151 4h21v21h-21z"/><path d="M153 6h17v17h-17z"/></g>
+                    <g class="night">
+                        <path d="M161 5h3v2h-3v3h-2v5h2v2h2v2h5v-2h3v3h-2v2h-3v2h-8v-2h-3v-3h-2v-8h2V8h3V6h3Z"/>
+                        <path fill="#99bfdf" d="M155 15h2v3h2v2h3v2h-4v-2h-2v-2h-1Z"/>
+                        <path d="M169 6h1v2h2v1h-2v2h-1V9h-2V8h2Z"/>
+                    </g>
+                </g>
+                <g class="ensemble" transform="translate(37.5 26) scale(.81 .7)">
                 <path fill="#20323f" opacity=".28" d="M15 98h12v-6h130v5h16v5h-12v2H26v-2H15z"/>
                 <path fill="var(--leaves)" d="M26 83h7V72h12v-5h42v-6h20v-5h33v5h15v5h13v5h17v9h-8v6H26Z"/>
                 <path fill="var(--lawn)" d="M30 86V76h11v-5h9v-2h42v-4h17v-3h36v3h12v5h12v5h12v11Z"/>
@@ -1179,7 +1202,7 @@
                 <path fill="#405568" d="m168 95 14-21v6l-14 21z"/>
                 <g id="homePiano" role="group" aria-label="Harp" transform="translate(26 76)"></g>
                 </g>
-                <use href="#sprig" x="20" y="91" color="#fff9e2"/><use href="#sprig" x="31" y="95" color="#ec6e54"/>
+                <g class="left-flowers"><use href="#sprig" x="20" y="91" color="#fff9e2"/><use href="#sprig" x="31" y="95" color="#ec6e54"/></g>
                 <use href="#sprig" x="181" y="90" color="#ffd853"/><use href="#sprig" x="190" y="86" color="#fff5d5"/>
             </svg>
         </div>
@@ -1763,6 +1786,8 @@ const ICON_CHECK=`<svg viewBox="0 0 24 24" width="14" height="14" fill="currentC
 
 // 新工作台词条与原字库共用 t / applyI18n，顺序遵循 I18N_SUPPORTED。
 const STUDIO_WORDS={
+    sponsorMessage:['Development is fully funded. No donations are needed right now.','开发资金充足，暂时不需要赞助','開發資金充足，暫時不需要贊助','開発資金は十分にあるため、現在はご支援を必要としていません。'],
+    showSponsor:['Donate anyway','继续赞助','繼續贊助','それでも支援する'],
     product:['Minecraft music generator','Minecraft 音乐生成器','Minecraft 音樂產生器','Minecraft 音楽ジェネレーター'],
     tools:['Tools','工具','工具','ツール'],
     hideOptions:['Close','收起','收起','閉じる'],
@@ -2336,13 +2361,19 @@ document.getElementById('enableSnap').addEventListener('change',function(){
 });
 // E.5 赞助二维码
 (function(){
-    const img=document.getElementById('sponsorQr');
-    if(!img)return;
+    const img=document.getElementById('sponsorQr'),note=document.getElementById('sponsorNote');
+    function reveal(show){
+        note.hidden=show;
+        if(show)img.removeAttribute('aria-hidden');
+        else img.setAttribute('aria-hidden','true');
+    }
+    document.getElementById('showSponsor').onclick=()=>reveal(true);
+    document.getElementById('updateModal').addEventListener('close',()=>reveal(false));
     try{
         img.src=URL.createObjectURL(new Blob([base91Decode(SPONSOR_QR_B91)],{type:'image/png'}));
     }catch(e){
         console.warn(t("3952"),e);
-        img.style.display='none';
+        img.closest('.ann-sponsor').hidden=true;
     }
 })();
 // F 预览播放器
@@ -4945,7 +4976,7 @@ async function decodeBlockTile(data,grass){
     const image=await createImageBitmap(new Blob([data],{type:'image/png'}),0,0,w,w);
     const tile=document.createElement('canvas');
     tile.width=tile.height=previewTileSize;
-    const ctx=tile.getContext('2d');
+    const ctx=tile.getContext('2d',{willReadFrequently:true});
     ctx.imageSmoothingEnabled=false;
     try{ctx.drawImage(image,0,0,tile.width,tile.height);}finally{image.close();}
     if(grass){
@@ -5432,7 +5463,7 @@ function makeGLRenderer(gl){
     `;
     function shader(type,source){
         const s=gl.createShader(type);
-        gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+uniforms+source);
+        gl.shaderSource(s,'#version 300 es\nprecision highp float;\nprecision highp int;\n'+uniforms+source);
         gl.compileShader(s);
         if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
         return s;
@@ -5569,8 +5600,9 @@ function makeGLRenderer(gl){
             float ambient=mix(.94,1.,clamp(origin.y*.9,0.,1.));
             float sun=top?1.03:(abs(normal.x)>.5 ? .73 : .86);
             if(!uLight)sun=top?1.17:(abs(normal.x)>.5 ? .54 : .76);
+            vec2 du=dFdx(packUV),dv=dFdy(packUV);
             if(layer>=0.){
-                vec4 pixelColor=texture(uTiles,vec3(packUV,layer));
+                vec4 pixelColor=textureGrad(uTiles,vec3(packUV,layer),du,dv);
                 if(pixelColor.a<.25)discard;
                 c=pixelColor.rgb;
             }else if(material==0.){
@@ -5656,22 +5688,52 @@ function makeGLRenderer(gl){
             color=vec4(c,1.);
         }`);
     const shadowStencil=gl.getContextAttributes()?.stencil;
-    const grass=makeGrassTile(),floorTile=gl.createTexture(),tiles=gl.createTexture(),faceData=gl.createBuffer();
+    const grass=makeGrassTile(),floorTile=gl.createTexture(),faceData=gl.createBuffer();
     model.u.Overlays=gl.getUniformLocation(model.p,'uOverlays');
-    function samplePixels(target){
-        gl.generateMipmap(target);
-        gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.NEAREST_MIPMAP_LINEAR);
+    gl.useProgram(model.p);gl.uniform1i(gl.getUniformLocation(model.p,'uTiles'),1);
+    let tiles=null,floorSource,uploaded=false;
+    const pixels=new WeakMap();
+    function rgba(tile){
+        if(!pixels.has(tile))pixels.set(tile,tile.getContext('2d').getImageData(0,0,tile.width,tile.height).data);
+        return pixels.get(tile);
+    }
+    function samplePixels(target,mip){
+        if(mip)gl.generateMipmap(target);
+        gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,mip?gl.NEAREST_MIPMAP_LINEAR:gl.NEAREST);
         gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
     }
     function uploadTiles(pack){
-        gl.bindTexture(gl.TEXTURE_2D,floorTile);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pack?.grass||grass);
-        samplePixels(gl.TEXTURE_2D);
-        const target=gl.TEXTURE_2D_ARRAY,size=pack?previewTileSize:1;
+        const ground=pack?.grass||grass;
+        if(floorSource!==ground){
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D,floorTile);
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,ground.width,ground.height,0,gl.RGBA,gl.UNSIGNED_BYTE,rgba(ground));
+            samplePixels(gl.TEXTURE_2D,true);
+            floorSource=ground;
+        }
+        // 移动端避免把多个 Canvas 直接拷入不同数组层。按本批面编号打包，整批成功后才切换。
+        const target=gl.TEXTURE_2D_ARRAY,depth=pack?.tiles.length||1,size=pack?previewTileSize:1;
+        const stride=size*size*4,bytes=new Uint8Array(stride*depth);
+        pack?.tiles.forEach((image,i)=>bytes.set(rgba(image),i*stride));
+        gl.activeTexture(gl.TEXTURE1);
+        for(const mip of [true,false]){
+            if(gl.isContextLost())break;
+            const next=gl.createTexture();
+            if(!next)break;
+            gl.bindTexture(target,next);
+            gl.texImage3D(target,0,gl.RGBA8,size,size,depth,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+            if(gl.getError()!==gl.NO_ERROR){gl.deleteTexture(next);continue;}
+            samplePixels(target,mip);
+            if(gl.getError()===gl.NO_ERROR){
+                if(tiles)gl.deleteTexture(tiles);
+                tiles=next;
+                return true;
+            }
+            gl.deleteTexture(next);
+        }
+        // 两次都失败时禁用本批贴图编号，不让旧图层错配，也不阻断预览。
         gl.bindTexture(target,tiles);
-        gl.texImage3D(target,0,gl.RGBA8,size,size,pack?.tiles.length||1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-        pack?.tiles.forEach((image,i)=>gl.texSubImage3D(target,0,0,0,i,size,size,1,gl.RGBA,gl.UNSIGNED_BYTE,image));
-        samplePixels(target);
+        return false;
     }
     function bindFaces(boxes,blocks,pack){
         gl.bindBuffer(gl.ARRAY_BUFFER,faceData);
@@ -5716,7 +5778,7 @@ function makeGLRenderer(gl){
         gl.vertexAttribPointer(3,2,gl.FLOAT,false,stride*4,offset+36);
         gl.bindBuffer(gl.ARRAY_BUFFER,flags);
         gl.vertexAttribPointer(4,1,gl.UNSIGNED_BYTE,false,1,start);
-        if(cachedPack){
+        if(cachedPack&&uploaded){
             gl.bindBuffer(gl.ARRAY_BUFFER,faceData);
             gl.vertexAttribPointer(5,3,gl.UNSIGNED_SHORT,false,12,start*12);
             gl.vertexAttribPointer(6,3,gl.UNSIGNED_SHORT,false,12,start*12+6);
@@ -5744,8 +5806,9 @@ function makeGLRenderer(gl){
     }
     return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
         pack=detailPack(boxes,blocks,pack);
-        if(cachedPack!==pack){uploadTiles(pack);base=-1;}
-        if(cachedPack!==pack||(pack&&cached!==boxes))bindFaces(boxes,blocks,pack);
+        gl.bindVertexArray(instances);
+        if(cachedPack!==pack){uploaded=uploadTiles(pack);base=-1;}
+        if(cachedPack!==pack||(pack&&cached!==boxes))bindFaces(boxes,blocks,uploaded?pack:null);
         cachedPack=pack;
         if(cached!==boxes){
             visible=makeViewBatches(boxes);
@@ -6860,8 +6923,54 @@ function createStructureView(isStale,materials,display,walkPanel){
     return {setLayout,resize,progress,clearHighlight,clearSelection,request,notify,localize,exitWalk:()=>toggleWalk(false)};
 }
 
+// 每次加载只生成一次风景；换主题只换色与天体，旋转屏幕时保留山形。
+function initLandscape(){
+    const horizon=document.getElementById('horizon');
+    const rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+    const use=(name,x,y,scale)=>'<use href="#'+name+'" transform="translate('+x+' '+y+') scale('+scale+')"/>';
+    let art='<g class="night" fill="#deefff">';
+    for(let x=2;x<480;x+=rand(5,16)){
+        const y=rand(3,47);
+        art+='<path opacity=".'+rand(4,9)+'" d="M'+x+' '+y+(rand(0,6)?'h1v1h-1z':'h1v1h1v1h-1v1h-1v-1h-1v-1h1z')+'"/>';
+    }
+    art+='</g><g fill="var(--mist)">';
+    for(let x=rand(-36,6);x<480;){
+        const scale=rand(5,11)/10;
+        art+=use('cloudbank',x,rand(4,31),scale);
+        x+=Math.ceil(60*scale)+rand(9,42);
+    }
+    art+='</g>';
+    // 每层独立采样山峰与谷底；树根按当前台阶高度放置，不会悬空。
+    function layer(color,low,high,step,forest=0){
+        let y=rand(low,high),slope=rand(0,1)?1:-1,d='M0 120',details='';
+        for(let x=0;x<480;){
+            const w=rand(step,step*2);
+            d+='V'+y+'h'+w;
+            if(forest&&rand(0,3)){
+                for(let i=rand(0,5);i<w;i+=rand(6,14)){
+                    const scale=rand(5,12)*forest/10;
+                    details+=use('fir',x+i,Math.round(y-23*scale),scale);
+                }
+            }
+            if(color==='lawn'&&rand(0,2))details+='<path fill="#fff5a3" opacity=".45" d="M'+(x+1)+' '+(y+rand(2,5))+'h'+rand(3,w-2)+'v1H'+(x+1)+'z"/>';
+            if(!rand(0,5))slope=-slope;
+            y=clamp(y+slope*rand(1,Math.ceil((high-low)/3)),low,high);
+            if(y===low||y===high)slope=-slope;
+            x+=w;
+        }
+        art+='<g fill="var(--'+color+')"><path d="'+d+'V120Z"/>'+details+'</g>';
+    }
+    layer('ridge',39,66,10);
+    layer('grove',63,80,9,.48);
+    layer('hill',78,97,11,.93);
+    layer('leaves',94,105,8);
+    layer('lawn',102,113,10);
+    horizon.innerHTML=art;
+}
+
 function initHomePiano(piano){
     const svg=piano.ownerSVGElement,held=new Map(),white=[0,2,4,5,7,9,11];
+    const portrait=matchMedia('(orientation:portrait)');
     let count=0;
     function release(id){
         const voice=held.get(id);
@@ -6875,7 +6984,7 @@ function initHomePiano(piano){
     function draw(){
         const size=piano.getScreenCTM()?.a;
         if(!size)return;
-        const keys=size*10<19?8:14;
+        const keys=portrait.matches||size*10>=19?14:8;
         if(count===keys)return;
         reset();count=keys;
         const w=140/count;
@@ -6892,7 +7001,7 @@ function initHomePiano(piano){
         piano.innerHTML=fronts+sharps;
     }
     const resize=new ResizeObserver(draw);
-    resize.observe(svg);draw();
+    resize.observe(svg);portrait.addEventListener('change',draw);draw();
     async function sound(voice){
         const ctx=ensureAudioChain();
         if(!ctx)return;
@@ -6962,6 +7071,7 @@ function initStudio(){
     const hasBuild=()=>currentGoal()!=='media'&&!isTextExport()&&(hasScore()||sample);
     let view='',buildView='waterfallWrapper',sample=false,scene,stale=false,renderTimer=0;
     let lastFile=null,lastGoal='',desktopCollapsed=false;
+    initLandscape();
     const releasePiano=initHomePiano(el('homePiano'));
     document.querySelector('.brand-block').src=document.querySelector('link[rel="icon"]').href;
     loadStudioIcons();

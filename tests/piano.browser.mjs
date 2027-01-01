@@ -13,6 +13,18 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
         const errors=[];p.on('pageerror',e=>errors.push(e.message));
         await p.goto(pathToFileURL(resolve(file)).href+'?notice=false&lang=zh-CN');
         await p.waitForFunction(()=>sampleBuffers.harp&&document.querySelector('#homePiano [data-note]')&&!document.body.classList.contains('loading'));
+        const scenery=()=>p.locator('#horizon').innerHTML();
+        const first=await scenery();
+        assert.match(first,/#fir/);assert.match(first,/#cloudbank/);
+        await p.reload();
+        await p.waitForFunction(()=>sampleBuffers.harp&&document.querySelector('#homePiano [data-note]')&&!document.body.classList.contains('loading'));
+        const second=await scenery();assert.notEqual(second,first);
+        for(const theme of ['dark','light']){
+            await p.evaluate(v=>document.documentElement.dataset.theme=v,theme);
+            assert.equal(await p.isVisible('.sky-light .night path'),theme==='dark');
+            assert.equal(await p.isVisible('.sky-light .day path'),theme==='light');
+            assert.equal(await scenery(),second);
+        }
         await p.evaluate(()=>{
             window.heard=[];window.stops=[];
             const start=AudioBufferSourceNode.prototype.start,stop=AudioBufferSourceNode.prototype.stop;
@@ -31,7 +43,7 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
                 return {x:pt.x,y:pt.y,n:Number(key.dataset.note),hit:Number(document.elementFromPoint(pt.x,pt.y)?.dataset.note)};
             });
         });
-        assert.equal(points.length,touch?13:24);
+        assert.deepEqual(points.map(v=>v.n).sort((a,b)=>a-b),Array.from({length:24},(_,i)=>48+i));
         assert.ok(points.every(v=>v.n===v.hit),JSON.stringify(points));
         const pos=n=>points.find(v=>v.n===n);
         const down=()=>p.evaluate(()=>[...document.querySelectorAll('#homePiano .pressed')].map(e=>Number(e.dataset.note)).sort());
@@ -48,8 +60,9 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
             await gesture('touchEnd');
             await p.waitForFunction(()=>previewContext.state==='running');
             assert.deepEqual(await p.evaluate(()=>heard),[48,52,55,53]);
-            await gesture('touchStart',[4,49],[5,56]);
-            assert.deepEqual(await down(),[49,56]);
+            await gesture('touchStart',[4,49],[5,61],[6,71]);
+            assert.deepEqual(await down(),[49,61,71]);
+            assert.deepEqual(await p.evaluate(()=>heard.slice(-3)),[49,61,71]);
             await gesture('touchCancel');
         }else{
             const move=n=>p.mouse.move(pos(n).x,pos(n).y);
