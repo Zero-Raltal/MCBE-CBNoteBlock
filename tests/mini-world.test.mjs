@@ -224,12 +224,21 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
         assert.equal(await page.locator('#miniVoiceList label').nth(10).locator('span').textContent(),iron);
     }
     await page.keyboard.press('Escape');
-    for(const width of [320,390,725,1280]){
+    assert.match(await page.innerText('#miniImport'),/实验性功能.*0\.44.*兼容性未知/);
+    assert.equal(await page.textContent('#miniImport code'),String.raw`%APPDATA%\miniworddata1\data`);
+    for(const width of [320,390,570,571,725,1280]){
         await page.setViewportSize({width,height:740});
         await page.waitForFunction(()=>!matchMedia('(max-width:720px)').matches||document.querySelector('.workspace').classList.contains('collapsed'));
+        assert.equal(await page.isVisible('#resultBar'),width>570);
+        if(width<=570){
+            const gap=await page.evaluate(()=>document.getElementById('waterfallWrapper').getBoundingClientRect().top-document.getElementById('inspector').getBoundingClientRect().bottom);
+            assert.ok(gap>=0&&gap<=12,`empty bar left ${gap}px at ${width}px`);
+        }
         assert.ok(await action.evaluate(btn=>{
             const row=btn.parentElement,rect=btn.getBoundingClientRect();
-            return rect.left>btn.previousElementSibling.getBoundingClientRect().right&&rect.width>=32&&
+            const menu=btn.previousElementSibling.querySelector('summary'),bounds=menu.getBoundingClientRect();
+            return rect.left>bounds.right&&rect.width>=32&&rect.width===bounds.width&&rect.height===bounds.height&&
+                getComputedStyle(menu).borderRadius===getComputedStyle(btn).borderRadius&&
                 row.scrollWidth<=row.clientWidth+1&&getComputedStyle(btn).backgroundColor!=='rgba(0, 0, 0, 0)';
         }),`action at ${width}px`);
     }

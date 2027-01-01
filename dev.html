@@ -292,9 +292,9 @@
         #buildMode i{width:22px;height:19px;color:var(--accent)}
         #buildMode i svg{width:19px;height:19px;stroke-width:2}
         #buildMode i[data-icon=circuit]{color:#ff726c}
-        #buildMode i[data-icon=wave]{color:#58d6c8}
+        #buildMode i[data-icon=convert]{color:#58d6c8}
         [data-theme=light] #buildMode i[data-icon=circuit]{color:#c1342e}
-        [data-theme=light] #buildMode i[data-icon=wave]{color:#087b70}
+        [data-theme=light] #buildMode i[data-icon=convert]{color:#087b70}
         #buildMode i[data-icon=mini]{color:#c79bff}
         [data-theme=light] #buildMode i[data-icon=mini]{color:#794bae}
         #buildMode strong{font-weight:500;display:block}
@@ -318,6 +318,9 @@
         #formatHint:not(:empty),#exportCaution:not(:empty),#soundHint:not(:empty),#rsBlockWarn{margin:5px 0 0}
         #fixLayout{margin-top:6px;white-space:normal}
         #paramBox section+section,#soundPane,#structureStats{margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
+        #miniImport{margin:10px 0 12px;padding-inline-start:10px;border-inline-start:2px solid var(--accent);color:var(--ink-2);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+        #miniImport strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+        #miniImport code{font:11.5px var(--font-mono);user-select:all}
         #miniOptions select{width:100%;min-width:0}
         #miniOptions [hidden]{display:none}
         #miniLayoutOptions #miniPerRowWrap{grid-column:2}
@@ -581,17 +584,13 @@
         #toastStack{bottom:105px}
         body:has(#modelView.walking #walkHud.touch) #toastStack{top:min(30dvh,calc(var(--dock) + 145px));bottom:auto;flex-direction:column}
 
-        .transport #shareBtn{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-height:36px;white-space:nowrap;font-size:12px}
+        .transport #shareBtn{flex:none}
         #shareBtn i{display:none}
         #shareBtn[aria-haspopup] [data-icon=upload],#shareBtn:not([aria-haspopup],.copied) [data-icon=share],#shareBtn.copied [data-icon=check]{display:inline-flex}
-        @media(max-width:940px){
-            .transport #shareBtn{padding:0;width:36px}
-            #shareBtn span{display:none}
-        }
         @media(max-width:370px){
             .transport:has(#shareBtn:not([hidden])) #endTime{display:none}
         }
-        #playMenu summary{display:flex;align-items:center;padding:6px 8px}
+        :is(#playMenu summary,#shareBtn){display:flex;align-items:center;justify-content:center;padding:6px 8px}
         #playMenu .popover-body{inset:auto 0 calc(100% + 14px) auto;max-height:calc(100dvh - 125px);width:min(252px,90vw)}
         #playMenu .popover-body>label:first-child{margin-top:0}
         #previewSpeed,#playMenu #seekTick{flex:1}
@@ -703,12 +702,15 @@
             .collapsed #buildMode i{display:none}
             .mode-switch button{padding-inline:5px}
             #rollTools,.compact-file i{display:none}
+            /* With the statistics hidden, Mini World has no controls in the bar. */
+            .workspace:has(#goalMini:checked):not(.sample){--stage-top:var(--bar-top)}
+            .workspace:has(#goalMini:checked):not(.sample) #resultBar{display:none}
             #wfDuration{display:inline;white-space:nowrap;font-variant-numeric:tabular-nums}
             .workspace.sample #cameraTools #snapshot{display:none}
             #commandTools #importToGameBtn{padding-inline:6px}
             #outputBox button{font-size:11px;padding:4px 7px}
             .transport{gap:5px}
-            #playMenu summary{padding:5px 6px}
+            :is(#playMenu summary,#shareBtn){padding:5px 7px}
             .transport #stopBtn{width:20px}
             .transport .clock{font-size:10.5px}
             .source-footer{font-size:11px}
@@ -1084,8 +1086,8 @@
             label.check input{width:18px;height:18px;flex:none}
             #toneModes label,#outputBox button,#outputBox input{min-height:36px;min-width:36px}
             :is(#rsSummary,#advancedPane,#setupCommands) summary{padding-block:9px;border-radius:7px}
-            .transport #stopBtn,#playMenu summary{min-width:36px;justify-content:center}
-            .transport #stopBtn,.transport #playBtn,#playMenu summary,#speedPreset,#progressBar{min-height:36px}
+            .transport #stopBtn,:is(#playMenu summary,#shareBtn){min-width:36px;justify-content:center}
+            .transport #stopBtn,.transport #playBtn,:is(#playMenu summary,#shareBtn),#speedPreset,#progressBar{min-height:36px}
             #progressBar{touch-action:pan-y pinch-zoom}
             #progressBar.dragging #progressFill::after{box-shadow:0 0 0 5px var(--wash);width:18px;height:18px;right:-9px;top:-6px}
             #views button,#mediaFormat label{min-height:32px}
@@ -1104,7 +1106,7 @@
         }
         @media(pointer:coarse) and (max-width:390px){
             .transport{gap:3px;padding-inline:5px}
-            .transport #stopBtn,#playMenu summary{min-width:32px}
+            .transport #stopBtn,:is(#playMenu summary,#shareBtn){min-width:32px}
             #progressBar{margin-inline:6px}
             .top-actions :is(button,a){min-width:32px}
         }
@@ -1288,7 +1290,7 @@
                     </label>
                     <label>
                         <input type="radio" name="buildMode" value="media" id="goalMedia">
-                        <i data-icon="wave"></i>
+                        <i data-icon="convert"></i>
                         <span><strong data-i18n="fileGoal"></strong><small data-i18n="fileDesc"></small></span>
                     </label>
                     <label>
@@ -1400,6 +1402,11 @@
                     </div>
                 </section>
                 <div id="miniOptions" hidden>
+                    <p id="miniImport">
+                        <strong data-i18n="miniExperimental"></strong>
+                        <span data-i18n="miniImportSteps"></span>
+                        <code dir="ltr">%APPDATA%\miniworddata1\data</code>
+                    </p>
                     <div id="miniLayoutOptions">
                         <div class="two-col">
                             <div><label for="miniStyle" data-i18n="7a7e"></label>
@@ -1639,8 +1646,8 @@
                     <select id="jumpTo" data-i18n-aria="jumpMenu" disabled><option value="" data-i18n="jumpMenu"></option></select>
                 </div>
             </details>
-            <button id="shareBtn" type="button" class="primary pill" aria-live="polite" hidden>
-                <i data-icon="upload"></i><i data-icon="share"></i><i data-icon="check"></i><span></span>
+            <button id="shareBtn" type="button" class="primary" aria-live="polite" hidden>
+                <i data-icon="upload"></i><i data-icon="share"></i><i data-icon="check"></i><span class="sr"></span>
             </button>
         </section>
     </div>
@@ -1871,6 +1878,8 @@ const STUDIO_WORDS={
     goalTitle:['Output type','生成目标','產生目標','出力の種類'],
     miniGoal:['Mini World','迷你世界','迷你世界','ミニワールド'],
     miniDesc:['0.44 · Circuit map ZIP','0.44 · 电路存档 ZIP','0.44 · 電路存檔 ZIP','0.44 · 回路マップ ZIP'],
+    miniExperimental:['Experimental · Tested only on 0.44. Compatibility with other versions is unknown.','实验性功能：仅 0.44 版测试通过，其他版本兼容性未知。','實驗性功能 · 僅在 0.44 版測試通過，其他版本相容性未知。','試験機能 · 0.44 版でのみ動作確認済み。他のバージョンとの互換性は不明です。'],
+    miniImportSteps:['Close the game and unzip the file. Copy the w… folder into the Windows save directory without overwriting an existing world:','关闭游戏并解压 ZIP，将 w 开头的文件夹放入以下 Windows 存档目录，不要覆盖已有存档：','關閉遊戲並解壓縮 ZIP，將 w 開頭的資料夾放入下列 Windows 存檔目錄，請勿覆蓋已有存檔：','ゲームを終了して ZIP を展開し、w で始まるフォルダーを次の Windows 保存先にコピーします。既存のワールドは上書きしないでください。'],
     miniFreshHint:['Press the button at (0, 9, 2). Stay near the circuit for longer tracks.','进图后按 (0, 9, 2) 的按钮播放。长曲请跟随电路，避免超出加载或听音范围。','進圖後按 (0, 9, 2) 的按鈕播放。長曲請跟隨電路，以免超出載入或聽音範圍。','(0, 9, 2) のボタンで再生。長い曲は回路に沿って移動してください。'],
     miniTimbre:['Instrument mapping','音色映射','音色映射','音色マッピング'],
     miniTimbreHint:['Defaults were calibrated in game. 0 leaves the block untouched; 1–7 are click counts.','默认音色已按游戏实测设置。0 表示不点击，1–7 表示点击次数。','預設音色已按遊戲實測設定。0 表示不點擊，1–7 表示點擊次數。','ゲーム内で確認した音色を初期設定に使用します。0 は操作なし、1–7 はクリック回数です。'],
@@ -4584,7 +4593,8 @@ function loadStudioIcons(){
         download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
         share:'M9 12h6M10 7H7a5 5 0 0 0 0 10h3m4-10h3a5 5 0 0 1 0 10h-3',
         upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
-        mini:'M3 8 12 3l9 5v9l-9 5-9-5Z M3 8l9 5 9-5 M12 13v9 M7.5 5.5l9 5V15',
+        convert:'M3 5h16l-3-3M21 19H5l3 3M3 12h3m3-2v4m3-6v8m3-6v4m3-2h3',
+        mini:'M3 9l9-4 9 4v9l-9 4-9-4ZM3 9l9 4 9-4M12 13v9M12 6Q12 2 7 2M12 6q1-4 5-4M6 11v3m3-2v4m9-5v3',
         terminal:'m5 6 6 6-6 6m8 0h7',
         sliders:'M3 6h5m4 0h9M3 17h10m4 0h4M8 4v4h4V4Zm5 11v4h4v-4Z',
         box:'M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5m-9 5v10',
