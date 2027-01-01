@@ -74,19 +74,18 @@ function decodeShareParams(str){
     if(!obj||typeof obj!=='object'||Array.isArray(obj))return null;
     return obj;
 }
-function shareParamsAreDefault(v){
-    return v.oct===0&&v.mode==='multi'&&v.custom===''&&v.vel===0&&v.plat==='bedrock'&&v.snap===1&&v.sb==='t';
+// Keep the original pmt keys. A missing field means the factory default, never a recipient's draft.
+const shareDefaults={oct:0,mode:'multi',custom:'note.pling',vel:0,plat:'bedrock',snap:1,sb:'t'};
+function shareDelta(values,defaults){
+    return Object.fromEntries(Object.entries(values).filter(([key,value])=>value!==defaults[key]));
 }
 function buildShareLink(songId){
-    const p=new URLSearchParams();
-    p.set('shareid',String(songId));
-    try{
-        const cur=currentShareParams();
-        if(!shareParamsAreDefault(cur)){
-            const enc=encodeShareParams(cur);
-            if(enc)p.set('pmt',enc);
-        }
-    }catch(_){}
+    const p=new URLSearchParams({shareid:String(songId)});
+    const common=currentShareParams();
+    if(common.mode!=='custom')delete common.custom;
+    const changes=shareDelta(common,shareDefaults);
+    if(typeof studio!=='undefined'&&studio)Object.assign(changes,studio.sharedChanges());
+    if(Object.keys(changes).length)p.set('pmt',encodeShareParams(changes));
     return SHARE_BASE+'?'+p.toString();
 }
 // 分享参数只参与候选曲谱的编译，成功后再更新控件。
@@ -96,7 +95,7 @@ function normalizeShareParams(v,base){
     if(Number.isFinite(v.oct))next.oct=Math.max(-4,Math.min(4,Math.round(v.oct)));
     if(v.plat==='java'||v.plat==='bedrock')next.plat=v.plat;
     if(['multi','similar','harp','custom'].includes(v.mode))next.mode=v.mode;
-    if(typeof v.custom==='string'&&v.custom&&v.mode==='custom')next.custom=sanitizeCustomSound(v.custom);
+    if(next.mode==='custom')next.custom=typeof v.custom==='string'&&v.custom?sanitizeCustomSound(v.custom):shareDefaults.custom;
     for(const key of ['vel','snap']){
         if([0,1,'0','1'].includes(v[key]))next[key]=Number(v[key]);
     }

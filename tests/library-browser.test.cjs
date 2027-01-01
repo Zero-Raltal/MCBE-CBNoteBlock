@@ -1248,7 +1248,7 @@ for (const file of ['dev.html', 'index.html']) {
         const link = new URL(await page.evaluate(() => observed.copied));
         assert.equal(link.searchParams.get('shareid'), '42');
         const params = JSON.parse(Buffer.from(link.searchParams.get('pmt'), 'base64url').toString());
-        assert.deepEqual(params, { ...pmt, mode: 'multi', custom: '' });
+        assert.deepEqual(params, { plat: 'java', oct: 1, sb: 'pulse', vel: 1 });
     });
 
     test(file + ' 分享详情 404 时仍可下载，初始空库可用，断网恢复后重试健康检查', async t => {

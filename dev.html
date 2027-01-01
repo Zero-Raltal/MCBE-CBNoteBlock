@@ -490,6 +490,9 @@
         #homeFeed,.ann-scroll{min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
         .ann-line,.ann-subtitle{font-size:13px;line-height:1.72;color:var(--ink-2)}
         .ann-line+.ann-line{margin-top:7px}
+        :is(#homeFeed,#annList,#annSubtitle) :is(audio,video,img){max-width:100%;vertical-align:middle}
+        .ann-line pre{white-space:pre-wrap;overflow-wrap:anywhere}
+        .ann-line :is(ul,ol){padding-inline-start:1.5em}
         .ann-line img,.ann-subtitle img{display:block;max-width:100%;height:auto;margin:6px auto;border-radius:7px}
         .ann-line a,.ann-subtitle a{text-decoration:underline;text-underline-offset:2px}
         .ann-line.ann-hl{color:var(--accent)}
@@ -2753,22 +2756,23 @@ function syncCustomSound(){
     input.style.display=radio.checked?'inline-block':'none';
 }
 // 先在局部生成整首曲谱的指令和索引。候选曲谱的循环参数不能取自正在播放的曲谱。
-function studioOptions(platform=renderPlatform(),settings=currentShareParams()){
-    const cmd=currentGoal()==='cmd';
+function studioOptions(platform=renderPlatform(),settings=currentShareParams(),config){
+    const goal=config?.buildMode??currentGoal(),cmd=goal==='cmd';
     const soundMode=settings.mode==='custom'&&(!cmd||settings.plat==='java')?'multi':settings.mode;
     return {
         platform,scoreboardName:settings.sb,soundMode,
-        octaveShift:isCompactScore()?0:settings.oct,
+        octaveShift:goal==='media'&&(config?.mediaFormat??mediaFormat())==='cbnd'?0:settings.oct,
         customSoundKey:soundMode==='custom'?settings.custom:null,
         enableVelocity:cmd&&!!settings.vel
     };
 }
 let redstonePreview=false;
 function redstonePosition(tick,ms){return tick>0?1+Math.round(tick*ms/RS_MS_PER_TICK):0;}
-function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=scores.view?.score.timePerTick||50){
-    if(currentGoal()==='rs'){
+function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=scores.view?.score.timePerTick||50,config){
+    const goal=config?.buildMode??currentGoal();
+    if(goal==='rs'){
         const {notes:renderNotes,msPerTick}=CBNoteCore.buildRedstonePlayback(notes,{
-            msPerTick:sourceMs,style:document.getElementById('rsStyle').value,
+            msPerTick:sourceMs,style:config?.rsStyle??document.getElementById('rsStyle').value,
             octaveShift:options.octaveShift,soundMode:options.soundMode
         });
         const indexes=buildPreviewIndexes(renderNotes,[]);
@@ -2777,7 +2781,7 @@ function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=sco
             loopStart:loop?.enabled?redstonePosition(loop.startTick,sourceMs):null};
     }
     const {prepared,chainCmds:generated}=compiled||compileScore(notes,{...options,loop});
-    const chainCmds=currentGoal()==='cmd'?generated:[];
+    const chainCmds=goal==='cmd'?generated:[];
     const {previewNotes:renderNotes,effectiveOctaveShift}=prepared;
     const harpOnly=options.soundMode==='harp'||options.soundMode==='custom';
     const indexes=buildPreviewIndexes(renderNotes,chainCmds);
@@ -2960,10 +2964,10 @@ window.addEventListener('DOMContentLoaded',function(){
     });
     loadPlaylist();
     initPlaylistEvents();
-    initSharedSong();
     initImportCanvas();
     studio=initStudio();
     studio.refresh();
+    initSharedSong();
     const loadingEl=document.getElementById('loadingOverlay');
     if(loadingEl){
         requestAnimationFrame(()=>{
@@ -3317,41 +3321,44 @@ const ANN_PAGE_SIZE=5;
 let annOffset=0,annTotal=0,annLoading=false,annLoaded=false,annError=false;
 
 // 公告由站点提供。保留行内排版和链接，避免让远程 HTML 引入脚本或覆盖工作台控件。
+const announcementTags=new Set('a img audio video source br em b strong i u s code pre span div p ul ol li small mark del sub sup hr h1 h2 h3 h4 h5 h6 blockquote kbd details summary table thead tbody tfoot tr td th'.split(' '));
 function announcementBody(value){
     const template=document.createElement('template');
-    template.innerHTML=String(value||'');
+    template.innerHTML=String(value??'');
     const result=document.createDocumentFragment();
     function add(source,target){
         for(const node of source.childNodes){
-            if(node.nodeType===Node.TEXT_NODE){
-                target.append(document.createTextNode(node.textContent));continue;
-            }
+            if(node.nodeType===Node.TEXT_NODE){target.append(node.data);continue;}
             if(node.nodeType!==Node.ELEMENT_NODE)continue;
             const tag=node.localName;
             if(['script','style','iframe','object','embed','svg','math','template','form'].includes(tag))continue;
-            if(tag==='a'||tag==='img'){
-                const attr=tag==='a'?'href':'src';
-                let url;
-                try{url=new URL(node.getAttribute(attr)||'about:blank',apiBase);}catch(_){continue;}
-                if(url.protocol!=='https:'&&!(tag==='a'&&url.protocol==='http:')){
-                    if(tag==='a')add(node,target);
-                    continue;
+            if(!announcementTags.has(tag)){add(node,target);continue;}
+            const child=document.createElement(tag);
+            const media=tag==='audio'||tag==='video';
+            if(tag==='source'&&!['audio','video'].includes(target.localName))continue;
+            if(tag==='a'||tag==='img'||tag==='source'||media){
+                const attr=tag==='a'?'href':'src',raw=node.getAttribute(attr);
+                if(raw){
+                    try{
+                        const url=new URL(raw,location.protocol==='file:'?SHARE_BASE:document.baseURI);
+                        if(url.protocol==='https:'||(tag==='a'&&url.protocol==='http:'))child[attr]=url.href;
+                    }catch{/* Keep the text of invalid links. */}
                 }
-                const child=document.createElement(tag);
-                child[attr]=url.href;
-                child.referrerPolicy='no-referrer';
-                if(tag==='a'){
-                    child.target='_blank';child.rel='noopener noreferrer';add(node,child);
-                }else{
-                    child.loading='lazy';child.alt=node.getAttribute('alt')||'';
+                if(!media&&!child.hasAttribute(attr)){if(tag==='a')add(node,target);continue;}
+                if(media){child.controls=true;child.preload='none';}
+                if(tag==='a'){child.target='_blank';child.rel='noopener noreferrer';}
+                if(tag==='img'){
+                    child.referrerPolicy='no-referrer';child.loading='lazy';child.alt=node.alt;
                     child.addEventListener('error',()=>{child.hidden=true;});
                 }
-                target.append(child);
-            }else if(['br','em','b','strong','i','u','s','code','span','p','ul','ol','li','small','mark','del','sub','sup'].includes(tag)){
-                const child=document.createElement(tag);
-                if(node.classList.contains('ann-hl'))child.className='ann-hl';
-                add(node,child);target.append(child);
-            }else add(node,target);
+            }
+            if(node.classList.contains('ann-hl'))child.className='ann-hl';
+            if(node.title)child.title=node.title;
+            // Only copy text presentation, not positioning, external styles or event handlers.
+            for(const key of ['color','backgroundColor','fontWeight','fontStyle','textDecoration','textAlign','whiteSpace']){
+                if(node.style[key])child.style[key]=node.style[key];
+            }
+            add(node,child);target.append(child);
         }
     }
     add(template.content,result);
@@ -3369,7 +3376,7 @@ function appendAnnouncement(target,entry){
 function annRenderOne(entry){
     const item=document.createElement('article'),heading=document.createElement('h3');
     item.className='ann-item';
-    heading.textContent=[entry.date,entry.title].filter(Boolean).join(' ');
+    heading.append(announcementBody([entry.date,entry.title].filter(Boolean).join(' ')));
     item.append(heading);
     appendAnnouncement(item,entry);
     return item;
@@ -3405,10 +3412,10 @@ async function annLoad(reset){
             document.getElementById('annSubtitle').replaceChildren(announcementBody(data.subtitle));
             const first=items[0],date=document.getElementById('homeDate');
             const heading=document.getElementById('homeHeadline'),body=document.getElementById('homeBody');
-            date.textContent=first?.date||'';
+            date.replaceChildren(announcementBody(first?.date));
             date.hidden=!date.textContent;
-            heading.textContent=String(first?.title||'').replace(/[：:]\s*$/,'');
-            heading.hidden=!heading.textContent;
+            heading.replaceChildren(announcementBody(String(first?.title||'').replace(/[：:]\s*$/,'')));
+            heading.hidden=!heading.hasChildNodes();
             body.replaceChildren();
             if(first)appendAnnouncement(body,first);
         }
@@ -3490,7 +3497,7 @@ async function initSharedSong(){
         const songName=(meta&&meta.name)?String(meta.name):'';
         const buf=await apiClient.download(sid,{signal:id.signal});
         if(id!==activeFileLoad)return;
-        const params=decodeShareParams(new URLSearchParams(location.search).get('pmt'));
+        const params=decodeShareParams(new URLSearchParams(location.search).get('pmt'))||{};
         if(!loadAndParseBuffer(buf,'cbnd',songName||('song-'+sid),'online',false,sid,null,false,params,meta))return;
         pendingShareSong={meta:meta,songId:sid};
         maybeOpenPendingShare();
@@ -3506,17 +3513,6 @@ async function initSharedSong(){
 }
 // O.2.2 分享：歌曲 ID、参数设置与分享弹窗
 function closeShareCard(modal){closeOverlay(modal);}
-function writeShareParams(settings){
-    document.getElementById('octaveShift').value=String(settings.oct);
-    document.getElementById('targetPlatform').value=settings.plat;
-    document.querySelector('input[name="soundMode"][value="'+settings.mode+'"]').checked=true;
-    syncCustomSound();
-    if(settings.mode==='custom')document.getElementById('customSoundInput').value=settings.custom;
-    document.getElementById('enableVelocity').checked=!!settings.vel;
-    document.getElementById('enableSnap').checked=!!settings.snap;
-    document.getElementById('scoreboardName').value=settings.sb;
-    refreshScoreboardExamples();
-}
 function openOverlay(modal,first){
     modal.returnFocus=document.activeElement;
     modal.classList.remove('hidden');
@@ -3584,26 +3580,26 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
     const local=origin!=='online';
     let candidate,resetLayout,imported;
     try{
-        const prior=currentShareParams();
-        imported=normalizeShareParams(shareParams,prior);
-        if(imported?.mode==='custom'&&currentGoal()!=='cmd')imported.mode='multi';
-        const settings=imported||prior;
-        const platform=isMusicGoal()?'bedrock':settings.plat;
+        imported=shareParams&&studio.readShared(shareParams);
+        const settings=imported?.common??currentShareParams();
+        const config=imported?.data;
+        const platform=isMusicGoal(config?.buildMode)?'bedrock':settings.plat;
         candidate=scores.prepare({
             load:activeFileLoad,buffer:arrayBuffer,type:fileType,snap:!!settings.snap,realign,libraryMeta,
             file:fileIdentity(fileName,local?'local':'online',songId,local?file:null),
-            options:studioOptions(platform,settings)
+            options:studioOptions(platform,settings,config)
         });
         if(!candidate)return false;
         const {score,compiled,options}=candidate;
-        const prepared=prepareResults(score.notes,score.loop,compiled,options,score.timePerTick);
+        const prepared=prepareResults(score.notes,score.loop,compiled,options,score.timePerTick,config);
         const restore=saveScoreState();
+        const prior=imported&&studio.shareSnapshot();
         if(!scores.commit(candidate,()=>{
-            if(imported)writeShareParams(imported);
+            if(imported)studio.applyShared(imported);
             renderResults(prepared,score.songLength,score.timePerTick,true);
             resetLayout=studio?.prepareView();
         },()=>{
-            if(imported)writeShareParams(prior);
+            if(prior)studio.applyShared(prior);
             restore();
         }))return false;
     }catch(error){
@@ -3613,12 +3609,13 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
     }
     if(!realign){
         resetSongShare();
-        shareParamsImported=!!imported;
+        shareParamsImported=!!imported?.modified;
         bindCBNDFile();
         apiResetUploadDraft();
         syncScoreInput();
     }
     stopPreview();
+    if(imported)updateSpeed();
     snap.disabled=fileType!=='midi';
     if(!realign)studio?.rememberScore();
     studio?.updateLayout(resetLayout);
@@ -6266,6 +6263,7 @@ function makeCanvasRenderer(ctx){
     };
 }
 
+const layerModes=['cmd:default','cmd:vertical','cmd:horizontal','rs:default','rs:nbs'];
 function initDisplaySettings(){
     const el=id=>document.getElementById(id),menu=el('displayMenu');
     const switches=menu.querySelectorAll('input[type=checkbox]:not(#onlineTextures)');
@@ -6284,13 +6282,29 @@ function initDisplaySettings(){
     menu.addEventListener('change',e=>{
         if(e.target===spacing||e.target.type==='checkbox')save();
     });
+    // Shared layers take effect in this view only; don't replace the recipient's saved layers.
+    let sharedLayers=null;
     return {save,
+        layers(){
+            if(sharedLayers)return {...sharedLayers};
+            const layers={};
+            for(const mode of layerModes){
+                const n=data['layer:'+mode];
+                if(Number.isSafeInteger(n)&&n>=0)layers[mode]=n;
+            }
+            return layers;
+        },
+        useLayers(layers){sharedLayers=layers;},
         layer(mode,height){
-            const n=data['layer:'+mode];
+            const n=sharedLayers?sharedLayers[mode]:data['layer:'+mode];
             return Number.isInteger(n)&&n>=0&&n<height-1?String(n):'all';
         },
         setLayer(mode,value){
-            data['layer:'+mode]=value===''||value==='all'?null:Number(value);
+            const n=value===''||value==='all'?null:Number(value);
+            if(sharedLayers){
+                if(n===null)delete sharedLayers[mode];else sharedLayers[mode]=n;
+            }
+            data['layer:'+mode]=n;
             save();
         }
     };
@@ -7597,6 +7611,7 @@ function initStudio(){
         const goal=currentGoal(),media=goal==='media',mini=goal==='mini',cmd=goal==='cmd',java=edition()==='java';
         const selector=el('structureFormat');
         if(formatEdition!==edition()){
+            if(!isMusicGoal(goal))goalFormats[formatEdition][goal]=selector.value;
             formatEdition=edition();
             if(!isTextExport())selector.value=goalFormats[formatEdition][isMusicGoal(goal)?'cmd':goal];
         }
@@ -7797,14 +7812,15 @@ function initStudio(){
         if(hasScore())updateRenderAndRestoreState();
         else refresh();
     }
-    const goalFormats={bedrock:{cmd:'world',rs:'world'},java:{cmd:'structure',rs:'structure'}};
+    const defaultFormats=()=>({bedrock:{cmd:'world',rs:'world'},java:{cmd:'structure',rs:'structure'}});
+    let goalFormats=defaultFormats();
     let formatEdition=edition();
     let commandSound=false;
     el('buildMode').onchange=()=>{
         const goal=currentGoal();
         if(lastGoal&&!isMusicGoal(lastGoal))goalFormats[formatEdition][lastGoal]=el('structureFormat').value;
         if(lastGoal==='cmd')commandSound=document.querySelector('input[name=soundMode][value=custom]').checked;
-        if(!isMusicGoal(goal))el('structureFormat').value=goalFormats[edition()][goal];
+        el('structureFormat').value=goalFormats[edition()][goal]??defaultFormats()[edition()].cmd;
         if(commandSound&&customSoundAllowed())document.querySelector('input[name=soundMode][value=custom]').checked=true;
         refreshGoal();
     };
@@ -7892,28 +7908,96 @@ function initStudio(){
         msg.classList.toggle('error',error);
         if(!el('preferences').open||!el('advancedPane').open)showToast(t(key),error?'error':'ok');
     }
-    function applyConfig(raw){
-        let data;
-        try{data=JSON.parse(raw);}catch(_){}
-        if(!validSettings(data)){configMessage('configErr',true);return;}
-        const reparse=currentFileType==='midi'&&el('enableSnap').checked!==data.enableSnap;
+    function writeSettings(data){
         for(const id of [...selectKeys,...ranges,'rsSupportBlock','scoreboardName','customSoundInput'])el(id).value=data[id];
         for(const id of switches)el(id).checked=data[id];
-        const custom=data.soundMode==='custom';
-        commandSound=custom;
+        commandSound=data.soundMode==='custom';
         formatEdition=data.targetPlatform;
         if(!isMusicGoal(data.buildMode))goalFormats[formatEdition][data.buildMode]=data.structureFormat;
         for(const radio of all('input[name=soundMode]'))radio.checked=radio.value===data.soundMode;
-        el('customSoundInput').disabled=!custom;
-        el('customSoundInput').style.display=custom?'inline-block':'none';
-        cachedOctaveShift=Number(data.octaveShift);
         document.querySelector('input[name=buildMode][value="'+data.buildMode+'"]').checked=true;
         document.querySelector('input[name=mediaFormat][value="'+data.mediaFormat+'"]').checked=true;
         syncCustomSound();
         el('axis').hidden=!data.axisToggle;
         el('explodeValue').value=data.explode;
-        display.save();
-        syncRedstoneStyleUI();refreshScoreboardExamples();updateSpeed();
+        syncRedstoneStyleUI();refreshScoreboardExamples();
+    }
+    // Share only generation/playback controls. Never serialize files, credentials, upload or credit drafts.
+    const extraSelects=selectKeys.filter(id=>!['targetPlatform','octaveShift','structureFormat'].includes(id));
+    const extraChecks=switches.filter(id=>!['enableVelocity','enableSnap'].includes(id));
+    const formDefaults={buildMode:'cmd',mediaFormat:'wav',rsSupportBlock:'',follow:false,progressUnit:'time'};
+    for(const id of extraSelects){
+        const options=Array.from(el(id).options);
+        formDefaults[id]=miniDefaults[id]??(options.find(o=>o.defaultSelected)??options[0]).value;
+    }
+    for(const id of extraChecks)formDefaults[id]=el(id).defaultChecked;
+    for(const id of ranges)formDefaults[id]=Number(el(id).defaultValue);
+    const formatKeys=[['bedrock','cmd','bedrockCmd'],['bedrock','rs','bedrockRs'],['java','cmd','javaCmd']];
+    function shareSnapshot(){
+        const data=settings(),formats={bedrock:{...goalFormats.bedrock},java:{...goalFormats.java}};
+        if(!isMusicGoal(data.buildMode))formats[data.targetPlatform][data.buildMode]=data.structureFormat;
+        return {data,formats,commandSound:data.buildMode==='cmd'?data.soundMode==='custom':commandSound,
+            follow:el('follow').checked,progressUnit:progressUnit.value,layers:display.layers()};
+    }
+    function sharedChanges(){
+        const snapshot=shareSnapshot(),{data,formats,follow,progressUnit}=snapshot;
+        const values={};
+        for(const key of Object.keys(formDefaults))values[key]=data[key];
+        const delta=shareDelta({...values,follow,progressUnit},formDefaults);
+        if(data.customSoundInput!==shareDefaults.custom)delta.custom=data.customSoundInput;
+        if(data.buildMode!=='cmd'&&snapshot.commandSound)delta.commandSound=true;
+        const defaults=defaultFormats();
+        for(const [platform,goal,key] of formatKeys){
+            const value=formats[platform][goal];
+            if(value!==defaults[platform][goal])delta[platform===data.targetPlatform&&goal===data.buildMode?'structureFormat':key]=value;
+        }
+        if(Object.keys(snapshot.layers).length)delta.layers=snapshot.layers;
+        return delta;
+    }
+    function readShared(raw){
+        const common=normalizeShareParams(raw,shareDefaults)||{...shareDefaults};
+        const values={...formDefaults};
+        for(const key of Object.keys(formDefaults))if(Object.hasOwn(raw,key))values[key]=raw[key];
+        const {follow,progressUnit,...data}=values;
+        data.schema='cb-noteblock/1';data.miniVoiceSlots=8;
+        if(!['cmd','rs','media','mini'].includes(data.buildMode))return null;
+        if(common.mode==='custom'&&data.buildMode!=='cmd')common.mode='multi';
+        const formats=defaultFormats();
+        for(const [platform,goal,key] of formatKeys){
+            const active=platform===common.plat&&goal===data.buildMode;
+            const value=raw[active?'structureFormat':key];
+            if(value==='structure'||(goal==='cmd'&&value==='text')||(platform==='bedrock'&&value==='world'))formats[platform][goal]=value;
+        }
+        Object.assign(data,{
+            targetPlatform:common.plat,octaveShift:String(common.oct),enableVelocity:!!common.vel,enableSnap:!!common.snap,
+            soundMode:common.mode,scoreboardName:common.sb,customSoundInput:typeof raw.custom==='string'&&raw.custom?sanitizeCustomSound(raw.custom):shareDefaults.custom,
+            structureFormat:formats[common.plat][data.buildMode]??defaultFormats()[common.plat].cmd
+        });
+        if(!validSettings(data))return null;
+        const layers={};
+        for(const mode of layerModes){
+            const n=raw.layers?.[mode];
+            if(Number.isSafeInteger(n)&&n>=0)layers[mode]=n;
+        }
+        return {common,data,formats,layers,follow:follow===true,progressUnit:progressUnit==='tick'?'tick':'time',
+            commandSound:data.buildMode==='cmd'?common.mode==='custom':raw.commandSound===true,modified:Object.keys(raw).length>0};
+    }
+    function applyShared(snapshot){
+        goalFormats=snapshot.formats;
+        writeSettings(snapshot.data);
+        commandSound=snapshot.commandSound;
+        el('follow').checked=snapshot.follow;
+        progressUnit.value=snapshot.progressUnit;
+        display.useLayers(snapshot.layers);
+    }
+    function applyConfig(raw){
+        let data;
+        try{data=JSON.parse(raw);}catch(_){}
+        if(!validSettings(data)){configMessage('configErr',true);return;}
+        const reparse=currentFileType==='midi'&&el('enableSnap').checked!==data.enableSnap;
+        writeSettings(data);
+        cachedOctaveShift=isCompactScore()?0:Number(data.octaveShift);
+        display.save();updateSpeed();
         applyingConfig=true;
         try{
             if(reparse)el('enableSnap').dispatchEvent(new Event('change'));
@@ -7948,6 +8032,7 @@ function initStudio(){
 
     function repaint(){paintTimeline();scene?.request();}
     return {refresh,prepareView,updateLayout,saveView,rememberScore,localize,outputUI,exportType,progress,
+        sharedChanges,readShared,applyShared,shareSnapshot,
         clearSelection:()=>scene?.clearSelection(),repaint,publish,
         prepareExport(){if(stale||renderTimer)drawStructure(false);}
     };

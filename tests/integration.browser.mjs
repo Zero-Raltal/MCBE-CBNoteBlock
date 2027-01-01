@@ -561,7 +561,7 @@ for(const file of ['dev.html','index.html','classic/dev.html','classic/index.htm
         assert.deepEqual(before,{params:settings,id:'72',imported:true,snap:false,octave:0,playing:false});
         const link=new URL(await page.evaluate(()=>buildShareLink(currentSongId)));
         assert.equal(link.searchParams.get('shareid'),'72');
-        assert.deepEqual(JSON.parse(Buffer.from(link.searchParams.get('pmt'),'base64url')),settings);
+        assert.deepEqual(JSON.parse(Buffer.from(link.searchParams.get('pmt'),'base64url')),{plat:'java',sb:'probe',mode:'similar',vel:1,snap:0,oct:1});
         await page.click('#shareCloseBtn');
         await page.evaluate(()=>{
             Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}}});
@@ -698,5 +698,79 @@ for(const studio of [true,false]){
         ],legacy),[null,null]);
         assert.deepEqual(requests,[['A',false],['B',false],['B',true],['A',true]]);
         assert.deepEqual(errors,[]);
+    });
+}
+
+for(const file of ['dev.html','index.html']){
+    test(file+' 分享差量：四个目标在新页面还原，默认值不继承本地设置',async t=>{
+        const {page}=await start(t,file,'&shareid=72');
+        await page.waitForSelector('#shareModal:not(.hidden)');await page.click('#shareCloseBtn');
+        const link=async()=>new URL(await page.evaluate(()=>buildShareLink(currentSongId)));
+        assert.equal((await link()).search,'?shareid=72');
+        const snapshot=p=>p.evaluate(()=>({config:studio.shareSnapshot(),goal:currentGoal(),type:studio.exportType(),
+            speed:previewSpeed,mode:currentNotesMode,cmd:lastChainCmds.map(c=>c.cmd),ms:previewTimePerTick,
+            rs:redstonePreview,octave:cachedOctaveShift,platform:scores.current.options.platform}));
+        const roundTrip=async expected=>{
+            const src=await link(),value=src.searchParams.get('pmt');
+            const params=value?JSON.parse(Buffer.from(value,'base64url')):{};
+            assert.deepEqual(params,expected);
+            const {page:other}=await start(t,file,'&'+src.search.slice(1),()=>{
+                localStorage.setItem('cbnote.display.v1',JSON.stringify({gridToggle:true,softLight:false,noteColors:false,explode:5,'layer:cmd:default':1}));
+                localStorage.setItem('cbnd_progress_unit','tick');
+            });
+            await other.waitForSelector('#shareModal:not(.hidden)');
+            assert.deepEqual(await snapshot(other),await snapshot(page));
+            assert.equal(await other.evaluate(()=>buildShareLink(currentSongId)),src.href);
+            assert.equal(await other.evaluate(()=>localStorage.getItem('cbnd_progress_unit')),'tick');
+            await other.click('#shareCloseBtn');
+            return other;
+        };
+        await roundTrip({});
+        await page.selectOption('#cmdLayout','vertical');
+        await page.selectOption('#structureFormat','text');
+        await page.fill('#scoreboardName','beat');await page.locator('#scoreboardName').blur();
+        await page.check('#enableVelocity');await page.selectOption('#octaveShift','1');
+        await page.selectOption('#speedPreset','1.5');
+        await mode(page,'custom');
+        await page.fill('#customSoundInput','note.guitar');await page.locator('#customSoundInput').blur();
+        const shared={sb:'beat',vel:1,oct:1,custom:'note.guitar',cmdLayout:'vertical',previewSpeed:1.5};
+        await roundTrip({...shared,mode:'custom',structureFormat:'text'});
+        await page.click('#goalRs');
+        await page.selectOption('#rsStyle','nbs');await page.selectOption('#rsNotesPerRow','32');
+        await page.fill('#rsSupportBlock','minecraft:glass');
+        await page.selectOption('#structureFormat','structure');
+        const rs={...shared,bedrockCmd:'text',commandSound:true,rsStyle:'nbs',rsNotesPerRow:'32',rsSupportBlock:'minecraft:glass'};
+        await roundTrip({...rs,buildMode:'rs',structureFormat:'structure'});
+        await page.click('#goalMedia');await page.fill('#wavSampleRate','44100');await page.click('#asCbnd');
+        const conversion={...rs,bedrockRs:'structure',mediaFormat:'cbnd',wavSampleRate:44100};
+        await roundTrip({...conversion,buildMode:'media'});
+        await page.click('#goalMini');await page.selectOption('#miniSpan','64');await page.selectOption('#miniStyle','nbs');
+        await page.selectOption('#miniPerRow','40');await page.click('#miniVoiceBox summary');await page.selectOption('#miniVoice0','0');
+        const other=await roundTrip({...conversion,buildMode:'mini',miniSpan:'64',miniStyle:'nbs',miniPerRow:'40',miniVoice0:'0'});
+        await other.click('#goalRs');assert.equal(await other.inputValue('#structureFormat'),'structure');
+        await other.click('#goalCmd');assert.equal(await other.inputValue('#structureFormat'),'text');
+        assert.ok(await other.isChecked('[name=soundMode][value=custom]'));
+        assert.equal(await other.inputValue('#customSoundInput'),'note.guitar');
+        await other.click('#goalMini');assert.equal(await other.inputValue('#miniVoice0'),'0');
+    });
+    test(file+' 公告 HTML：标题、格式、链接及媒体在首页和历史记录一致',async t=>{
+        const {page}=await start(t,file);
+        await page.route('**/api/announcements?*',route=>route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{ok:true,data:{
+            subtitle:'<em>Subtitle</em>',total:1,items:[{date:'<b>Today</b>',title:'<strong>Update</strong>',items:[
+                {html:'<a style="color:#72ff30;text-decoration:underline" href="https://example.org/">Info</a><audio src="./sample.ogg"></audio><br><span style="font-weight:bold">Example</span>'},
+                {html:'<script>window.unexpected=true</script><a href="javascript:void(0)" onclick="alert()">Text</a>'}
+            ]}]
+        }}}));
+        await page.goto(pathToFileURL(resolve(file)).href+'?lang=zh-CN');
+        await page.waitForSelector('#homeHeadline strong');
+        assert.equal(await page.textContent('#homeDate b'),'Today');
+        assert.equal(await page.textContent('#annSubtitle em'),'Subtitle');
+        assert.equal(await page.textContent('#annList h3 strong'),'Update');
+        for(const root of ['#homeBody','#annList']){
+            assert.equal(await page.locator(root+' a').count(),1);
+            assert.equal(await page.locator(root+' a').evaluate(el=>el.style.color),'rgb(114, 255, 48)');
+            assert.equal(await page.locator(root+' audio[controls][preload=none]').count(),1);
+            assert.equal(await page.locator(root+' script,'+root+' [onclick]').count(),0);
+        }
     });
 }

@@ -209,7 +209,7 @@ Only `index.html` is needed for offline use. The [HTTP contract](docs/library-ap
 
 ### Community upload
 
-In Studio, use **Submit to library** at the right end of the playback bar to submit a local file while online. For a library song, the same button becomes **Share** and copies a link. Narrow screens show upload and link icons. Opening a link loads the song and any included settings. Press Play when you're ready to listen.
+In Studio, use **Submit to library** at the right end of the playback bar to submit a local file while online. For a library song, the same button becomes **Share** and copies a link. Narrow screens show upload and link icons. Links contain only non-default parameters. Opening a link restores the target (Commands, Redstone, File conversion or Mini World), generation options, instrument mappings, playback speed and preview settings. Omitted values use the application defaults, not the recipient’s last settings. Press Play when you’re ready to listen.
 
 - Choose a source type and license. By default, derivative works and reposts require a source description. It is optional for original works and works based on public domain material. Switching types preserves your text.
 - A blank optional field omits the `source` parameter. When you enter a source, the page trims surrounding whitespace and sends it with the score.
