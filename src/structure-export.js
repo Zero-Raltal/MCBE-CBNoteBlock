@@ -935,7 +935,6 @@ function rsJavaBlock(b){
     }
 }
 // V.4 Java 版红石结构导出 (.nbt)
-const RS_JAVA_TILE=48;
 function rsJavaPaletteEntry(block){
     const j=rsJavaBlock(block);
     const props=Object.entries(j.props);
@@ -1002,25 +1001,6 @@ function rsJavaBlockNbt(b){
     ];
     for(let i=0;i<4;i++)out.push({name:'Text'+(i+1),type:NBT_TYPE.String,value:rsJavaSignLineJson(lines[i])});
     return out;
-}
-function rsTileLayout(layout,tileSize){
-    const T=tileSize||RS_JAVA_TILE;
-    const [sx,sy,sz]=layout.size;
-    const nx=Math.ceil(sx/T),ny=Math.ceil(sy/T),nz=Math.ceil(sz/T);
-    const tiles=[];
-    for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++)for(let iz=0;iz<nz;iz++){
-        const ox=ix*T,oy=iy*T,oz=iz*T;
-        const w=Math.min(T,sx-ox),h=Math.min(T,sy-oy),d=Math.min(T,sz-oz);
-        const list=[];
-        for(const b of layout.blocks){
-            if(b.x>=ox&&b.x<ox+w&&b.y>=oy&&b.y<oy+h&&b.z>=oz&&b.z<oz+d){
-                list.push({x:b.x-ox,y:b.y-oy,z:b.z-oz,src:b});
-            }
-        }
-        if(list.length===0)continue;
-        tiles.push({size:[w,h,d],blocks:list,offset:[ox,oy,oz],index:[ix,iy,iz]});
-    }
-    return{tiles,nx,ny,nz};
 }
 // V.5 基岩版导出
 const RS_BE_BLOCK_VERSION=17825808;

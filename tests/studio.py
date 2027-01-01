@@ -36,6 +36,8 @@ def offline_page(browser, filename, errors, api=None, **options):
                 '/app/src/playback.js',
                 '/app/src/structure-export.js',
                 '/app/src/media-export.js',
+                '/app/src/mini-circuit.js',
+                '/app/src/mini-save.js',
                 '/app/src/library-client.js',
                 '/app/src/submission.js',
                 '/app/src/share.js',
@@ -1119,10 +1121,10 @@ def check_upload(browser, filename):
     with page.expect_file_chooser() as chooser:
         page.click('#chooseFile')
     chooser.value.set_files(dict(name='trial.midi', mimeType='audio/midi', buffer=fixture()))
-    page.wait_for_selector('#publish')
+    page.wait_for_selector('#playMenu + #shareBtn[aria-haspopup=dialog]')
     page.wait_for_function("document.querySelector('#apiUploadSource').maxLength===64")
     local = bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     source, kind, license_type = '#apiUploadSource', '#apiUploadSourceType', '#apiUploadLicenseType'
     assert page.input_value('#apiUploadName') == 'trial'
     name = '测试 + & #1'
@@ -1164,7 +1166,7 @@ def check_upload(browser, filename):
     page.keyboard.press('Escape')
     page.set_viewport_size(dict(width=320, height=568))
     page.click('#panelToggle')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert page.input_value(source).strip() == credit
     assert page.inner_text('#apiSourceRule') == 'Optional'
     assert page.locator('#uploadDialog').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
@@ -1211,7 +1213,7 @@ def check_upload(browser, filename):
     page.wait_for_selector('#loadingOverlay', state='hidden')
     with page.expect_request('**/api/upload/quota'):
         drop(page, 'policy.mid', fixture())
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     page.select_option(kind, '1')
     page.select_option(license_type, '3')
     assert page.is_disabled('#apiUploadBtn') and page.inner_text('#apiSourceRule') == page.evaluate("t('2e7e')")
@@ -1242,13 +1244,13 @@ def check_upload(browser, filename):
     page.wait_for_selector('#loadingOverlay', state='hidden')
     with page.expect_request('**/api/upload/quota'):
         drop(page, 'fallback.mid', fixture())
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     page.select_option(kind, '2')
     page.select_option(license_type, '3')
     page.keyboard.press('Escape')
     drop(page, 'replacement.mid', fixture(8))
     page.wait_for_function("originalFileName==='replacement'")
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == ['replacement', '', '', '']
     assert page.is_disabled('#apiUploadBtn') and len(pending_quota) == 1
     page.select_option(kind, '2')
@@ -1335,7 +1337,7 @@ class UploadSession:
         else:
             page.set_input_files('#fileInput', dict(name=name, mimeType='audio/midi', buffer=fixture(count)))
         page.wait_for_function('n=>currentNotes.length===n', arg=count)
-        page.click('#publish')
+        page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
         page.wait_for_function('apiRightsLoaded')
 
     def submit(self, hold=None):
@@ -1377,7 +1379,7 @@ def check_large_import(browser, filename):
     page.select_option('#structureFormat', 'text')
     name, lines = text_commands(page)
     assert name == 'A.txt' and len(lines) == 1 and 'scores={t=0..3}' in lines[0]
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     page.wait_for_function('apiRightsLoaded')
     fill_draft(page, 'A')
     page.keyboard.press('Escape')
@@ -1415,7 +1417,7 @@ def check_large_import(browser, filename):
     local = download(page, 'B.cbnd')
     assert local == bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
     check_cbnd(local, {})
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     session.submit()
     assert not session.checks and not session.posts
     fill_draft(page, 'B')
@@ -1486,7 +1488,7 @@ def check_failed_import(browser, filename):
     page.select_option('#targetPlatform', 'java')
     page.select_option('#structureFormat', 'text')
     original = text_commands(page)
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     draft = fill_draft(page, 'A')
     sample = upload_bytes(page)
     task, route = session.submit('check')
@@ -1585,7 +1587,7 @@ def check_import_recovery(browser, filename):
     drop(page, 'loop.cbnd', loop)
     page.wait_for_function("currentFileType==='cbnd'")
     page.select_option('#targetPlatform', 'java')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     draft = fill_draft(page, 'loop')
     page.keyboard.press('Escape')
     fail_once(page, 'generateJavaCommands')
@@ -1608,7 +1610,7 @@ def check_import_recovery(browser, filename):
     credited = bytes(page.evaluate("Array.from(apiBuildCBNDBytes({sourceType:2,licenseType:3,source:'credit'}))"))
     drop(page, 'credited.cbnd', credited)
     page.wait_for_function("originalFileName==='credited'")
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == ['credited', '2', '3', 'credit']
     session.submit()
     params, body = session.posts[0]
@@ -1636,7 +1638,7 @@ def check_upload_drafts(browser, filename):
     page.click('#playBtn')
     page.wait_for_function('isPlaying')
     page.click('#playBtn')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == a
     page.keyboard.press('Escape')
     for bad in (b'not a score', fixture(0)):
@@ -1666,7 +1668,7 @@ def check_upload_drafts(browser, filename):
     fill_draft(page, 'B')
     page.keyboard.press('Escape')
     page.select_option('#recentSongs', label='A.mid')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == ['A', '', '', ''] and page.evaluate('currentNotes.length===6')
     # A late digest must not start even a precheck for an obsolete file.
     fill_draft(page, 'A')
@@ -1730,7 +1732,7 @@ def check_upload_races(browser, filename):
         session.load('D.mid', 24)
         page.keyboard.press('Escape')
         page.select_option('#recentSongs', label='C.mid')
-        page.click('#publish')
+        page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
         assert page.evaluate('oldBuffer===currentFileArrayBuffer')
         newer = fill_draft(page, 'new-C')
         if stage == 'check':
@@ -1771,7 +1773,7 @@ def check_upload_edits(browser, filename):
     page.keyboard.press('Escape')
     drop(page, 'invalid.mid', b'bad')
     page.wait_for_selector('.toast.t-error')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == edited and page.is_disabled('#apiUploadBtn')
     retry_route.fulfill(json=dict(ok=True, exists=False), headers=CORS)
     session.wait(retry_task)
@@ -1871,7 +1873,7 @@ def check_upload_abort(browser, filename):
     page.click('#prefs')
     page.select_option('#langSelect', 'en')
     page.keyboard.press('Escape')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     draft = fill_draft(page, 'A')
     # Capture just the next controller. A Playwright route.abort() alone yields a network TypeError.
     page.evaluate("""() => {
@@ -2110,7 +2112,7 @@ def check_library(page):
     drop(page, 'upload-test.mid', fixture())
     page.wait_for_selector('#scene')
     assert page.is_visible('.top-actions #openLibrary')
-    page.click('#publish')
+    page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert page.is_visible('#uploadDialog #apiUploadBox')
     local_draft = fill_draft(page, 'local')
     page.keyboard.press('Escape')
@@ -2167,7 +2169,7 @@ def check_library(page):
     check_online_rights()
     assert page.is_hidden('#library') and page.is_visible('#scene')
     assert not page.input_value('#fileInput')
-    assert page.is_visible('#shareBtn') and page.is_hidden('#publish')
+    assert page.is_visible('#playMenu + #shareBtn:not([aria-haspopup])')
     assert upload_fields(page) == ['', '', '', ''] and not page.text_content('#apiUploadStatus')
     page.click('#stopBtn')
     page.click('#openLibrary')
@@ -2433,7 +2435,7 @@ def run(browser, filename):
     assert page.evaluate('previewNotes===currentNotes && cachedOctaveShift===3 && !lastChainCmds.length')
     page.select_option('#octaveShift', '0')
     page.click('input[name=soundMode][value=harp]')
-    assert page.inner_text('#wfLegend').strip() == 'harp'
+    assert page.inner_text('#wfLegend').strip() == '竖琴/钢琴'
     assert '1 种乐器' in page.inner_text('#rollStats')
     assert page.evaluate("getInstrumentColor(1)===getInstrumentColor(0) && getSoundFileName(2,true)==='bd'")
     page.click('input[name=soundMode][value=multi]')

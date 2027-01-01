@@ -276,12 +276,12 @@
         #sourceMeta{color:var(--muted);font-size:11px;margin-top:2px;font-variant-numeric:tabular-nums}
         .change-file{font-size:11.5px;color:var(--accent)}
         #recentSongs{font-size:12px;padding:6px 8px;margin-top:8px}
-        #publishGroup button{max-width:175px;white-space:normal}
         .source-footer{padding:13px 0 15px;border-top:1px solid var(--rule);gap:7px;font-size:11.5px;color:var(--muted)}
         .source-footer .audio-link{display:none;margin-left:auto;font-size:11.5px}
         .workspace:not(.empty) .source-footer{display:none}
         .target-area{padding:16px 0 3px}
         #buildMode,#toneModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+        #buildMode{grid-template-columns:repeat(4,minmax(0,1fr))}
         #buildMode label,#toneModes label{position:relative;display:flex;align-items:center;justify-content:center;
             cursor:pointer;font-size:12px;border:1px solid var(--rule);border-radius:4px;min-width:0;background:var(--sheet);color:var(--ink-2)}
         #buildMode input,#toneModes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
@@ -295,7 +295,11 @@
         #buildMode i[data-icon=wave]{color:#58d6c8}
         [data-theme=light] #buildMode i[data-icon=circuit]{color:#c1342e}
         [data-theme=light] #buildMode i[data-icon=wave]{color:#087b70}
+        #buildMode i[data-icon=mini]{color:#c79bff}
+        [data-theme=light] #buildMode i[data-icon=mini]{color:#794bae}
         #buildMode strong{font-weight:500;display:block}
+        #miniScopeNote{display:none}
+        .collapsed #miniScopeNote{display:block;padding:5px 10px;font-size:11.5px;color:var(--ink-2);background:var(--wash);line-height:1.45}
         #buildMode small{display:none;color:var(--muted);font-size:11.5px;margin-top:2px}
         #buildMode label:has(:checked) i{color:inherit;background:transparent}
         #paramBox{padding-bottom:16px}
@@ -314,6 +318,16 @@
         #formatHint:not(:empty),#exportCaution:not(:empty),#soundHint:not(:empty),#rsBlockWarn{margin:5px 0 0}
         #fixLayout{margin-top:6px;white-space:normal}
         #paramBox section+section,#soundPane,#structureStats{margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
+        #miniOptions select{width:100%;min-width:0}
+        #miniOptions [hidden]{display:none}
+        #miniLayoutOptions #miniPerRowWrap{grid-column:2}
+        #miniVoiceBox{margin-top:10px;border-block:1px solid var(--rule)}
+        #miniVoiceBox summary{color:var(--accent);cursor:pointer;font-size:13px;font-weight:600;padding:8px 0}
+        #miniVoiceBox small{display:block;line-height:1.5;color:var(--ink-2)}
+        #paramBox #miniVoiceList label{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1.25fr);align-items:center;gap:5px;color:var(--ink-2);margin:6px 0}
+        #miniVoiceReset{font-size:12px;margin:4px 0 8px}
+        #miniReadout{display:block;font-size:12px;line-height:1.55;color:var(--ink-2);margin-top:9px;overflow-wrap:anywhere}
+        #miniReadout.error{color:var(--danger,var(--ink))}
         #paramBox #fileOptions{margin-top:0;padding-top:0;border:0}
         #cbndOptions{margin:10px 0 6px;font-size:13px;color:var(--ink);text-align:left}
         #paramBox #cbndOptions label{display:grid;grid-template-columns:28% minmax(0,1fr);align-items:center;gap:8px;margin:6px 0;color:var(--ink-2)}
@@ -567,6 +581,16 @@
         #toastStack{bottom:105px}
         body:has(#modelView.walking #walkHud.touch) #toastStack{top:min(30dvh,calc(var(--dock) + 145px));bottom:auto;flex-direction:column}
 
+        .transport #shareBtn{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-height:36px;white-space:nowrap;font-size:12px}
+        #shareBtn i{display:none}
+        #shareBtn[aria-haspopup] [data-icon=upload],#shareBtn:not([aria-haspopup],.copied) [data-icon=share],#shareBtn.copied [data-icon=check]{display:inline-flex}
+        @media(max-width:940px){
+            .transport #shareBtn{padding:0;width:36px}
+            #shareBtn span{display:none}
+        }
+        @media(max-width:370px){
+            .transport:has(#shareBtn:not([hidden])) #endTime{display:none}
+        }
         #playMenu summary{display:flex;align-items:center;padding:6px 8px}
         #playMenu .popover-body{inset:auto 0 calc(100% + 14px) auto;max-height:calc(100dvh - 125px);width:min(252px,90vw)}
         #playMenu .popover-body>label:first-child{margin-top:0}
@@ -676,6 +700,7 @@
         @media(max-width:570px){
             .mode-switch{flex:1}
             #mediaFormat i{display:inline-flex}
+            .collapsed #buildMode i{display:none}
             .mode-switch button{padding-inline:5px}
             #rollTools,.compact-file i{display:none}
             #wfDuration{display:inline;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -739,13 +764,19 @@
         .empty .target-area .group-heading,.news-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
         .empty .target-area h2,.news-badge{font-size:17px;font-weight:600}
         .empty #buildMode{grid-template-columns:1fr;gap:0}
-        .empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+        .empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
         .empty #buildMode label{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 10px;border:0;border-bottom:1px solid var(--rule);border-radius:0}
         .empty #buildMode label:has(:checked){background:var(--wash);color:var(--accent)}
         .empty #buildMode label:has(:checked):after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 3px auto;flex-shrink:0}
         .empty #buildMode strong{font-size:14px;font-weight:600}
         .empty #buildMode small{display:block;font-size:12px}
         .empty #buildMode i{flex:none}
+        html:is([lang=en],[lang=ja]) .workspace:not(.empty):not(.collapsed) #buildMode{grid-template-columns:repeat(2,minmax(0,1fr))}
+        html:is([lang=en],[lang=ja]) .workspace:not(.empty):not(.collapsed) #buildMode label{flex-direction:row;padding:7px 1px}
+        @media(max-width:380px){
+            html:is([lang=en],[lang=ja]) .workspace #buildMode strong{font-size:10.5px}
+            html[lang=ja] .workspace.collapsed #buildMode,html[lang=ja] .workspace.empty #buildMode{grid-template-columns: .81fr 1.16fr .81fr 1.12fr}
+        }
         #homeNews{border:0;background:none}
         #homeDate{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
         #homeFeed{max-height:clamp(130px,22vh,300px);padding:10px 0;line-height:1.75}
@@ -802,7 +833,7 @@
             .empty .source-footer{grid-row:4;margin-top:12px}
             .empty .target-area .group-heading,.news-head{margin:0;padding-bottom:8px}
             .empty .target-area h2,.news-badge{font-size:15px}
-            .empty #buildMode,.empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+            .empty #buildMode,.empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
             .empty #buildMode label{flex-direction:column;padding:11px 0;gap:6px}
             .empty #buildMode strong{font-size:12px}
             .empty #buildMode small,.empty #buildMode label:has(:checked):after{display:none}
@@ -1206,7 +1237,7 @@
                 <use href="#melody" transform="translate(126 5) scale(.83)" fill="#0085b5"/>
                 <path fill="#1a2938" d="M24 95 38 74H182V80L168 101H24Z"/>
                 <path fill="#405568" d="m168 95 14-21v6l-14 21z"/>
-                <g id="homePiano" role="group" aria-label="Harp" transform="translate(26 76)"></g>
+                <g id="homePiano" role="group" data-instrument="0" aria-label="Harp" transform="translate(26 76)"></g>
                 </g>
                 <g class="left-flowers"><use href="#sprig" x="20" y="91" color="#fff9e2"/><use href="#sprig" x="31" y="95" color="#ec6e54"/></g>
                 <use href="#sprig" x="181" y="90" color="#ffd853"/><use href="#sprig" x="190" y="86" color="#fff5d5"/>
@@ -1216,10 +1247,6 @@
             <div class="source-area">
                 <div class="group-heading">
                     <h2 id="scoreTitle" data-i18n="source"></h2>
-                    <div id="publishGroup" hidden>
-                        <button id="publish" class="link" hidden><i data-icon="upload"></i><span data-i18n="submitScore"></span></button>
-                        <button id="shareBtn" class="link" data-i18n="4f85" hidden></button>
-                    </div>
                 </div>
                 <input type="file" id="fileInput" hidden>
                 <div id="scoreEntry">
@@ -1263,6 +1290,11 @@
                         <input type="radio" name="buildMode" value="media" id="goalMedia">
                         <i data-icon="wave"></i>
                         <span><strong data-i18n="fileGoal"></strong><small data-i18n="fileDesc"></small></span>
+                    </label>
+                    <label>
+                        <input type="radio" name="buildMode" value="mini" id="goalMini">
+                        <i data-icon="mini"></i>
+                        <span><strong data-i18n="miniGoal"></strong><small data-i18n="miniDesc"></small></span>
                     </label>
                 </div>
             </div>
@@ -1367,6 +1399,24 @@
                         <span id="wavProgressText">0%</span>
                     </div>
                 </section>
+                <div id="miniOptions" hidden>
+                    <div id="miniLayoutOptions">
+                        <div class="two-col">
+                            <div><label for="miniStyle" data-i18n="7a7e"></label>
+                                <select id="miniStyle"><option value="default" data-i18n="19dc"></option><option value="nbs" data-i18n="6c5f"></option></select>
+                            </div>
+                            <div id="miniSpanWrap"><label for="miniSpan" data-i18n="84b2"></label><select id="miniSpan"></select></div>
+                            <div id="miniPerRowWrap" hidden><label for="miniPerRow" data-i18n="96b0"></label><select id="miniPerRow"></select></div>
+                        </div>
+                        <details id="miniVoiceBox">
+                            <summary data-i18n="miniTimbre"></summary>
+                            <small data-i18n="miniTimbreHint"></small>
+                            <div id="miniVoiceList"></div>
+                            <button type="button" id="miniVoiceReset" class="btn" data-i18n="miniRestoreTimbre"></button>
+                        </details>
+                    </div>
+                    <output id="miniReadout" role="status"></output>
+                </div>
                 <div id="exportInfo">
                     <span id="exportFileName"></span>
                     <p class="hint" id="formatHint"></p>
@@ -1379,7 +1429,7 @@
                     <div id="toneModes" role="radiogroup" data-i18n-aria="tone">
                         <label><input type="radio" name="soundMode" value="multi" checked><span data-i18n="3a2e"></span></label>
                         <label><input type="radio" name="soundMode" value="similar"><span data-i18n="4446"></span></label>
-                        <label><input type="radio" name="soundMode" value="harp"><span data-i18n="harpOnly"></span></label>
+                        <label><input type="radio" name="soundMode" value="harp"><span data-harp-only></span></label>
                         <label id="customMode"><input type="radio" name="soundMode" value="custom"><span data-i18n="99eb"></span></label>
                     </div>
                     <input type="text" id="customSoundInput" value="note.pling" maxlength="64" data-i18n-aria="99eb" disabled style="display:none;">
@@ -1537,6 +1587,7 @@
                 <div id="renderMessage" class="panel" role="status" hidden></div>
             </section>
             <section id="waterfallWrapper" role="tabpanel" aria-labelledby="tabNotes" class="panel" hidden>
+                <div id="miniScopeNote" hidden></div>
                 <div class="note-screen"><canvas id="waterfallCanvas" height="220"></canvas></div>
                 <div class="waterfall-label"><span id="wfNoteCount"></span><span id="wfDuration"></span><div id="wfLegend"></div></div>
             </section>
@@ -1588,6 +1639,9 @@
                     <select id="jumpTo" data-i18n-aria="jumpMenu" disabled><option value="" data-i18n="jumpMenu"></option></select>
                 </div>
             </details>
+            <button id="shareBtn" type="button" class="primary pill" aria-live="polite" hidden>
+                <i data-icon="upload"></i><i data-icon="share"></i><i data-icon="check"></i><span></span>
+            </button>
         </section>
     </div>
 </div>
@@ -1775,6 +1829,8 @@
 <script src="src/playback.js"></script>
 <script src="src/structure-export.js"></script>
 <script src="src/media-export.js"></script>
+<script src="src/mini-circuit.js"></script>
+<script src="src/mini-save.js"></script>
 <script src="src/library-client.js"></script>
 <script src="src/submission.js"></script>
 <script src="src/share.js"></script>
@@ -1813,6 +1869,17 @@ const STUDIO_WORDS={
     samplePreview:['View sample','查看示例','查看範例','サンプルを見る'],
     endDemo:['Back','退出示例','離開範例','戻る'],
     goalTitle:['Output type','生成目标','產生目標','出力の種類'],
+    miniGoal:['Mini World','迷你世界','迷你世界','ミニワールド'],
+    miniDesc:['0.44 · Circuit map ZIP','0.44 · 电路存档 ZIP','0.44 · 電路存檔 ZIP','0.44 · 回路マップ ZIP'],
+    miniFreshHint:['Press the button at (0, 9, 2). Stay near the circuit for longer tracks.','进图后按 (0, 9, 2) 的按钮播放。长曲请跟随电路，避免超出加载或听音范围。','進圖後按 (0, 9, 2) 的按鈕播放。長曲請跟隨電路，以免超出載入或聽音範圍。','(0, 9, 2) のボタンで再生。長い曲は回路に沿って移動してください。'],
+    miniTimbre:['Instrument mapping','音色映射','音色映射','音色マッピング'],
+    miniTimbreHint:['Defaults were calibrated in game. 0 leaves the block untouched; 1–7 are click counts.','默认音色已按游戏实测设置。0 表示不点击，1–7 表示点击次数。','預設音色已按遊戲實測設定。0 表示不點擊，1–7 表示點擊次數。','ゲーム内で確認した音色を初期設定に使用します。0 は操作なし、1–7 はクリック回数です。'],
+    miniVoiceTypes:['Drums|Electronic|Mixed','鼓|电子|综合','鼓|電子|綜合','ドラム|電子|総合'],
+    miniRestoreTimbre:['Reset instruments','恢复音色映射','還原音色映射','音色をリセット'],
+    miniCoverError:['Cover generation failed. Use a current browser.','封面生成失败，请使用新版浏览器。','封面產生失敗，請使用新版瀏覽器。','カバーを作成できません。ブラウザーを更新してください。'],
+    miniMapExport:['Export map ZIP','导出存档 ZIP','匯出存檔 ZIP','マップ ZIP'],
+    miniMapStatus:['{n} notes · peak {peak} · {rows} rows · {layers} layers · {size} blocks','{n} 个音符 · 峰值 {peak} 音 · {rows} 行 × {layers} 层 · {size} 格','{n} 個音符 · 峰值 {peak} 音 · {rows} 行 × {layers} 層 · {size} 格','{n} 音 · 最大 {peak} 音 · {rows} 行 × {layers} 層 · {size} ブロック'],
+    miniMapLimit:['The circuit cannot be represented. Check the score timing and available memory.','电路无法生成，请检查谱面时间或浏览器可用内存。','電路無法產生，請檢查樂譜時間或瀏覽器可用記憶體。','回路を生成できません。時刻と空きメモリをご確認ください。'],
     commandGoal:['Commands','命令方块','指令方塊','コマンド'],
     commandGoalDesc:['Export a structure or copy commands','导出命令方块结构，或手动复制指令','匯出指令方塊結構，或手動複製指令','構造を出力、またはコマンドをコピー'],
     redstoneGoal:['Redstone','红石音乐','紅石音樂','レッドストーン'],
@@ -1826,7 +1893,6 @@ const STUDIO_WORDS={
     velocityGrouping:['Group commands by note velocity','按音符力度分组生成指令','依音符力度分組產生指令','強弱別にコマンドを作成'],
     musicSettings:['Sound and timing','音色与节奏','音色與節奏','音色とリズム'],
     snapMidi:['Align MIDI to 20 ticks/s','MIDI 对齐到每秒 20 刻','MIDI 對齊至每秒 20 刻','MIDI を毎秒 20 ティックに合わせる'],
-    harpOnly:['Harp only','仅竖琴','僅豎琴','ハープのみ'],
     octave:['Octave shift','八度移调','八度移調','オクターブ移調'],
     sampleRate:['Sample rate (Hz)','采样率 (Hz)','取樣率 (Hz)','サンプルレート (Hz)'],
     exportAs:['Export {ext}','导出 {ext}','匯出 {ext}','{ext} 出力'],
@@ -1836,7 +1902,7 @@ const STUDIO_WORDS={
     wavHint:['Render with built-in sounds at the original speed.','按原速使用内置音源渲染，试听倍速不影响文件。','依原速使用內建音源算繪，試聽倍速不影響檔案。','内蔵音源で原速のまま書き出します。試聴速度は反映されません。'],
     nbsHint:['Edit the notes and instruments in Note Block Studio.','可用 Note Block Studio 继续编辑音符和乐器。','可用 Note Block Studio 繼續編輯音符與樂器。','Note Block Studio で音符と楽器を編集できます。'],
 
-    customHint:['The sound ID is used in Bedrock commands. Preview uses the harp.','基岩版指令使用所填的音效 ID，试听使用竖琴。','基岩版指令採用填寫的音效 ID，試聽使用豎琴。','統合版のコマンドに音声 ID を使用し、試聴ではハープを使用します。'],
+    customHint:['The sound ID is used in Bedrock commands. Preview uses the harp.','基岩版指令使用所填的音效 ID，试听使用竖琴/钢琴。','基岩版指令採用填寫的音效 ID，試聽使用豎琴/鋼琴。','統合版のコマンドに音声 ID を使用し、試聴ではハープを使用します。'],
     switchClassic:['Use NBS Classic for dense chords','切换到 NBS 经典以保留和弦','切換為 NBS 經典以保留和弦','NBS クラシックで和音を保持'],
     switchDefault:['Use default arrangement','改用默认排列','改用預設排列','標準配置に戻す'],
     missingNotes:['Missing notes: {n} · Check circuit','将缺少 {n} 个音符 · 查看电路设置','將缺少 {n} 個音符 · 查看電路設定','音符が {n} 個不足 · 回路設定を確認'],
@@ -2160,8 +2226,7 @@ function refreshLanguageUI(){
     if(typeof apiRefreshSortDir==='function')apiRefreshSortDir();
     if(typeof drawImportCanvas==='function')drawImportCanvas();
     announcementStatus();
-    const shareBtnEl=document.getElementById('shareBtn');
-    if(shareBtnEl&&!shareBtnEl.classList.contains('copied'))shareBtnEl.textContent=t("4f85");
+    refreshInstrumentLabels();
     if(libraryNode('library').open&&apiMode){
         if(latestSongs)showPicks();
         apiRenderPage(apiCurPage);
@@ -2630,8 +2695,20 @@ function isTextExport(){
     return currentGoal()==='cmd'&&document.getElementById('structureFormat').value==='text';
 }
 // 文件转换使用源音高，不沿用 Java 版指令的音域折叠。CBND 存储原始键值。
+function isMusicGoal(goal=currentGoal()){return goal==='media'||goal==='mini';}
+function miniFile(){
+    const title=scores.view?.score.songName?.trim()||originalFileName;
+    const safe=title.replace(/[\x00-\x1f<>:"/\\|?*]+/g,'_').trim();
+    return (safe||'song')+'-miniworld.zip';
+}
+function miniOptions(){
+    const value=id=>document.getElementById(id).value;
+    return {octave:cachedOctaveShift,harp:previewHarpOnly,lang:LANG,style:value('miniStyle'),
+        rowSpan:Number(value('miniSpan')),notesPerRow:Number(value('miniPerRow')),
+        voices:MiniWorldCircuit.voices.map((_,i)=>Number(value('miniVoice'+i)))};
+}
 function renderPlatform(){
-    return currentGoal()==='media'?'bedrock':document.getElementById('targetPlatform').value;
+    return isMusicGoal()?'bedrock':document.getElementById('targetPlatform').value;
 }
 function mediaFormat(){
     return document.querySelector('input[name=mediaFormat]:checked').value;
@@ -2822,6 +2899,7 @@ document.getElementById('copyAll').addEventListener('click',()=>{
 // K 页面初始化
 window.addEventListener('DOMContentLoaded',function(){
     applyI18n();
+    refreshInstrumentLabels();
     initLangSelect();
     window.addEventListener('error',function(ev){
         if(!ev||!ev.message)return;
@@ -2834,12 +2912,8 @@ window.addEventListener('DOMContentLoaded',function(){
     });
     try{if(typeof initApiPanel==='function')initApiPanel();}catch(e){console.warn(t("a964"),e);}
     syncPlaybackButtons();
-    const initialMode=document.querySelector('input[name="soundMode"]:checked').value;
-    const customInput=document.getElementById('customSoundInput');
-    if(initialMode==='custom'){customInput.style.display='inline-block';customInput.disabled=false;}
-    else{customInput.style.display='none';customInput.disabled=true;}
-    document.getElementById('customSoundInput').disabled=(initialMode!=='custom');
-    if(typeof initShareUi==='function')initShareUi();
+    syncCustomSound();
+    initShareUi();
     cachedOctaveShift=parseInt(document.getElementById('octaveShift').value)||0;
     refreshScoreboardExamples();
     elProgressFill=document.getElementById('progressFill');
@@ -2881,7 +2955,6 @@ window.addEventListener('DOMContentLoaded',function(){
 // L 瀑布图
 // L.1 瀑布图常量与状态
 const WF_BASE_HEIGHT=220;
-const WF_INSTRUMENT_COLORS=['#3C6B9A','#538359','#A06D6E','#ADAD3C','#996B98','#7C5950','#A5A167','#B13CB1','#658F99','#B1B1B1','#3C8CAB','#B14447','#B06847','#3CB13C','#A53C64','#696969'];
 const waterfallInstruments=new Set();
 function getInstrumentColor(id){
     return WF_INSTRUMENT_COLORS[effectiveInstrument(id,previewHarpOnly)%WF_INSTRUMENT_COLORS.length]||'#888888';
@@ -2924,16 +2997,7 @@ function initWaterfall(notes,songLength){
     canvas.style.width=displayWidth+'px';
     canvas.style.height=WF_BASE_HEIGHT+'px';
     waterfallWidth=displayWidth;
-    const legendEl=document.getElementById('wfLegend');
-    if(legendEl&&waterfallAllNotes.length>0){
-        const uniqueInstruments=[...waterfallInstruments].slice(0,16);
-        legendEl.innerHTML=uniqueInstruments.map(id=>{
-            const name=INSTRUMENT_SOUND_MAP[id]||id;
-            const color=getInstrumentColor(id);
-            return`<span class="legend-item"><span class="legend-dot" style="background:${color};"></span>${name}</span>`;
-        }).join('');
-        if(uniqueInstruments.length===0)legendEl.innerHTML='<span style="color:var(--text-muted);font-size:11px;">'+t("3a25")+'</span>';
-    }else if(legendEl)legendEl.innerHTML='<span style="color:var(--text-muted);font-size:11px;">'+t("12bd")+'</span>';
+    renderInstrumentLegend(waterfallInstruments);
     const noteCountEl=document.getElementById('wfNoteCount');
     if(noteCountEl)noteCountEl.textContent=t("0cee",{n:waterfallAllNotes.length});
     drawWaterfall();
@@ -3465,39 +3529,22 @@ function maybeOpenPendingShare(){
 }
 function initShareUi(){
     const btn=document.getElementById('shareBtn');
-    if(btn){
-        btn.addEventListener('click',function(){
-            const origin=currentFileOrigin;
-            if(!currentSongId||origin!=='online'){
-                if(origin==='local'||origin==='online')showToast(t("54ac"),'warn');
-                else showToast(t("4704"),'warn');
-                return;
-            }
-            const link=buildShareLink(currentSongId);
-            const markCopied=function(){
-                btn.classList.add('copied');
-                btn.textContent=t("3887");
-                if(shareBtnTimer)clearTimeout(shareBtnTimer);
-                shareBtnTimer=setTimeout(function(){
-                    btn.classList.remove('copied');
-                    btn.textContent=t("4f85");
-                },2500);
-            };
-            const writeClip=function(){
-                if(navigator.clipboard&&navigator.clipboard.writeText){
-                    return navigator.clipboard.writeText(link).then(function(){return true;}).catch(function(){
-                        return fallbackCopy(link);
-                    });
-                }
-                return Promise.resolve(fallbackCopy(link));
-            };
-            markCopied();
-            writeClip().then(function(ok){if(!ok){showToast(t("aad6"),'error');}});
-        });
-    }
+    btn.onclick=async()=>{
+        if(currentFileOrigin==='local'){
+            if(apiOnline)document.getElementById('uploadDialog').showModal();
+            return;
+        }
+        if(!currentSongId)return;
+        const file=currentFile;
+        if(!await copyToClipboard(buildShareLink(currentSongId))||currentFile!==file)return;
+        btn.classList.add('copied');
+        studio.publish();
+        clearTimeout(shareBtnTimer);
+        shareBtnTimer=setTimeout(()=>{btn.classList.remove('copied');studio.publish();},2500);
+    };
     const modal=document.getElementById('shareModal');
     const closeBtn=document.getElementById('shareCloseBtn');
-    const close=()=>closeOverlay(modal);
+    const close=()=>closeShareCard(modal);
     if(closeBtn)closeBtn.addEventListener('click',close);
     if(modal)modal.addEventListener('click',function(e){if(e.target===this)close();});
 }
@@ -3524,7 +3571,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
         imported=normalizeShareParams(shareParams,prior);
         if(imported?.mode==='custom'&&currentGoal()!=='cmd')imported.mode='multi';
         const settings=imported||prior;
-        const platform=currentGoal()==='media'?'bedrock':settings.plat;
+        const platform=isMusicGoal()?'bedrock':settings.plat;
         candidate=scores.prepare({
             load:activeFileLoad,buffer:arrayBuffer,type:fileType,snap:!!settings.snap,realign,libraryMeta,
             file:fileIdentity(fileName,local?'local':'online',songId,local?file:null),
@@ -3878,6 +3925,19 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
     if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
     try{
         switch(type){
+            case 'mini':{
+                if(this.getAttribute('aria-busy')==='true')break;
+                const name=miniFile();this.setAttribute('aria-busy','true');this.disabled=true;
+                try{
+                    const {body,mime}=await MiniWorldSave.build(scores.current.score,originalFileName||'Music',{...miniOptions(),exportRights:scores.current.exportRights});
+                    downloadBinary(body,name,mime);
+                }catch(err){
+                    if(err instanceof RangeError&&!err.code){showToast(t('miniMapLimit'),'warn');break;}
+                    if(!['miniLengthError','miniCoverError'].includes(err.code))throw err;
+                    showToast(t(err.code==='miniLengthError'?'miniMapLimit':err.code),'warn');
+                }finally{this.removeAttribute('aria-busy');studio.outputUI();}
+                break;
+            }
             case 'cbnd':await doExportCBND();break;
             case 'nbs':doExportNBS();break;
             case 'wav':await doExportWAV();break;
@@ -4522,7 +4582,9 @@ function loadStudioIcons(){
         more:'M5 12a1 1 0 1 0 0-.01Zm7 0a1 1 0 1 0 0-.01Zm7 0a1 1 0 1 0 0-.01Z',
         file:'M14 2H5v20h14V7l-5-5Zm0 0v6h5M14 10v6a2.5 2.5 0 1 1-2-2.5h2',
         download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
+        share:'M9 12h6M10 7H7a5 5 0 0 0 0 10h3m4-10h3a5 5 0 0 1 0 10h-3',
         upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
+        mini:'M3 8 12 3l9 5v9l-9 5-9-5Z M3 8l9 5 9-5 M12 13v9 M7.5 5.5l9 5V15',
         terminal:'m5 6 6 6-6 6m8 0h7',
         sliders:'M3 6h5m4 0h9M3 17h10m4 0h4M8 4v4h4V4Zm5 11v4h4v-4Z',
         box:'M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5m-9 5v10',
@@ -6741,7 +6803,7 @@ function createStructureView(isStale,materials,display,walkPanel){
         const close=add('button','link',t('cd86'),head);
         close.onclick=()=>{hideTip();canvas.focus({preventScroll:true});};
         if(b.t==='noteblock'){
-            add('div','',t('blockSound',{name:INSTRUMENT_SOUND_MAP[b.ins]||RS_INS_JAVA_NAMES[b.ins]}));
+            add('div','',t('blockSound',{name:instrumentLabel(b.ins)}));
             add('div','',t('blockPitch',{pitch:getNoteName(b.note+RS_KEY_MIN),n:b.note}));
         }
         const seq=b.index!=null?t('blockPosition',{n:b.index+3})+' · ':'';
@@ -6771,7 +6833,7 @@ function createStructureView(isStale,materials,display,walkPanel){
         }
         if(!player)outlineBlock(b);
         let title=t(b.t==='solid'?'support':b.t);
-        if(!select&&b.t==='noteblock')title+=' · '+RS_INS_JAVA_NAMES[b.ins]+' / '+getNoteName(b.note+RS_KEY_MIN)+' ('+b.note+')';
+        if(!select&&b.t==='noteblock')title+=' · '+instrumentLabel(b.ins)+' / '+getNoteName(b.note+RS_KEY_MIN)+' ('+b.note+')';
         if(b.t==='instrument')title+=' · '+RS_INS_BLOCKS[b.ins].java.replace('minecraft:','');
         if(b.block)title+=' · '+b.block.replace('minecraft:','');
         if(b.delay)title+=' · '+b.delay+' rt';
@@ -7078,7 +7140,7 @@ function initStudio(){
     const hasScore=()=>currentNotes.length>0;
     const edition=()=>document.getElementById('targetPlatform').value;
     const mobile=matchMedia('(max-width:720px)');
-    const hasBuild=()=>currentGoal()!=='media'&&!isTextExport()&&(hasScore()||sample);
+    const hasBuild=()=>!isMusicGoal()&&!isTextExport()&&(hasScore()||sample);
     let view='',buildView='waterfallWrapper',sample=false,scene,stale=false,renderTimer=0;
     let lastFile=null,lastGoal='',desktopCollapsed=false;
     initLandscape();
@@ -7201,10 +7263,10 @@ function initStudio(){
         el('resultBar').hidden=empty;
         el('panelToggle').hidden=empty;
         el('paramBox').hidden=empty;
-        el('generate').hidden=!empty||currentGoal()==='media';
-        el('views').hidden=sample||currentGoal()==='media';
+        el('generate').hidden=!empty||isMusicGoal();
+        el('views').hidden=sample||isMusicGoal();
         el('mediaFormat').hidden=currentGoal()!=='media';
-        if(currentGoal()==='media'){
+        if(isMusicGoal()){
             el('waterfallWrapper').setAttribute('role','region');
             el('waterfallWrapper').setAttribute('aria-label',t('rollView'));
             el('waterfallWrapper').removeAttribute('aria-labelledby');
@@ -7249,7 +7311,7 @@ function initStudio(){
     }
     el('chooseFile').onclick=el('sourceBox').onclick=el('replaceScore').onclick=()=>el('fileInput').click();
     function generate(){
-        if(currentGoal()==='media')return;
+        if(isMusicGoal())return;
         if(document.activeElement instanceof HTMLInputElement)document.activeElement.blur();
         if(isTextExport()){
             if(hasScore()){viewUI('outputBox');return;}
@@ -7325,9 +7387,9 @@ function initStudio(){
         el('fileInput').files=e.dataTransfer.files;
         el('fileInput').dispatchEvent(new Event('change',{bubbles:true}));
     });
-    for(const [button,dialog] of [['prefs','preferences'],['openLibrary','library'],['publish','uploadDialog'],['news','updateModal']]){
+    for(const [button,dialog] of [['prefs','preferences'],['openLibrary','library'],[null,'uploadDialog'],['news','updateModal']]){
         const d=el(dialog);
-        el(button).onclick=()=>{
+        if(button)el(button).onclick=()=>{
             d.showModal();
             if(dialog==='updateModal'&&!annLoaded&&!annLoading)annLoad(true);
             if(dialog==='library')openLibrary();
@@ -7368,11 +7430,15 @@ function initStudio(){
         }else if(e.key.toLowerCase()==='f'&&view==='modelView'&&e.target!==el('scene'))el('fit').click();
     });
     function publish(){
-        const canPost=hasScore()&&currentFileOrigin==='local'&&apiOnline;
-        const canShare=hasScore()&&!!currentSongId;
-        el('publish').hidden=!canPost;
-        el('shareBtn').hidden=!canShare;
-        el('publishGroup').hidden=!canPost&&!canShare;
+        const btn=el('shareBtn'),local=currentFileOrigin==='local';
+        btn.hidden=!hasScore()||!(local?apiOnline:currentSongId);
+        if(btn.hidden)return;
+        if(local)btn.setAttribute('aria-haspopup','dialog');
+        else btn.removeAttribute('aria-haspopup');
+        const label=t(local?'submitScore':btn.classList.contains('copied')?'3887':'4f85');
+        btn.querySelector('span').textContent=label;
+        btn.title=label;
+        btn.setAttribute('aria-label',label);
     }
     function time(tick){
         const s=Math.max(0,Math.floor(tick*previewTimePerTick/1000));
@@ -7491,43 +7557,88 @@ function initStudio(){
     el('speedValue').onclick=()=>{el('previewSpeed').value=1;updateSpeed();};
 
     function exportType(){
+        if(currentGoal()==='mini')return 'mini';
         if(currentGoal()==='media')return mediaFormat();
         if(isTextExport())return 'text';
         const prefix=currentGoal()==='rs'?'rs_':'';
         if(edition()==='java')return prefix+'structure_java';
         return prefix+(el('structureFormat').value==='world'?'mcworld':'structure_be');
     }
+    const miniDefaults={miniStyle:'default',miniSpan:'auto',miniPerRow:'20'};
+    for(const [dest,src] of [['miniSpan','rsRowLen'],['miniPerRow','rsNotesPerRow']]){
+        for(const entry of el(src).options)el(dest).add(new Option(entry.textContent,entry.value));
+    }
+    MiniWorldCircuit.voices.forEach((v,i)=>{
+        const label=document.createElement('label'),select=document.createElement('select');
+        label.append(document.createElement('span'),select);select.id='miniVoice'+i;miniDefaults[select.id]=String(v);
+        for(let family=0;family<3;family++){
+            const group=document.createElement('optgroup');select.append(group);
+            for(let slot=0;slot<8;slot++)group.append(new Option('',String(family*8+slot)));
+        }
+        el('miniVoiceList').append(label);
+    });
+    el('miniVoiceReset').onclick=()=>{MiniWorldCircuit.voices.forEach((v,i)=>{el('miniVoice'+i).value=String(v);});outputUI();};
+    for(const [id,value] of Object.entries(miniDefaults)){
+        el(id).value=value;el(id).onchange=outputUI;
+    }
+    function updateMiniUI(mini){
+        el('miniOptions').hidden=!mini;
+        const classic=el('miniStyle').value==='nbs';el('miniSpanWrap').hidden=classic;el('miniPerRowWrap').hidden=!classic;
+        if(mini){
+            el('miniSpan').options[0].textContent=t('automatic');
+            const types=t('miniVoiceTypes').split('|');
+            const active=new Set(scores.view?.score?.notes.map(n=>effectiveInstrument(n.instrument,previewHarpOnly)));
+            MiniWorldCircuit.voices.forEach((_,i)=>{
+                const select=el('miniVoice'+i),label=select.parentElement;label.hidden=active.size>0&&!active.has(i);
+                if(select.lang===LANG)return;
+                select.lang=LANG;label.firstChild.textContent=instrumentLabel(i);
+                for(const [family,group] of Array.from(select.children).entries())group.label=types[family];
+                for(const option of select.options)option.textContent=types[Math.floor(option.index/8)]+' · '+option.index%8;
+            });
+        }
+        const readout=el('miniReadout');readout.classList.remove('error');
+        readout.hidden=!mini||!hasScore();
+        if(readout.hidden)return;
+        try{
+            const score=scores.view.score,p=MiniWorldSave.plan(score,miniOptions());
+            readout.textContent=t('miniMapStatus',{n:score.notes.length,peak:p.peak,rows:p.rows,layers:p.layers,size:[p.size[2],p.size[1],p.size[0]+1].join(' × ')});
+        }catch(err){readout.classList.add('error');readout.textContent=t('miniMapLimit');}
+    }
     function outputUI(){
-        const goal=currentGoal(),media=goal==='media',cmd=goal==='cmd',java=edition()==='java';
+        const goal=currentGoal(),media=goal==='media',mini=goal==='mini',cmd=goal==='cmd',java=edition()==='java';
         const selector=el('structureFormat');
         if(formatEdition!==edition()){
             formatEdition=edition();
-            if(!isTextExport())selector.value=goalFormats[formatEdition][media?'cmd':goal];
+            if(!isTextExport())selector.value=goalFormats[formatEdition][isMusicGoal(goal)?'cmd':goal];
         }
         selector.options[1].hidden=selector.options[1].disabled=java;
         selector.options[2].hidden=selector.options[2].disabled=!cmd;
         if(selector.selectedOptions[0].disabled)selector.value='structure';
         selector.disabled=java&&!cmd;
-        el('gameOptions').hidden=media;
+        el('gameOptions').hidden=media||mini;
         el('fileOptions').hidden=!media||mediaFormat()==='nbs';
         el('cmdControl').hidden=!cmd;
         el('rsControl').hidden=el('supportControl').hidden=goal!=='rs';
         el('layoutField').hidden=isTextExport();
-        el('structureStats').hidden=media||isTextExport();
+        el('structureStats').hidden=media||mini||isTextExport();
         el('snapRow').hidden=currentFileType!=='midi'||!hasScore();
         el('shiftRow').hidden=isCompactScore();
         el('soundHint').textContent=el('customSoundInput').disabled?'':t('customHint');
         const type=exportType(),ready=hasScore();
-        const name=ready?exportFileNameFor(type):'';
+        updateMiniUI(mini);
+        const name=ready?(mini?miniFile():exportFileNameFor(type)):'';
         const button=el('exportBtn');
         button.hidden=!ready;
         button.disabled=!ready||button.hasAttribute('aria-busy');
         button.title=el('exportFileName').textContent=name;
         if(!button.hasAttribute('aria-busy'))button.querySelector('span').textContent=ready?
-            t('exportAs',{ext:name.slice(name.lastIndexOf('.'))}):t('saveFile');
+            mini?t('miniMapExport'):t('exportAs',{ext:name.slice(name.lastIndexOf('.'))}):t('saveFile');
         const hint=media?type:selector.value;
         el('cbndOptions').hidden=type!=='cbnd';
-        el('formatHint').textContent=type==='cbnd'?'':t(hint+'Hint')+(goal==='rs'&&currentNotes.some(n=>n.pitch)?' '+t('cbndRedstone'):'');
+        const miniHint=mini?t(el('miniReadout').classList.contains('error')?'miniMapLimit':'miniFreshHint'):'';
+        el('miniScopeNote').textContent=miniHint;
+        el('miniScopeNote').hidden=!mini;
+        el('formatHint').textContent=mini?miniHint:type==='cbnd'?'':t(hint+'Hint')+(goal==='rs'&&currentNotes.some(n=>n.pitch)?' '+t('cbndRedstone'):'');
         el('wavRateRow').hidden=type!=='wav';
         el('exportInfo').hidden=!ready;
         el('blockLayoutHint').hidden=!cmd||isTextExport();
@@ -7639,7 +7750,7 @@ function initStudio(){
         const loaded=hasScore(),newFile=lastFile!==currentFileArrayBuffer,changed=lastGoal!==currentGoal();
         lastFile=currentFileArrayBuffer;lastGoal=currentGoal();
         const fromSample=sample&&loaded;
-        if(loaded||currentGoal()==='media')sample=false;
+        if(loaded||isMusicGoal())sample=false;
         if(newFile) {
             ++chainRenderToken;
             renderedCommands=null;
@@ -7685,7 +7796,7 @@ function initStudio(){
     function localize(){
         refreshControls(false);
         el('wfNoteCount').textContent=t('0cee',{n:waterfallAllNotes.length});
-        if(currentGoal()==='media')el('waterfallWrapper').setAttribute('aria-label',t('rollView'));
+        if(isMusicGoal())el('waterfallWrapper').setAttribute('aria-label',t('rollView'));
         renderedCommands=null;
         if(view==='outputBox')showCommandList();
         layoutDetails();
@@ -7702,9 +7813,9 @@ function initStudio(){
     let commandSound=false;
     el('buildMode').onchange=()=>{
         const goal=currentGoal();
-        if(lastGoal!=='media')goalFormats[formatEdition][lastGoal]=el('structureFormat').value;
+        if(lastGoal&&!isMusicGoal(lastGoal))goalFormats[formatEdition][lastGoal]=el('structureFormat').value;
         if(lastGoal==='cmd')commandSound=document.querySelector('input[name=soundMode][value=custom]').checked;
-        if(goal!=='media')el('structureFormat').value=goalFormats[edition()][goal];
+        if(!isMusicGoal(goal))el('structureFormat').value=goalFormats[edition()][goal];
         if(commandSound&&customSoundAllowed())document.querySelector('input[name=soundMode][value=custom]').checked=true;
         refreshGoal();
     };
@@ -7733,12 +7844,12 @@ function initStudio(){
     });
 
     // 配置按表单中的已知选项和取值校验，曲谱与文件路径不进入配置文件。
-    const selectKeys=['targetPlatform','structureFormat','rsStyle','rsRowLen','rsNotesPerRow','cmdLayout','octaveShift','camera'];
+    const selectKeys=['targetPlatform','structureFormat','rsStyle','rsRowLen','rsNotesPerRow','cmdLayout','octaveShift','camera',...Object.keys(miniDefaults)];
     const switches=['autoRefresh','enableVelocity','enableSnap','softLight','groundToggle','gridToggle','showSupports','axisToggle',...overlayControls];
     const ranges=['previewSpeed','explode','wavSampleRate'];
     let editingConfig=false,applyingConfig=false;
     function settings(){
-        const data={schema:'cb-noteblock/1',buildMode:currentGoal(),mediaFormat:mediaFormat()};
+        const data={schema:'cb-noteblock/1',buildMode:currentGoal(),mediaFormat:mediaFormat(),miniVoiceSlots:8};
         for(const id of selectKeys)data[id]=el(id).value;
         for(const id of switches)data[id]=el(id).checked;
         for(const id of ranges)data[id]=id==='wavSampleRate'?getWavSampleRate():el(id).valueAsNumber;
@@ -7754,7 +7865,18 @@ function initStudio(){
         if(!Object.hasOwn(data,'mediaFormat'))data.mediaFormat='wav';
         if(!Object.hasOwn(data,'wavSampleRate'))data.wavSampleRate=48000;
         for(const id of overlayControls)if(!Object.hasOwn(data,id))data[id]=el(id).checked;
-        if(!['cmd','rs','media'].includes(data.buildMode)||!['wav','nbs','cbnd'].includes(data.mediaFormat))return false;
+        // Convert v7/v8 six-slot indices without changing manually selected sounds.
+        if(!Object.hasOwn(data,'miniVoiceSlots')){
+            for(let i=0;i<16;i++){
+                const k='miniVoice'+i,n=Number(data[k]);
+                if(Object.hasOwn(data,k)&&Number.isInteger(n)&&n>=0&&n<18)data[k]=String(Math.floor(n/6)*8+n%6);
+            }
+            data.miniVoiceSlots=8;
+        }
+        if(data.miniVoiceSlots!==8)return false;
+        for(const k of ['miniClock','miniFormat','miniMode','miniMusic','miniRoot','miniVolume'])delete data[k];
+        for(const [k,v] of Object.entries(miniDefaults))if(!Object.hasOwn(data,k))data[k]=v;
+        if(!['cmd','rs','media','mini'].includes(data.buildMode)||!['wav','nbs','cbnd'].includes(data.mediaFormat))return false;
         if(data.buildMode!=='cmd'&&(data.soundMode==='custom'||data.structureFormat==='text'))return false;
         const keys=Object.keys(settings());
         if(Object.keys(data).length!==keys.length||!keys.every(k=>Object.hasOwn(data,k)))return false;
@@ -7791,7 +7913,7 @@ function initStudio(){
         const custom=data.soundMode==='custom';
         commandSound=custom;
         formatEdition=data.targetPlatform;
-        if(data.buildMode!=='media')goalFormats[formatEdition][data.buildMode]=data.structureFormat;
+        if(!isMusicGoal(data.buildMode))goalFormats[formatEdition][data.buildMode]=data.structureFormat;
         for(const radio of all('input[name=soundMode]'))radio.checked=radio.value===data.soundMode;
         el('customSoundInput').disabled=!custom;
         el('customSoundInput').style.display=custom?'inline-block':'none';

@@ -106,8 +106,38 @@ async function doExportCBND(){
     catch(error){showToast(error.message,'error');}
 }
 
+// Minecraft Wiki: zh.minecraft.wiki/w/音符盒#乐器 · ja.minecraft.wiki/w/音符ブロック#音色
+// Display strings only. Commands, samples and NBS data use the original sound IDs.
+const WF_INSTRUMENT_COLORS=['#3C6B9A','#538359','#A06D6E','#ADAD3C','#996B98','#7C5950','#A5A167','#B13CB1','#658F99','#B1B1B1','#3C8CAB','#B14447','#B06847','#3CB13C','#A53C64','#696969'];
+const instrumentLabels={
+    'zh-CN':['竖琴/钢琴','贝斯','底鼓','小军鼓','踩镲','吉他','长笛','铃铛（钟琴）','管钟','木琴','铁木琴（颤音琴）','牛铃','迪吉里杜管','芯片（方波）','班卓琴','扣弦（电钢琴）'],
+    'zh-TW':['豎琴/鋼琴','貝斯','底鼓','小軍鼓','踩鈸','吉他','長笛','鈴鐺（鐘琴）','管鐘','木琴','鐵木琴（顫音琴）','牛鈴','迪吉里杜管','晶片（方波）','班卓琴','扣弦（電鋼琴）'],
+    ja:['ハープ','コントラバス','バスドラム（キック）','スネアドラム','スティック（ハイハット）','ギター','フルート','ベル','チャイム','木琴','鉄琴','カウベル','ディジュリドゥ','電子音（矩形波）','バンジョー','電子ピアノ（Pling）'],
+    en:['Harp','Bass','Bass Drum','Snare Drum','Hi-hat','Guitar','Flute','Bell','Chime','Xylophone','Iron Xylophone','Cow Bell','Didgeridoo','Bit','Banjo','Pling']
+};
+function instrumentLabel(id){return instrumentLabels[LANG]?.[id]??INSTRUMENT_SOUND_MAP[id]??String(id);}
+function renderInstrumentLegend(instruments){
+    const legend=document.getElementById('wfLegend');
+    legend.replaceChildren();
+    for(const id of instruments){
+        const item=document.createElement('span'),dot=document.createElement('span'),name=document.createElement('span');
+        item.className='legend-item';dot.className='legend-dot';dot.style.backgroundColor=getInstrumentColor(id);
+        name.dataset.instrument=id;name.textContent=instrumentLabel(id);
+        item.append(dot,name);legend.append(item);
+        if(legend.childElementCount===16)break;
+    }
+    if(!legend.childElementCount)legend.textContent=t('12bd');
+}
+function refreshInstrumentLabels(){
+    for(const el of document.querySelectorAll('[data-instrument]')){
+        const name=instrumentLabel(el.dataset.instrument);
+        if(el.id==='homePiano')el.setAttribute('aria-label',name);
+        else el.textContent=name;
+    }
+    for(const el of document.querySelectorAll('[data-harp-only]'))el.textContent=soundModeLabel('harp');
+}
 function soundModeLabel(mode){
-    if(mode==='harp')return 'Harp Only';
+    if(mode==='harp')return LANG==='ja'?'ハープのみ':LANG==='en'?'Harp Only':(LANG==='zh-TW'?'僅':'仅')+instrumentLabel(0);
     if(mode==='custom')return t('99eb');
     return t(mode==='similar'?'4446':'3a2e');
 }

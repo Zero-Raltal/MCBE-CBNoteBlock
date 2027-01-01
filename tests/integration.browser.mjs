@@ -98,7 +98,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
         assert.equal(await page.inputValue('#cbnd_songAuthor'),'制谱');
         assert.deepEqual(await save(),linked);
         assert.equal(await page.evaluate(()=>new Set(scores.commandsFor('bedrock').filter(c=>!c.isLoop).map(c=>c.pitch)).size),4);
-        if(studio)await page.click('#publish');
+        if(studio)await page.click('#playMenu + #shareBtn[aria-haspopup=dialog]');
         await page.selectOption('#apiUploadLicenseType','4');await page.click('#apiUploadBtn');
         await page.waitForFunction(()=>document.getElementById('apiUploadStatus').textContent.includes('不一致'));
         assert.equal(checks.length,0);
@@ -131,7 +131,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
             assert.notEqual(hash(download),digest);
             await input(page,download,name+'.cbnd');
             await page.waitForFunction(n=>currentFile?.name===n,name);
-            if(studio)await page.click('#publish');
+            if(studio)await page.click('#playMenu + #shareBtn[aria-haspopup=dialog]');
             await page.fill('#apiUploadName','Title '+i);
             await page.click('#apiUploadBtn');
             await page.waitForFunction(()=>!document.getElementById('apiUploadBtn').disabled&&!!document.getElementById('apiUploadStatus').textContent);
@@ -395,7 +395,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
                 window.identity=currentFile;
                 seekToTick(2);
             });
-            if(studio)await page.click('#publish');
+            if(studio)await page.click('#playMenu + #shareBtn[aria-haspopup=dialog]');
             await page.fill('#apiUploadName','Draft.v2');
             await page.selectOption('#apiUploadSourceType','2');
             await page.selectOption('#apiUploadLicenseType','3');
@@ -432,7 +432,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
             await verify(other);
             await mode(page,'multi');
             const bytes=await verify('multi');
-            if(studio)await page.click('#publish');
+            if(studio)await page.click('#playMenu + #shareBtn[aria-haspopup=dialog]');
             await page.click('#apiUploadBtn');
             await page.waitForFunction(()=>document.getElementById('apiUploadStatus').textContent.includes('9876'));
             const submitted=Buffer.from(codec.encodeV2({...codec.decodeV2(bytes),songName:'Draft.v2'}));
@@ -508,7 +508,7 @@ for(const file of ['dev.html','index.html','classic/dev.html','classic/index.htm
         const studioPage=!file.startsWith('classic/');
         await input(page,pulses(4),'Before.mid');
         await page.waitForFunction(()=>currentFile?.name==='Before');
-        if(studioPage)await page.click('#publish');
+        if(studioPage)await page.click('#playMenu + #shareBtn[aria-haspopup=dialog]');
         await page.fill('#apiUploadName','Before');
         await page.selectOption('#apiUploadSourceType','2');
         await page.selectOption('#apiUploadLicenseType','3');

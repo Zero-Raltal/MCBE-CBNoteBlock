@@ -112,7 +112,7 @@ function resetSongShare(){
     shareBtnTimer=null;
     const btn=document.getElementById('shareBtn');
     btn.classList.remove('copied');
-    btn.textContent=t("4f85");
+    (btn.querySelector('span')||btn).textContent=t("4f85");
     const modal=document.getElementById('shareModal');
     if(!modal.classList.contains('hidden'))closeShareCard(modal);
     document.getElementById('shareCard').replaceChildren();

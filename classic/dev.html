@@ -593,7 +593,7 @@
                 <span class="seg">
                     <label><input type="radio" name="soundMode" value="multi" checked> <span data-i18n="3a2e">默认映射</span></label>
                     <label><input type="radio" name="soundMode" value="similar"> <span data-i18n="4446">相似映射</span></label>
-                    <label><input type="radio" name="soundMode" value="harp"> Harp Only</label>
+                    <label><input type="radio" name="soundMode" value="harp"> <span data-harp-only>Harp Only</span></label>
                     <label><input type="radio" name="soundMode" value="custom"> <span data-i18n="99eb">自定义音色</span></label>
                 </span>
                 <input type="text" id="customSoundInput" value="note.pling" maxlength="64" disabled style="display:none;">
@@ -979,6 +979,7 @@ function setLanguage(v){
 }
 // 语言变化只刷新已显示的数据。未完成的分批渲染会自动使用最新语言。
 function refreshLanguageUI(){
+    refreshInstrumentLabels();
     renderAudioSampleStatus();
     document.getElementById('playBtn').innerHTML=isPlaying?(ICON_PAUSE+' '+t("44f9")):(ICON_PLAY+' '+t("29ab"));
     document.getElementById('stopBtn').innerHTML=ICON_STOP+' '+t("4b7f");
@@ -1490,7 +1491,8 @@ function renderResults(notes,songLength,songName,octaveShift,harpOnly,timePerTic
 }
 let lastCompilation=null;
 function renderScoreStats(){
-    const {options,notes,instrumentNames,songName}=lastCompilation;
+    const {options,notes,instruments,songName}=lastCompilation;
+    const instrumentNames=instruments.map(instrumentLabel).join(', ');
     const {platform,octaveShift}=options;
     const name=notes===currentNotes?displaySongName(currentFileType,songName):songName;
     const durationSec=(previewSongLength*previewTimePerTick/1000).toFixed(1);
@@ -1512,8 +1514,7 @@ function renderScore(notes,songLength,songName,timePerTick,options,compiled){
     updateProgressVisual(0);
     wavProgressReset();
     const instruments=[...new Set(notes.map(n=>n.instrument))];
-    const instrumentNames=instruments.map(id=>INSTRUMENT_SOUND_MAP[id]||id).join(', ');
-    lastCompilation={notes,options,prepared:result.prepared,songName,instrumentNames};
+    lastCompilation={notes,options,prepared:result.prepared,songName,instruments};
     applyCompiledCommands(result,true);
     syncPreviewControls();
     ensureAudioChain();
@@ -1784,6 +1785,7 @@ document.getElementById('copyAll').addEventListener('click',()=>{
 // K 页面初始化
 window.addEventListener('DOMContentLoaded',function(){
     applyI18n();
+    refreshInstrumentLabels();
     initLangSelect();
     window.addEventListener('error',function(ev){
         if(!ev||!ev.message)return;
@@ -1821,7 +1823,7 @@ window.addEventListener('DOMContentLoaded',function(){
         modal.classList.add('hidden');
         document.body.style.overflow='';
     });
-    if(typeof initShareUi==='function')initShareUi();
+    initShareUi();
     cachedOctaveShift=parseInt(document.getElementById('octaveShift').value)||0;
     refreshScoreboardExamples();
     elProgressFill=document.getElementById('progressFill');
@@ -1854,7 +1856,6 @@ window.addEventListener('DOMContentLoaded',function(){
 // L 瀑布图
 // L.1 瀑布图常量与状态
 const WF_BASE_HEIGHT=220;
-const WF_INSTRUMENT_COLORS=['#3C6B9A','#538359','#A06D6E','#ADAD3C','#996B98','#7C5950','#A5A167','#B13CB1','#658F99','#B1B1B1','#3C8CAB','#B14447','#B06847','#3CB13C','#A53C64','#696969'];
 function getInstrumentColor(id){return WF_INSTRUMENT_COLORS[id%WF_INSTRUMENT_COLORS.length]||'#888888';}
 let waterfallCtx=null,waterfallCanvas=null,waterfallWidth=0,waterfallHeight=WF_BASE_HEIGHT,waterfallRafId=null,waterfallAllNotes=[],waterfallWindowTicks=10,resizeObserver=null,waterfallMinKey=0,waterfallMaxKey=127,waterfallBuckets=new Map(),waterfallNeedsDraw=false,waterfallDisplayTick=null,lowPerformanceMode=false,dropStatEnabled=true,dropStatAccum=0,dropStatLastCheck=0;
 const LOW_PERF_DROP_THRESHOLD=5;
@@ -1886,16 +1887,7 @@ function initWaterfall(notes,songLength){
     canvas.style.width=displayWidth+'px';
     canvas.style.height=WF_BASE_HEIGHT+'px';
     waterfallWidth=displayWidth;
-    const legendEl=document.getElementById('wfLegend');
-    if(legendEl&&waterfallAllNotes.length>0){
-        const uniqueInstruments=[...new Set(waterfallAllNotes.map(n=>n.instrument))].slice(0,16);
-        legendEl.innerHTML=uniqueInstruments.map(id=>{
-            const name=INSTRUMENT_SOUND_MAP[id]||id;
-            const color=getInstrumentColor(id);
-            return`<span class="legend-item"><span class="legend-dot" style="background:${color};"></span>${name}</span>`;
-        }).join('');
-        if(uniqueInstruments.length===0)legendEl.innerHTML='<span style="color:var(--text-muted);font-size:11px;">'+t("3a25")+'</span>';
-    }else if(legendEl)legendEl.innerHTML='<span data-i18n="12bd" style="color:var(--text-muted);font-size:11px;">'+t("12bd")+'</span>';
+    renderInstrumentLegend(new Set(waterfallAllNotes.map(n=>n.instrument)));
     const noteCountEl=document.getElementById('wfNoteCount');
     if(noteCountEl)noteCountEl.textContent=t("0cee",{n:waterfallAllNotes.length});
     drawWaterfall();
@@ -2797,10 +2789,7 @@ document.addEventListener('pointerdown',function(e){
 // T 导出下拉框与按钮
 function visibleCompilation(){return lastCompilation;}
 function currentCommandPlatform(){return document.querySelector('input[name="targetPlatform"]:checked').value;}
-// T.3 各导出的具体实现
-// 下载与投稿共用一份编码入口，始终从基岩版分组写出。
-function buildCurrentCBNDBytes(){return scoreCBND();}
-// T.3.1 导出为 NBS（音符工程文件）
+// T.3 导出为 WAV
 async function doExportWAV(){
     if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
     const btn=document.getElementById('exportBtn');

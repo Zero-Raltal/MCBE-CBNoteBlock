@@ -110,7 +110,8 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
         }
         const note=await inspect('noteblock');
         const text=await page.innerText('#blockTip');
-        assert.ok(text.includes(note.ins)&&text.includes(`点击 ${note.note} 次`),text);
+        const name={harp:'竖琴/钢琴',xylophone:'木琴',iron_xylophone:'铁木琴（颤音琴）',bell:'铃铛（钟琴）',chime:'管钟'}[note.ins];
+        assert.ok(name&&text.includes(`音色：${name}`)&&text.includes(`点击 ${note.note} 次`),text);
         await page.click('#blockTip .tip-seek');
         await page.waitForFunction(()=>['noteblock','wire','repeater'].every(type=>[...drawn.active].some(i=>drawn.geo.blocks[i].t===type)));
         assert.equal(await page.evaluate(()=>previewCurrentTick),note.tick);

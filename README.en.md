@@ -94,6 +94,10 @@ Use **Choose a file** under **Open a score**, or drop a `.mid`, `.midi`, `.nbs` 
 
 **Commands** and **Redstone** share the game edition setting. Choose **Commands** for the scoreboard, velocity grouping and custom Bedrock sounds. **Redstone** offers circuit styles and support materials. **Convert** lets you choose a file type directly. Only WAV offers a sample rate. CBND v2 preserves original keys and fine pitch in cents. Playback, WAV and commands support fine pitch; redstone note blocks do not.
 
+**Mini World** exports a standalone ZIP directly. Default and NBS Classic share a single folded structure with a button at (0, 9, 2). Choose from 24 settings across drums, electronic and mixed instruments. The 16 default mappings are player-calibrated. The description lists the license, duration, ticks and notes. The v9 thumbnail format was confirmed in-game. Do not open v1–4 music maps.
+
+See [implementation notes and validation (Chinese)](docs/mini-world.md).
+
 - **Platform**
   - **BE 1.19+** – Bedrock command syntax, supports custom sounds.
   - **JE 1.13+** – Java command syntax, uses `minecraft:block.note_block.*`.
@@ -205,7 +209,7 @@ Only `index.html` is needed for offline use. The [HTTP contract](docs/library-ap
 
 ### Community upload
 
-While the service is online, select **Submit to library** next to **Score** to submit a local file. On phones, open the options panel at the top left first. For a library song, the same area lets you copy a share link. Opening a link loads the song and any included settings. Press Play when you're ready to listen.
+In Studio, use **Submit to library** at the right end of the playback bar to submit a local file while online. For a library song, the same button becomes **Share** and copies a link. Narrow screens show upload and link icons. Opening a link loads the song and any included settings. Press Play when you're ready to listen.
 
 - Choose a source type and license. By default, derivative works and reposts require a source description. It is optional for original works and works based on public domain material. Switching types preserves your text.
 - A blank optional field omits the `source` parameter. When you enter a source, the page trims surrounding whitespace and sends it with the score.
