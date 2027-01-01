@@ -65,8 +65,6 @@
         .modal-box h1{font-size:1.35rem;letter-spacing:-.03em;margin-bottom:2px}
         .modal-box h2{font-size:1rem}
         .modal-box h3{text-align:left;font-size:.95rem;font-weight:400;line-height:1.6;margin:8px 0}
-        .modal-close-btn{background:var(--ink);color:var(--sheet);border-color:var(--ink);padding:8px 22px;font-size:.8125rem;margin:12px 0 0}
-        .modal-close-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
         .ann-subtitle{margin:6px 0 14px}
         .ann-item{padding:14px 0}
         .ann-item+.ann-item{border-top:1px solid var(--rule)}
@@ -100,7 +98,6 @@
         .share-card .playlist-item:hover:where(html:not(.touch-ui) *){border-color:var(--rule);background:var(--sheet)}
         .share-params-note{margin:0 0 12px;padding:7px 10px;border:1px solid var(--rule);background:var(--wash);color:var(--ink);font-size:.75rem;line-height:1.5}
         .share-params-note.hidden{display:none}
-        .share-modal-box .modal-close-btn{display:block;width:100%;margin-top:14px}
         #loadingOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--paper);color:var(--ink);z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .18s linear;pointer-events:all}
         #loadingOverlay.hidden{opacity:0;pointer-events:none}
         #loadingOverlay svg{width:min(60%,400px);height:auto;display:block}
@@ -110,13 +107,11 @@
         @keyframes dotPulse{0%,15%,85%,100%{opacity:0}30%,70%{opacity:1}}
         body.loading{overflow:hidden;height:100vh;overscroll-behavior:none;touch-action:none}
         body.dragging,body.dragging *{user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;cursor:default!important}
-        .import-modal-box{position:relative;width:fit-content;max-width:calc(100vw - 40px);padding:44px 20px 20px;text-align:center}
-        .import-close-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;margin:0;font-size:.8125rem;line-height:1;background:transparent;color:var(--ink);border:1px solid var(--ink)}
-        .import-close-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--ink);color:var(--sheet)}
-        #importCanvas{display:block;width:min(70vw,280px);height:min(70vw,280px);margin:0 auto 18px;border-radius:0;border:1px solid var(--rule);cursor:pointer;touch-action:manipulation}
+        #manualImport{position:absolute;inset:0;display:flex;align-items:center;justify-content:safe center;flex-direction:column;gap:16px;padding:12px;overflow:auto;overscroll-behavior:contain;container-type:size}
+        #importCanvas{display:block;flex:none;margin-top:auto;width:min(100cqw,clamp(142px,100cqh - 114px,380px));aspect-ratio:1;height:auto;border-radius:6px;cursor:pointer;touch-action:manipulation}
         .import-nav{display:flex;gap:10px;justify-content:center}
-        .import-nav-btn{min-width:88px;padding:7px 18px;margin:0;font-size:.8125rem;background:transparent;color:var(--ink);border:1px solid var(--ink)}
-        .import-nav-btn:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--ink);color:var(--sheet)}
+        #importReset{margin-top:auto;min-height:38px;flex:none;padding:6px 12px;gap:6px;font-size:12px}
+        .import-nav-btn{min-width:100px;min-height:40px;font-size:13px}
         .import-nav-btn:disabled{opacity:.3;cursor:not-allowed}
         #audioWarning{position:fixed;bottom:clamp(100px,16vh,156px);left:50%;transform:translateX(-50%);z-index:99985;
             max-width:min(480px,92vw);width:max-content;background:#312917;color:#ffe4ad;border:1px solid #82693a;
@@ -363,6 +358,12 @@
         #resultBar{height:var(--bar-height);padding:6px 9px;position:fixed;z-index:17;top:var(--bar-top);left:var(--left);right:var(--inset)}
         #resultBar:has(#displayMenu[open]){z-index:18}
         .mode-switch{gap:4px;padding:0}
+        #views{flex:none}
+        @media(max-width:570px){
+            #views{flex:1}
+            #views button{flex:1 1 auto;min-width:0}
+            html[lang=ja] #views button{font-size:11px;padding-inline:3px}
+        }
         .mode-switch button{font-weight:500;padding:6px 12px;background:transparent;border:0;color:var(--ink-2);border-radius:0}
         .mode-switch button:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--raised);color:var(--ink)}
         .mode-switch [aria-selected=true],.mode-switch [aria-selected=true]:hover:where(html:not(.touch-ui) *):not(:disabled){
@@ -567,10 +568,12 @@
             .upload-row select,dialog .field select,#paramBox select{min-height:34px}
             #camera,#speedPreset{min-height:28px}
         }
-        @media(min-width:400px) and (max-height:480px){
-            .import-modal-box{display:flex;align-items:center;gap:14px;padding:12px}
-            #importCanvas{--side:min(280px,calc(100vw - 180px),calc(86dvh - 28px));width:var(--side);height:var(--side);margin:0}
-            .import-nav{flex-direction:column;padding-top:36px}
+        @media(min-width:400px) and (max-height:510px){
+            #manualImport{display:grid;grid-template-rows:1fr auto auto 1fr;grid-template-columns:minmax(100px,340px) auto;gap:0 14px;padding:4px 8px}
+            #importCanvas{grid-row:1/-1;margin:0;width:100%;height:min(100cqh,260px)}
+            .import-nav{grid-row:2;gap:6px}
+            #importReset{grid-row:3;justify-self:center;margin-top:8px}
+            .import-nav-btn{padding-inline:6px;min-width:0}
         }
         @media(min-width:520px) and (max-height:480px){
             #uploadDialog{padding:10px 16px}
@@ -580,7 +583,6 @@
             .upload-foot{margin-top:10px}
         }
         .cmd-block,.toast{border-radius:9px}
-        .modal-box .modal-close-btn{border-radius:9px}
         #toastStack{bottom:105px}
         body:has(#modelView.walking #walkHud.touch) #toastStack{top:min(30dvh,calc(var(--dock) + 145px));bottom:auto;flex-direction:column}
 
@@ -707,7 +709,6 @@
             .workspace:has(#goalMini:checked):not(.sample) #resultBar{display:none}
             #wfDuration{display:inline;white-space:nowrap;font-variant-numeric:tabular-nums}
             .workspace.sample #cameraTools #snapshot{display:none}
-            #commandTools #importToGameBtn{padding-inline:6px}
             #outputBox button{font-size:11px;padding:4px 7px}
             .transport{gap:5px}
             :is(#playMenu summary,#shareBtn){padding:5px 7px}
@@ -721,7 +722,6 @@
             #panelToggle span{display:none}
             #views button{padding-inline:4px}
             html[lang=en] #views button{font-size:10.5px}
-            html[lang=en] #commandTools #importToGameBtn{padding-inline:4px}
             .mode-switch{gap:1px}
             #exportBtn{padding-inline:7px;font-size:11.5px}
             .top-actions{gap:0}
@@ -1077,9 +1077,8 @@
             .inspector :is(button:not(.link),select,input:not([type=radio],[type=checkbox])),
             .popover-body :is(button,select,input:not([type=checkbox])),dialog:not(#library) :is(button,select),
             .modal-box button,#homeNewsAction,#library :is(.icon-btn,#shuffleSongs,#apiSortField,.library-jump button,#playlistJump){min-height:40px}
-            .dialog-title .icon-btn,#library .icon-btn,.import-close-btn{min-width:40px}
+            .dialog-title .icon-btn,#library .icon-btn{min-width:40px}
             #library #clearSearch{min-height:36px;min-width:38px;right:1px}
-            .import-close-btn{top:3px;right:4px}
             .toast-close{min-width:38px;min-height:38px;margin:-9px -10px -9px 0}
             .inspector .link,.source-footer a{min-height:36px;margin-block:-7px}
             .inspector label.check,.popover-body label.check{min-height:40px;margin-block:1px;border-radius:7px}
@@ -1146,22 +1145,14 @@
         </div>
     </div>
 </dialog>
-<div id="importModal" class="modal-overlay hidden" role="dialog" aria-modal="true" data-i18n-aria="placeManually">
-    <div class="modal-box import-modal-box">
-        <button id="importCloseBtn" class="import-close-btn" aria-label="关闭" data-i18n-aria="cd86">✕</button>
-        <canvas id="importCanvas" width="280" height="280" role="button" tabindex="0"></canvas>
-        <div class="import-nav">
-            <button id="importPrevBtn" class="import-nav-btn" data-i18n-aria="previousCommand">《 </button>
-            <button id="importNextBtn" class="import-nav-btn" data-i18n-aria="nextCommand"> 》</button>
-        </div>
-    </div>
-</div>
 <div id="shareModal" class="modal-overlay hidden" role="dialog" aria-modal="true" data-i18n-aria="eea0">
     <div class="modal-box share-modal-box">
-        <h2 data-i18n="eea0">此链接分享的歌曲</h2>
+        <div class="dialog-title">
+            <h2 data-i18n="eea0">此链接分享的歌曲</h2>
+            <button id="shareCloseBtn" class="icon-btn" data-i18n-aria="cd86"><i data-icon="close"></i></button>
+        </div>
         <div id="shareCard" class="share-card"></div>
         <div id="shareParamsNote" class="share-params-note hidden" data-i18n="4a14">参数设置已导入</div>
-        <button class="modal-close-btn" id="shareCloseBtn" data-i18n="85e4">确定</button>
     </div>
 </div>
 <div class="studio">
@@ -1473,6 +1464,7 @@
                 <button id="tabNotes" role="tab" aria-controls="waterfallWrapper" aria-selected="true"><i data-icon="wave"></i><span data-i18n="rollView"></span></button>
                 <button id="tab3d" role="tab" aria-controls="modelView" tabindex="-1" aria-selected="false"><i data-icon="box"></i><span data-i18n="view3d"></span></button>
                 <button id="tabCode" role="tab" aria-controls="outputBox" tabindex="-1" aria-selected="false"><i data-icon="terminal"></i><span data-i18n="commandsView"></span></button>
+                <button id="tabImport" role="tab" aria-controls="manualImport" tabindex="-1" aria-selected="false"><i data-icon="clipboard"></i><span data-i18n="placeManually"></span></button>
             </nav>
             <div id="mediaFormat" class="mode-switch" role="radiogroup" data-i18n-aria="format" hidden>
                 <label><input type="radio" name="mediaFormat" id="asWav" value="wav" checked><i data-icon="wave"></i><span>WAV</span></label>
@@ -1480,9 +1472,6 @@
                 <label><input type="radio" name="mediaFormat" id="asCbnd" value="cbnd"><i data-icon="sequence"></i><span>CBND</span></label>
             </div>
             <button id="exitSample" hidden><i data-icon="back"></i><span data-i18n="endDemo"></span></button>
-            <div id="commandTools" class="tool-row">
-                <button id="importToGameBtn" data-i18n="placeManually"></button>
-            </div>
             <div id="rollTools" class="tool-row"><span id="rollStats"><span id="rollCounts"></span> <span id="rollDuration"></span></span></div>
             <div class="tool-row" id="cameraTools" role="group" data-i18n-aria="display">
                 <span id="previewStatus" role="status" hidden></span>
@@ -1541,6 +1530,14 @@
         </div>
         <button id="layoutWarning" class="glass-bar" aria-controls="inspector" hidden></button>
         <main id="inputBox" class="stage">
+            <section id="manualImport" role="tabpanel" aria-labelledby="tabImport" class="panel" hidden>
+                <canvas id="importCanvas" width="280" height="280" role="button" tabindex="0"></canvas>
+                <div class="import-nav">
+                    <button id="importPrevBtn" class="import-nav-btn" data-i18n="previousCommand"></button>
+                    <button id="importNextBtn" class="import-nav-btn" data-i18n="nextCommand"></button>
+                </div>
+                <button id="importReset" type="button" class="link" disabled><i data-icon="reset"></i><span data-i18n="resetCopyProgress"></span></button>
+            </section>
             <section id="outputBox" role="tabpanel" aria-labelledby="tabCode" class="panel" hidden>
                 <details id="setupCommands" open>
                     <summary data-i18n="setupCommands"></summary>
@@ -1706,7 +1703,7 @@
     <header class="library-top">
         <div class="library-width">
             <div class="library-name">
-                <button id="closePlaylistBtn" class="icon-btn" data-close data-i18n-title="backToStudio" data-i18n-aria="backToStudio" autofocus><i data-icon="back"></i></button>
+                <button id="closePlaylistBtn" class="icon-btn" data-close data-i18n-title="backToStudio" data-i18n-aria="backToStudio" autofocus><i data-icon="close"></i></button>
                 <h2 id="libraryTitle" data-i18n="library"></h2>
                 <span id="libraryTotal"></span>
             </div>
@@ -1927,7 +1924,9 @@ const STUDIO_WORDS={
     findCmd:['Number, instrument or command','搜索编号、乐器或指令','搜尋編號、樂器或指令','番号・楽器・コマンドを検索'],
     noCommands:['No matching commands','没有匹配的指令','找不到相符的指令','一致するコマンドはありません'],
     copyChain:['Copy all chains','复制全部连锁','複製全部連鎖','一括コピー'],
-    placeManually:['Guided copy','逐条复制','逐條複製','個別コピー'],
+    placeManually:['Manual import','手动导入','手動匯入','手動インポート'],
+    resetCopyProgress:['Reset copy progress','重置复制进度','重設複製進度','コピー進捗をリセット'],
+    importComplete:['All copied · Copy again','已全部复制 · 点击可再次复制','已全部複製 · 點擊可再次複製','コピー完了 · 再コピー可能'],
     previousCommand:['Previous command','上一条命令','上一條指令','前のコマンド'],
     nextCommand:['Next command','下一条命令','下一條指令','次のコマンド'],
     playOptions:['Playback speed and navigation','试听倍速与跳转','試聽倍速與跳轉','試聴速度と移動'],
@@ -2642,8 +2641,24 @@ function refreshScoreboardExamples(){
 // H.2 仅在查看指令时渲染列表。筛选保留生成时的序号，复制和跳转使用原索引。
 let lastChainCmds=[],renderedCommands=null;
 let chainRenderToken=0,searchDelay=0;
-// 每条指令的复制反馈跟随其所在的指令数组。筛选或导入回滚后按原始行号恢复。
-const copiedCommands=new WeakMap();
+// 其他生成目标暂时没有指令，切回时仍与上一份真正的指令清单比较。
+let progressChain=null,copiedCommands=new Set();
+function resetCopyProgress(){
+    importSeq=0;
+    importCopiedSet=new Set();
+    copiedCommands=new Set();
+    importFlashUntil=0;
+    renderedCommands=null;
+}
+function syncCopyProgress(chain,reparsed){
+    const active=currentGoal()==='cmd';
+    if(reparsed||(active&&progressChain&&progressChain!==chain&&
+        (progressChain.length!==chain.length||chain.some((c,i)=>c.cmd!==progressChain[i].cmd)))){
+        resetCopyProgress();
+    }
+    if(active)progressChain=chain;
+    else if(reparsed)progressChain=null;
+}
 function showCommandList(force=false){
     if(document.getElementById('outputBox').hidden)return;
     if(!force&&renderedCommands===lastChainCmds&&!searchDelay)return;
@@ -2674,7 +2689,7 @@ function showCommandList(force=false){
             item.innerHTML='<div class="cmd-header"><span class="seq-num">'+seq+'</span><b>'+escapeHtml(name)+'</b>'+
                 '<span class="cmd-meta">'+escapeHtml(detail)+'</span><button class="copy-btn" data-idx="'+i+'">'+ICON_COPY+' '+t('658f')+'</button></div>'+
                 '<pre>'+escapeHtml(c.cmd)+'</pre><div class="cmd-ticks">'+escapeHtml(sequence)+' '+seek+escapeHtml(more)+'</div>';
-            if(copiedCommands.get(chain)?.has(i)){
+            if(copiedCommands.has(i)){
                 item.classList.add('copied');
                 const button=item.querySelector('.copy-btn');
                 button.classList.add('copied');
@@ -2769,7 +2784,7 @@ function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=sco
     ensureAudioChain();
     return {renderNotes,effectiveOctaveShift,harpOnly,chainCmds,indexes};
 }
-function renderResults(prepared,songLength,timePerTick){
+function renderResults(prepared,songLength,timePerTick,reparsed){
     const {renderNotes,effectiveOctaveShift,harpOnly,chainCmds,indexes}=prepared;
     lastChainCmds=chainCmds;
     previewNotesByTick=indexes.notesByTick;
@@ -2782,8 +2797,7 @@ function renderResults(prepared,songLength,timePerTick){
     previewCurrentTick=0;
     previewTimePerTick=prepared.msPerTick??timePerTick;
     cachedOctaveShift=effectiveOctaveShift;
-    importSeq=0;
-    importCopiedSet=new Set();
+    syncCopyProgress(chainCmds,reparsed);
     refreshResultViews();
 }
 function refreshResultViews(){
@@ -2801,8 +2815,7 @@ function refreshResultViews(){
         document.getElementById('progressFill').style.width='0%';
     }
     initWaterfall(previewNotes,previewSongLength);
-    if(typeof drawImportCanvas==='function')drawImportCanvas();
-    if(typeof updateImportNav==='function')updateImportNav();
+    updateImportNav();
 }
 // I 文件处理
 // I.3 重新渲染并恢复状态
@@ -2812,9 +2825,9 @@ function updateRenderAndRestoreState(preferred){
     const position=rs===redstonePreview?previewCurrentTick:rs?redstonePosition(previewCurrentTick,sourceMs):
         Math.round(Math.max(0,previewCurrentTick-1)*RS_MS_PER_TICK/sourceMs);
     let reset;
-    if(updateScoreOptions(studioOptions(),({score,compiled})=>{
+    if(updateScoreOptions(studioOptions(),({score,compiled},reparsed)=>{
         const prepared=prepareResults(score.notes,score.loop,compiled);
-        renderResults(prepared,score.songLength,score.timePerTick);
+        renderResults(prepared,score.songLength,score.timePerTick,reparsed);
         reset=studio?.prepareView(preferred);
     },saveScoreState,{resetPlayer:true,position})){
         studio?.updateLayout(reset);
@@ -2934,11 +2947,10 @@ window.addEventListener('DOMContentLoaded',function(){
         if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
         const idx=parseInt(btn.dataset.idx,10);
         const block=document.getElementById(`cmd-block-${idx}`);
-        const chain=lastChainCmds;
-        copyToClipboard(chain[idx].cmd,btn,block).then(done=>{
-            if(!done)return;
-            if(!copiedCommands.has(chain))copiedCommands.set(chain,new Set());
-            copiedCommands.get(chain).add(idx);
+        const copied=copiedCommands;
+        if(!lastChainCmds[idx])return;
+        copyToClipboard(lastChainCmds[idx].cmd,btn,block).then(done=>{
+            if(done)copied.add(idx);
         });
     });
     preloadAllSamples();
@@ -3551,20 +3563,16 @@ function initShareUi(){
         clearTimeout(shareBtnTimer);
         shareBtnTimer=setTimeout(()=>{btn.classList.remove('copied');studio.publish();},2500);
     };
-    const modal=document.getElementById('shareModal');
-    const closeBtn=document.getElementById('shareCloseBtn');
-    const close=()=>closeShareCard(modal);
-    if(closeBtn)closeBtn.addEventListener('click',close);
-    if(modal)modal.addEventListener('click',function(e){if(e.target===this)close();});
+    document.getElementById('shareCloseBtn').onclick=()=>closeShareCard(document.getElementById('shareModal'));
 }
 // 刷新界面期间保留旧曲谱的引用，不复制音符、指令和索引。播放计时器在切换成功后才停止。
 function saveScoreState(){
     const old={lastChainCmds,previewNotes,previewSongLength,previewHarpOnly,previewCurrentTick,
-        previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet};
+        previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet,copiedCommands,progressChain};
     const restoreView=studio?.saveView();
     return ()=>{
         ({lastChainCmds,previewNotes,previewSongLength,previewHarpOnly,previewCurrentTick,
-            previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet}=old);
+            previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet,copiedCommands,progressChain}=old);
         refreshResultViews();
         restoreView?.();
         updateProgressVisual(previewCurrentTick);
@@ -3592,7 +3600,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
         const restore=saveScoreState();
         if(!scores.commit(candidate,()=>{
             if(imported)writeShareParams(imported);
-            renderResults(prepared,score.songLength,score.timePerTick);
+            renderResults(prepared,score.songLength,score.timePerTick,true);
             resetLayout=studio?.prepareView();
         },()=>{
             if(imported)writeShareParams(prior);
@@ -3626,7 +3634,8 @@ function initApiPanel(){
     document.getElementById('apiUploadBox').addEventListener('input',apiEditUploadDraft);
     apiSyncSourceRow();
 }
-// P 复制弹窗
+// P 手动导入
+function importIndex(){return Math.min(importSeq,lastChainCmds.length-1);}
 function initImportCanvas(){
     importCanvas=document.getElementById('importCanvas');
     if(!importCanvas)return;
@@ -3638,32 +3647,28 @@ function initImportCanvas(){
     });
     let copying=false;
     importCanvas.addEventListener('click',async()=>{
-        if(copying||!lastChainCmds?.length)return;
-        if(importCopiedSet.size>=lastChainCmds.length){
-            importCopiedSet.clear();
-            importSeq=0;
-        }else{
-            const idx=importSeq,chain=lastChainCmds;
-            copying=true;
-            try{
-                if(!await copyToClipboard(chain[idx].cmd,null,null)||chain!==lastChainCmds)return;
-            }finally{copying=false;}
-            importCopiedSet.add(idx);
-            if(importSeq===idx)importSeq=(idx+1)%chain.length;
-        }
+        if(copying)return;
+        window.flushScoreboardUpdate?.();
+        const chain=lastChainCmds,idx=importIndex(),copied=importCopiedSet;
+        if(idx<0)return;
+        copying=true;
+        try{
+            if(!await copyToClipboard(chain[idx].cmd)||copied!==importCopiedSet)return;
+        }finally{copying=false;}
+        copied.add(idx);
+        if(importIndex()===idx)importSeq=(idx+1)%chain.length;
         importFlashUntil=performance.now()+150;
         setTimeout(drawImportCanvas,160);
         updateImportNav();
     });
-    resizeImportCanvas();
-    window.addEventListener('resize',resizeImportCanvas);
+    new ResizeObserver(resizeImportCanvas).observe(importCanvas);
 }
 function resizeImportCanvas(){
     if(!importCanvas)return;
     const dpr=window.devicePixelRatio||1;
     const rect=importCanvas.getBoundingClientRect();
-    const w=rect.width||200;
-    const h=rect.height||200;
+    const {width:w,height:h}=rect;
+    if(!w||!h)return;
     importCanvas.width=Math.round(w*dpr);
     importCanvas.height=Math.round(h*dpr);
     drawImportCanvas();
@@ -3716,12 +3721,13 @@ function drawImportCanvas(){
         ctx.fillText(t("5091"),w/2,h/2);
         return;
     }
-    const cx=w/2;
-    const cy=h/2-10;
-    const radius=Math.min(w,h)*0.30;
+    const wide=w>=h*1.8;
+    const cx=wide?h/2:w/2;
+    const cy=h/2-(wide?0:10);
+    const radius=Math.min(w,h)*(wide?0.42:0.30);
     const lineWidth=Math.max(8,Math.min(w,h)*0.05);
-    const allCopied=importCopiedSet.size>=total;
-    const isCurrentCopied=importCopiedSet.has(importSeq);
+    const allCopied=importCopiedSet.size===total;
+    const isCurrentCopied=importCopiedSet.has(importIndex());
     const greyed=allCopied||isCurrentCopied;
     const ringColor=greyed?doneColor:accentColor;
     const numColor=greyed?doneColor:textColor;
@@ -3743,60 +3749,39 @@ function drawImportCanvas(){
     }
     ctx.fillStyle=numColor;
     ctx.font='bold '+Math.round(Math.min(w,h)*0.18)+'px monospace';
-    const seq=lastChainCmds[importSeq].seq;
+    const seq=lastChainCmds[importIndex()].seq;
     ctx.fillText('#'+seq,cx,cy-4,radius*1.65);
     ctx.fillStyle=countColor;
-    ctx.font=Math.round(Math.min(w,h)*0.055)+'px monospace';
-    ctx.fillText(t("79ce",{n:importCopiedSet.size,total:total}),cx,cy+Math.round(Math.min(w,h)*0.13),radius*1.48);
+    ctx.font=Math.max(12,Math.round(Math.min(w,h)*0.055))+'px monospace';
+    const labelX=wide?(w+h)/2:cx;
+    ctx.fillText(t("79ce",{n:importCopiedSet.size,total}),labelX,wide?cy-12:cy+Math.round(Math.min(w,h)*0.13),wide?w-h-8:radius*1.48);
     let hintText;
-    if(allCopied)hintText=t("745c");
+    if(allCopied)hintText=t("importComplete");
     else if(isCurrentCopied)hintText=t("09e3");
     else hintText=t("61ac")+seq;
     importCanvas.setAttribute('aria-label',hintText);
     ctx.fillStyle=hintColor;
-    ctx.font=Math.round(Math.min(w,h)*0.055)+'px monospace';
-    ctx.fillText(hintText,cx,h-Math.round(Math.min(w,h)*0.08),w-12);
+    ctx.fillText(hintText,labelX,wide?cy+12:h-Math.round(Math.min(w,h)*0.08),wide?w-h-8:w-12);
 }
 function updateImportNav(){
     const prev=document.getElementById('importPrevBtn');
     const next=document.getElementById('importNextBtn');
-    if(!lastChainCmds||lastChainCmds.length===0){
-        prev.disabled=true;
-        next.disabled=true;
-        drawImportCanvas();
-        return;
-    }
-    if(importSeq<0)importSeq=0;
-    if(importSeq>=lastChainCmds.length)importSeq=lastChainCmds.length-1;
-    prev.disabled=(importSeq<=0);
-    next.disabled=(importSeq>=lastChainCmds.length-1);
+    const index=importIndex();
+    document.getElementById('importReset').disabled=!importSeq&&!importCopiedSet.size&&!copiedCommands.size;
+    prev.disabled=index<=0;
+    next.disabled=index>=lastChainCmds.length-1;
     drawImportCanvas();
 }
-document.getElementById('importToGameBtn').addEventListener('click',()=>{
-    if(!lastChainCmds||lastChainCmds.length===0){showToast(t("f578"),'warn');return;}
-    const modal=document.getElementById('importModal');
-    openOverlay(modal,importCanvas);
-    resizeImportCanvas();
+document.getElementById('importReset').onclick=()=>{
+    resetCopyProgress();
     updateImportNav();
-});
-document.getElementById('importCloseBtn').addEventListener('click',()=>{
-    closeOverlay(document.getElementById('importModal'));
-});
-document.getElementById('importModal').addEventListener('click',function(e){
-    if(e.target===this)closeOverlay(this);
-});
-document.getElementById('importPrevBtn').addEventListener('click',()=>{
-    if(!lastChainCmds||lastChainCmds.length===0)return;
-    if(importSeq>0)importSeq--;
-    else importSeq=lastChainCmds.length-1;
-    updateImportNav();
-});
-document.getElementById('importNextBtn').addEventListener('click',()=>{
-    if(!lastChainCmds||lastChainCmds.length===0)return;
-    if(importSeq<lastChainCmds.length-1)importSeq++;
-    else importSeq=0;
-    updateImportNav();
-});
+};
+for(const [id,step] of [['importPrevBtn',-1],['importNextBtn',1]]){
+    document.getElementById(id).onclick=()=>{
+        importSeq=importIndex()+step;
+        updateImportNav();
+    };
+}
 // Q.1 命令方块布局与界面提示
 // 结构按 8 × 8 折返，基岩版存档按 16 × 16 折返。坐标统一相对阵列起点。
 function commandGrid(count,width,layout=currentBlockLayout()){
@@ -4595,6 +4580,8 @@ function loadStudioIcons(){
         upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
         convert:'M3 5h16l-3-3M21 19H5l3 3M3 12h3m3-2v4m3-6v8m3-6v4m3-2h3',
         mini:'M3 9l9-4 9 4v9l-9 4-9-4ZM3 9l9 4 9-4M12 13v9M12 6Q12 2 7 2M12 6q1-4 5-4M6 11v3m3-2v4m9-5v3',
+        reset:'M4 5v6h6M4 11a8 8 0 1 1 2 7',
+        clipboard:'M9 5H5v16h14V5h-4M9 3h6v4H9ZM8 13l3 3 5-6',
         terminal:'m5 6 6 6-6 6m8 0h7',
         sliders:'M3 6h5m4 0h9M3 17h10m4 0h4M8 4v4h4V4Zm5 11v4h4v-4Z',
         box:'M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5m-9 5v10',
@@ -7235,7 +7222,6 @@ function initStudio(){
     }
     if(location.pathname.endsWith('/dev.html'))el('classicLink').href='./classic/dev.html';
     el('panelToggle').onclick=togglePanel;
-    el('paramScrim').onclick=()=>collapse(true);
     mobile.addEventListener('change',()=>collapse(mobile.matches||touchWalk||desktopCollapsed));
 
     function defaultView(){
@@ -7248,7 +7234,7 @@ function initStudio(){
         const entering=space.classList.contains('empty')!==empty;
         el('tab3d').hidden=!hasBuild();
         for(const id of overlayControls)el(id).parentElement.hidden=currentGoal()!=='rs';
-        el('tabCode').hidden=currentGoal()!=='cmd'||!loaded;
+        el('tabImport').hidden=el('tabCode').hidden=currentGoal()!=='cmd'||!loaded;
         el('tabNotes').hidden=!loaded;
         const tabs=Array.from(el('views').children);
         const allowed=tabs.filter(btn=>!btn.hidden);
@@ -7287,7 +7273,7 @@ function initStudio(){
         }
         el('exitSample').hidden=!sample;
         el('cameraTools').hidden=!model;
-        el('commandTools').hidden=view!=='outputBox';
+        if(view==='manualImport')updateImportNav();
         el('rollTools').hidden=!roll;
         if(!model){
             scene?.exitWalk();
@@ -7405,11 +7391,9 @@ function initStudio(){
             if(dialog==='library')openLibrary();
         };
         d.querySelector('[data-close]').onclick=()=>d.close();
-        d.addEventListener('click',e=>{
-            if(e.target!==d)return;
-            const r=d.getBoundingClientRect();
-            if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
-        });
+        // The close button owns dismissal, including on touch devices with a back gesture.
+        d.setAttribute('closedby','none');
+        d.addEventListener('cancel',e=>e.preventDefault());
     }
     // 首屏只展示站点的最新公告。完整历史按需打开，不阻挡导入和分享。
     el('updateModal').addEventListener('close',maybeOpenPendingShare);
@@ -7418,22 +7402,17 @@ function initStudio(){
     el('news').hidden=el('homeNews').hidden=noticeDisabled();
     if(!el('homeNews').hidden)annLoad(true);
     document.addEventListener('keydown',e=>{
-        if(document.querySelector('dialog[open]'))return;
-        const modal=document.querySelector('.modal-overlay:not(.hidden)');
-        if(modal){
-            if(e.key==='Escape')modal.querySelector('.modal-close-btn,.import-close-btn')?.click();
-            return;
-        }
+        if(document.querySelector('dialog[open],.modal-overlay:not(.hidden)'))return;
         if(e.key==='Escape'){
             const menu=menus.find(item=>item.open);
             if(menu){menu.open=false;menu.querySelector('summary').focus();return;}
-            if(!el('paramScrim').hidden){collapse(true);el('panelToggle').focus();return;}
+            if(!el('paramScrim').hidden)return;
             if(sample){el('exitSample').click();return;}
         }
         if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){
             e.preventDefault();if(!e.repeat)generate();return;
         }
-        if(e.target.closest('button,a,select,input,summary,textarea,[contenteditable]')||e.ctrlKey||e.altKey||e.metaKey)return;
+        if(e.defaultPrevented||e.target.closest('button,a,select,input,summary,textarea,[contenteditable]')||e.ctrlKey||e.altKey||e.metaKey)return;
         if(e.code==='Space'&&hasScore()){
             e.preventDefault();
             if(!e.repeat)el('playBtn').click();
@@ -7802,7 +7781,7 @@ function initStudio(){
         updateTransport(newFile);
         outputUI();
     }
-    // 语言切换不改变曲谱、播放时钟、逐条复制进度或手动刷新状态。
+    // 语言切换不改变曲谱、播放时钟、手动导入进度或手动刷新状态。
     function localize(){
         refreshControls(false);
         el('wfNoteCount').textContent=t('0cee',{n:waterfallAllNotes.length});

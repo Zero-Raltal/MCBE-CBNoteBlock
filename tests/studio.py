@@ -305,7 +305,7 @@ def check_textures(page):
     chooser.value.set_files(dict(name='probe.mcpack', mimeType='application/zip', buffer=data.getvalue()))
     page.wait_for_selector('#resetTextures')
     assert '5' in page.inner_text('#textureStatus')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     after = download(page, '.png', '#snapshot')
     assert before != after
     drop(page, 'invalid.zip', b'invalid archive')
@@ -316,7 +316,7 @@ def check_textures(page):
     page.click('#displayMenu summary')
     page.click('#resetTextures')
     assert page.is_hidden('#resetTextures')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     assert before == download(page, '.png', '#snapshot')
 
 
@@ -868,7 +868,7 @@ def check_announcements(page, url):
     page.click('#annMoreBtn')
     page.wait_for_function('annOffset===7 && !annLoading')
     assert page.is_hidden('#annMoreBtn') and page.locator('#annList article').count() == 7
-    page.keyboard.press('Escape')
+    page.click('#updateModal [data-close]')
     page.wait_for_selector('#updateModal', state='hidden')
     page.set_viewport_size(dict(width=1280, height=800))
     drop(page, 'home.mid', fixture(12))
@@ -925,9 +925,10 @@ def check_commands(page):
     page.wait_for_selector('#noCommands')
     page.fill('#findCommand', '')
     page.wait_for_function('document.querySelectorAll("#chainList article").length===lastChainCmds.length')
-    page.click('#importToGameBtn')
-    assert page.is_visible('#importCloseBtn')
-    assert page.evaluate("""document.activeElement.id==='importCanvas' && document.querySelector('.studio').inert &&
+    page.click('#tabImport')
+    assert page.is_visible('#manualImport') and page.is_hidden('#outputBox')
+    page.focus('#importCanvas')
+    assert page.evaluate("""document.activeElement.id==='importCanvas' && !document.querySelector('.studio').inert &&
         importCanvas.getAttribute('aria-label')===t('61ac')+lastChainCmds[0].seq && lastChainCmds[0].seq===1""")
     # A denied write and a failed legacy fallback must leave the same command ready to retry.
     page.evaluate("""() => {
@@ -950,8 +951,8 @@ def check_commands(page):
     assert page.evaluate("importSeq===1 && importCanvas.getAttribute('aria-label')===t('61ac')+2")
     page.click('#importCanvas')
     assert page.evaluate('importCopiedSet.has(1) && testCopy===lastChainCmds[1].cmd')
-    page.keyboard.press('Escape')
-    assert page.evaluate("document.activeElement.id==='importToGameBtn' && !document.querySelector('.studio').inert")
+    page.click('#tabCode')
+    assert page.is_hidden('#manualImport') and page.is_visible('#outputBox')
     # A language change must not regenerate the score, restart playback or dirty the model.
     page.click('#tab3d')
     page.click('#displayMenu summary')
@@ -962,7 +963,7 @@ def check_commands(page):
     page.evaluate('window.priorChain=lastChainCmds;window.priorStart=playbackStartTime')
     page.click('#prefs')
     page.select_option('#langSelect', 'en')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     assert page.evaluate("""isPlaying && playbackStartTime===priorStart && lastChainCmds===priorChain &&
         importCopiedSet.has(1) && importSeq===2 && document.querySelector('#playBtn').getAttribute('aria-label')===t('44f9')""")
     assert page.is_enabled('#snapshot') and page.is_hidden('#refreshModel')
@@ -975,7 +976,7 @@ def check_commands(page):
     assert 'Chain commands' in page.inner_text('#chainCount')
     page.click('#prefs')
     page.select_option('#langSelect', 'zh-CN')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     assert '连锁指令' in page.inner_text('#chainCount')
     page.check('#customMode input')
     page.fill('#customSoundInput', 'note.pling')
@@ -1019,7 +1020,7 @@ def check_controls(page):
     assert page.text_content('#previewStatus') == page.evaluate("t('stale')")
     assert page.is_disabled('#snapshot') and page.is_visible('#refreshModel')
     page.select_option('#langSelect', 'zh-CN')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     page.keyboard.press('Control+Enter')
     assert page.get_attribute('#previewStatus', 'data-tone') == 'ok'
     assert page.is_enabled('#snapshot')
@@ -1053,7 +1054,7 @@ def check_controls(page):
     assert page.input_value('#speedPreset') == '1.35' and page.is_checked('#gridToggle')
     assert page.is_disabled('input[name=soundMode][value=custom]')
     assert page.locator('#structureFormat [value=world]').is_disabled()
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     assert 'time2' in page.text_content('#cycleCmd')
     page.fill('#scoreboardName', saved['scoreboardName'])
     page.locator('#scoreboardName').blur()
@@ -1064,7 +1065,7 @@ def check_controls(page):
     page.wait_for_function("document.getElementById('goalRs').checked")
     assert page.is_enabled('#structureFormat') and page.is_hidden('#customMode')
     assert json.loads(page.input_value('#configEditor')) == saved
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     drop(page, 'second.mid', fixture(5))
     page.wait_for_function('currentNotes.length===5')
     page.select_option('#recentSongs', label='probe.mid')
@@ -1160,12 +1161,12 @@ def check_upload(browser, filename):
         assert page.is_visible(source) == page.is_enabled(source) == bool(value)
         assert page.locator(source).evaluate('e=>e.required') == (value in ('2', '4'))
         assert page.input_value(source).strip() == credit
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.click('#prefs')
     page.select_option('#langSelect', 'en')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     page.set_viewport_size(dict(width=320, height=568))
-    page.click('#panelToggle')
+    page.wait_for_selector('.workspace.collapsed')
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert page.input_value(source).strip() == credit
     assert page.inner_text('#apiSourceRule') == 'Optional'
@@ -1247,7 +1248,7 @@ def check_upload(browser, filename):
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     page.select_option(kind, '2')
     page.select_option(license_type, '3')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     drop(page, 'replacement.mid', fixture(8))
     page.wait_for_function("originalFileName==='replacement'")
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
@@ -1331,7 +1332,7 @@ class UploadSession:
     def load(self, name, count, drag=False):
         page = self.page
         if page.is_visible('#uploadDialog'):
-            page.keyboard.press('Escape')
+            page.click('#uploadDialog [data-close]')
         if drag:
             drop(page, name, fixture(count))
         else:
@@ -1382,7 +1383,7 @@ def check_large_import(browser, filename):
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     page.wait_for_function('apiRightsLoaded')
     fill_draft(page, 'A')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     data = pulses(160000)
     assert len(data) == 1280026
     page.set_input_files('#fileInput', dict(name='B.mid', mimeType='audio/midi', buffer=data))
@@ -1484,7 +1485,7 @@ def check_failed_import(browser, filename):
     """An exception after parsing may neither replace A nor invalidate its pending upload."""
     session = UploadSession(browser, filename)
     page = session.page
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.select_option('#targetPlatform', 'java')
     page.select_option('#structureFormat', 'text')
     original = text_commands(page)
@@ -1493,7 +1494,7 @@ def check_failed_import(browser, filename):
     sample = upload_bytes(page)
     task, route = session.submit('check')
     status = page.text_content('#apiUploadStatus')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.evaluate("""() => {
         seekToTick(3);
         importSeq=1;
@@ -1544,7 +1545,7 @@ def check_import_recovery(browser, filename):
     assert not page.input_value('#fileInput') and page.is_disabled('#playBtn') and page.is_hidden('#resultBar')
     session.load('A.mid', 36)
     draft = fill_draft(page, 'A')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     for name in ('broken.mid', 'unsupported.txt', 'unreadable.mid'):
         if name == 'unreadable.mid':
             page.evaluate("""() => {
@@ -1589,7 +1590,7 @@ def check_import_recovery(browser, filename):
     page.select_option('#targetPlatform', 'java')
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     draft = fill_draft(page, 'loop')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     fail_once(page, 'generateJavaCommands')
     page.select_option('#recentSongs', label='A.mid')
     error()
@@ -1629,10 +1630,10 @@ def check_upload_drafts(browser, filename):
     session = UploadSession(browser, filename)
     page = session.page
     a = fill_draft(page, 'A')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.click('#prefs')
     page.select_option('#langSelect', 'en')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     page.select_option('#octaveShift', '1')
     page.click('#enableSnap')
     page.click('#playBtn')
@@ -1640,7 +1641,7 @@ def check_upload_drafts(browser, filename):
     page.click('#playBtn')
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == a
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     for bad in (b'not a score', fixture(0)):
         drop(page, 'broken.mid', bad)
         page.wait_for_selector('.toast.t-error')
@@ -1666,7 +1667,7 @@ def check_upload_drafts(browser, filename):
     session.load('B.mid', 14)
     assert upload_fields(page) == ['B', '', '', ''] and not page.text_content('#apiUploadStatus')
     fill_draft(page, 'B')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.select_option('#recentSongs', label='A.mid')
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert upload_fields(page) == ['A', '', '', ''] and page.evaluate('currentNotes.length===6')
@@ -1730,7 +1731,7 @@ def check_upload_races(browser, filename):
         count = len(session.posts)
         page.evaluate('window.oldBuffer=currentFileArrayBuffer')
         session.load('D.mid', 24)
-        page.keyboard.press('Escape')
+        page.click('#uploadDialog [data-close]')
         page.select_option('#recentSongs', label='C.mid')
         page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
         assert page.evaluate('oldBuffer===currentFileArrayBuffer')
@@ -1770,7 +1771,7 @@ def check_upload_edits(browser, filename):
     assert len(session.posts) == 1 and upload_fields(page) == edited
     assert page.text_content('#apiUploadStatus') == retry_status and page.is_disabled('#apiUploadBtn')
     # A failed import is not a new score. Its predecessor's valid submission must still complete.
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     drop(page, 'invalid.mid', b'bad')
     page.wait_for_selector('.toast.t-error')
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
@@ -1869,10 +1870,10 @@ def check_upload_abort(browser, filename):
     """Abort a real fetch before its deadline, then test inconclusive failures separately."""
     session = UploadSession(browser, filename)
     page = session.page
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.click('#prefs')
     page.select_option('#langSelect', 'en')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     draft = fill_draft(page, 'A')
     # Capture just the next controller. A Playwright route.abort() alone yields a network TypeError.
@@ -2067,7 +2068,7 @@ def check_library(page):
             return r.top>=card.bottom && details.scrollWidth<=details.clientWidth+1 &&
                 Math.abs(r.width-document.querySelector('#playlistList').getBoundingClientRect().width)<1;
         }""")
-    page.keyboard.press('Escape')
+    page.click(second)
     assert page.is_visible('#library') and page.is_hidden('#songDetails')
     assert page.locator(second).evaluate('el=>el===document.activeElement')
     assert not any(path.startswith('/api/song/') for _, path, _ in requests)
@@ -2115,7 +2116,7 @@ def check_library(page):
     page.click('#playMenu + #shareBtn[aria-haspopup=dialog]')
     assert page.is_visible('#uploadDialog #apiUploadBox')
     local_draft = fill_draft(page, 'local')
-    page.keyboard.press('Escape')
+    page.click('#uploadDialog [data-close]')
     page.click('#tabCode')
     page.click('#openLibrary')
     page.click('#playlistList [data-song="9"]')
@@ -2201,12 +2202,12 @@ def check_library(page):
     assert page.evaluate("currentFileOrigin==='online' && currentSongId==='7' && !isPlaying && previewCurrentTick===0")
     check_online_rights()
     assert page.input_value('#octaveShift') == '1' and 'shareTick' in page.text_content('#cycleCmd')
-    page.keyboard.press('Escape')
+    page.click('#shareCloseBtn')
     page.wait_for_selector('#shareModal', state='hidden')
     assert not page.evaluate("document.querySelector('.studio').inert")
     page.click('#prefs')
     page.select_option('#langSelect', 'ja')
-    page.keyboard.press('Escape')
+    page.click('#preferences [data-close]')
     changed = urlsplit(page.url)
     assert parse_qs(changed.query) == dict(params, notice=['false'], lang=['ja']) and changed.fragment == 'song'
     assert sum(path == '/api/download/7' for _, path, _ in requests) == 3
@@ -2234,11 +2235,11 @@ def check_touch(browser, filename, fallback):
     page.tap('#tabCode')
     assert page.is_visible('#outputBox') and page.is_hidden('#cameraTools')
     page.set_viewport_size(dict(width=568, height=320))
-    page.tap('#importToGameBtn')
-    assert page.locator('.import-modal-box').evaluate('e=>e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1')
+    page.tap('#tabImport')
+    assert page.locator('#manualImport').evaluate('e=>e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1')
     page.tap('#importNextBtn')
     assert page.evaluate("importSeq===1 && importCanvas.getAttribute('aria-label')===t('61ac')+2")
-    page.tap('#importCloseBtn')
+    page.tap('#tabCode')
     page.set_viewport_size(dict(width=390, height=844))
     page.tap('#goalMedia')
     assert page.is_visible('#waterfallWrapper') and page.is_hidden('#views')
@@ -2475,7 +2476,7 @@ def run(browser, filename):
     for language in ('en', 'zh-TW', 'ja', 'zh-CN'):
         page.click('#prefs')
         page.select_option('#langSelect', language)
-        page.keyboard.press('Escape')
+        page.click('#preferences [data-close]')
         assert page.locator('html').get_attribute('lang') == language
         assert page.evaluate("""() => [...document.querySelectorAll('*')].every(e=>
             [...e.attributes].every(a=>!a.name.startsWith('data-i18n') || a.value in i18nDict()[LANG]))""")

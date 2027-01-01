@@ -19,7 +19,7 @@ for(const file of ['dev.html','index.html']){
             return p.evaluate(()=>previewSongLength);
         };
         const unit=async value=>{
-            await p.click('#prefs');await p.selectOption('#progressUnit',value);await p.keyboard.press('Escape');
+            await p.click('#prefs');await p.selectOption('#progressUnit',value);await p.click('#preferences [data-close]');
         };
         const icon=()=>p.getAttribute('#playBtn svg path','d');
         const text=id=>p.textContent('#'+id);
@@ -48,7 +48,7 @@ for(const file of ['dev.html','index.html']){
                 return isPlaying&&b.getAttribute('aria-label')===t('44f9')&&b.title===t('44f9')&&document.getElementById('playTime').textContent===previewCurrentTick+'t';
             }));
         }
-        await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>playbackStartTime),start);
+        await p.click('#preferences [data-close]');assert.equal(await p.evaluate(()=>playbackStartTime),start);
         await p.click('#playBtn');assert.equal(await icon(),play);
         assert.equal(await p.getAttribute('#playBtn','aria-label'),await p.evaluate(()=>t('29ab')));
         const bar=await p.locator('#progressBar').boundingBox();

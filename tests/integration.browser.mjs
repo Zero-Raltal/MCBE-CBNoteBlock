@@ -107,7 +107,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
         const submission=Buffer.from(codec.encodeV2({...codec.decodeV2(original),songName:'脉冲',songAuthor:'制谱'}));
         assert.deepEqual(checks,[hash(submission)]);
         assert.deepEqual(posts,[{query:{name:'脉冲.cbnd',sourceType:'2',licenseType:'3',source:'Credit'},bytes:submission}]);
-        if(studio)await page.keyboard.press('Escape');
+        if(studio)await page.click('#uploadDialog [data-close]');
         await input(page,saved.subarray(0,-2),'Broken.cbnd');
         await page.waitForFunction(()=>document.body.textContent.includes('CBND v2 数据不完整'));
         assert.equal(await page.evaluate(()=>currentFile.name),'Reload');
@@ -139,7 +139,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
             assert.deepEqual(headers,[digest]);
             assert.deepEqual(posts,[{query:{name:'Title 0.cbnd',sourceType:'2',licenseType:'3',source:'Source 0'},bytes:stored}]);
             assert.equal(await page.evaluate(()=>scores.current.score.licenseType),license);
-            if(studio)await page.keyboard.press('Escape');
+            if(studio)await page.click('#uploadDialog [data-close]');
         }
     });
     for(const path of ['local','plain','api','list','missing'])test(file+' CBND 和 NBS 许可转存 '+path,async t=>{
@@ -400,7 +400,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
             await page.selectOption('#apiUploadSourceType','2');
             await page.selectOption('#apiUploadLicenseType','3');
             await page.fill('#apiUploadSource','Credit');
-            if(studio)await page.keyboard.press('Escape');
+            if(studio)await page.click('#uploadDialog [data-close]');
             async function verify(expected){
                 const count=expected==='similar'?8:4;
                 const state=await page.evaluate(()=>[currentFile===window.identity,
@@ -438,7 +438,7 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
             const submitted=Buffer.from(codec.encodeV2({...codec.decodeV2(bytes),songName:'Draft.v2'}));
             assert.deepEqual(checks,[hash(submitted)]);
             assert.deepEqual(posts,[{query:{name:'Draft.v2.cbnd',sourceType:'2',licenseType:'3',source:'Credit'},bytes:submitted}]);
-            if(studio)await page.keyboard.press('Escape');
+            if(studio)await page.click('#uploadDialog [data-close]');
             await input(page,pulse,'Fresh.mid');
             await page.waitForFunction(()=>currentFile.name==='Fresh');
             assert.deepEqual(await draft(page),['Fresh','','','']);
@@ -513,7 +513,7 @@ for(const file of ['dev.html','index.html','classic/dev.html','classic/index.htm
         await page.selectOption('#apiUploadSourceType','2');
         await page.selectOption('#apiUploadLicenseType','3');
         await page.fill('#apiUploadSource','Before Credit');
-        if(studioPage)await page.keyboard.press('Escape');
+        if(studioPage)await page.click('#uploadDialog [data-close]');
         await page.evaluate(studioPage=>{
             window.beforeBytes=[...apiBuildCBNDBytes()];
             const target=studioPage?studio:window;

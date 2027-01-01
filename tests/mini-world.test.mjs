@@ -189,7 +189,7 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
     assert.equal(config.buildMode,'mini');assert.ok(!('miniMode' in config));assert.equal(config.miniVoiceSlots,8);
     assert.ok(!('miniClock' in config));assert.ok(!('miniFormat' in config));
     delete config.miniVoiceSlots;Object.assign(config,{miniClock:'Game.RunTime',miniFormat:'builder',miniMode:'trigger',miniRoot:'54',miniMusic:'67',miniVolume:'50',miniVoice0:'13'});
-    await page.keyboard.press('Escape');
+    await page.click('#preferences [data-close]');
     await page.click('#goalCmd');await page.selectOption('#structureFormat','text');
     await page.click('#goalMini');await page.click('#goalMedia');
     assert.ok(await page.isVisible('#mediaFormat'));assert.equal(await page.isVisible('#miniMode'),false);
@@ -200,7 +200,7 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
     await page.locator('#applyConfig').click();
     await page.waitForFunction(()=>document.querySelector('#configMessage').textContent.length>0);
     assert.equal(await page.locator('#configMessage.error').count(),0);
-    await page.keyboard.press('Escape');
+    await page.click('#preferences [data-close]');
     assert.equal(await page.isChecked('#goalMini'),true);assert.equal(await page.locator('#miniTrigger').count(),0);
     for(const width of [320,390,720,768,1280]){
         await page.setViewportSize({width,height:730});
@@ -223,7 +223,7 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
         assert.equal(await page.locator('#wfLegend [data-instrument="0"]').textContent(),harp);
         assert.equal(await page.locator('#miniVoiceList label').nth(10).locator('span').textContent(),iron);
     }
-    await page.keyboard.press('Escape');
+    await page.click('#preferences [data-close]');
     assert.match(await page.innerText('#miniImport'),/实验性功能.*0\.44.*兼容性未知/);
     assert.equal(await page.textContent('#miniImport code'),String.raw`%APPDATA%\miniworddata1\data`);
     for(const width of [320,390,570,571,725,1280]){

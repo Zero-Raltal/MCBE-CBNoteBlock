@@ -36,7 +36,7 @@ To explore an example without a score, select **Commands** or **Redstone**, clic
 - **Live preview** – built-in Web Audio synth, adjustable playback speed, click/drag the progress bar to seek.
 - **3D view** – inspect the build in orthographic, top or perspective view, reveal lower layers, follow playback and save PNG snapshots.
 - **Waterfall visualizer** – animated note view with playhead highlight; drops into a low-power mode on frame loss (click the canvas to resume).
-- **Manual input helper** – a copy dialog to grab commands one by one, handy on mobile or for manual placement.
+- **Manual import** – copy commands in order from a dedicated results tab, useful for placing command blocks on mobile.
 - **CBND format** – export a bit-packed `.cbnd` sequence and import it back later; much smaller files.
 - **Structure export** – Java `.nbt` and Bedrock `.mcstructure`, loadable directly with a structure block.
 - **Bedrock world export** – `.mcworld` with the command block array already built in.
@@ -155,7 +155,7 @@ Choose **Commands** to see the array in 3D. Change the scoreboard objective and 
 ### 5. Copy or export
 
 - Search chain commands by number (for example, `#2`), instrument or command text. Click any tick below a command to seek to that point.
-- Use **Copy** for one command or **Guided copy** to work through the list. Click the command number or press Enter or Space to copy. The number matches the list and advances on a successful copy. Press Esc to close the dialog.
+- Use **Copy** for one command or select **Manual import** in the results bar. Click the number in the ring, or focus it and press Enter or Space. The number advances only after a successful copy. Progress survives tab switches and settings changes that leave the commands unchanged. A change in command text, order or count, or successfully parsing a file again, clears progress and copied markers. Use **Reset copy progress** at the bottom of **Manual import** to start over.
 - **Copy all chains** includes commands outside the search results.
 - In **Commands**, set **Output** to **Text file** for a `.txt` list, **Structure** for a structure file or **World** for a Bedrock world.
 - For WAV, NBS or CBND, switch to **Convert**. Check the filename and any warnings, then click the export button at the top right.
