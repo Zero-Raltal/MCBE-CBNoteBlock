@@ -11,25 +11,31 @@ function frozen(value) {
     return value;
 }
 
-test('CBND 只读冻结的指令、tick 列表和循环，重复编码与 cdf6e77 字节一致', () => {
-    const commands = frozen([
-        {instrumentName:'harp',key:-12,ticks:[0,2,2,65533]},
-        {instrumentName:'harp',key:0,ticks:[2,3]},
-        {instrumentName:'pling',key:128,ticks:[3,20]},
-        {isLoop:true,key:-1,ticks:[]}
-    ]);
-    const snapshot = structuredClone(commands);
+const bufferOf = bytes => Uint8Array.from(bytes).buffer;
+
+test('cdf6e77 的 CBND v1 读取保留分组顺序、末刻和原返回结构', () => {
     const oldBytes = [20,0,0,0,0,0,32,0,127,255,192,0,0,0,0,16,0,3,250,0,2,0,10,255,255,128];
-    for (let i = 0; i < 2; i++) {
-        assert.deepEqual([...core.exportToCBND(commands,20,frozen(loop))],[...oldBytes,4,1,128]);
-        assert.deepEqual([...core.exportToCBND(commands,20)],oldBytes);
-        assert.deepEqual([...core.exportToCBND(commands,20,null)],oldBytes);
-        assert.deepEqual([...core.exportToCBND(commands,20,{...loop,startTick:21})],oldBytes);
-    }
-    assert.deepEqual(commands,snapshot);
+    const notes = [[0,0,0],[0,0,2],[0,0,65533],[0,0,3],[15,116,3],[15,116,20]]
+        .map(([instrument,key,tick])=>({instrument,key,tick,velocity:100,channel:0}));
+    const expected = {notes,tempo:20,songLength:65534,loop:null};
+    assert.deepEqual(core.parseCBND(bufferOf(oldBytes)),expected);
+    assert.deepEqual(core.parseCBND(bufferOf([...oldBytes,4,1,128])),
+        {...expected,loop:{...loop,songLength:65534}});
 });
 
-const bufferOf = bytes => Uint8Array.from(bytes).buffer;
+test('CBND 只读冻结的原谱和元数据，重复导出 v2 保留重复音、微调、循环和播放速度', () => {
+    const note = {instrument:0,key:-12,tick:2,velocity:64,pitch:-25};
+    const score = frozen({notes:[note,{...note},{instrument:15,key:128,tick:3,velocity:100}],
+        songLength:21,loop,tempo:19.75,timePerTick:80});
+    const metadata = frozen({songName:'Pulse',songAuthor:'测'});
+    const bytes = core.exportToCBND(score,metadata);
+    assert.deepEqual([...bytes.slice(0,5)],[67,66,78,68,2]);
+    assert.deepEqual(core.exportToCBND(score,metadata),bytes);
+    assert.deepEqual(core.parseCBND(bytes.buffer),{notes:score.notes,songLength:21,loop,tempo:12.5,
+        ...metadata,cbndVersion:2});
+    const {timePerTick,...untimed} = score;
+    assert.deepEqual(core.parseCBND(core.exportToCBND(untimed).buffer),{...untimed,cbndVersion:2});
+});
 
 test('MIDI 对齐、变速、通道和鼓映射均可脱离浏览器', () => {
     const simple = core.parseScore(bufferOf(pulses(4)),'midi');

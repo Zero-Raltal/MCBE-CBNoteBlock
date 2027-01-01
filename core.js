@@ -33,6 +33,7 @@ function validateScore(score){
         !Number.isFinite(score.timePerTick)||score.timePerTick<=0||
         score.notes.some(n=>!n||!Number.isSafeInteger(n.tick)||n.tick<0||n.tick>=score.songLength||
             !Number.isSafeInteger(n.key)||!Number.isSafeInteger(n.instrument)||n.instrument<0||
+            (n.pitch!==undefined&&(!Number.isInteger(n.pitch)||n.pitch< -32768||n.pitch>32767))||
             !Number.isInteger(n.velocity)||n.velocity<0||n.velocity>127)){
         throw new ScoreError('INVALID_SCORE','Invalid score');
     }
@@ -243,6 +244,36 @@ function parseMIDI(arrayBuffer,enableSnap,soundMode='multi'){
 }
 // C NBS 解析器
 // C.1 NBS 文件解析
+// NBS v5 has no license fields. A single readable suffix in the description
+// survives other editors; only consume our own well-formed record on re-import.
+const NBS_RIGHTS_MARK='[CBND rights] ';
+const CBND_LICENSES=['','CC0','CC BY','CC BY-SA','CC BY-ND','CC BY-NC','CC BY-NC-SA','CC BY-NC-ND','Personal study only'];
+function nbsDescription(meta){
+    const {description='',sourceType,licenseType,source,licenseURL}=meta;
+    if(!(sourceType||licenseType||source||licenseURL))return description;
+    const record={sourceType,licenseType,license:CBND_LICENSES[licenseType]||undefined,source,licenseURL};
+    return (description?description+'\n\n':'')+NBS_RIGHTS_MARK+JSON.stringify(record);
+}
+function nbsCredits(song){
+    const out={};
+    if(song.originalAuthor)out.originalAuthor=song.originalAuthor;
+    const text=song.description;
+    if(!text)return out;
+    out.description=text;
+    const at=text.lastIndexOf(NBS_RIGHTS_MARK);
+    if(at<0||(at>0&&text.slice(at-2,at)!=='\n\n'))return out;
+    try{
+        const record=JSON.parse(text.slice(at+NBS_RIGHTS_MARK.length));
+        const {sourceType,licenseType,source,licenseURL}=record;
+        if(sourceType!==undefined&&(!Number.isInteger(sourceType)||sourceType<0||sourceType>4))return out;
+        if(licenseType!==undefined&&(!Number.isInteger(licenseType)||licenseType<0||licenseType>8))return out;
+        if([source,licenseURL].some(s=>s!==undefined&&typeof s!=='string'))return out;
+        if(!(sourceType||licenseType||source||licenseURL))return out;
+        for(const key of ['sourceType','licenseType','source','licenseURL'])if(record[key])out[key]=record[key];
+        if(at>2)out.description=text.slice(0,at-2);else delete out.description;
+    }catch(_){/* Treat edited or invalid records as the user's original description. */}
+    return out;
+}
 function parseNBS(arrayBuffer){
     class BufferWrapper{
         buffer;viewer;nextByte=0;
@@ -425,7 +456,7 @@ function parseNBS(arrayBuffer){
             if(maxTick>songLength)songLength=maxTick;
         }
         if(notes.length===0)return{notes:[],songLength:0,tempo:10,songName:"",songAuthor:"",version:0,loop:{enabled:false,startTick:0,totalLoops:0}};
-        return{notes,songLength:songLength+1,tempo:song.getTempo(),timePerTick:20/song.getTempo()*50,songName:song.name||"",songAuthor:song.author||"",version:song.version,loop:{enabled:!!song.loop.enabled,startTick:song.loop.startTick|0,totalLoops:song.loop.totalLoops|0}};
+        return{notes,songLength:songLength+1,tempo:song.getTempo(),timePerTick:20/song.getTempo()*50,songName:song.name||"",songAuthor:song.author||"",...nbsCredits(song),version:song.version,loop:{enabled:!!song.loop.enabled,startTick:song.loop.startTick|0,totalLoops:song.loop.totalLoops|0}};
     }catch(e){
         throw new ScoreError('NBS_PARSE',e.message);
     }
@@ -444,14 +475,26 @@ const JAVA_KEY_MAX=66;
 function getSoundFileName(instrumentId,harpOnly){return INSTRUMENT_SOUND_MAP[effectiveInstrument(instrumentId,harpOnly)]||"harp";}
 
 // G.1 音高与音符名
-function notePlaybackRate(key,octaveShift){
-    return Math.pow(2,(key+octaveShift*12-54)/12);
+// 以整数音分折叠，越过上下界才移八度。保留整数键位供瀑布图和 NBS 使用。
+function javaNotePitch(key,octaveShift,pitch=0){
+    let total=(key+octaveShift*12)*100+pitch;
+    if(total>JAVA_KEY_MAX*100)total-=1200*Math.ceil((total-JAVA_KEY_MAX*100)/1200);
+    if(total<JAVA_KEY_MIN*100)total+=1200*Math.ceil((JAVA_KEY_MIN*100-total)/1200);
+    const cents=pitch%100;
+    return {key:(total-cents)/100,pitch:cents||0};
 }
-function keyToPitch(key,octaveShift){return notePlaybackRate(key,octaveShift).toFixed(6);}
+function notePlaybackRate(key,octaveShift,pitch=0){
+    const offset=(key+octaveShift*12-54)*100+pitch;
+    const rate=Math.pow(2,offset/1200);
+    // 六位小数的命令参数不得舍入到零或变为科学记数法。
+    if(!(rate>=0.0000005&&rate<1e21))throw new ScoreError('PITCH_RANGE','Pitch outside command range');
+    return rate;
+}
+function keyToPitch(key,octaveShift,cents){return notePlaybackRate(key,octaveShift,cents).toFixed(6);}
 function previewNoteParams(note,octaveShift=0,harpOnly=false){
     return {
         soundName:getSoundFileName(note.instrument,harpOnly),
-        playbackRate:notePlaybackRate(note.key,octaveShift),
+        playbackRate:notePlaybackRate(note.key,octaveShift,note.pitch),
         gain:Math.max(0,(note.velocity===undefined?100:note.velocity)/100)
     };
 }
@@ -465,8 +508,9 @@ function getShiftedNoteName(key,octaveShift){return getNoteName(key+octaveShift*
 function groupNotesByInstrumentAndPitch(notes){
     const map=new Map();
     for(const note of notes){
-        const key=`${note.instrument}_${note.key}`;
-        if(!map.has(key))map.set(key,{instrument:note.instrument,key:note.key,entries:[]});
+        const pitch=note.pitch??0;
+        const key=`${note.instrument}_${note.key}_${pitch}`;
+        if(!map.has(key))map.set(key,{instrument:note.instrument,key:note.key,pitch,entries:[]});
         const entry={tick:note.tick,velocity:note.velocity||100};
         if(note.layerGain!==undefined)entry.layerGain=note.layerGain;
         map.get(key).entries.push(entry);
@@ -477,9 +521,9 @@ function groupNotesByInstrumentAndPitch(notes){
         for(const e of data.entries){const k=`${e.tick}_${e.velocity}`;if(!seen.has(k)){seen.add(k);uniqEntries.push(e);}}
         uniqEntries.sort((a,b)=>a.tick-b.tick);
         const uniqueTicks=[...new Set(uniqEntries.map(e=>e.tick))];
-        result.push({instrument:data.instrument,key:data.key,entries:uniqEntries,ticks:uniqueTicks,noteName:getNoteName(data.key),tickCount:uniqueTicks.length});
+        result.push({...data,entries:uniqEntries,ticks:uniqueTicks,noteName:getNoteName(data.key),tickCount:uniqueTicks.length});
     }
-    return result.sort((a,b)=>a.instrument-b.instrument||a.key-b.key);
+    return result.sort((a,b)=>a.instrument-b.instrument||a.key-b.key||a.pitch-b.pitch);
 }
 function splitGroupByVelocity(group,enableVelocity){
     if(!enableVelocity){
@@ -569,10 +613,12 @@ function commandGroups(groups,harpOnly,enableVelocity,javaShift=null){
     const merged=new Map();
     for(const group of groups){
         const instrument=effectiveInstrument(group.instrument,harpOnly);
-        const key=javaShift===null?group.key:foldKeyIntoRange(group.key+javaShift*12,JAVA_KEY_MIN,JAVA_KEY_MAX);
+        const {key,pitch=0}=javaShift===null?group:javaNotePitch(group.key,javaShift,group.pitch);
+        // 相同的实际音高可由不同键位和微调组成；不使用舍入后的倍率去重。
+        const totalCents=key*100+pitch;
         for(const part of splitGroupByVelocity(group,enableVelocity)){
-            const id=instrument+'_'+key+'_'+part.volumeScale;
-            if(!merged.has(id))merged.set(id,{instrument,key,volumeScale:part.volumeScale,ticks:new Set()});
+            const id=instrument+'_'+totalCents+'_'+part.volumeScale;
+            if(!merged.has(id))merged.set(id,{instrument,key,pitch,volumeScale:part.volumeScale,ticks:new Set()});
             const ticks=merged.get(id).ticks;
             for(const tick of part.ticks)ticks.add(tick);
         }
@@ -603,7 +649,7 @@ function generateCommands(groups,octaveShift,harpOnly,customSoundKey,enableVeloc
     for(const sg of commandGroups(groups,harpOnly,enableVelocity)){
         const isCustomSound=custom&&!PERCUSSION_INSTRUMENTS.includes(sg.instrument);
         const sound=isCustomSound?custom:'note.'+getSoundFileName(sg.instrument,false);
-        const pitch=keyToPitch(sg.key,octaveShift);
+        const pitch=keyToPitch(sg.key,octaveShift,sg.pitch);
         const volume=parseFloat(sg.volumeScale.toFixed(2)).toString(),pitchStr=parseFloat(pitch).toString();
         const instrName=isCustomSound?sound:getSoundFileName(sg.instrument,false);
         const shifted=sg.ticks.map(t=>t+1);
@@ -654,7 +700,7 @@ function generateJavaCommands(groups,octaveShift,harpOnly,enableVelocity,options
         const {instrument,key,ticks}=data;
         const instrumentName=JAVA_SOUND_MAP[instrument]||'harp';
         const sound='minecraft:block.note_block.'+instrumentName;
-        const pitch=keyToPitch(key,0),volume=data.volumeScale.toFixed(2);
+        const pitch=keyToPitch(key,0,data.pitch),volume=data.volumeScale.toFixed(2);
         const tailLength=javaTail(sound,pitch,volume).length;
         // 每段至少包含一个 tick。只累计新增的间隙，换段后丢弃跨段间隙。
         for(let i=0;i<ticks.length;){
@@ -687,8 +733,8 @@ function prepareNotes(notes,{platform='bedrock',octaveShift=0}={},previous){
     }
     const previewNotes=java?notes.map(n=>({
         tick:n.tick,instrument:n.instrument,
-        key:foldKeyIntoRange(n.key+octaveShift*12,JAVA_KEY_MIN,JAVA_KEY_MAX),
-        velocity:n.velocity,panning:n.panning,pitch:n.pitch,
+        ...javaNotePitch(n.key,octaveShift,n.pitch),
+        velocity:n.velocity,panning:n.panning,
         ...(n.layerGain===undefined?{}:{layerGain:n.layerGain})
     })):notes;
     return {
@@ -733,25 +779,6 @@ function indexCommandsByTick(chainCmds){
     return index;
 }
 
-// N.1 CBND 乐器顺序
-const CBND_INSTRUMENT_ORDER=Object.freeze(['harp','bass','bd','snare','hat','guitar','flute','bell','chime','xylophone','iron_xylophone','cow_bell','didgeridoo','bit','banjo','pling']);
-function getCBNDInstrumentId(instrumentName){const idx=CBND_INSTRUMENT_ORDER.indexOf(instrumentName);return idx===-1?0:idx;}
-// N.2 位写入器
-class BitWriter{
-    constructor(){this.bits=[];}
-    writeBits(value,bitLength){for(let i=bitLength-1;i>=0;i--)this.bits.push((value>>i)&1);}
-    toUint8Array(){
-        while(this.bits.length%8!==0)this.bits.push(0);
-        const bytes=new Uint8Array(this.bits.length/8);
-        for(let i=0;i<bytes.length;i++){
-            let byte=0;
-            for(let j=0;j<8;j++)byte=(byte<<1)|this.bits[i*8+j];
-            bytes[i]=byte;
-        }
-        return bytes;
-    }
-}
-// N.3 导出 CBND
 function foldKeyIntoRange(key,lo,hi){
     let k=key|0;
     if(!(hi>lo))return k;
@@ -760,63 +787,19 @@ function foldKeyIntoRange(key,lo,hi){
     while(k>hi&&guard-->0)k-=12;
     return k;
 }
-const MAX_CBND_TICK=0xFFFE-1;
-function cbndTickToken(tick){
-    if(!Number.isSafeInteger(tick)||tick<0||tick>MAX_CBND_TICK){
-        const error=new ScoreError('CBND_TICK_RANGE','CBND tick out of range: '+tick);
-        error.tick=tick;
-        throw error;
+// CBND writes always use v2. Input is a score, never a folded or deduplicated command list.
+function exportToCBND(score,metadata={}){
+    if(!score?.notes?.length)throw new ScoreError('SCORE_EMPTY','No CBND notes');
+    const data={...score};
+    if(score.timePerTick!=null)data.tempo=1000/score.timePerTick;
+    for(const field of ['songName','songAuthor','sourceType','licenseType','source','licenseURL']){
+        if(metadata[field]!==undefined)data[field]=metadata[field];
     }
-    return tick+1;
+    if(data.licenseType!==score.licenseType&&metadata.licenseURL===undefined)delete data.licenseURL;
+    try{return cbndCodec().encodeV2(data);}
+    catch(error){throw new ScoreError('CBND_ENCODE',error.message);}
 }
-function exportToCBND(chainCmds,tempo,loop=null){
-    const writer=new BitWriter();
-    writer.writeBits(Math.min(255,Math.max(0,tempo)),8);
-    writer.writeBits(0,16);
-    chainCmds=chainCmds.filter(c=>!c.isLoop);
-    const seenTick=new Set();
-    const groups=[];
-    for(const cmd of chainCmds){
-        const instrId=getCBNDInstrumentId(cmd.instrumentName);
-        const keyNow=Math.min(127,Math.max(0,foldKeyIntoRange(cmd.key,0,127)));
-        const ticks=[];
-        for(const tick of cmd.ticks){
-            const tVal=cbndTickToken(tick);
-            const tk=instrId+'_'+keyNow+'_'+tick;
-            if(seenTick.has(tk))continue;
-            seenTick.add(tk);
-            ticks.push(tVal);
-        }
-        if(ticks.length)groups.push({instrId,key:keyNow,ticks});
-    }
-    if(!groups.length)throw new ScoreError('SCORE_EMPTY','No CBND notes');
-    for(let i=0;i<groups.length;i++){
-        const g=groups[i];
-        writer.writeBits(g.instrId,4);
-        writer.writeBits(g.key,7);
-        for(const tVal of g.ticks)writer.writeBits(tVal,16);
-        if(i<groups.length-1)writer.writeBits(0,16);
-    }
-    writer.writeBits(0xFFFF,16);
-    // N.3.1 循环标记
-    if(loop&&loop.enabled){
-        const startTick=loop.startTick;
-        cbndTickToken(startTick);
-        let songLen=loop.songLength|0;
-        if(!(songLen>0)){
-            let maxTick=-1;
-            for(const c of chainCmds)for(const t of c.ticks)if(t>maxTick)maxTick=t;
-            songLen=maxTick+1;
-        }
-        if(startTick<songLen){
-            writer.writeBits(startTick+1,16);
-            writer.writeBits(Math.min(255,Math.max(0,loop.totalLoops|0)),8);
-        }
-    }
-    return writer.toUint8Array();
-}
-
-// N.4 位读取器与解析 CBND
+// Read-only support for historical CBND files.
 class BitReader{
     constructor(bytes){this.bytes=bytes;this.bitIndex=0;this.length=bytes.length*8;}
     readBits(bitLength){
@@ -832,8 +815,19 @@ class BitReader{
         return value;
     }
 }
+function cbndCodec(){
+    return typeof CBNDv2!=='undefined'?CBNDv2:require('./src/cbnd-v2.js');
+}
 function parseCBND(arrayBuffer){
     const bytes=new Uint8Array(arrayBuffer);
+    if(bytes[0]===67&&bytes[1]===66&&bytes[2]===78&&bytes[3]===68){
+        if(bytes.length<6)throw new ScoreError('CBND_EOF','Truncated CBND header');
+        if(bytes[4]!==2||(bytes[5]&240)!==128)throw new ScoreError('CBND_VERSION','Unsupported CBND version');
+        try{
+            const score=cbndCodec().decodeV2(bytes);
+            return {...score,cbndVersion:2};
+        }catch(error){throw new ScoreError('CBND_INVALID',error.message);}
+    }
     const reader=new BitReader(bytes);
     const tempo=reader.readBits(8);
     const startMarker=reader.readBits(16);
@@ -919,7 +913,7 @@ const NBS_SOUND_TO_INSTRUMENT=(function(){
     for(const[id,name]of Object.entries(INSTRUMENT_SOUND_MAP))m[name]=+id;
     return Object.freeze(m);
 })();
-function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,harpOnly=false,octaveShift=0){
+function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,harpOnly=false,octaveShift=0,metadata={}){
     const bytes=[];
     const u8=v=>{bytes.push(v&0xFF);};
     const i16=v=>{v=Math.max(-32768,Math.min(32767,v|0));bytes.push(v&0xFF,(v>>8)&0xFF);};
@@ -939,7 +933,7 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,h
             throw new ScoreError('NBS_TICK_RANGE','Invalid NBS tick');
         let arr=byTick.get(t);
         if(!arr){arr=[];byTick.set(t,arr);}
-        arr.push({instr:instr,keyByte:key-9,vel:vel});
+        arr.push({instr:instr,keyByte:key-9,vel:vel,pitch:n.pitch??0});
     }
     if(byTick.size===0)throw new ScoreError('NBS_EMPTY','No notes to write to NBS');
     const ticks=[...byTick.keys()].sort((a,b)=>a-b);
@@ -971,8 +965,8 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,h
     i16(layerCount);
     str(songName||'');
     str(songAuthor||'');
-    str('');
-    str('');
+    str(metadata.originalAuthor||'');
+    str(nbsDescription(metadata));
     i16(tempoField);
     u8(0);u8(10);u8(4);
     i32(0);i32(0);i32(0);i32(0);i32(0);
@@ -1016,7 +1010,7 @@ function buildNBSFile(notes,songLength,tempoValue,loopInfo,songName,songAuthor,h
             u8(s.note.keyByte);
             u8(s.note.vel);
             u8(100);
-            i16(0);
+            i16(s.note.pitch);
         }
         i16(0);
     }
@@ -1185,7 +1179,9 @@ function groupRedstoneNotes(notes,opt){
 }
 const RS_NBS_SLOTS_PER_LAYER=4;
 // 插入的延时列也可以接收沙音。按需遍历，试听不必铺开长休止符。
-function* redstoneColumns(targets){
+function* redstoneColumns(targets,expand=false){
+    // Only bound physical circuits. Sparse playback stops when it has enough slots.
+    if(expand&&targets.at(-1)>RS_MAX_DELAY*250000)throw new ScoreError('RS_TOO_LONG','Redstone circuit exceeds the delay limit');
     let previous=0;
     for(const tick of targets){
         while(tick-previous>RS_MAX_DELAY){previous+=RS_MAX_DELAY;yield previous;}
@@ -1277,7 +1273,7 @@ function buildNbsClassicLayout(notes,opt){
     const layers=arrangeNbsSlots(plan);
     const perCol=[];
     let previous=0;
-    for(const tick of redstoneColumns(targets)){
+    for(const tick of redstoneColumns(targets,true)){
         perCol.push({list:byTick.get(tick)||[],rep:tick-previous,tick});
         previous=tick;
     }
@@ -1463,7 +1459,7 @@ function buildRedstoneLayout(notes,options){
     const slotsPerStep=RS_SLOTS_PER_STEP;
     const steps=[];
     let cursor=0;
-    for(const tick of redstoneColumns(targets)){
+    for(const tick of redstoneColumns(targets,true)){
         const group=byTick.get(tick)||null;
         steps.push({delay:tick-cursor,notes:group,cl:group?Math.ceil(group.length/2):0});
         cursor=tick;
@@ -1663,16 +1659,43 @@ function createScoreSession(){
         previous?.abort?.();
         return active;
     }
-    function prepare({load,buffer,type,file,snap=true,options={},realign=false}){
+    function prepare({load,buffer,type,file,snap=true,options={},realign=false,libraryMeta}){
         if(!load||active!==load)return null;
         if(realign&&(!confirmed||confirmed.buffer!==buffer||confirmed.type!==type)){
             throw new ScoreError('STALE_SCORE','The active score has changed');
         }
         const score=validateScore(parseScore(buffer,type,{enableSnap:snap,soundMode:options.soundMode}));
+        // API responses are authoritative for online views. Keep embedded declarations
+        // separately for saving a copy when the library returns no license information.
+        let exportRights=null;
+        if(type==='cbnd'&&file?.origin==='online'){
+            const embedded={};
+            for(const field of ['sourceType','licenseType','source','licenseURL']){
+                if(score[field])embedded[field]=score[field];
+                delete score[field];
+            }
+            for(const [field,max] of [['sourceType',4],['licenseType',8]]){
+                const value=Number(libraryMeta?.[field]);
+                if(Number.isInteger(value)&&value>0&&value<=max)score[field]=value;
+            }
+            if(libraryMeta?.source)score.source=String(libraryMeta.source);
+            if(libraryMeta?.licenseURL)score.licenseURL=String(libraryMeta.licenseURL);
+            exportRights={};
+            if(!score.licenseType&&!score.licenseURL){
+                if(embedded.licenseType)exportRights.licenseType=embedded.licenseType;
+                if(embedded.licenseURL)exportRights.licenseURL=embedded.licenseURL;
+            }else if(!score.licenseURL&&score.licenseType===embedded.licenseType&&embedded.licenseURL){
+                exportRights.licenseURL=embedded.licenseURL;
+            }
+            if(!score.sourceType&&!score.source&&!score.licenseType){
+                if(embedded.sourceType)exportRights.sourceType=embedded.sourceType;
+                if(embedded.source)exportRights.source=embedded.source;
+            }
+        }
         const settings={...options,loop:score.loop};
         const compiled=compileScore(score.notes,settings);
         const identity=realign?confirmed.file:Object.freeze({...file});
-        return Object.freeze({load,buffer,type,file:identity,score,snap,options:settings,compiled});
+        return Object.freeze({load,buffer,type,file:identity,score,exportRights,snap,options:settings,compiled});
     }
     // 只有源 MIDI 的分层策略或对齐发生变化时才重读原字节。切平台不能重复折叠音高。
     function reconfigure(options,snap=confirmed?.snap){
@@ -1704,11 +1727,8 @@ function createScoreSession(){
     function commandsFor(platform,overrides){
         return resolveCommands(staged||confirmed,platform,overrides);
     }
-    function encodeCBND(){
-        if(!confirmed)throw new ScoreError('SCORE_EMPTY','No confirmed score');
-        const {score}=confirmed;
-        const commands=resolveCommands(confirmed,'bedrock');
-        return exportToCBND(commands,Math.min(255,Math.round(1000/score.timePerTick)),score.loop);
+    function encodeCBND(metadata={}){
+        return exportToCBND(confirmed?.score,{...confirmed?.exportRights,...metadata});
     }
     function commit(candidate,render,rollback){
         if(!candidate||candidate.load!==active)return false;
@@ -1737,7 +1757,7 @@ function createScoreSession(){
 }
 
 var CBNoteCore=Object.freeze({
-    createScoreSession,MAX_CBND_TICK,
+    createScoreSession,
     parseScore,validateScore,parseMIDI,parseNBS,parseCBND,exportToCBND,buildNBSFile,
     prepareNotes,compilePrepared,compileScore,scoreboardCommands,sanitizeScoreboardName,sanitizeCustomSound,validateCustomSound,
     groupNotesByInstrumentAndPitch,generateCommands,generateJavaCommands,buildJavaCommand,

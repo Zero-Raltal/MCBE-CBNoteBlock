@@ -225,6 +225,12 @@
         .wiz-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
         #exportBtnRow{margin-top:14px}
         .wiz-row[hidden]{display:none}
+        #cbndOptions{margin:10px 0 6px;font-size:13px;color:var(--ink);text-align:left}
+        #cbndOptions label{display:grid;grid-template-columns:minmax(68px,auto) minmax(0,1fr);align-items:center;gap:8px;margin:6px 0;color:var(--ink-2)}
+        #cbndOptions input,#cbndOptions select{width:100%;min-width:0;margin:0;min-height:34px;font-size:13px;color:var(--ink)}
+        #cbndOptions summary{color:var(--accent);cursor:pointer;padding:6px 0;font-weight:600}
+        #cbndOptions small{display:block;font-size:12px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
+        #cbndOptions [hidden]{display:none}
         .wiz-label{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted);min-width:52px}
         .seg button{margin:0;border:0;border-radius:0;background:var(--field);color:var(--ink-2);font-weight:600;padding:6px 12px;font-size:.8125rem;box-shadow:0 0 0 1px var(--rule);transition:background-color .12s linear,color .12s linear,box-shadow .12s linear}
         .seg button:hover:not(:disabled){background:var(--field);color:var(--ink);box-shadow:0 0 0 1px var(--rule),inset 0 0 0 1px var(--ink)}
@@ -679,6 +685,7 @@
                     </span>
                     <span id="blockLayoutHint" class="layout-hint" role="status" style="display:none;"></span>
                 </div>
+                <div id="cbndOptions" hidden></div>
                 <div class="wiz-row" id="wavRateRow" style="display:none;">
                     <label class="wiz-label" for="wavSampleRate" data-i18n="4a0b">采样率</label>
                     <input type="number" id="wavSampleRate" min="1" max="768000" step="1" value="48000" inputmode="numeric">
@@ -737,6 +744,7 @@
                     <input type="text" id="rsSupportBlock" placeholder="minecraft:stone" maxlength="64">
                 </label>
                 <span id="rsInfo"></span>
+                <small id="rsTuningHint" hidden data-i18n="cbndRedstone"></small>
                 <span id="rsBlockWarn" style="display:none;" data-i18n="b58a">⚠ 输入错误的ID可能会导致游戏无法识别此方块</span>
             </div>
                 <div class="wiz-row" id="exportBtnRow" hidden>
@@ -813,6 +821,7 @@
 </div>
 <div id="toastStack" aria-live="polite" aria-atomic="false"></div>
 </body>
+<script src="../src/cbnd-v2.js"></script>
 <script src="../core.js"></script>
 <script src="../src/score-view.js"></script>
 <script src="../src/assets.js"></script>
@@ -1484,7 +1493,7 @@ function renderScoreStats(){
     const {options,notes,instrumentNames,songName}=lastCompilation;
     const {platform,octaveShift}=options;
     const name=notes===currentNotes?displaySongName(currentFileType,songName):songName;
-    const durationSec=(previewSongLength/20).toFixed(1);
+    const durationSec=(previewSongLength*previewTimePerTick/1000).toFixed(1);
     const platformTag=platform==='java'?t("7009"):t("dc3e"),octaveNote=platform==='java'?t("bdf5"):'';
     const groupCount=lastChainCmds.length-(lastChainCmds.at(-1)?.isLoop?1:0);
     const loopTag=previewLoopActive()?t("ef33",{tick:currentLoop.startTick}):'';
@@ -1542,7 +1551,7 @@ function applyCompiledCommands(result,newSong){
 // I.2 本地、曲库和重新对齐共用导入流程，文案仅在页面层生成。
 function displaySongName(fileType,songName){
     if(fileType==='midi')return t("d89f");
-    if(fileType==='cbnd')return t("7e63");
+    if(fileType==='cbnd')return songName||t("7e63");
     return songName;
 }
 function syncFileInput(file){
@@ -1610,7 +1619,7 @@ function snapshotClassicView(){
     };
 }
 function loadScore(arrayBuffer,fileType,enableSnap,{
-    load=beginFileLoad(),fileName='song',origin='local',songId='',localFile=null,shareParams=null,realign=false
+    load=beginFileLoad(),fileName='song',origin='local',songId='',localFile=null,shareParams=null,realign=false,libraryMeta=null
 }={}){
     if(load!==activeFileLoad)return false;
     const snapEl=document.getElementById('enableSnap');
@@ -1619,7 +1628,7 @@ function loadScore(arrayBuffer,fileType,enableSnap,{
         const settings=currentShareParams();
         imported=normalizeShareParams(shareParams,settings);
         const snap=enableSnap??Boolean((imported||settings).snap);
-        const candidate=scores.prepare({load,buffer:arrayBuffer,type:fileType,snap,realign,
+        const candidate=scores.prepare({load,buffer:arrayBuffer,type:fileType,snap,realign,libraryMeta,
             file:fileIdentity(fileName,origin,songId,localFile),options:readCommandOptions(null,imported||settings)});
         const restore=snapshotClassicView();
         if(!scores.commit(candidate,({score,options,compiled})=>{
@@ -1637,6 +1646,7 @@ function loadScore(arrayBuffer,fileType,enableSnap,{
     snapEl.checked=scores.current.snap;
     snapEl.disabled=fileType!=='midi';
     if(!realign){
+        bindCBNDFile();
         restoreFileInput();
         resetSongShare();
         shareParamsImported=!!imported;
@@ -2303,9 +2313,10 @@ async function selectClassicSong(song,inModal){
     };
     load.signal?.addEventListener('abort',cancel,{once:true});
     try{
-        const buffer=await classicSelectionSource(id,{signal:load.signal});
+        const [buffer,meta]=await Promise.all([classicSelectionSource(id,{signal:load.signal}),
+            libraryFileMeta(id,song,load.signal)]);
         if(load!==activeFileLoad||load.signal?.aborted)return;
-        const loaded=loadScore(buffer,'cbnd',undefined,{load,fileName:name,origin:'online',songId:id});
+        const loaded=loadScore(buffer,'cbnd',undefined,{load,fileName:name,origin:'online',songId:id,libraryMeta:meta});
         if(load!==activeFileLoad||load.signal?.aborted)return;
         if(!loaded){
             classicSelectionStatus(inModal,'classicSongFailed',{name,reason:t('classicSongInvalid')});
@@ -2403,7 +2414,7 @@ function classicSongCard(song,recommendation=false){
             if(card.isConnected)card.refreshLabels();
         }
     };
-    function playSelection(){selectClassicSong(song,!recommendation);}
+    function playSelection(){selectClassicSong(info,!recommendation);}
     play.onclick=playSelection;
     card.onclick=event=>{
         if(event.target.closest('button,.pl-song-detail')||window.getSelection()?.toString().trim())return;
@@ -2417,16 +2428,13 @@ async function loadOnlineSong(id,displayName,shared=false,load=beginFileLoad()){
     restoreFileInput();
     const options={signal:load.signal};
     try{
-        let meta=null;
-        if(shared){
-            try{meta=await apiClient.detail(id,options);}catch(_){}
-            if(load!==activeFileLoad)return false;
-        }
+        const meta=await libraryFileMeta(id,null,load.signal);
+        if(load!==activeFileLoad)return false;
         const buffer=await apiClient.download(id,options);
         if(load!==activeFileLoad)return false;
-        const name=String(meta?.name||displayName||'').trim()||('song-'+id);
+        const name=String(displayName||meta?.name||'').trim()||('song-'+id);
         const shareParams=shared?decodeShareParams(new URLSearchParams(location.search).get('pmt')):null;
-        if(!loadAndParseBuffer(buffer,'cbnd',name,'online',!shared,{load,songId:String(id),shareParams}))return false;
+        if(!loadAndParseBuffer(buffer,'cbnd',name,'online',!shared,{load,songId:String(id),shareParams,libraryMeta:meta}))return false;
         if(shared){
             pendingShareSong={meta,songId:id};
             maybeOpenPendingShare();
@@ -2522,10 +2530,10 @@ function initShareUi(){
 }
 // O.3 解析并渲染（autoPlay 传 false 时加载后不自动播放）
 function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,{
-    load=beginFileLoad(),songId=songIdFromFile(fileName),shareParams=null
+    load=beginFileLoad(),songId=songIdFromFile(fileName),shareParams=null,libraryMeta=null
 }={}){
     if(!loadScore(arrayBuffer,fileType,undefined,{
-        load,fileName,origin:origin==='online'?'online':'local',songId,shareParams
+        load,fileName,origin:origin==='online'?'online':'local',songId,shareParams,libraryMeta
     }))return false;
     if(autoPlay!==false&&previewNotes.length){
         const file=currentFile;
@@ -2833,6 +2841,7 @@ function wizRender(){
     }
     const wavWrap=document.getElementById('wavProgressWrap');
     if(wavWrap)wavWrap.style.display=(kind==='wav')?'flex':'none';
+    document.getElementById('cbndOptions').hidden=kind!=='cbnd';
     const rateRow=document.getElementById('wavRateRow');
     if(rateRow)rateRow.style.display=(kind==='wav')?'flex':'none';
     const l4=document.getElementById('wizL4');
@@ -2968,6 +2977,7 @@ function updateRedstoneInfo(){
 }
 function renderRedstoneInfo(L){
     const el=document.getElementById('rsInfo');
+    document.getElementById('rsTuningHint').hidden=!currentNotes.some(n=>n.pitch);
     const raw=document.getElementById('rsSupportBlock').value.trim();
     document.getElementById('rsBlockWarn').style.display=raw?'inline':'none';
     if(!L){el.textContent=t("0507");return;}

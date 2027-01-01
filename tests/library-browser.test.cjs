@@ -8,6 +8,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { createHash } = require('node:crypto');
 const { chromium } = require('playwright-core');
+const codec = require('../src/cbnd-v2.js');
 
 const root = path.resolve(__dirname, '..', 'classic');
 let browser, temp;
@@ -203,7 +204,29 @@ async function download(page, kind) {
     const file = await downloading;
     const buffer = fs.readFileSync(await file.path());
     assert.ok(buffer.length, '导出文件为空');
+    if (kind === 'cbnd') assert.equal(codec.versionOf(buffer), 2);
     return { name: file.suggestedFilename(), buffer };
+}
+function assertLoopScore(buffer, key) {
+    assert.deepEqual(codec.decodeV2(buffer), {
+        tempo: 20, songLength: 41, loop: { enabled: true, startTick: 0, totalLoops: 2, songLength: 41 },
+        notes: [0, 40].map(tick => ({ instrument: 0, key, tick, velocity: 100 }))
+    });
+}
+function assertPulseScore(buffer, count) {
+    const { notes, ...header } = codec.decodeV2(buffer);
+    assert.deepEqual(header, { tempo: 20, songLength: count + 19, loop: null });
+    assert.equal(notes.length, count);
+    assert.ok(notes.every((n, i) => n.tick === i && n.instrument === 0 && n.key === 48 && n.velocity === 100));
+}
+function assertSubmission(post, local) {
+    const score = codec.decodeV2(local);
+    assert.deepEqual(Object.keys(score).sort(), ['loop', 'notes', 'songLength', 'tempo']);
+    const expected = Buffer.from(codec.encodeV2({ ...score, songName: post.query.get('name').slice(0, -5) }));
+    assert.equal(codec.versionOf(post.bytes), 2);
+    assert.notDeepEqual(post.bytes, local);
+    assert.deepEqual(post.bytes, expected);
+    assert.equal(post.headers['x-content-sha256'], createHash('sha256').update(expected).digest('hex'));
 }
 async function waitText(page, selector, text) {
     await page.waitForFunction(([selector, text]) => document.querySelector(selector)?.textContent.includes(text),
@@ -260,6 +283,9 @@ for (const file of ['dev.html', 'index.html']) {
         await play(page);
         const first = await download(page, 'cbnd');
         assert.equal(first.name, '本地脉冲.cbnd');
+        assert.deepEqual(codec.decodeV2(first.buffer), { tempo: 20, songLength: 35, loop: null,
+            notes: [{ instrument: 0, key: 48, tick: 0, velocity: 100 },
+                { instrument: 0, key: 48, tick: 15, velocity: 64 }] });
         const nbs = await download(page, 'nbs');
         assert.equal(nbs.name, '本地脉冲.nbs');
         await importFile(page, '回读.nbs', nbs.buffer);
@@ -268,7 +294,9 @@ for (const file of ['dev.html', 'index.html']) {
         assert.deepEqual((await download(page, 'cbnd')).buffer, first.buffer);
         await importFile(page, '循环.cbnd', cbnd(48, true));
         await play(page);
-        assert.deepEqual((await download(page, 'cbnd')).buffer, cbnd(48, true));
+        const converted = await download(page, 'cbnd');
+        assert.equal(converted.name, '循环.cbnd');
+        assertLoopScore(converted.buffer, 48);
         await page.selectOption('#octaveShift', '1');
         await page.locator('#enableVelocity').evaluate(el => el.click());
         await page.locator('[name=targetPlatform][value=java]').evaluate(el => el.click());
@@ -276,7 +304,7 @@ for (const file of ['dev.html', 'index.html']) {
         assert.match((await download(page, 'text')).buffer.toString(), /playsound/);
         assert.match((await download(page, 'structure_be')).name, /\.mcstructure$/);
         assert.match((await download(page, 'structure_java')).name, /\.nbt$/);
-        assert.ok((await download(page, 'cbnd')).buffer.length > 8);
+        assert.deepEqual(await download(page, 'cbnd'), converted);
         assert.deepEqual(calls.map(c => c.path), ['/api/health']);
     });
 
@@ -389,7 +417,11 @@ for (const file of ['dev.html', 'index.html']) {
         assert.deepEqual(await download(page, 'cbnd'), local);
         await page.click('#apiUploadBtn');
         await waitText(page, '#apiUploadStatus', '待审核编号 123');
-        assert.deepEqual(calls.filter(c => c.method === 'POST').map(c => c.bytes), [local.buffer]);
+        const posts = calls.filter(c => c.method === 'POST');
+        assert.equal(posts.length, 1);
+        assert.deepEqual(Object.fromEntries(posts[0].query),
+            { name: '保留草稿.cbnd', sourceType: '2', licenseType: '3', source: '本地测试' });
+        assertSubmission(posts[0], local.buffer);
         await importFile(page, 'B.mid', midi(65));
         assert.equal((await download(page, 'cbnd')).name, 'B.cbnd');
     });
@@ -464,7 +496,7 @@ for (const file of ['dev.html', 'index.html']) {
         await fillDraft(page, ['Title-A', '2', '3', 'credit-A']);
         const a = await download(page, 'cbnd');
         assert.equal(a.name, 'A.cbnd');
-        assert.equal(a.buffer.length, 15);
+        assertPulseScore(a.buffer, 4);
         assert.match(await page.textContent('#cmd-block-0 pre'), /t=0\.\.3\}/);
         const data = pulseMidi(160000);
         assert.equal(data.length, 1280026);
@@ -484,39 +516,28 @@ for (const file of ['dev.html', 'index.html']) {
         const text = await download(page, 'text');
         assert.equal(text.name, 'B.txt');
         assert.match(text.buffer.toString(), /t=0\.\.159999\}/);
-        // R4-01: a long Java text is legal but CBND cannot represent its tail.
-        const saved = [];
-        const watch = file => saved.push(file.suggestedFilename());
-        page.on('download', watch);
-        await page.selectOption('#exportTypeSelect', 'cbnd', { force: true });
-        await page.click('#exportBtn');
-        await waitText(page, '.toast.t-error', '65533');
-        await fillDraft(page, ['Title-B', '4', '6', 'credit-B']);
-        await page.click('#apiUploadBtn');
-        await waitText(page, '#apiUploadStatus', '65533');
-        assert.deepEqual(await readDraft(page), ['Title-B', '4', '6', 'credit-B']);
-        assert.deepEqual(saved, []);
-        assert.equal(calls.filter(c => c.method === 'POST' || c.path === '/api/upload/check').length, 0);
-        page.off('download', watch);
-        // Keep the independent positive assertions on a new, same-name, maximum length file.
-        await importFile(page, 'B.mid', pulseMidi(65534));
-        assert.deepEqual(await readDraft(page), ['B', '', '', '']);
-        assert.match(await page.textContent('#cmd-block-0 pre'), /t=0\.\.65533\}/);
-        const b = await download(page, 'cbnd');
-        assert.equal(b.name, 'B.cbnd');
-        assert.ok(b.buffer.length > a.buffer.length);
-        await page.click('#apiUploadBtn');
-        await waitText(page, '#apiUploadStatus', '请选择来源属性');
-        assert.equal(calls.filter(c => c.method === 'POST' || c.path === '/api/upload/check').length, 0);
-        await fillDraft(page, ['Title-B', '4', '6', 'credit-B']);
-        await page.click('#apiUploadBtn');
-        await waitText(page, '#apiUploadStatus', '待审核编号 123');
-        const posts = calls.filter(c => c.method === 'POST');
-        assert.equal(posts.length, 1);
-        assert.deepEqual(Object.fromEntries(posts[0].query),
-            { name: 'Title-B.cbnd', sourceType: '4', licenseType: '6', source: 'credit-B' });
-        assert.deepEqual(posts[0].bytes, b.buffer);
-        assert.equal(posts[0].headers['x-content-sha256'], createHash('sha256').update(b.buffer).digest('hex'));
+        // v2 保留超出旧版上限的尾部；同名换曲至旧版边界后也必须提交新谱面。
+        for (const [index, count] of [160000, 65534].entries()) {
+            if (index) {
+                await importFile(page, 'B.mid', pulseMidi(count));
+                assert.deepEqual(await readDraft(page), ['B', '', '', '']);
+                assert.match(await page.textContent('#cmd-block-0 pre'), /t=0\.\.65533\}/);
+            }
+            const b = await download(page, 'cbnd');
+            assert.equal(b.name, 'B.cbnd');
+            assertPulseScore(b.buffer, count);
+            await page.click('#apiUploadBtn');
+            await waitText(page, '#apiUploadStatus', '请选择来源属性');
+            assert.equal(calls.filter(c => c.method === 'POST' || c.path === '/api/upload/check').length, 2 * index);
+            await fillDraft(page, ['Title-B', '4', '6', 'credit-B']);
+            await page.click('#apiUploadBtn');
+            await waitText(page, '#apiUploadStatus', '待审核编号 123');
+            const posts = calls.filter(c => c.method === 'POST');
+            assert.equal(posts.length, index + 1);
+            assert.deepEqual(Object.fromEntries(posts[index].query),
+                { name: 'Title-B.cbnd', sourceType: '4', licenseType: '6', source: 'credit-B' });
+            assertSubmission(posts[index], b.buffer);
+        }
     });
 
     test(file + ' R3-C3 Java 稀疏长序列沿用原上限和分段，保留单刻及多刻间隙', async t => {
@@ -607,14 +628,15 @@ for (const file of ['dev.html', 'index.html']) {
         assert.equal(posts.length, 1);
         assert.deepEqual(Object.fromEntries(posts[0].query),
             { name: 'Title-A.cbnd', sourceType: '2', licenseType: '3', source: 'credit-A' });
-        assert.deepEqual(posts[0].bytes, a.buffer);
-        assert.equal(posts[0].headers['x-content-sha256'], createHash('sha256').update(a.buffer).digest('hex'));
+        assertSubmission(posts[0], a.buffer);
         // 重新解析也必须来自 A 的原始 MIDI，不能只恢复页面上的文件名。
         await page.locator('#enableSnap').evaluate(el => el.click());
         assert.deepEqual(await download(page, 'cbnd'), a);
         await play(page);
         await importFile(page, 'B.cbnd', cbnd(62, true));
-        assert.deepEqual((await download(page, 'cbnd')).buffer, cbnd(62, true));
+        const b = await download(page, 'cbnd');
+        assert.equal(b.name, 'B.cbnd');
+        assertLoopScore(b.buffer, 62);
     });
 
     test(file + ' R3-C3 A 预检期间同名大文件生成失败，只发送已确认的 A 和原授权', async t => {
@@ -645,7 +667,7 @@ for (const file of ['dev.html', 'index.html']) {
         assert.equal(posts.length, 1);
         assert.deepEqual(Object.fromEntries(posts[0].query),
             { name: 'Title-A.cbnd', sourceType: '2', licenseType: '3', source: 'credit-A' });
-        assert.deepEqual(posts[0].bytes, a.buffer);
+        assertSubmission(posts[0], a.buffer);
     });
 
     test(file + ' R3-C3 在线曲目生成失败保留本地文件，随后本地生成失败保留在线分享身份', async t => {
@@ -1027,7 +1049,7 @@ for (const file of ['dev.html', 'index.html']) {
             assert.equal(posts.length, 1);
             assert.deepEqual(Object.fromEntries(posts[0].query),
                 { name: 'Title-A.cbnd', sourceType: '2', licenseType: '3', source: 'credit-A' });
-            assert.deepEqual(posts[0].bytes, a.buffer);
+            assertSubmission(posts[0], a.buffer);
         });
     }
 
@@ -1087,8 +1109,8 @@ for (const file of ['dev.html', 'index.html']) {
                 await page.waitForSelector('#apiUploadBtn:enabled');
                 const posted = calls.filter(c => c.method === 'POST');
                 assert.equal(posted.length, index + 1);
-                assert.deepEqual(posted.at(-1).bytes, output.buffer);
                 assert.equal(posted.at(-1).query.get('name'), expected);
+                assertSubmission(posted.at(-1), output.buffer);
             }
         });
     }
@@ -1141,12 +1163,12 @@ for (const file of ['dev.html', 'index.html']) {
         assert.equal(calls.filter(c => c.path === '/api/upload/quota').length, 1);
     });
 
-    test(file + ' 表单校验、预检重复、审核编号及配额，模拟 POST 与实际导出字节相同', async t => {
+    test(file + ' 表单校验、预检重复、审核编号及配额，POST 正文仅比本地下载多标题', async t => {
         let duplicate = true;
         const { page, calls } = await open(t, file, call => {
             if (call.path === '/api/upload/check' && duplicate) return { ok: true, exists: true, where: 'review' };
             if (call.path === '/api/upload/quota') {
-                return { ok: true, data: { rights: { sourceRequiredFor: [2, 4], sourceMaxLen: 32 } } };
+                return { ok: true, data: { cbndVersions: [1], rights: { sourceRequiredFor: [2, 4], sourceMaxLen: 32 } } };
             }
         });
         await importFile(page);
@@ -1182,8 +1204,8 @@ for (const file of ['dev.html', 'index.html']) {
             name: '模拟投稿.cbnd', sourceType: '2', licenseType: '6', source: '测试 +&'
         });
         assert.equal(post.headers['content-type'], 'application/octet-stream');
-        assert.equal(post.headers['x-content-sha256'], createHash('sha256').update(expected).digest('hex'));
-        assert.deepEqual(post.bytes, expected);
+        assertSubmission(post, expected);
+        assert.deepEqual((await download(page, 'cbnd')).buffer, expected);
         assert.equal(await page.inputValue('#apiUploadSourceType'), '');
         assert.equal(await page.inputValue('#apiUploadLicenseType'), '');
         assert.equal(await page.inputValue('#apiUploadSource'), '');

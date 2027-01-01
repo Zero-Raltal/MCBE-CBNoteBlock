@@ -3,6 +3,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startBrowser, upload, probe, enablePlayback } from './browser.mjs';
 import { midi, pulses, nbs, cbnd, twoTracks } from './fixtures.mjs';
+import codec from '../src/cbnd-v2.js';
 
 const aMidi=midi([66,67,68,69,70,66].flatMap(n=>[1,144,n,100,1,128,n,0]));
 const bad=Buffer.from('invalid midi');
@@ -72,12 +73,17 @@ for(const fileName of ['dev.html','index.html']){
         });
     }
 
-    check('A.mid 导入后 B.mid 解析失败，下载名、32 字节内容与默认投稿名一致', async page=>{
+    check('A.mid 导入后 B.mid 解析失败，下载名、v2 谱面与默认投稿名不变', async page=>{
         await upload(page,aMidi,'A.mid');
         await page.click('[data-wiz=cbnd]');
+        assert.equal(await page.locator('#cbndVersion').count(),0);
         const a=await downloadCBND(page);
         assert.equal(a.name,'A.cbnd');
-        assert.equal(a.bytes.length,32);
+        assert.equal(codec.versionOf(a.bytes),2);
+        const score=codec.decodeV2(a.bytes);
+        score.notes.sort((a,b)=>a.tick-b.tick);
+        assert.deepEqual(score,{tempo:20,songLength:31,loop:null,
+            notes:[54,55,56,57,58,54].map((key,i)=>({instrument:0,tick:2*i+1,key,velocity:100}))});
         await chooseInvalid(page,'B.mid',bad);
         const second=await downloadCBND(page);
         assert.deepEqual(second,a);

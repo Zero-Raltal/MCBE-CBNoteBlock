@@ -315,6 +315,12 @@
         #fixLayout{margin-top:6px;white-space:normal}
         #paramBox section+section,#soundPane,#structureStats{margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
         #paramBox #fileOptions{margin-top:0;padding-top:0;border:0}
+        #cbndOptions{margin:10px 0 6px;font-size:13px;color:var(--ink);text-align:left}
+        #paramBox #cbndOptions label{display:grid;grid-template-columns:28% minmax(0,1fr);align-items:center;gap:8px;margin:6px 0;color:var(--ink-2)}
+        #cbndOptions input,#cbndOptions select{width:100%;min-width:0;margin:0;min-height:34px;font-size:13px;color:var(--ink)}
+        #cbndOptions summary{color:var(--accent);cursor:pointer;padding:6px 0;font-weight:600}
+        #cbndOptions small{display:block;font-size:12px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
+        #cbndOptions [hidden]{display:none}
         #toneModes{display:flex;margin:10px 0;gap:5px}
         #paramBox #toneModes label{display:flex;text-align:center;flex:1;font-size:12px;color:var(--ink-2);margin:0;padding:6px 1px;border-radius:4px}
         #paramBox #toneModes label:has(:checked){color:var(--accent);font-weight:600}
@@ -1351,6 +1357,7 @@
                     </div>
                 </section>
                 <section id="fileOptions" hidden>
+                    <div id="cbndOptions" hidden></div>
                     <div id="wavRateRow" class="field">
                         <label for="wavSampleRate" data-i18n="sampleRate"></label>
                         <input type="number" id="wavSampleRate" min="1" max="768000" step="1" value="48000" inputmode="numeric">
@@ -1761,6 +1768,7 @@
 </div>
 <div id="toastStack" aria-live="polite" aria-atomic="false"></div>
 </body>
+<script src="src/cbnd-v2.js"></script>
 <script src="core.js"></script>
 <script src="src/score-view.js"></script>
 <script src="src/assets.js"></script>
@@ -1827,7 +1835,7 @@ const STUDIO_WORDS={
     textHint:['Includes setup and chain commands in placement order.','按放置顺序保存初始化、循环和连锁指令。','依放置順序儲存初始化、循環及連鎖指令。','設置順に初期化・反復・チェーンコマンドを保存します。'],
     wavHint:['Render with built-in sounds at the original speed.','按原速使用内置音源渲染，试听倍速不影响文件。','依原速使用內建音源算繪，試聽倍速不影響檔案。','内蔵音源で原速のまま書き出します。試聴速度は反映されません。'],
     nbsHint:['Edit the notes and instruments in Note Block Studio.','可用 Note Block Studio 继续编辑音符和乐器。','可用 Note Block Studio 繼續編輯音符與樂器。','Note Block Studio で音符と楽器を編集できます。'],
-    cbndHint:['Compact sequence for reopening here. Preserves source pitches.','保存精简序列，可在本站重新打开。保留原始音高。','儲存精簡序列，可在本站重新開啟。保留原始音高。','再読込できる軽量な形式です。元の音高を保持します。'],
+
     customHint:['The sound ID is used in Bedrock commands. Preview uses the harp.','基岩版指令使用所填的音效 ID，试听使用竖琴。','基岩版指令採用填寫的音效 ID，試聽使用豎琴。','統合版のコマンドに音声 ID を使用し、試聴ではハープを使用します。'],
     switchClassic:['Use NBS Classic for dense chords','切换到 NBS 经典以保留和弦','切換為 NBS 經典以保留和弦','NBS クラシックで和音を保持'],
     switchDefault:['Use default arrangement','改用默认排列','改用預設排列','標準配置に戻す'],
@@ -2349,7 +2357,7 @@ function reportError(msg,opts){
     }
     showToast((o.prefix||'')+(o.toast!=null?o.toast:text),'error');
 }
-function displaySongName(type,name){return type==='cbnd'?t('7e63'):name||'';}
+function displaySongName(type,name){return name||(type==='cbnd'?t('7e63'):'');}
 // B.3 更改 MIDI 对齐时沿用同一份文件
 document.getElementById('enableSnap').addEventListener('change',function(){
     if(currentFileType==='midi'&&currentFileArrayBuffer){
@@ -3360,9 +3368,10 @@ async function openLibrarySong(song,button){
     };
     id.signal?.addEventListener('abort',clear,{once:true});
     try{
-        const data=await apiClient.download(song.apiId,{signal:id.signal});
+        const [data,meta]=await Promise.all([apiClient.download(song.apiId,{signal:id.signal}),
+            libraryFileMeta(song.apiId,song.details||song,id.signal)]);
         if(!active())return;
-        if(!loadAndParseBuffer(data,'cbnd',song.name,'online',false,String(song.apiId))){
+        if(!loadAndParseBuffer(data,'cbnd',song.name,'online',false,String(song.apiId),null,false,null,meta)){
             status.textContent=t('badScore',{name:song.name});
             status.classList.add('error');
             return;
@@ -3397,7 +3406,7 @@ async function initSharedSong(){
         const buf=await apiClient.download(sid,{signal:id.signal});
         if(id!==activeFileLoad)return;
         const params=decodeShareParams(new URLSearchParams(location.search).get('pmt'));
-        if(!loadAndParseBuffer(buf,'cbnd',songName||('song-'+sid),'online',false,sid,null,false,params))return;
+        if(!loadAndParseBuffer(buf,'cbnd',songName||('song-'+sid),'online',false,sid,null,false,params,meta))return;
         pendingShareSong={meta:meta,songId:sid};
         maybeOpenPendingShare();
     }catch(e){
@@ -3506,7 +3515,7 @@ function saveScoreState(){
     };
 }
 // 曲谱身份和原始字节只在同步呈现成功后生效。对齐同一首 MIDI 不产生新身份。
-function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId='',file=null,realign=false,shareParams=null){
+function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId='',file=null,realign=false,shareParams=null,libraryMeta=null){
     const snap=document.getElementById('enableSnap');
     const local=origin!=='online';
     let candidate,resetLayout,imported;
@@ -3517,7 +3526,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
         const settings=imported||prior;
         const platform=currentGoal()==='media'?'bedrock':settings.plat;
         candidate=scores.prepare({
-            load:activeFileLoad,buffer:arrayBuffer,type:fileType,snap:!!settings.snap,realign,
+            load:activeFileLoad,buffer:arrayBuffer,type:fileType,snap:!!settings.snap,realign,libraryMeta,
             file:fileIdentity(fileName,local?'local':'online',songId,local?file:null),
             options:studioOptions(platform,settings)
         });
@@ -3541,6 +3550,7 @@ function loadAndParseBuffer(arrayBuffer,fileType,fileName,origin,autoPlay,songId
     if(!realign){
         resetSongShare();
         shareParamsImported=!!imported;
+        bindCBNDFile();
         apiResetUploadDraft();
         syncScoreInput();
     }
@@ -7499,7 +7509,7 @@ function initStudio(){
         if(selector.selectedOptions[0].disabled)selector.value='structure';
         selector.disabled=java&&!cmd;
         el('gameOptions').hidden=media;
-        el('fileOptions').hidden=!media||mediaFormat()!=='wav';
+        el('fileOptions').hidden=!media||mediaFormat()==='nbs';
         el('cmdControl').hidden=!cmd;
         el('rsControl').hidden=el('supportControl').hidden=goal!=='rs';
         el('layoutField').hidden=isTextExport();
@@ -7516,7 +7526,8 @@ function initStudio(){
         if(!button.hasAttribute('aria-busy'))button.querySelector('span').textContent=ready?
             t('exportAs',{ext:name.slice(name.lastIndexOf('.'))}):t('saveFile');
         const hint=media?type:selector.value;
-        el('formatHint').textContent=t(hint+'Hint');
+        el('cbndOptions').hidden=type!=='cbnd';
+        el('formatHint').textContent=type==='cbnd'?'':t(hint+'Hint')+(goal==='rs'&&currentNotes.some(n=>n.pitch)?' '+t('cbndRedstone'):'');
         el('wavRateRow').hidden=type!=='wav';
         el('exportInfo').hidden=!ready;
         el('blockLayoutHint').hidden=!cmd||isTextExport();
@@ -7658,7 +7669,7 @@ function initStudio(){
         el('sourceBox').hidden=el('replaceScore').hidden=!loaded;
         el('sourceName').textContent=el('replaceScore').querySelector('span').textContent=loaded?originalFileName:'';
         const count=waterfallInstruments.size;
-        const fileType=currentFileOrigin==='online'?t('library'):(currentFileType||'').toUpperCase();
+        const fileType=currentFileType==='cbnd'?'CBND v'+(scores.view.score.cbndVersion||1):currentFileOrigin==='online'?t('library'):(currentFileType||'').toUpperCase();
         el('sourceMeta').textContent=loaded?[fileType,t('0cee',{n:currentNotes.length}),time(previewSongLength)].join(' · '):'';
         el('sourceBox').title=loaded?originalFileName+' · '+t('replace'):t('openOrDrop');
         el('rollCounts').textContent=loaded?t('instruments',{n:count})+' · '+t('0cee',{n:previewNotes.length}):'';

@@ -29,20 +29,5 @@ function base91Decode(str){
     if(v>-1){b|=v<<n;out.push(b&255);}
     return new Uint8Array(out);
 }
-function lz77Decode(src,total){
-    const out=new Uint8Array(total);
-    let o=0,i=0;
-    while(i<src.length){
-        const b=src[i++];
-        if(b===0){
-            const len=src[i++];
-            for(let k=0;k<len;k++)out[o++]=src[i++];
-        }else{
-            const len=b+2,dist=src[i++]|(src[i++]<<8);
-            let p=o-dist;
-            for(let k=0;k<len;k++)out[o++]=out[p++];
-        }
-    }
-    return out;
-}
+function lz77Decode(src,total){return CBNDv2.lz77Decode(src,total);}
 const SPONSOR_QR_B91='vuk:eJs4+BAAN/<MCG4DAAAABAAAwAAAAAPr[$WCBtw(Uw{Wo)$p:P`]~nvc4_AFn+2i]Q*W,5J^KXYM|"0Ht64waGm&=c*=<G[g"@!F(Ha&J`Bf*g2<=/X3/Ex(g!^X"LTdUy|zr`CzN^3SC.JkS_e%7oQ1C*<)`~Hl9+l%gw%Zxk86Gb>M23qFO{Lv^DWWSy!=*`8);bXZq$TQZpjmu&OR5J[dXz8W",0l{e$eHnja&X>TGHYZq<|/Ld,gnGhj~kGV[UH%*X`Rp#Lx&M;~_D:<6Z#oC&=dztz>^2F>|hLv;B9JO}p>2R|jCIs}g[Z`).UP>3;(i}*qG,cAzZLj=YItjwFR#@t8AnmDR9:g{}}=zXB@tGu<$1RK^Q{Z/`$tIerz$vwh+{g{5ht&mQlXBL#Skd/n1V,jAV"Kta"o&vvdl<0|C7Mg2[*gYZY>3pVz;`t!em^TC084ASFi#7{YJH,M~YDpYr!E%ylry]~^lrTfIJYKOk3rUz:}`>EF_mDrt[eVm;(,NukaQ{uGpMg,!hB]e)ytb<e)sH}i6v`=:t?{=T#d$dxza>Yh:b&)HzbV*LP.`.Bf;~2<yfA#;]|sgHClR_`=*SW,"]5)VjifIY~&P~/I5nG|O/SBj(uM}=d{Sd2>st:p_Uh`oO>j&2C4Xl$_GqJi]"|.{]wQ"$Bcphqx#!h83p*Y=T8:@6ENM|+s<IiYb|_M]hR)%}Fl/cH`d46+v>"g&{9)|`;hem[B}T#|tyZ$x1EZIX$9xlz#@d!}I5pegL2%Ljrc<mBfWTo.o=^6j@,8&m=gK=7fRfq~@|h@`UaQhh^Yu&QUhK/*|Ki(&+ucJ$0/5pt&L^U!3S|x$&Bo^=n*^^kEmN?MgBeTY+D$t#_#=+d"p^iTrj&z?U!B{<XK4JX(9yD{Zz>JI3bUN9zt[BzeIj"3>X{UP&:~Y*XYMsY2*p4;`)]gFx{&VMTUnz#o20f5PX5^j`%iqL|p}rS?*<^/D<gg1{T}<13J~{GG{/9a^*$OF`8>75uym<6)/nsDj6Fo{_pK`|J..7XSW<kB"d^R>*pS6WAAAA_cE3Y@%LfDC';

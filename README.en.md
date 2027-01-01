@@ -92,7 +92,7 @@ Use **Choose a file** under **Open a score**, or drop a `.mid`, `.midi`, `.nbs` 
 
 ### 2. Adjust settings for your output
 
-**Commands** and **Redstone** share the game edition setting. Choose **Commands** for the scoreboard, velocity grouping and custom Bedrock sounds. **Redstone** offers circuit styles and support materials. **Convert** lets you choose a file type directly. Only WAV offers a sample rate. CBND preserves the original pitches.
+**Commands** and **Redstone** share the game edition setting. Choose **Commands** for the scoreboard, velocity grouping and custom Bedrock sounds. **Redstone** offers circuit styles and support materials. **Convert** lets you choose a file type directly. Only WAV offers a sample rate. CBND v2 preserves original keys and fine pitch in cents. Playback, WAV and commands support fine pitch; redstone note blocks do not.
 
 - **Platform**
   - **BE 1.19+** – Bedrock command syntax, supports custom sounds.
@@ -209,7 +209,7 @@ While the service is online, select **Submit to library** next to **Score** to s
 
 - Choose a source type and license. By default, derivative works and reposts require a source description. It is optional for original works and works based on public domain material. Switching types preserves your text.
 - A blank optional field omits the `source` parameter. When you enter a source, the page trims surrounding whitespace and sends it with the score.
-- The page builds the `.cbnd` file locally and computes SHA-256. If the duplicate check finds a match, the page skips the file upload.
+- Submissions always use v2. Source and license fields travel separately from the uploaded bytes for the server to verify and write. The page builds the `.cbnd` file locally and computes SHA-256. If the duplicate check finds a match, the page skips the file upload.
 - Each file can be up to 512 KB. The dialog shows when the hourly quota for your IP address resets.
 - The page shows the review ID once your submission enters the **review queue**. The song appears in the library after approval.
 
@@ -245,13 +245,13 @@ While the service is online, select **Submit to library** next to **Score** to s
 
 Download either [Studio](index.html) or the [classic interface](classic/index.html) and open that one file in a browser. Library access and optional remote textures need a connection.
 
-Edit [Studio](dev.html) or [classic](classic/dev.html) with the repository directories intact. Both use the same [score core](docs/core.md), [library client](docs/library-client.md) and build script. Integrators can load `core.js` or `src/library-client.js` independently. The [HTTP contract](docs/library-api.md) is unchanged.
+Edit [Studio](dev.html) or [classic](classic/dev.html) with the repository directories intact. Both use the same [score core](docs/core.md), [library client](docs/library-client.md) and build script. In browsers load `src/cbnd-v2.js` before `core.js`. The library client `src/library-client.js` can run independently. See the [HTTP contract](docs/library-api.md).
 
 See the [integration guide](docs/integration.md) for standalone modules, the shared score lifecycle and per-interface builds.
 
 NBS export preserves long rests and note positions. For scores longer than 32,767 ticks, some players may display the shorter duration stored in the file header. If a loop starts after tick 32,767, export stops and asks you to adjust the loop or choose a different format.
 
-CBND supports ticks 0 through 65,533. An out-of-range note or enabled loop start stops CBND download and submission with an explanation. You can still export Java commands or shorten the score. Files within range keep their original encoding.
+Studio and Classic read both `.cbnd` versions. Convert → CBND writes only [v2](experimental/CBND-v2.md). On phones open the parameter panel at top left. Optional credits include title, arranger, source and license; local edits are separate from the upload form. v2 retains simultaneous events, loops and trailing silence, quantizes velocity to 8 levels, and uses LZ77 only if smaller. v1 is read-only. Local conversion preserves existing rights without adding a license to unlicensed scores. Online views use the API declaration. Saved copies use the API license first, falling back to the embedded declaration if absent. NBS stores the declaration at the end of the existing description and can be re-imported here.
 
 ### Browser requirements
 

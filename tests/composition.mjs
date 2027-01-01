@@ -7,6 +7,7 @@ import {parse} from 'acorn';
 // Ordinary script tags share one global scope. A later function declaration can
 // silently replace the implementation tested in core.js or the library client.
 const owners = {
+    'src/cbnd-v2.js':['CBNDv2'],
     'core.js':['CBNoteCore','midiParser','parseScore','validateScore','parseMIDI','parseNBS','parseCBND',
         'exportToCBND','compileScore','generateCommands','generateJavaCommands','buildCommandLayout',
         'buildRedstoneLayout','buildNBSFile','buildWAVFile','createScoreSession'],

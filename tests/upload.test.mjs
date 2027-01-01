@@ -1,6 +1,8 @@
 // 投稿只发到离线页中的 fetch 替身，核对请求次数、查询参数、请求头和原始字节。
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import codec from '../src/cbnd-v2.js';
 import { startBrowser, upload } from './browser.mjs';
 import { pulses, nbs } from './fixtures.mjs';
 
@@ -81,8 +83,13 @@ async function editSubmission(page,[name,sourceType,licenseType,source]){
 function verifySubmission(requests,[title,sourceType,licenseType,source],bytes){
     assert.deepEqual(requests.map(r=>[r.method,r.path]),[['GET','/api/upload/check'],['POST','/api/upload']]);
     assert.deepEqual(requests[1].params,{name:title+'.cbnd',sourceType,licenseType,source});
-    assert.deepEqual(requests[1].bytes,bytes);
-    assert.match(requests[0].params.sha256,/^[a-f0-9]{64}$/);
+    const local=codec.decodeV2(bytes);
+    assert.deepEqual(local,{tempo:20,songLength:30,loop:null,
+        notes:[0,2,4,6,8,10].map(tick=>({instrument:0,key:54,tick,velocity:100}))});
+    const expected=codec.encodeV2({...local,songName:title});
+    assert.equal(codec.versionOf(requests[1].bytes),2);
+    assert.deepEqual(requests[1].bytes,[...expected]);
+    assert.equal(requests[0].params.sha256,createHash('sha256').update(expected).digest('hex'));
     assert.equal(requests[1].headers['X-Content-Sha256'],requests[0].params.sha256);
 }
 
@@ -203,10 +210,10 @@ for(const fileName of ['dev.html','index.html']){
         for(const row of results)assert.deepEqual(row,[['GET'],true,['A.mix','2','3','credit + 原作'],false]);
     });
 
-    check('通过、暂不可用和超时均最多提交一次，保留原 POST 格式和下载字节',async page=>{
+    check('通过、暂不可用和超时均最多提交一次，按带标题的 v2 投稿字节计算摘要',async page=>{
         const results=await page.evaluate(async()=>{
             const rows=[];
-            const bytes=[...apiBuildCBNDBytes()];
+            const bytes=[...apiBuildCBNDBytes({songName:'A.mix'})];
             const hash=await apiSha256Hex(Uint8Array.from(bytes));
             const nativeTimeout=window.setTimeout;
             window.setTimeout=(fn,ms,...args)=>nativeTimeout(fn,ms===8000?20:ms,...args);
@@ -325,7 +332,7 @@ for(const fileName of ['dev.html','index.html']){
             waiting[0](okCheck());
             await first;
             const stillBusy=busy();
-            const bytes=[...apiBuildCBNDBytes()];
+            const bytes=[...apiBuildCBNDBytes({songName:'B'})];
             waiting[1](okCheck());
             await second;
             const posts=requests.filter(r=>r.method==='POST');
@@ -353,7 +360,7 @@ for(const fileName of ['dev.html','index.html']){
         });
         await page.waitForFunction(()=>window.respond);
         const result=await page.evaluate(async()=>{
-            const bytes=[...apiBuildCBNDBytes()];
+            const bytes=[...apiBuildCBNDBytes({songName:'A.mix'})];
             const success=handleFile(new ArrayBuffer(0),'midi','Bad.mid');
             const again=apiUploadCurrentSong();
             respond(okCheck());

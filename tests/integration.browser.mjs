@@ -1,4 +1,5 @@
 import core from '../core.js';
+import codec from '../src/cbnd-v2.js';
 import {commandColumns} from './world-files.mjs';
 // 从磁盘独立打开两种 UI 的编辑页和单文件页，联网能力只由本地替身提供。
 import test,{before,after} from 'node:test';
@@ -20,7 +21,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const input=(page,buffer,name='Impulse.mid')=>page.setInputFiles('#fileInput',{name,mimeType:'audio/midi',buffer});
 const mode=(page,value)=>page.locator('[name=soundMode][value="'+value+'"]').evaluate(el=>el.click());
 const draft=page=>page.evaluate(()=>Object.values(apiReadUploadDraft()));
-async function start(t,file,extra='',initScript){
+async function start(t,file,extra='',initScript,quota={},online={}){
     let path=resolve(file);
     if(file.endsWith('index.html')){
         const isolated=mkdtempSync(resolve(tmpdir(),'cbnote-single-'));
@@ -41,12 +42,12 @@ async function start(t,file,extra='',initScript){
         function reply(payload){return route.fulfill({headers,json:{ok:true,...payload}});}
         switch(url.pathname){
             case '/api/health':return reply({count:0});
-            case '/api/songs':return reply({items:[{id:72,name:'Retry',sec:5,group:1,tempo:20}],
+            case '/api/songs':return reply({items:[{id:72,name:'Retry',sec:5,group:1,tempo:20,...online.meta}],
                 total:1,totalPages:1,sha256:'synthetic'});
-            case '/api/song/72':return reply({data:{id:72,name:'Shared',sec:73,group:23,loop:true,downloads:4}});
-            case '/api/download/72':return route.fulfill({headers,body:cbnd,contentType:'application/octet-stream'});
+            case '/api/song/72':return reply({data:{id:72,name:'Shared',sec:73,group:23,loop:true,downloads:4,...online.meta}});
+            case '/api/download/72':return route.fulfill({headers,body:online.bytes||cbnd,contentType:'application/octet-stream'});
             case '/api/random':return reply({data:[]});
-            case '/api/upload/quota':return reply({data:{}});
+            case '/api/upload/quota':return reply({data:{},...quota});
             case '/api/upload/check':
                 checks.push(url.searchParams.get('sha256'));
                 return reply({exists:false});
@@ -72,6 +73,81 @@ async function download(page,studio){
 }
 for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
     const file=(studio?'':'classic/')+leaf;
+    test(file+' CBND v2 唯一导出、微调、v1 升级与投稿许可剥离',async t=>{
+        const {page,posts,checks}=await start(t,file,'',undefined,{cbndVersions:[1]});
+        const notes=Array.from({length:512},(_,tick)=>({tick,instrument:0,key:54,velocity:[100,16,127,80][tick%4],pitch:[25,-25,0,50][tick%4]}));
+        const original=codec.encodeV2({tempo:12.25,songLength:80000,notes,originalAuthor:'原作',description:'example',extensions:[[222,Uint8Array.of(1,2)]]});
+        assert.ok(original[5]&8);
+        await input(page,Buffer.from(original),'Draft.cbnd');
+        await page.waitForFunction(()=>currentFile?.name==='Draft');
+        if(studio){await page.click('#goalMedia');await page.click('#asCbnd');}
+        else await page.click('[data-wiz=cbnd]');
+        assert.equal(await page.locator('#cbndVersion').count(),0);
+        await page.click('#cbndCredits summary');
+        await page.fill('#cbnd_songName','脉冲');await page.fill('#cbnd_songAuthor','制谱');
+        await page.selectOption('#cbnd_sourceType','2');await page.selectOption('#cbnd_licenseType','3');await page.fill('#cbnd_source','Credit');
+        const save=async()=>{const [d]=await Promise.all([page.waitForEvent('download'),page.click('#exportBtn')]);return readFileSync(await d.path())};
+        const saved=await save(),score=codec.decodeV2(saved);
+        assert.deepEqual(score,{...codec.decodeV2(original),songName:'脉冲',songAuthor:'制谱',sourceType:2,licenseType:3,source:'Credit'});
+        assert.deepEqual(await draft(page),['Draft','','','']);
+        const linked=Buffer.from(codec.encodeV2({...score,licenseURL:'https://example.org/rights'}));
+        await input(page,linked,'Reload.cbnd');await page.waitForFunction(()=>currentFile?.name==='Reload');
+        assert.deepEqual(await draft(page),['脉冲','2','3','Credit']);
+        assert.equal(await page.inputValue('#cbnd_songAuthor'),'制谱');
+        assert.deepEqual(await save(),linked);
+        assert.equal(await page.evaluate(()=>new Set(scores.commandsFor('bedrock').filter(c=>!c.isLoop).map(c=>c.pitch)).size),4);
+        if(studio)await page.click('#publish');
+        await page.selectOption('#apiUploadLicenseType','4');await page.click('#apiUploadBtn');
+        await page.waitForFunction(()=>document.getElementById('apiUploadStatus').textContent.includes('不一致'));
+        assert.equal(checks.length,0);
+        await page.selectOption('#apiUploadLicenseType','3');await page.click('#apiUploadBtn');
+        await page.waitForFunction(()=>document.getElementById('apiUploadStatus').textContent.includes('9876'));
+        const submission=Buffer.from(codec.encodeV2({...codec.decodeV2(original),songName:'脉冲',songAuthor:'制谱'}));
+        assert.deepEqual(checks,[hash(submission)]);
+        assert.deepEqual(posts,[{query:{name:'脉冲.cbnd',sourceType:'2',licenseType:'3',source:'Credit'},bytes:submission}]);
+        if(studio)await page.keyboard.press('Escape');
+        await input(page,saved.subarray(0,-2),'Broken.cbnd');
+        await page.waitForFunction(()=>document.body.textContent.includes('CBND v2 数据不完整'));
+        assert.equal(await page.evaluate(()=>currentFile.name),'Reload');
+        await input(page,cbnd,'Legacy.cbnd');await page.waitForFunction(()=>currentFile?.name==='Legacy');
+        assert.equal(await page.inputValue('#cbnd_songAuthor'),'');
+        const upgraded=await save();assert.equal(codec.versionOf(upgraded),2);
+        assert.deepEqual(upgraded,Buffer.from(codec.encodeV2(core.parseCBND(Uint8Array.from(cbnd).buffer))));
+    });
+    for(const path of ['local','plain','api','list','missing'])test(file+' CBND 和 NBS 许可转存 '+path,async t=>{
+        const isLocal=path==='local'||path==='plain';
+        const local=path==='plain'?{}:{sourceType:4,licenseType:6,source:'署名\nsource',licenseURL:'https://example.org/old'};
+        const api={sourceType:2,licenseType:3,source:'接口声明',licenseURL:'https://example.org/license'};
+        const expected=path==='api'||path==='list'?api:local;
+        const common={description:'保留原有说明 🧪',originalAuthor:'原作者'};
+        const bytes=Buffer.from(codec.encodeV2({tempo:20,songLength:30,notes:[{tick:7,key:54,instrument:0}],...local,...common}));
+        const {page,posts,checks}=await start(t,file,isLocal||path==='list'?'':'&shareid=72',undefined,{}, {bytes,meta:expected===api?api:{}});
+        if(path==='list'){
+            await page.click(studio?'#openLibrary':'#openPlaylistBtn');
+            const row=page.locator('#playlistList .playlist-item').first();
+            await (studio?row:row.locator('.pl-song-play')).click();
+        }
+        if(isLocal)await input(page,bytes,'Original.cbnd');
+        await page.waitForFunction(()=>currentFileType==='cbnd');
+        if(!isLocal){
+            assert.deepEqual(await page.evaluate(()=>scores.current.score.licenseType??null),expected===api?3:null);
+            if(path!=='list')await page.click('#shareCloseBtn');
+        }
+        if(studio)await page.click('#goalMedia');
+        for(const format of ['cbnd','nbs']){
+            await page.click(studio?(format==='cbnd'?'#asCbnd':'#asNbs'):'[data-wiz='+format+']');
+            const [d]=await Promise.all([page.waitForEvent('download'),page.click('#exportBtn')]);
+            const data=readFileSync(await d.path());
+            if(path==='plain'){
+                assert.ok(!data.includes(Buffer.from('[CBND rights]')));
+                if(format==='cbnd')assert.deepEqual(data,bytes);
+            }else if(format==='nbs')assert.ok(data.includes(Buffer.from(expected===api?'CC BY-SA':'CC BY-NC-SA')));
+            const copy=core.parseScore(Uint8Array.from(data).buffer,format);
+            for(const [k,v] of Object.entries({...common,...expected}))assert.equal(copy[k],v,k);
+            if(path==='plain')for(const k of ['licenseType','licenseURL','sourceType','source'])assert.ok(!(k in copy));
+        }
+        assert.equal(posts.length+checks.length,0);
+    });
     const actions=['local','stop','replace','online','retry','rewind'];
     if(studio)actions.push('refresh');
     for(const action of actions){
@@ -307,8 +383,8 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
                 assert.deepEqual(state,[true,expected,expected,count,count,2,count,true,false]);
                 assert.deepEqual(await draft(page),['Draft.v2','2','3','Credit']);
                 const body=await download(page,studio);
-                // f533251 独立页面对相同的四个脉冲产生的 CBND。
-                assert.equal(hash(body).slice(0,12),expected==='similar'?'16565541002c':'731dd4705f66');
+                const original=core.parseScore(Uint8Array.from(pulse).buffer,'midi',{soundMode:expected});
+                assert.deepEqual(body,Buffer.from(codec.encodeV2({...original,tempo:20})));
                 return body;
             }
             await verify(initial);
@@ -331,8 +407,9 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
             if(studio)await page.click('#publish');
             await page.click('#apiUploadBtn');
             await page.waitForFunction(()=>document.getElementById('apiUploadStatus').textContent.includes('9876'));
-            assert.deepEqual(checks,[hash(bytes)]);
-            assert.deepEqual(posts,[{query:{name:'Draft.v2.cbnd',sourceType:'2',licenseType:'3',source:'Credit'},bytes}]);
+            const submitted=Buffer.from(codec.encodeV2({...codec.decodeV2(bytes),songName:'Draft.v2'}));
+            assert.deepEqual(checks,[hash(submitted)]);
+            assert.deepEqual(posts,[{query:{name:'Draft.v2.cbnd',sourceType:'2',licenseType:'3',source:'Credit'},bytes:submitted}]);
             if(studio)await page.keyboard.press('Escape');
             await input(page,pulse,'Fresh.mid');
             await page.waitForFunction(()=>currentFile.name==='Fresh');

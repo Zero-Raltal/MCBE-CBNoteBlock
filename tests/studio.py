@@ -29,6 +29,7 @@ def offline_page(browser, filename, errors, api=None, **options):
         if route.request.is_navigation_request() and url.hostname == 'studio.test' and url.path == '/app/' + filename:
             route.fulfill(path=ROOT / filename, content_type='text/html')
         elif filename == 'dev.html' and url.hostname == 'studio.test' and url.path in {
+                '/app/src/cbnd-v2.js',
                 '/app/core.js',
                 '/app/src/score-view.js',
                 '/app/src/assets.js',
@@ -1068,6 +1069,14 @@ def check_controls(page):
     page.wait_for_function("currentNotes.length===36 && originalFileName==='probe'")
 
 
+def upload_bytes(page):
+    """Only the normalized title goes into the CBND body; rights travel in the query."""
+    return bytes(page.evaluate("""() => {
+        const draft=apiReadUploadDraft();
+        return Array.from(apiBuildCBNDBytes({songName:apiUploadTitle(draft.name)}));
+    }"""))
+
+
 def check_upload(browser, filename):
     """Capture real fetch requests in an offline context, including the binary and encoded source."""
     errors, checks, posts, held = [], [], [], []
@@ -1085,7 +1094,7 @@ def check_upload(browser, filename):
             if rights is None:
                 pending_quota.append(route)
             else:
-                route.fulfill(json=dict(ok=True, data=dict(rights=rights)), headers=CORS)
+                route.fulfill(json=dict(ok=True, data=dict(rights=rights, cbndVersions=[1])), headers=CORS)
         elif url.path == '/api/upload/check':
             checks.append((req.method, params))
             if duplicate:
@@ -1112,8 +1121,7 @@ def check_upload(browser, filename):
     chooser.value.set_files(dict(name='trial.midi', mimeType='audio/midi', buffer=fixture()))
     page.wait_for_selector('#publish')
     page.wait_for_function("document.querySelector('#apiUploadSource').maxLength===64")
-    sample = bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
-    digest = hashlib.sha256(sample).hexdigest()
+    local = bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
     page.click('#publish')
     source, kind, license_type = '#apiUploadSource', '#apiUploadSourceType', '#apiUploadLicenseType'
     assert page.input_value('#apiUploadName') == 'trial'
@@ -1174,6 +1182,9 @@ def check_upload(browser, filename):
         page.select_option(license_type, '3')
         assert page.inner_text('#apiSourceRule') == ('Required' if value in ('2', '4') else 'Optional')
         page.fill(source, text)
+        sample = upload_bytes(page)
+        assert sample.startswith(b'CBND\x02') and sample != local
+        digest = hashlib.sha256(sample).hexdigest()
         count = len(posts)
         page.click('#apiUploadBtn')
         page.wait_for_selector(source, state='hidden')
@@ -1366,7 +1377,6 @@ def check_large_import(browser, filename):
     page.select_option('#structureFormat', 'text')
     name, lines = text_commands(page)
     assert name == 'A.txt' and len(lines) == 1 and 'scores={t=0..3}' in lines[0]
-    sample_a = bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
     page.click('#publish')
     page.wait_for_function('apiRightsLoaded')
     fill_draft(page, 'A')
@@ -1384,6 +1394,7 @@ def check_large_import(browser, filename):
         lastChainCmds[0].ticks.every((tick,i)=>tick===i) && lastChainCmds[0].tickCount===160000 &&
         previewNotesByTick.get(159999)[0]===previewNotes[159999] && chainCmdByTick.get(159999)[0]===0 &&
         waterfallAllNotes===previewNotes && waterfallBuckets.has(159999)""")
+    page.click('#tabCode')  # a new file starts on the waterfall; commands render on demand
     assert page.text_content('#sourceName') == 'B' and page.text_content('#cmd-block-0 pre') == actual[0]
     assert page.input_value('#fileInput').endswith('B.mid') and not page.locator('.toast.t-error').count()
     assert upload_fields(page) == ['B', '', '', ''] and not page.text_content('#apiUploadStatus')
@@ -1391,33 +1402,32 @@ def check_large_import(browser, filename):
     assert page.text_content('#tickDisplay') == 'Tick: 159999 / 160019'
     page.click('#goalMedia')
     page.click('#asCbnd')
-    downloads = []
-    page.on('download', lambda f: downloads.append(f))
-    page.click('#exportBtn')
-    page.wait_for_function("document.querySelector('.toast.t-error')?.textContent.includes('65533')")
-    assert not downloads
-    page.click('#publish')
-    page.select_option('#apiUploadSourceType', '1')
-    page.select_option('#apiUploadLicenseType', '4')
-    session.submit()
-    assert '65533' in page.text_content('#apiUploadStatus') and not session.checks and not session.posts
-    assert upload_fields(page) == ['B', '1', '4', '']
-    page.keyboard.press('Escape')
-    page.set_input_files('#fileInput', dict(name='B.mid', mimeType='audio/midi', buffer=pulses(65534)))
-    page.wait_for_function('currentNotes.length===65534')
-    assert upload_fields(page) == ['B', '', '', '']
-    sample_b = download(page, 'B.cbnd')
-    assert len(sample_b) == 131075 and len(sample_b) > len(sample_a)
-    assert page.evaluate("parseCBND(apiBuildCBNDBytes().buffer).notes.at(-1).tick") == 65533
+    assert not page.locator('#cbndVersion').count()
+
+    def check_cbnd(data, metadata):
+        summary = page.evaluate("""data=>{
+            const {notes,cbndVersion,songLength,tempo,loop,...metadata}=parseCBND(Uint8Array.from(data).buffer);
+            return [cbndVersion,songLength,notes.length,notes.every((note,i)=>note.tick===i),
+                notes[65534]?.tick,notes.at(-1)?.tick,metadata];
+        }""", list(data))
+        assert summary == [2, 160019, 160000, True, 65534, 159999, metadata], summary
+
+    local = download(page, 'B.cbnd')
+    assert local == bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
+    check_cbnd(local, {})
     page.click('#publish')
     session.submit()
     assert not session.checks and not session.posts
-    page.select_option('#apiUploadSourceType', '1')
-    page.select_option('#apiUploadLicenseType', '4')
+    fill_draft(page, 'B')
+    expected = upload_bytes(page)
     session.submit()
-    assert session.posts == [(dict(name=['B.cbnd'], sourceType=['1'], licenseType=['4']), sample_b)]
+    assert session.posts == [(dict(name=['Title-B.cbnd'], sourceType=['2'], licenseType=['3'],
+                                   source=['credit-B']), expected)]
+    uploaded = session.posts[0][1]
+    assert uploaded != local
+    check_cbnd(uploaded, dict(songName='Title-B'))
     session.close()
-    print(filename, '160000-pulse Java import, playback and text export, CBND overflow blocked, 65534-pulse upload passed (mocked)')
+    print(filename, '160000-pulse Java import, playback, text export and complete CBND v2 download and upload passed (mocked)')
 
 
 def check_java_segments(browser, filename):
@@ -1476,9 +1486,9 @@ def check_failed_import(browser, filename):
     page.select_option('#targetPlatform', 'java')
     page.select_option('#structureFormat', 'text')
     original = text_commands(page)
-    sample = bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
     page.click('#publish')
     draft = fill_draft(page, 'A')
+    sample = upload_bytes(page)
     task, route = session.submit('check')
     status = page.text_content('#apiUploadStatus')
     page.keyboard.press('Escape')
@@ -1569,8 +1579,9 @@ def check_import_recovery(browser, filename):
     assert upload_fields(page) == draft
     page.click('#stopBtn')
 
-    loop = bytes(page.evaluate("""Array.from(exportToCBND(lastChainCmds,12,
-        {enabled:true,startTick:2,totalLoops:3,songLength:previewSongLength}))"""))
+    loop = bytes(page.evaluate("""Array.from(exportToCBND({notes:currentNotes,tempo:12,
+        songLength:previewSongLength,loop:{enabled:true,startTick:2,totalLoops:3}}))"""))
+    assert loop.startswith(b'CBND\x02')
     drop(page, 'loop.cbnd', loop)
     page.wait_for_function("currentFileType==='cbnd'")
     page.select_option('#targetPlatform', 'java')
@@ -1586,6 +1597,27 @@ def check_import_recovery(browser, filename):
     page.select_option('#recentSongs', label='A.mid')
     assert page.evaluate("!currentLoop && !lastChainCmds.some(c=>c.isLoop) && previewTimePerTick===50")
     assert upload_fields(page) == ['A', '', '', ''] and page.input_value('#fileInput').endswith('A.mid')
+    # Legacy v1 input: one harp note at tick 0. Re-export always upgrades it to v2.
+    drop(page, 'legacy.cbnd', bytes.fromhex('14 00 00 06 00 00 3f ff e0'))
+    page.wait_for_function("currentFileType==='cbnd' && originalFileName==='legacy'")
+    assert page.evaluate('currentNotes.length===1 && currentNotes[0].key===48 && currentNotes[0].tick===0')
+    page.click('#goalMedia')
+    page.click('#asCbnd')
+    assert download(page, 'legacy.cbnd').startswith(b'CBND\x02')
+    # Even rights embedded in a local v2 file must stay out of the submission body.
+    credited = bytes(page.evaluate("Array.from(apiBuildCBNDBytes({sourceType:2,licenseType:3,source:'credit'}))"))
+    drop(page, 'credited.cbnd', credited)
+    page.wait_for_function("originalFileName==='credited'")
+    page.click('#publish')
+    assert upload_fields(page) == ['credited', '2', '3', 'credit']
+    session.submit()
+    params, body = session.posts[0]
+    assert params == dict(name=['credited.cbnd'], sourceType=['2'], licenseType=['3'], source=['credit'])
+    assert page.evaluate("""data=>{
+        const score=parseCBND(Uint8Array.from(data).buffer);
+        return score.cbndVersion===2 && score.songName==='credited' &&
+            !['sourceType','licenseType','source'].some(key=>key in score);
+    }""", list(body))
     session.close()
     print(filename, 'first import, stale reads, playing MIDI, loop and recent file recovery passed (mocked)')
 
@@ -1623,8 +1655,10 @@ def check_upload_drafts(browser, filename):
     assert not session.posts and not session.checks
     page.select_option('#apiUploadSourceType', '1')
     page.select_option('#apiUploadLicenseType', '4')
+    expected = upload_bytes(page)
+    assert expected != sample_b
     session.submit()
-    assert session.posts == [(dict(name=['B.cbnd'], sourceType=['1'], licenseType=['4']), sample_b)]
+    assert session.posts == [(dict(name=['B.cbnd'], sourceType=['1'], licenseType=['4']), expected)]
     assert '9876' in page.inner_text('#apiUploadStatus')
     # Same name, different bytes. A recent selection can also reuse an earlier ArrayBuffer.
     session.load('B.mid', 14)
@@ -1812,7 +1846,7 @@ def check_upload_cancellation(browser, filename):
     session = UploadSession(browser, filename)
     page = session.page
     draft = fill_draft(page, 'A')
-    sample = bytes(page.evaluate('Array.from(apiBuildCBNDBytes())'))
+    sample = upload_bytes(page)
     session.check_reply = 400, dict(ok=False, error=dict(code='CLIENT_ABORTED'))
     session.submit()
     assert len(session.checks) == 1
@@ -1913,9 +1947,17 @@ def check_upload_body(browser, filename):
 
 def check_library(page):
     """Open one catalog, test navigation, then select only locally generated scores."""
-    sample = bytes(page.evaluate("Array.from(apiBuildCBNDBytes())"))
+    # The downloaded file deliberately disagrees with the library and share metadata.
+    sample = bytes(page.evaluate("Array.from(apiBuildCBNDBytes({sourceType:4,licenseType:6,source:'file'}))"))
     song = dict(id=7, name='Local probe', sec=59.5, group=4, downloads=10, hasCover=True,
                 sourceType=2, licenseType=3, geo='测试地区', source='<b>source</b>')
+
+    def check_online_rights():
+        assert page.evaluate("""() => {
+            const {sourceType,licenseType,source}=parseCBND(apiBuildCBNDBytes().buffer);
+            return [sourceType,licenseType,source];
+        }""") == [song['sourceType'], song['licenseType'], song['source']]
+
     other = dict(id=9, name='Long title ' * 10 + 'end', sec=14, group=1, tempo=20, loop=True,
                  hasCover=True, source='x' * 200)
     picks = [dict(id=7, name=song['name'], hasCover=True), dict(id=8, name='Old server'),
@@ -2122,6 +2164,7 @@ def check_library(page):
     assert upload_fields(page) == local_draft
     page.click('#playlistList [data-song="7"]')
     page.wait_for_function("currentFileOrigin==='online' && String(currentSongId)==='7' && isPlaying")
+    check_online_rights()
     assert page.is_hidden('#library') and page.is_visible('#scene')
     assert not page.input_value('#fileInput')
     assert page.is_visible('#shareBtn') and page.is_hidden('#publish')
@@ -2154,6 +2197,7 @@ def check_library(page):
     assert song['source'] in page.inner_text('#shareCard') and not page.locator('#shareCard b').count()
     assert page.locator('.share-modal-box').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     assert page.evaluate("currentFileOrigin==='online' && currentSongId==='7' && !isPlaying && previewCurrentTick===0")
+    check_online_rights()
     assert page.input_value('#octaveShift') == '1' and 'shareTick' in page.text_content('#cycleCmd')
     page.keyboard.press('Escape')
     page.wait_for_selector('#shareModal', state='hidden')

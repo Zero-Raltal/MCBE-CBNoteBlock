@@ -38,7 +38,7 @@ function verifyCommands(bytes,type,commands) {
     }
 }
 
-async function collect(session,file) {
+async function collect(session,file,legacy=false) {
     const page = await session.page(file);
     page.on('dialog', dialog => dialog.accept());
     await page.clock.setFixedTime(new Date('2026-12-20T08:00:00Z'));
@@ -70,7 +70,13 @@ async function collect(session,file) {
             verifyCommands(await add('structure_java',platform),'structure_java',java);
             verifyCommands(await add('structure_be',platform),'structure_be',bedrock);
             verifyCommands(await add('mcworld',platform),'mcworld',bedrock);
-            assert.deepEqual(await add('cbnd',platform),Buffer.from([13,...cbnd.subarray(1)]));
+            const binary=await add('cbnd',platform);
+            if(legacy)assert.deepEqual(binary,Buffer.from([13,...cbnd.subarray(1)]));
+            else{
+                const source=core.parseNBS(Uint8Array.from(nbs).buffer);
+                assert.deepEqual(binary,Buffer.from(core.exportToCBND(source)));
+                assert.equal(core.parseCBND(Uint8Array.from(binary).buffer).tempo,12.5);
+            }
             const score = core.parseScore(Uint8Array.from(await add('nbs',platform)).buffer,'nbs');
             assert.deepEqual(score.loop,loop);
             assert.equal(score.tempo,12.5);
@@ -192,7 +198,10 @@ test('离线双页导出文件内容与跨平台指令', async t => {
             const changed=[];
             for (const [key,bytes] of dev) {
                 const expected=actual.get(key);
-                if(source==='cdf6e77'&&(key.endsWith('/text')||key.split('/')[1]==='structure_java'||key==='nbs/rs_structure_java')){
+                if(source==='cdf6e77'&&key.endsWith('/cbnd')){
+                    assert.ok(!bytes.equals(expected));
+                    changed.push(key);
+                }else if(source==='cdf6e77'&&(key.endsWith('/text')||key.split('/')[1]==='structure_java'||key==='nbs/rs_structure_java')){
                     assert.ok(!bytes.equals(expected),key+' should differ from cdf6e77');
                     const raw=key.endsWith('/text')?bytes:gunzipSync(bytes);
                     assert.ok(raw.equals(reviseLegacyExport(key,expected)),source+' unexpected byte difference '+key);
@@ -200,17 +209,17 @@ test('离线双页导出文件内容与跨平台指令', async t => {
                 }else assert.ok(bytes.equals(expected),source+' 字节不同 '+key);
             }
             if(source==='cdf6e77')assert.deepEqual(changed,[
-                'bedrock/text','bedrock/structure_java','java/text','java/structure_java',
+                'bedrock/text','bedrock/structure_java','bedrock/cbnd','java/text','java/structure_java','java/cbnd',
                 'cmd/structure_java/vertical','cmd/structure_java/horizontal','nbs/rs_structure_java',
                 'grid-62/structure_java','grid-63/structure_java','long/text','long/structure_java'
             ]);
             t.diagnostic(source+' 与开发页逐字节相同 '+(dev.size-changed.length)+' 份'+
-                (changed.length?'，另有 '+changed.length+' 份仅含已断言的映射标题、Java 计分或火把朝向差异':''));
+                (changed.length?'，另有 '+changed.length+' 份仅含已断言的 CBND 版本、映射标题、Java 计分或火把朝向差异':''));
         };
         compare(await collect(session,resolve(isolated,'index.html')),'独立 index.html');
         if (process.argv.includes('--compare')) {
             const old = await startBrowser(true);
-            try { compare(await collect(old,'dev.html'),'cdf6e77'); }
+            try { compare(await collect(old,'dev.html',true),'cdf6e77'); }
             finally { await old.close(); }
         }
     } finally {

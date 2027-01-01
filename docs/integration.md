@@ -6,7 +6,7 @@
 |---|---|---|
 | 直接使用 Studio | 单独复制 [index.html](../index.html) | 浏览器 |
 | 沿用经典界面 | 单独复制 [classic/index.html](../classic/index.html) | 浏览器 |
-| 只接入解析、转换或曲谱状态 | 使用 [core.js](../core.js) 中的 `CBNoteCore` | 无 DOM 和网络依赖，支持普通脚本和 CommonJS |
+| 只接入解析、转换或曲谱状态 | 浏览器先加载 [v2 编解码器](../src/cbnd-v2.js)，再使用 [core.js](../core.js) 中的 `CBNoteCore` | 无 DOM 和网络依赖，支持普通脚本和 CommonJS |
 | 只接入曲库 | 使用 [src/library-client.js](../src/library-client.js) 中的 `CBNoteLibrary` | 浏览器或支持 Fetch 的宿主，可注入传输与存储 |
 | 更换后端 | 为客户端指定 `baseUrl` 和传输适配器 | 沿用 [HTTP 契约](library-api.md)，无需更换界面或解析器 |
 
@@ -37,7 +37,7 @@
 - 在读取前调用 `scores.begin()`。旧读取会失效。解析失败时上一份有效文件仍可用。
 - `scores.prepare(...)` 一次性解析、验证和编译。使用候选文件自己的循环和映射参数。`scores.reconfigure(...)` 用于同文件调整参数，必要时重读原始 MIDI。
 - `scores.commit(candidate, render, rollback)` 内同步更新视图。绘制期间 `scores.view` 可读候选，`scores.current` 仍指向已确认的曲谱。绘制抛错时先恢复旧曲谱，再回滚控件。绘制成功才切换文件、草稿和最近记录。
-- `scores.commandsFor(platform)` 提供绘制所需的目标平台指令。`scores.encodeCBND()` 仅编码 `current`，未确认曲谱或越界时抛错。同步绘制期间不能发起投稿。下载与投稿走同一函数。
+- `scores.commandsFor(platform)` 提供绘制所需的目标平台指令。`scores.encodeCBND()` 仅编码 `current`，未确认曲谱或越界时抛错。同步绘制期间不能发起投稿。下载和投稿都使用 `scores.encodeCBND(metadata)` 写入 v2。上传时显式剥离许可和来源字段。
 - 文件身份按成功导入次数区分，同名、同内容或复用字节缓冲区均不会继承授权。对齐和映射调整保留文件身份。预检或回执到达后再次核对请求、文件和编辑状态。上传已发出时无法撤回，客户端不自动重试。
 
 ## 首次试听与取消

@@ -34,15 +34,6 @@ function fileIdentity(path,origin,id,localFile){
     const base=String(path||'').split(/[\\/]/).pop();
     return {name:stripFileExt(base)||'song',origin,id:origin==='online'?String(id||''):'',localFile};
 }
-function cbndErrorText(err){
-    if(err.code!=='CBND_TICK_RANGE')return err.message;
-    const first=String(err.tick),limit=CBNoteCore.MAX_CBND_TICK;
-    return ({
-        'zh-CN':'CBND 仅支持第 0 至 '+limit+' 刻。第 '+first+' 刻超出范围，已停止导出和投稿。请缩短曲谱或选择其他格式。',
-        'zh-TW':'CBND 僅支援第 0 至 '+limit+' 刻。第 '+first+' 刻超出範圍，已停止匯出及投稿。請縮短曲譜或選擇其他格式。',
-        ja:'CBND で保存できる範囲は 0～'+limit+' ティックです。'+first+' は範囲外のため、出力と投稿を停止しました。曲を短くするか、別の形式を選んでください。'
-    })[LANG]||'CBND supports ticks 0 to '+limit+'. Tick '+first+' is out of range. Export and upload stopped. Shorten the score or choose another format.';
-}
 // Both views supply UI options. The session owns the platform-specific compilation cache.
 function matchesCompilation(snapshot,notes,options){
     return snapshot&&snapshot.notes===notes&&
@@ -60,18 +51,58 @@ function getExportData(targetPlatform){
         ?lastChainCmds:generateChainCmdsForPlatform(targetPlatform,options);
     return {...scoreboardCommands(options.scoreboardName,options.platform),chainCmds};
 }
-function scoreCBND(){
-    if(!scores.current)throw new Error(t("915d"));
+// The compact recommendations endpoint sometimes returns only id and name.
+async function libraryFileMeta(id,song,signal){
+    if(song&&(song.durationSec!=null||song.sourceType||song.licenseType||song.source||song.licenseURL))return song;
     try{
-        return scores.encodeCBND();
-    }catch(error){
-        if(error.code==='CBND_TICK_RANGE')throw new Error(cbndErrorText(error),{cause:error});
+        const detail=await (song?.pendingDetails||apiClient.detail(id,{signal}));
+        if(String(detail.id)===String(id))return detail;
+    }catch(_){/* Missing details must not prevent opening the song. */}
+    return song;
+}
+// Export metadata is a local draft. Never send edits to the library automatically.
+const cbndOptions=document.getElementById('cbndOptions');
+cbndOptions.innerHTML=`<small id="cbndNew" data-i18n="cbndNew"></small>
+    <details id="cbndCredits"><summary data-i18n="cbndCredits"></summary></details>`;
+const cbndFields=new Map();
+for(const [key,label,select] of [['songName','cbndTitle'],['songAuthor','cbndAuthor'],['sourceType','10b7','apiUploadSourceType'],['licenseType','38e7','apiUploadLicenseType'],['source','af7b']]){
+    const row=document.createElement('label'),span=document.createElement('span');
+    span.dataset.i18n=label;
+    const input=select?document.getElementById(select).cloneNode(true):document.createElement('input');
+    input.id='cbnd_'+key;input.required=false;input.autocomplete='off';
+    if(select)input.options[0].dataset.i18n='cbndUnknown';
+    else{input.type='text';input.maxLength=4096;}
+    row.append(span,input);document.getElementById('cbndCredits').append(row);
+    cbndFields.set(key,input);
+}
+function bindCBNDFile(){
+    const score={...scores.current.score,...scores.current.exportRights};
+    for(const [key,input] of cbndFields){
+        input.value=score[key]??'';
+        // HTML text inputs normalize line breaks. Preserve original bytes unless explicitly edited.
+        input.dataset.initial=input.value;
+    }
+    document.getElementById('cbndCredits').open=false;
+}
+function cbndEdits(){
+    const edits={};
+    for(const [key,input] of cbndFields){
+        if(input.value!==input.dataset.initial)edits[key]=input.tagName==='SELECT'?Number(input.value):input.value;
+    }
+    if(edits.licenseType!==undefined)edits.licenseURL='';
+    return edits;
+}
+function scoreCBND(metadata){
+    if(!scores.current)throw new Error(t("915d"));
+    try{return scores.encodeCBND(metadata);}
+    catch(error){
+        if(error.code==='CBND_ENCODE')throw new Error(t('cbndEncode'),{cause:error});
         throw error;
     }
 }
-function apiBuildCBNDBytes(){return scoreCBND();}
+function apiBuildCBNDBytes(metadata){return scoreCBND(metadata);}
 async function doExportCBND(){
-    try{downloadCBND(scoreCBND(),scores.current.file.name+'.cbnd');}
+    try{downloadCBND(scoreCBND(cbndEdits()),scores.current.file.name+'.cbnd');}
     catch(error){showToast(error.message,'error');}
 }
 
@@ -114,6 +145,10 @@ function updateScoreOptions(options,render,saveView,{resetPlayer=false,position=
 function scoreErrorText(error){
     const message=error?.message||String(error);
     switch(error?.code){
+        case 'RS_TOO_LONG':return t('rsTooLong');
+        case 'CBND_VERSION':return t('cbndVersionError');
+        case 'CBND_INVALID':return t('cbndInvalid');
+        case 'PITCH_RANGE':return t('pitchRange');
         case 'CBND_EOF':return t("d5f6");
         case 'CBND_START':return t("4027");
         case 'FILE_TYPE':return t("119c");
@@ -149,6 +184,17 @@ let chainCmdByTick=new Map();
 
 // Shared recovery messages for the two layouts. Keep audio diagnostics separate from texture requests.
 const RECOVERY_WORDS={
+    rsTooLong:['This circuit needs too many repeaters. Shorten long rests.','电路需要的中继器过多，请缩短长休止段。','電路需要的中繼器過多，請縮短長休止段。','リピーターが多すぎます。長い休符を短くしてください。'],
+    cbndNew:['CBND v2 keeps fine pitch and credits, with 8 velocity levels. Compression is automatic.','导出为 CBND v2。保留微调音高与署名许可，力度分为 8 档，自动按需压缩。','匯出為 CBND v2。保留微調音高和署名授權，力度分為 8 級，自動按需壓縮。','CBND v2 で出力します。音高の微調整とクレジットを保持し、強さは8段階。必要に応じて圧縮します。'],
+    cbndCredits:['Credits & license (optional)','署名与许可（选填）','署名與授權（選填）','クレジットとライセンス（任意）'],
+    cbndTitle:['Title','曲名','曲名','曲名'],cbndAuthor:['Arranger','制谱者','製譜者','採譜者'],
+    cbndUnknown:['Unspecified','未声明','未聲明','未指定'],
+    cbndVersionError:['Unsupported CBND version.','暂不支持此 CBND 版本。','暫不支援此 CBND 版本。','未対応の CBND バージョンです。'],
+    cbndInvalid:['CBND v2 data is invalid or incomplete.','CBND v2 数据不完整或格式有误。','CBND v2 資料不完整或格式有誤。','CBND v2 データが不完全または不正です。'],
+    cbndEncode:['Check instrument IDs (0–15), tempo and metadata size.','请检查乐器编号（0–15）、速度及署名信息长度。','請檢查樂器編號（0–15）、速度及署名資訊長度。','楽器番号（0～15）、速度、クレジットの長さを確認してください。'],
+    pitchRange:['Pitch outside the supported range.','音高超出可用范围，请调整移调或切换到 Java 版。','音高超出可用範圍，請調整移調或切換到 Java 版。','音高が範囲外です。移調を調整するか Java 版を選択してください。'],
+    cbndRedstone:['Redstone note blocks ignore fine pitch.','红石音符盒不支持微调音高。','紅石音符盒不支援微調音高。','レッドストーンでは音高の微調整は反映されません。'],
+    cbndConflict:['Match the source and license to the imported file before submitting.','投稿来源和许可与文件声明不一致，请核对后再投稿。','投稿來源與授權和檔案聲明不一致，請核對後再投稿。','投稿内容とファイルの出典・ライセンスが一致しません。確認してください。'],
     downloadInterrupted:['Download interrupted. Please try again.','下载中断，请重试。','下載中斷，請重試。','ダウンロードが中断されました。もう一度お試しください。'],
     cachedList:['Could not refresh the list. Showing the cached page.','列表更新失败，正在显示上次缓存的这一页。','清單更新失敗，正在顯示上次快取的這一頁。','一覧を更新できないため、保存したページを表示しています。'],
     previewBlocked:['Audio did not start. Click Play to try again.','未能启动音频，请再次点击播放。','未能啟動音訊，請再次點擊播放。','音声を再生できませんでした。再生ボタンでもう一度お試しください。'],

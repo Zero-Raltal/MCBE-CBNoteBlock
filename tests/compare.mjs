@@ -41,7 +41,15 @@ try {
             return type==='nbs'?parseNBS(buffer):parseCBND(buffer);
         },{type,bytes:[...bytes],snap});
         const read={midi:core.parseMIDI,nbs:core.parseNBS,cbnd:core.parseCBND}[type];
-        assert.deepEqual(read(Uint8Array.from(bytes).buffer,snap),expected,type);
+        const actual=read(Uint8Array.from(bytes).buffer,snap);
+        assert.deepEqual(actual,expected,type);
+        if(type==='cbnd'){
+            // 旧版只作读取基线。v2 按乐器、键位、刻号排序，不存 v1 固定的 channel。
+            const notes=expected.notes.map(({instrument,key,tick,velocity})=>({instrument,key,tick,velocity}))
+                .sort((a,b)=>a.instrument-b.instrument||a.key-b.key||a.tick-b.tick);
+            assert.deepEqual(core.parseCBND(core.exportToCBND(actual).buffer),
+                {...expected,notes,cbndVersion:2},'v1 → v2');
+        }
     }
     console.log('三种格式的音符与元数据一致（不含 MIDI 默认标题）',imports.length,'组');
 
@@ -76,8 +84,6 @@ try {
                 const chainCmds=generateChainCmdsForPlatform(platform);
                 result[platform]={...getScoreboardCommands(),chainCmds};
             }
-            // 旧编码器会写回 key，使用副本以单独比较指令与文件。
-            result.bytes=[...exportToCBND(structuredClone(result.bedrock.chainCmds),20)];
             return result;
         });
     },{notes,cases});
@@ -100,12 +106,9 @@ try {
                 }
             }
             assert.deepEqual(actual,reference,JSON.stringify({platform,...options}));
-            if (platform==='bedrock') {
-                assert.deepEqual([...core.exportToCBND(actual.chainCmds,20,options.loop)],expected[i].bytes);
-            }
         }
     }
-    console.log('指令和 tick 对照',cases.length*2,'组（仅 Java 初值和循环边界按实测修正），CBND 字节一致',cases.length,'组');
+    console.log('指令和 tick 对照',cases.length*2,'组（仅 Java 初值和循环边界按实测修正），CBND v1 → v2 谱面一致',imports.filter(([type])=>type==='cbnd').length,'组');
 
     // 额外覆盖分段边界、多位数间隙、连号与稀疏 tick 混合的情况。
     const series = [

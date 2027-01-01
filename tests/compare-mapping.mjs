@@ -41,6 +41,14 @@ try{
         const {notes,tempo,songLength}=score;
         assert.deepEqual({notes,tempo,songLength},expected,label);
         parsed++;
+        // 比较上游原谱而不是去重、折叠后的指令；MIDI 播放固定 20 TPS，力度写为八档。
+        const levels=[16,32,48,64,80,100,112,127];
+        const events=expected.notes.map(({instrument,key,tick,velocity})=>({instrument,key,tick,
+            velocity:levels[Math.max(1,Math.round((velocity||100)/16))-1]}))
+            .sort((a,b)=>a.instrument-b.instrument||a.key-b.key||a.tick-b.tick);
+        assert.deepEqual(core.parseCBND(core.exportToCBND(score).buffer),
+            {notes:events,tempo:20,songLength:expected.songLength,loop:null,cbndVersion:2},label);
+        encoded++;
         for(const octaveShift of [-2,0,2]) for(const enableVelocity of [false,true]){
             const options={soundMode,octaveShift,enableVelocity,scoreboardName:'long.board-12345'};
             const reference=await page.evaluate(o=>{
@@ -49,17 +57,13 @@ try{
                 document.getElementById('scoreboardName').value=o.scoreboardName;
                 const bedrock=generateChainCmdsForPlatform('bedrock');
                 const java=generateChainCmdsForPlatform('java');
-                return {java,bedrock,bytes:[...exportToCBND(structuredClone(bedrock),20)]};
+                return {java,bedrock};
             },options);
             for(const platform of ['bedrock','java']){
                 const actual=core.compileScore(notes,{...options,platform});
                 const config=JSON.stringify({i,platform,enableSnap,...options});
                 assert.deepEqual(actual.chainCmds,reference[platform],config);
                 commands++;
-                if(platform==='bedrock'){
-                    assert.deepEqual([...core.exportToCBND(actual.chainCmds,20)],reference.bytes,config);
-                    encoded++;
-                }
             }
         }
     }

@@ -4,7 +4,8 @@ function doExportNBS(){
     const notes=previewNotes.length?previewNotes:currentNotes;
     const tempoValue=previewTimePerTick>0?1000/previewTimePerTick:20;
     const built=buildNBSFile(notes,Math.max(1,previewSongLength),tempoValue,currentLoop,
-        currentSongName,currentSongAuthor,previewHarpOnly,cachedOctaveShift);
+        currentSongName,currentSongAuthor,previewHarpOnly,cachedOctaveShift,
+        {...scores.current.score,...scores.current.exportRights});
     downloadBinary(built.bytes,`${originalFileName||'song'}.nbs`,'application/octet-stream');
     if(built.lengthLimited)showToast(({
         'zh-CN':'已按原刻号导出音符。NBS 文件头的长度上限为 32767 刻，部分播放器可能显示较短的时长。',

@@ -9,6 +9,11 @@ function createPageLibraryClient(){
 }
 // 两种界面共用草稿归属和请求生命周期。只有成功提交曲谱后才能绑定新草稿。
 let activeUpload=null,apiDraftFile=null;
+function validateFileRights(score,draft){
+    if((score.sourceType&&score.sourceType!==Number(draft.sourceType))||
+       (score.licenseType&&score.licenseType!==Number(draft.licenseType))||
+       (score.source?.trim()&&score.source.trim()!==draft.source.trim()))throw new Error(t('cbndConflict'));
+}
 function apiSha256Hex(bytes){return CBNoteLibrary.digest(bytes);}
 // 先取消失效的预检订阅，避免同摘要的新草稿复用已经放弃的 GET。
 // 已发送的 POST 仍可完成，旧回执没有权限写入新的表单。
@@ -20,8 +25,16 @@ function discardSubmission(){
 function bindUploadDraft(name){
     discardSubmission();
     apiDraftFile=null;
-    document.getElementById('apiUploadName').value=name;
+    const score=scores.current?.score;
+    const s=currentFileOrigin==='local'&&(score?.cbndVersion===2||score?.sourceType||score?.licenseType||score?.source)?score:null;
+    document.getElementById('apiUploadName').value=s?.songName||name;
     apiResetRights();
+    if(s){
+        document.getElementById('apiUploadSourceType').value=s.sourceType??'';
+        document.getElementById('apiUploadLicenseType').value=s.licenseType??'';
+        document.getElementById('apiUploadSource').value=s.source??'';
+        apiSyncSourceRow();
+    }
     apiClearUploadFeedback();
     apiSyncUploadButton();
     if(currentFileOrigin==='local')apiDraftFile=currentFile;
@@ -60,8 +73,11 @@ async function apiUploadCurrentSong({signal}={}){
         apiUploadStatus(t('6b7b'));
         const name=apiUploadTitle(draft.name);
         let bytes;
-        try{bytes=apiBuildCBNDBytes();}
-        catch(e){throw new Error(t('43c2')+e.message);}
+        try{
+            validateFileRights(scores.current.score,draft);
+            // Server writes the reviewed rights. Never include even inherited rights in POST bytes.
+            bytes=apiBuildCBNDBytes({songName:name,sourceType:0,licenseType:0,source:'',licenseURL:''});
+        }catch(e){throw new Error(t('43c2')+e.message);}
         if(!apiRightsLoaded)await apiLoadRights();
         if(!current())return;
         apiUploadStatus(t('3324'));

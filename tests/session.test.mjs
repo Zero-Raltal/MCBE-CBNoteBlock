@@ -1,25 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import core from '../core.js';
-import { pulses, midi } from './fixtures.mjs';
+import { pulses, midi, cbnd } from './fixtures.mjs';
 const bufferOf = bytes => Uint8Array.from(bytes).buffer;
 
-test('CBND 拒绝部分越界、全部越界和无法编码的循环起点，原数据不变', () => {
-    for (const tick of [65534,65535,159999,-1,NaN,Infinity,0.5]) {
-        for (const ticks of [[tick],[0,2,2,65533,tick]]) {
-            const data = [{instrumentName:'harp',key:-12,ticks}];
+test('CBND v2 接受长谱，拒绝空谱、旧指令数组及越界的音符和循环，原数据不变', () => {
+    const songLength=160000;
+    const loop={enabled:true,startTick:65535,songLength,totalLoops:2};
+    const makeScore=ticks=>({tempo:20,songLength,loop,
+        notes:ticks.map(tick=>({instrument:0,key:-12,tick,velocity:100}))});
+    const score=makeScore([0,2,2,65533,65534,65535,159999]);
+    assert.deepEqual(core.parseCBND(core.exportToCBND(score).buffer),{...score,cbndVersion:2});
+    assert.throws(()=>core.exportToCBND(makeScore([])),{code:'SCORE_EMPTY'});
+    assert.throws(()=>core.exportToCBND([{instrumentName:'harp',key:48,ticks:[0]}],20));
+    for (const tick of [songLength,2**31,-1,NaN,Infinity,0.5]) {
+        for (const data of [makeScore([tick]),makeScore([0,2,2,65533,tick]),
+            {...score,loop:{...loop,startTick:tick}}]) {
             const copy = structuredClone(data);
-            assert.throws(()=>core.exportToCBND(data,20),{code:'CBND_TICK_RANGE',tick});
+            assert.throws(()=>core.exportToCBND(data),{code:'CBND_ENCODE'});
             assert.deepEqual(data,copy);
         }
     }
-    const commands=[{instrumentName:'harp',key:48,ticks:[0,65533]}];
-    assert.throws(()=>core.exportToCBND([],20),{code:'SCORE_EMPTY'});
-    assert.throws(()=>core.exportToCBND(commands,20,{enabled:true,startTick:65534,songLength:65536}),{code:'CBND_TICK_RANGE'});
-    const data=core.exportToCBND(commands,20,{enabled:true,startTick:65533,songLength:65534,totalLoops:2});
-    const score=core.parseCBND(bufferOf(data));
-    assert.deepEqual(score.notes.map(n=>n.tick),[0,65533]);
-    assert.equal(score.loop.startTick,65533);
 });
 
 function local(session,buffer,name='Same',more={}){
@@ -104,14 +105,20 @@ test('INT-01 同一 MIDI 反复切换映射时只读取原始字节，分层力�
     assert.deepEqual(again.score,a.score);
 });
 
-test('INT-01 切换 MIDI 映射不会把 CBND 数据当 MIDI 解析',()=>{
-    const buffer=bufferOf(core.exportToCBND([{instrumentName:'bass',key:45,ticks:[0,15]}],20));
+test('INT-01 切换 MIDI 映射不重解析 CBND，导入 v1 也只导出 v2',()=>{
     const session=core.createScoreSession();
-    const a=local(session,buffer,'local',{type:'cbnd',options:{soundMode:'multi'}});
+    const a=local(session,bufferOf(cbnd),'local',{type:'cbnd',options:{soundMode:'multi'}});
     session.commit(a,()=>{});
     const b=session.reconfigure({soundMode:'similar'});
     assert.equal(b.score,a.score);
     assert.deepEqual(b.compiled.chainCmds,a.compiled.chainCmds);
+    const metadata={songName:'Pulse',sourceType:2,source:'fixture'};
+    const encoded=session.encodeCBND(metadata);
+    assert.deepEqual(encoded,core.exportToCBND(a.score,metadata));
+    const back=core.parseCBND(encoded.buffer);
+    assert.deepEqual([back.cbndVersion,back.loop,back.songName,back.sourceType,back.source],
+        [2,a.score.loop,'Pulse',2,'fixture']);
+    assert.deepEqual(back.notes.map(n=>[n.instrument,n.tick]),[[0,0],[0,20],[2,7],[13,7]]);
 });
 
 test('跨平台编译按确认快照复用，绘制失败不能改变编码来源或污染原来的缓存',()=>{
@@ -122,7 +129,9 @@ test('跨平台编译按确认快照复用，绘制失败不能改变编码来�
     assert.equal(session.commandsFor('java'),a.compiled.chainCmds);
     const bedrock=session.commandsFor('bedrock');
     const encoded=session.encodeCBND();
-    assert.deepEqual(encoded,core.exportToCBND(bedrock,20));
+    assert.deepEqual(encoded,core.exportToCBND(a.score));
+    const back=core.parseCBND(encoded.buffer);
+    assert.deepEqual([back.cbndVersion,back.tempo,back.songLength],[2,20,a.score.songLength]);
     assert.equal(session.commandsFor('bedrock'),bedrock);
     const b=local(session,bufferOf(pulses(12)));
     assert.throws(()=>session.commit(b,()=>{

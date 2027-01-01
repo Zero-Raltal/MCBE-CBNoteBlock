@@ -21,6 +21,12 @@
 | `/api/upload/quota` | `{"ok":true,"data":{"rights":{"sourceMaxLen":200,"sourceRequiredFor":[2,4]}}}` | 16 秒 | 基线首次显示本地投稿区时请求一次，失败沿用默认规则 |
 | `/api/announcements?limit=5&offset=0` | `{"ok":true,"data":{"subtitle":"","total":1,"items":[{"date":"2026-01-01","title":"说明","items":[{"html":"内容","highlight":true}]}]}}` | 8 秒 | 追加显示，offset 按实际条目数递增。加载中忽略重复点击，失败显示状态 |
 
+### CBND 文件和许可
+
+下载支持 v1 / v2。上传只发送 v2，不通过配额接口降级。上传前清除正文的来源与许可（TLV 1、4、6），请求参数保留 sourceType、licenseType 和选填 source。服务端校验后负责写入许可，保存后的字节可能不同。预检和 POST 使用同一份未写入授权的字节，不用已入库文件的摘要替代。
+
+曲库、搜索和分享展示以接口中的 sourceType、licenseType、source、licenseURL 为准。推荐缺少详情时请求曲目详情。下载为 CBND 或 NBS 时沿用接口许可；若接口无许可，保留已有的文件许可仅供转存。
+
 ### 分页与曲目
 
 页码从 1 开始。横屏每页 12 条，竖屏 5 条。排序字段支持 `id`、`time`、`name`、`duration`、`group`、`downloads`，方向为 `asc` 或 `desc`，默认 `time/desc`。页面把偏好保存在 localStorage 的 `cbnd_api_sort` 和 `cbnd_api_order`。客户端把空结果当成至少 1 页展示。
@@ -59,7 +65,7 @@
 
 ### 投稿与许可
 
-1. 仅本地加载成功且服务在线时显示投稿区。页面使用 `apiBuildCBNDBytes()` 生成基岩版 CBND，大小上限为 512 KiB。歌名输入框 maxlength 为 120。导入时去掉一次文件扩展名，默认标题和导出共用该名称。手填标题只去掉末尾一个受支持的音乐文件后缀，留空时依次取已处理的文件名、曲谱名、`upload`。客户端给 POST 查询参数 `name` 补上 `.cbnd`。
+1. 仅本地加载成功且服务在线时显示投稿区。页面使用 `apiBuildCBNDBytes(metadata)` 生成不含许可和来源的 CBND v2，大小上限为 512 KiB。歌名输入框 maxlength 为 120。导入时去掉一次文件扩展名，默认标题和导出共用该名称。手填标题只去掉末尾一个受支持的音乐文件后缀，留空时依次取已处理的文件名、曲谱名、`upload`。客户端给 POST 查询参数 `name` 补上 `.cbnd`。
 2. `sourceType` 必选，1 原创，2 二次创作，3 基于公共领域作品的创作，4 转载。`licenseType` 必选，1 CC0，2 署名，3 署名-同种方式共享，4 署名-禁止演绎，5 署名-非商业使用，6 署名-非商业使用-同种方式共享，7 署名-非商业使用-禁止演绎，8 仅限个人学习使用。
 3. `source` 去首尾空白，非空时追加到查询参数。默认 2 和 4 必填，1 和 3 选填。校验按 Unicode 码点数计，默认最多 200。配额接口的 `data.rights` 可调整长度和必填类型。
 4. 在本地对实际 CBND 字节算 SHA-256。预检 `exists:true` 时不传文件，`where:"review"` 区分审核中重复，其余按 `message` 或已入库重复显示。原版预检发生异常时可不带摘要继续提交，预检 HTTP 失败时可能仍保留摘要。服务端仍须独立查重。

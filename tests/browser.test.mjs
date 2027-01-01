@@ -1,7 +1,8 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { baseline, startBrowser, upload, rename, probe, enablePlayback } from './browser.mjs';
-import { manual, pulses, cbnd, nbs, loop } from './fixtures.mjs';
+import { manual, pulses, cbnd, nbs, loop, noteSet } from './fixtures.mjs';
+import codec from '../src/cbnd-v2.js';
 
 let browser;
 before(async () => { browser = await startBrowser(); });
@@ -117,6 +118,8 @@ for (const file of ['dev.html','index.html']) {
                 boundary:byTick.get(1390)
             };
         });
+        // Wait for the audio context before testing synchronous start/pause at the boundary.
+        if (!baseline) await enablePlayback(page);
         await page.evaluate(() => {
             jump(1390);
             document.getElementById('playBtn').click();
@@ -305,6 +308,7 @@ for (const file of ['dev.html','index.html']) {
         });
         assert.deepEqual(await keys(),[-12,-12,-12]);
         await page.click('[data-wiz=cbnd]');
+        if (!baseline) assert.equal(await page.locator('#cbndVersion').count(),0);
         const download = page.waitForEvent('download');
         await page.click('#exportBtn');
         const bytes = [];
@@ -312,7 +316,12 @@ for (const file of ['dev.html','index.html']) {
         const downloaded = await keys();
         t.diagnostic(JSON.stringify({downloaded,bytes}));
         assert.deepEqual(downloaded,[-12,-12,baseline ? 0 : -12]);
-        if (await page.evaluate(() => typeof apiBuildCBNDBytes === 'function')) {
+        if (!baseline) {
+            assert.equal(codec.versionOf(bytes),2);
+            assert.deepEqual(codec.decodeV2(bytes),{tempo:20,songLength:20,loop:null,
+                notes:[{instrument:0,tick:0,key:-12,velocity:100}]});
+        }
+        if (!baseline || await page.evaluate(() => typeof apiBuildCBNDBytes === 'function')) {
             // 重新导入使投稿入口也从未编码过的缓存开始。不发送请求。
             const api = await page.evaluate(() => {
                 handleFile(currentFileArrayBuffer,'midi');
@@ -320,7 +329,7 @@ for (const file of ['dev.html','index.html']) {
             });
             assert.deepEqual(api,bytes);
             assert.deepEqual(await keys(),downloaded);
-            assert.equal(await page.evaluate(data => parseCBND(Uint8Array.from(data).buffer).notes[0].key,bytes),0);
+            assert.equal(await page.evaluate(data => parseCBND(Uint8Array.from(data).buffer).notes[0].key,bytes),baseline ? 0 : -12);
         }
     });
 
@@ -445,23 +454,29 @@ for (const file of ['dev.html','index.html']) {
                 Object.freeze(currentLoop);
                 resetCalls();
                 const bytes = apiBuildCBNDBytes();
-                const without = exportToCBND(getExportData('bedrock').chainCmds,13);
+                const without = CBNoteCore.exportToCBND({notes:currentNotes,tempo:12.5,songLength:21});
                 return {
-                    first:[...bytes], second:[...apiBuildCBNDBytes()],
+                    first:[...bytes], second:[...apiBuildCBNDBytes()], without:[...without],
                     loop:parseCBND(bytes.buffer).loop, omitted:parseCBND(without.buffer).loop
                 };
             });
-            assert.deepEqual(api.first,[13,...cbnd.subarray(1)]);
+            assert.equal(codec.versionOf(api.first),2);
+            const score=codec.decodeV2(api.first);
+            const notes=noteSet.map((note,i)=>i ? note : {...note,velocity:16});
+            assert.deepEqual({...score,notes:score.notes.slice().sort((a,b)=>a.tick-b.tick)},
+                {tempo:12.5,songLength:21,loop,notes,songName:'Pulse',songAuthor:'测'});
+            assert.deepEqual(codec.decodeV2(api.without),{tempo:12.5,songLength:21,notes:score.notes,loop:null});
             assert.deepEqual(api.second,api.first);
             assert.deepEqual(api.loop,loop);
             assert.equal(api.omitted,null);
             await page.click('[data-wiz=cbnd]');
+            assert.equal(await page.locator('#cbndVersion').count(),0);
             const download = page.waitForEvent('download');
             await page.click('#exportBtn');
             const bytes = [];
             for await (const chunk of await (await download).createReadStream()) bytes.push(...chunk);
             assert.deepEqual(bytes,api.first);
-            assert.equal(await page.evaluate(() => calls.commands),platform==='bedrock'?0:1);
+            assert.equal(await page.evaluate(() => calls.commands),0);
         });
     }
 

@@ -12,7 +12,7 @@
 
 ## 最小调用
 
-浏览器用普通 `<script src="core.js"></script>` 加载，通过 `CBNoteCore` 调用。Node.js 用 `require('./core.js')`，也可像下例一样在 ES 模块中导入。核心无需浏览器、翻译表或 npm 运行时依赖。
+浏览器按顺序加载 `<script src="src/cbnd-v2.js"></script>` 与 `<script src="core.js"></script>`，通过 `CBNoteCore` 调用。Node.js 用 `require('./core.js')`，也可像下例一样在 ES 模块中导入。核心无需浏览器、翻译表或 npm 运行时依赖。
 
 下面的代码可在仓库根目录用 `node --input-type=module` 运行。实际文件可直接用 `await file.arrayBuffer()`。Node.js 的 Buffer 可能与其他数据共享底层内存，注意只传本文件的字节范围。
 
@@ -29,10 +29,8 @@ const view = core.compileScore(score.notes, options);
 const byTick = core.indexCommandsByTick(view.chainCmds);
 const renamed = core.compileScore(score.notes, { ...options, scoreboardName: 'song' }, view.prepared);
 
-// CBND 一律取基岩版分组，与当前预览平台无关。
-const be = core.compileScore(score.notes, { ...options, platform: 'bedrock' });
-const tempo = Math.min(255, Math.round(1000 / score.timePerTick));
-const bytes = core.exportToCBND(be.chainCmds, tempo, score.loop);
+// 始终写 CBND v2，从原谱保留同刻事件、力度和音分。
+const bytes = core.exportToCBND(score);
 console.log(view.name, byTick.get(7), renamed.cycleCmd, bytes.length);
 ```
 
@@ -45,7 +43,7 @@ console.log(view.name, byTick.get(7), renamed.cycleCmd, bytes.length);
 - `prepareNotes(notes, options, previousPrepared)` 返回 `sourceNotes`、`platform`、`octaveShift`、`previewNotes`、`effectiveOctaveShift`、`groups`。基岩版直接借用源音符，在播放和写指令时移调。Java 先移调，再把音高按八度折入 42–66，试听时的有效移调为 0。
 - `compilePrepared(prepared, options)` 用已准备好的分组生成 `{name, resetCmd, cycleCmd, chainCmds}`。传入的平台或移调与准备结果矛盾时抛出 `TypeError`。需要切换二者时用上例的 `compileScore`。
 - `indexNotesByTick(notes)` 与 `indexCommandsByTick(chainCmds)` 分别返回 `Map<tick, 音符[]>` 和 `Map<tick, 从 0 开始的指令下标[]>`。同一 tick 可以点亮多条指令。
-- 文件错误可按 `error.code` 展示文案。现有代码有 `FILE_TYPE`、`SCORE_EMPTY`、`INVALID_SCORE`、`MIDI_INVALID`、`NBS_PARSE`、`NBS_EMPTY`、`CBND_START`、`CBND_EOF`、`CBND_TICK_RANGE`、`STALE_SCORE`、`WAV_NO_SAMPLES`、`WAV_EMPTY`、`WAV_TOO_LONG`。MIDI 的底层错误仍可读取 `error.message`。
+- 文件错误可按 `error.code` 展示文案。现有代码有 `FILE_TYPE`、`SCORE_EMPTY`、`INVALID_SCORE`、`MIDI_INVALID`、`NBS_PARSE`、`NBS_EMPTY`、`CBND_START`、`CBND_EOF`、`CBND_VERSION`、`CBND_INVALID`、`CBND_ENCODE`、`PITCH_RANGE`、`RS_TOO_LONG`、`STALE_SCORE`、`WAV_NO_SAMPLES`、`WAV_EMPTY`、`WAV_TOO_LONG`。MIDI 的底层错误仍可读取 `error.message`。
 
 | 编译选项 | 默认值 | 约定 |
 | --- | --- | --- |
@@ -83,8 +81,8 @@ console.log(view.name, byTick.get(7), renamed.cycleCmd, bytes.length);
 | `updateRenderAndRestoreState()` | 原签名。只处理影响编译的参数。语言切换改走 `refreshLanguageUI()`。 |
 | `generateChainCmdsForPlatform(targetPlatform)` | 单参数调用不变。可额外传完整 `options` 快照，平台始终服从第一个参数，返回指令数组。 |
 | `getExportData(targetPlatform)` | 签名及返回的 `{name, resetCmd, cycleCmd, chainCmds}` 不变。可能借用预览或上次跨平台结果，禁止原地编辑。 |
-| `exportToCBND(chainCmds, tempo, loopOverride)` | 原先第三参为 `undefined` 时隐式读页面循环。现在 `exportToCBND(chainCmds, tempo, loop = null)`，省略表示无循环。传基岩版指令和明确的循环对象，返回 `Uint8Array`。 |
-| `apiBuildCBNDBytes()` | 保留无参同步调用。下载和投稿都通过 `scores.encodeCBND()` 返回新的 `Uint8Array`。无有效曲谱或超出格式范围时抛错。 |
+| `exportToCBND(score, metadata = {})` | 从包含 notes、songLength、tempo 或 timePerTick 的谱面写出 v2。不能传已折叠去重的指令数组。 |
+| `apiBuildCBNDBytes()` | 保留无参同步调用。下载和投稿都通过 `scores.encodeCBND(metadata)` 返回新的 `Uint8Array`。无有效曲谱或超出格式范围时抛错。 |
 | `buildRedstoneLayout(notes, options)` | 保留签名，选项增加 `octaveShift` 和 `soundMode`。如果传入的音符已经转换过，省略这两项即可。 |
 | `buildNBSFile(notes, songLength, tempoValue, loopInfo, songName, songAuthor)` | 末尾增加 `harpOnly = false, octaveShift = 0`，返回 `{bytes, dropped, lengthLimited}`。传试听音符和有效移调时，无需手工复制移调。 |
 | `refreshScoreboardExamples()` | 仍可无参调用。也可传入含 `name, resetCmd, cycleCmd` 的编译结果，避免重新读取控件。 |
@@ -121,8 +119,8 @@ if (candidate && scores.commit(candidate, () => {})) {
 - `prepare` 调用 `parseScore`、`validateScore` 和 `compileScore`，以候选曲谱的循环参数为准。`snap` 默认开启。`file` 由宿主提供名称、来源和在线 ID 等信息。即使复用同一字节缓冲区，每次新导入也得到新的文件身份。
 - `commit(candidate, render, rollback)` 只接受同步视图更新。`render(candidate, previous)` 期间 `view` 暂时指向候选，`current` 保持原状。失败时先恢复旧视图引用，再调用 `rollback(previous, error)` 并抛出异常。成功后再通知曲库、切换表单、更新最近曲谱。
 - `reconfigure(fullOptions, snap)` 用于同一文件的参数调整。返回的候选仍需 `commit`。更改 MIDI 对齐或切入、切出相似映射时重读原始字节，保留文件身份。过期或绘制失败不能污染原曲谱的跨平台结果。
-- `commandsFor(platform, overrides)` 以当前视图的曲谱为准，保留正在显示的编译和最近一次其他参数的结果。`encodeCBND()` 只从已确认的文件取基岩版指令、时间和循环。在首个文件确认前抛出 `SCORE_EMPTY`。
-- CBND 保留 `0` 和 `65535` 作为分隔、结束标记。触发刻或启用的循环起点必须是 `0..65533` 范围的整数。`exportToCBND` 对首次越界抛出带 `tick` 的 `CBND_TICK_RANGE`，整份文件停止写出。Java 指令、试听和其他格式仍然可用。
+- `commandsFor(platform, overrides)` 以当前视图的曲谱为准，保留正在显示的编译和最近一次其他参数的结果。`encodeCBND(metadata = {})` 从已确认的原始音符编码 v2，按需覆盖 songName、songAuthor、sourceType、licenseType、source、licenseURL。确认前抛出 `SCORE_EMPTY`。`parseCBND` 自动分派；v2 结果带 `cbndVersion:2`，保留可选的原作者、许可链接、说明和未知扩展。详见 [0.2 位流规范](../experimental/CBND-v2.md)。
+- CBND v1 只读。NBS v5 导出将原作者写入原作者字段，并在原说明后附加一条 `[CBND rights] ` 加 JSON 的许可记录；无来源和许可时不写。导入时只解析有效的结尾记录，普通说明原样保留。
 
 ## 与曲库对接
 
@@ -150,7 +148,7 @@ if (candidate && scores.commit(candidate, () => {})) {
 
 ## 兼容范围
 
-- CBND 沿用原有的 8 位整数速度、16 种乐器、7 位音高和 `tick + 1` 编码，可写触发 tick 为 0–65,533。格式不保存逐音力度或自定义音色字符串。基岩版移调作用在播放速率和指令 pitch 上，CBND 仍取分组的原始音高。
+- CBND v1 使用 8 位整数速度、16 种乐器、7 位音高和 `tick + 1` 编码。v2 无旧版的 65,533 刻限制；导出不受命令移调、折叠和去重影响。
 - MIDI 的优化开关沿用原有规则。关闭时按速度图和 PPQ 换算后取 `round(sec × 20)`。开启时从 15 到 25 按 0.05 递增，选取起音离整数刻的平方误差总和最小的候选，仅误差严格降低时替换。返回的 `tempo` 是量化倍率。MIDI 试听仍以每刻 50 ms 调度。
 - Java 计分板先加 1 再检测刻号。聊天初始化和脉冲重置均设为 `-1`。最后一刻的音符执行完再写入 `startTick - 1`，下一次加 1 正好触发循环起点。Java 命令与曲谱一刻对一刻。支持 `/tick rate` 的版本可以按需要自行调整世界速率，导出文件不会自动更改它。基岩版指令沿用原有设置。
 - NBS v5 按谱面刻号写入。相隔超过 32,767 刻时，先写没有音符的过渡列，保留首次延迟和中间的空拍。曲长超过有符号短整数范围时，文件头写 32,767，`lengthLimited` 为真，界面提示部分播放器可能显示较短的时长。可从音符间隔还原实际触发刻号。启用的循环起点超出 `0..32767` 时抛出 `NBS_LOOP_RANGE`，停止本次 NBS 导出。无效音符刻号抛出 `NBS_TICK_RANGE`。

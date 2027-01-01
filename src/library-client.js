@@ -214,6 +214,7 @@ const CBNoteLibrary = (() => {
             durationSec: item.sec, instrumentGroups: item.group ?? 0, tempo: item.tempo ?? 20,
             supportsLoop: item.loop === true, downloads: item.downloads || 0,
             geo: item.geo || '', source: String(item.source ?? ''),
+            ...(typeof item.licenseURL === 'string' && item.licenseURL ? {licenseURL:item.licenseURL} : {}),
             sourceType: item.sourceType ?? null, licenseType: item.licenseType ?? null
         });
     }
