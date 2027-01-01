@@ -317,6 +317,15 @@ def check_textures(page):
     assert before == download(page, '.png', '#snapshot')
 
 
+TILE_VERSION = '8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks/'
+MIRROR_HOST = 'cdn.jsdelivr.net'
+RAW_HOST = 'raw.githubusercontent.com'
+TILE_PATHS = {
+    MIRROR_HOST: '/gh/Mojang/bedrock-samples@' + TILE_VERSION,
+    RAW_HOST: '/Mojang/bedrock-samples/' + TILE_VERSION,
+}
+
+
 def check_online_textures(browser, filename):
     """Exercise the online path without downloading any third-party assets."""
     requests, errors = [], []
@@ -332,12 +341,12 @@ def check_online_textures(browser, filename):
     def serve(route):
         req = route.request
         url = urlsplit(req.url)
-        if url.hostname != 'raw.githubusercontent.com':
+        if url.hostname not in TILE_PATHS:
             route.abort()
             return
         assert req.method == 'GET' and not url.query and not url.fragment
         assert 'referer' not in req.headers and 'cookie' not in req.headers
-        assert url.path.startswith('/Mojang/bedrock-samples/') and '/resource_pack/textures/blocks/' in url.path
+        assert url.path.startswith(TILE_PATHS[url.hostname])
         name = url.path.split('/')[-1]
         requests.append(name)
         if mode == 'offline':
@@ -355,10 +364,12 @@ def check_online_textures(browser, filename):
         page.wait_for_function("""([key,n,total])=>!document.querySelector('#vanillaProgress').hidden &&
             document.querySelector('#vanillaStatus').textContent===t(key,{n,total})""", arg=[key, n, total])
 
-    page.route('https://raw.githubusercontent.com/**', serve)
+    for host in TILE_PATHS:
+        page.route(f'https://{host}/**', serve)
     page.goto(SITE + filename + '?notice=false')
     page.wait_for_selector('#loadingOverlay', state='hidden')
     assert not requests and page.is_checked('#onlineTextures')
+    page.select_option('#structureFormat', 'structure', force=True)
     page.click('#generate')
     wait_status('vanillaFailed')
     names = set(requests)
@@ -376,7 +387,7 @@ def check_online_textures(browser, filename):
     page.check('#onlineTextures')
     wait_status('vanillaPartial', 7, 10)
     batch = requests[start:]
-    assert set(batch) == names and len(batch) == 11 and batch.count('chain_command_block_back.png') == 2
+    assert set(batch) == names and len(batch) == 13 and all(batch.count(name) == 2 for name in broken)
     assert page.is_visible('#retryTextures')
     partial = download(page, '.png', '#snapshot')
     assert partial != fallback
@@ -385,7 +396,7 @@ def check_online_textures(browser, filename):
     page.click('#retryTextures')
     wait_status('vanillaReady', 10)
     assert page.is_hidden('#retryTextures')
-    assert len(requests) == start + 14 and set(requests[-3:]) == broken
+    assert len(requests) == start + 16 and set(requests[-3:]) == broken
     vanilla = download(page, '.png', '#snapshot')
     assert vanilla != partial
     # A local override only replaces its matching face. Removing it reuses the online tile.
@@ -396,7 +407,7 @@ def check_online_textures(browser, filename):
     page.click('#resetTextures')
     wait_status('vanillaReady', 10)
     assert download(page, '.png', '#snapshot') == vanilla
-    assert len(requests) == start + 14
+    assert len(requests) == start + 16
     start = len(requests)
     page.click('#goalRs')
     wait_status('vanillaReady', 12)
@@ -411,6 +422,7 @@ def check_online_textures(browser, filename):
     page.uncheck('#onlineTextures')
     page.reload()
     page.wait_for_selector('#loadingOverlay', state='hidden')
+    page.select_option('#structureFormat', 'structure', force=True)
     page.click('#generate')
     page.wait_for_selector('#scene')
     assert not page.is_checked('#onlineTextures')
@@ -747,7 +759,7 @@ def check_playback(page):
     page.wait_for_function("""([x,y])=>isPlaying && previewCurrentTick>5 &&
         Math.hypot(testCam.panX-x,testCam.panY-y)>5""", arg=initial)
     page.keyboard.press('Space')
-    assert page.evaluate("!isPlaying && !previewTimer && document.querySelector('#playBtn').textContent===t('29ab')")
+    assert page.evaluate("!isPlaying && !previewTimer && document.querySelector('#playBtn').getAttribute('aria-label')===t('29ab')")
     tick = page.evaluate('previewCurrentTick')
     assert int(page.get_attribute('#progressBar', 'aria-valuenow')) == tick
     page.click('#tabNotes')
@@ -949,7 +961,7 @@ def check_commands(page):
     page.select_option('#langSelect', 'en')
     page.keyboard.press('Escape')
     assert page.evaluate("""isPlaying && playbackStartTime===priorStart && lastChainCmds===priorChain &&
-        importCopiedSet.has(1) && importSeq===2 && document.querySelector('#playBtn').textContent===t('44f9')""")
+        importCopiedSet.has(1) && importSeq===2 && document.querySelector('#playBtn').getAttribute('aria-label')===t('44f9')""")
     assert page.is_enabled('#snapshot') and page.is_hidden('#refreshModel')
     assert 'blocks' in page.inner_text('#blockCount') and page.text_content('#sliceLayer option:first-child') == 'All layers'
     page.click('#stopBtn')

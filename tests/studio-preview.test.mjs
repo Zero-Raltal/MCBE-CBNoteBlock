@@ -88,6 +88,26 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
         assert.equal(await page.evaluate(()=>studio.exportType()),'rs_mcworld');
         assert.equal(await page.getAttribute('#tab3d','aria-selected'),'true');
         await page.waitForFunction(()=>window.drawn?.geo.blocks.some(b=>b.t==='noteblock'));
+        const legend=page.locator('#blockLegend');
+        assert.ok(await legend.isVisible());
+        assert.deepEqual(await page.evaluate(()=>{
+            const ids=[...new Set(drawn.geo.blocks.filter(b=>b.t==='noteblock').map(b=>b.ins))].sort((a,b)=>a-b);
+            const items=[...document.querySelectorAll('#blockLegend .legend-item')];
+            return [items.length===ids.length,ids.every((id,i)=>{
+                const name=t('base_'+RS_INS_BLOCKS[id].java.slice(10));
+                const rgb=WF_INSTRUMENT_COLORS[id].slice(1).match(/../g).map(c=>parseInt(c,16));
+                return !name.startsWith('base_')&&items[i].textContent===name&&getComputedStyle(items[i].firstElementChild).backgroundColor===`rgb(${rgb.join(', ')})`;
+            })];
+        }),[true,true]);
+        // The legend changes the usable viewport. Pick only after the next rendered frame.
+        for(const visible of [false,true]){
+            await page.evaluate(()=>{
+                window.beforeLegend=drawn.frame;
+                document.getElementById('noteColors').click();
+            });
+            await page.waitForFunction(()=>drawn.frame!==window.beforeLegend);
+            assert.equal(await legend.isVisible(),visible);
+        }
         const note=await inspect('noteblock');
         const text=await page.innerText('#blockTip');
         assert.ok(text.includes(note.ins)&&text.includes(`点击 ${note.note} 次`),text);
@@ -99,7 +119,10 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
             const boxes=geo.blocks.filter(b=>b.t==='noteblock');
             return previewTimePerTick===100&&cachedOctaveShift===0&&previewNotes.length===boxes.length&&
                 currentNotes.some(n=>n.key<42||n.key>66)&&previewNotes.every(n=>n.key>=42&&n.key<=66&&boxes.some(b=>b.rsTick===n.tick&&b.ins===n.instrument&&b.note===n.key-42))&&
-                geo.boxes.filter(b=>b.material===surface.slab).every(b=>Math.abs(b.rotation)===geo.blocks[b.index].delay)&&
+                geo.boxes.filter(b=>b.material===surface.slab).every(b=>{
+                    const {delay,facing}=geo.blocks[b.index];
+                    return (b.rotation&3)+1===delay&&commandAxes[b.rotation>>2]===({north:'+Z',south:'-Z',west:'+X',east:'-X'})[facing];
+                })&&
                 geo.boxes.filter(b=>b.material===surface.note).every(b=>b.c===parseInt(WF_INSTRUMENT_COLORS[geo.blocks[b.index].ins].slice(1),16)&&b.rotation===geo.blocks[b.index].note);
         }));
         await page.click('#stopBtn');
@@ -107,6 +130,7 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
         await page.click('#goalCmd');
         await page.selectOption('#camera','iso');
         await page.waitForFunction(()=>drawn.frame.normal[1]<1&&drawn.geo.boxes[drawn.geo.moving[0]]?.pivot);
+        assert.ok(await legend.isHidden());
         await hitControl('lever');
         await page.waitForFunction(()=>isPlaying&&drawn.geo.boxes[drawn.geo.moving[0]].pose===1);
         await hitControl('lever');

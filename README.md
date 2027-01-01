@@ -132,7 +132,7 @@
 
 打开 3D 结构时，浏览器先用内置材质显示模型，再从 [Mojang 的 bedrock-samples 仓库](https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks)按需加载可见方块的原版贴图。加载失败的面保留内置外观，仍可操作和导出。在「显示」里点「重试」可补载失败的贴图。
 
-在「显示」中取消勾选「在线加载原版材质」即可停止请求，浏览器会记住这个选择。请求只包含预先指定的 GitHub 贴图路径，不会发送曲谱或本地文件。本站没有打包这些贴图，使用时请参阅[仓库许可](https://github.com/Mojang/bedrock-samples/blob/main/LICENSE.md)和 [Minecraft EULA](https://www.minecraft.net/en-us/eula)。
+在「显示」中取消勾选「在线加载原版材质」即可停止请求，浏览器会记住这个选择。本地材质和已缓存的贴图优先。需要联网时，浏览器先从 jsDelivr 镜像加载，失败后再从 GitHub 原站获取同一版本的 PNG。请求只包含预先指定的贴图路径，不会发送曲谱或本地文件。本站没有打包这些贴图，使用时请参阅[仓库许可](https://github.com/Mojang/bedrock-samples/blob/main/LICENSE.md)和 [Minecraft EULA](https://www.minecraft.net/en-us/eula)。
 
 **本地材质优先**。打开「显示 → 导入本地材质」，选择一个未加密的 `.mcpack` 或 `.zip` 资源包，也可以多选方块 PNG，或直接将文件拖到页面。请使用自己有权使用的素材。
 

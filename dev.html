@@ -113,7 +113,7 @@
         .import-nav-btn:disabled{opacity:.3;cursor:not-allowed}
         #audioWarning{position:fixed;bottom:clamp(100px,16vh,156px);left:50%;transform:translateX(-50%);z-index:99985;
             max-width:min(480px,92vw);width:max-content;background:#312917;color:#ffe4ad;border:1px solid #82693a;
-            border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5;box-sizing:border-box;box-shadow:0 4px 22px #0003}
+            border-radius:5px;padding:10px 14px;font-size:14px;line-height:1.5;box-sizing:border-box;box-shadow:0 4px 22px #0003}
         #audioWarning:not([hidden]){display:flex;align-items:center;gap:10px}
         #audioWarning button{color:inherit;font:inherit;white-space:nowrap;cursor:pointer;border:0;padding:5px;background:none;text-decoration:underline}
         #audioWarning button[hidden]{display:none}
@@ -148,30 +148,30 @@
         /* 全屏工作台。面板、视口工具和播放条共享边缘、透光度与字级。 */
         :root{
             color-scheme:dark;
-            --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+            --font-ui:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
             --font-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
-            --paper:#0b0c10;--sheet:#14161c;--ink:#f5f5f7;--ink-2:#d8d8de;--muted:#98989d;
-            --rule:#ffffff1f;--rule-strong:#fff3;--field:rgba(10,12,16,.56);--track:#ffffff26;
-            --blue:#0a84ff;--accent:#64b5ff;--focus:#ff805e;--accent-ink:white;--wash:#0a84ff26;--hover:#ffffff24;
-            --ok:#30d158;--err:#ff625c;--warn:#ffd60a;--raised:#ffffff14;--well:#00000057;--selected:#ffffff29;
-            --bar:rgba(22,24,31,.68);--glass:rgba(20,22,29,.78);--foot:rgba(14,15,20,.72);--edge:#ffffff21;
-            --shine:inset 0 1px 0 #ffffff2b;--shadow:0 18px 44px #00000075,0 2px 8px #0000003d;
+            --paper:#101820;--sheet:#1b2631;--ink:#f1f6fa;--ink-2:#c9d8e4;--muted:#a1b4c5;
+            --rule:#344453;--rule-strong:#50687b;--field:#141e28;--track:#3b5062;
+            --blue:#007da8;--accent:#61ceef;--focus:#4dc9fb;--accent-ink:#fff;--wash:#173f52;--hover:#293e4e;
+            --ok:#74d7a3;--err:#ff8983;--warn:#ffc266;--raised:#233341;--well:#141e28;--selected:#264352;
+            --bar:var(--sheet);--glass:var(--sheet);--foot:var(--sheet);--edge:var(--rule);
+            --shadow:0 8px 26px #030a124d;
             --text-primary:var(--ink);--text-secondary:var(--ink-2);--text-muted:var(--muted);
             --text-error:var(--err);--text-success:var(--ok);--text-warning:var(--warn);
-            --bg-waterfall:#10131b;--border-waterfall-grid:#32343c;--border-waterfall-current:var(--accent);
+            --bg-waterfall:#111c26;--border-waterfall-grid:#293a49;--border-waterfall-current:var(--accent);
             --waterfall-note-stroke:var(--ink);--bg-progress-track:var(--track);
             --bg-mode:var(--sheet);--border-accent:var(--accent);--bg-cmd-copied:var(--wash);
             --inset:16px;--drawer:344px;--dock:78px;--lower:104px;--sky:#b7cedc;
         }
         [data-theme="light"]{
             color-scheme:light;
-            --paper:#edf0f5;--sheet:#fbfcff;--ink:#1b1d23;--ink-2:#353840;--muted:#5b5f68;
-            --field:#ffffffb3;--rule:#10132826;--rule-strong:#10132847;--track:#10132826;
-            --raised:#ffffff70;--hover:#ffffffbe;--well:#14153013;--selected:#ffffffeb;
-            --bar:#f5f7fac4;--glass:#f7f9fbd9;--foot:#edf0f4db;--edge:#ffffffad;
-            --blue:#0075e9;--accent:#0064c0;--focus:#b23a1d;--wash:#0076ee18;--ok:#087643;--warn:#8f5000;--err:#b62227;
-            --bg-waterfall:#f8faff;--border-waterfall-grid:#cbd6ea;
-            --shine:inset 0 1px #fff9;--shadow:0 14px 42px #151a3226,0 2px 8px #161b3014;
+            --paper:#f3f6f9;--sheet:#fff;--ink:#233544;--ink-2:#42576a;--muted:#5c7084;
+            --field:#fff;--rule:#dce5ec;--rule-strong:#afc3d2;--track:#cedbe5;
+            --raised:#f6f9fb;--hover:#eaf5fa;--well:#f1f5f8;--selected:#e0f4fc;
+            --bar:#fff;--glass:#fff;--foot:#fff;--edge:#dae4ec;
+            --blue:#007da8;--accent:#00779f;--focus:#0086b6;--wash:#e8f7fd;--ok:#157046;--warn:#92590c;--err:#b72f39;
+            --bg-waterfall:#f9fcff;--border-waterfall-grid:#d8e6f0;
+            --shadow:0 8px 26px #1937541a;
         }
         *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--track) transparent}
         html{-webkit-text-size-adjust:100%}
@@ -187,24 +187,24 @@
         i svg{width:16px;height:16px}
         button,input,select,textarea{font:inherit;color:inherit;min-width:0}
         input:not([type=checkbox],[type=range],[type=radio]),select,textarea,#sourceBox,.readout{
-            width:100%;padding:7px 10px;background:var(--field);border:1px solid var(--rule);border-radius:9px;
+            width:100%;padding:7px 10px;background:var(--field);border:1px solid var(--rule);border-radius:4px;
         }
         select{cursor:pointer}
         select option{background:var(--sheet);color:var(--ink)}
         input::placeholder{color:var(--muted)}
-        input:is([type=checkbox],[type=range],[type=radio]){accent-color:var(--ink);cursor:pointer;margin:0}
+        input:is([type=checkbox],[type=range],[type=radio]){accent-color:var(--blue);cursor:pointer;margin:0}
         input[type=checkbox],input[type=radio]{width:15px;height:15px}
         button,.view-popover summary{
-            background:var(--raised);border:1px solid var(--rule);border-radius:9px;padding:6px 12px;
+            background:var(--raised);border:1px solid var(--rule);border-radius:4px;padding:6px 12px;
             white-space:nowrap;cursor:pointer;transition:background-color .16s,border-color .16s,transform .12s;
         }
         button:hover:where(html:not(.touch-ui) *):not(:disabled),.view-popover summary:hover:where(html:not(.touch-ui) *){background-color:var(--hover);border-color:var(--rule-strong)}
         button:disabled,input:disabled,select:disabled{opacity:.4;cursor:default}
         :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-        input:not([type=checkbox],[type=range],[type=radio]):focus,select:focus,textarea:focus{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px}
+        input:not([type=checkbox],[type=range],[type=radio]):focus,select:focus,textarea:focus{border-color:var(--focus);outline:2px solid var(--wash);outline-offset:0}
         button:active:not(:disabled):where(html:not(.touch-ui) *,:focus-visible,#scene,#walkHud *){transform:scale(.98)}
-        button.primary{background:var(--blue);border-color:#ffffff38;color:#fff;font-weight:600;box-shadow:inset 0 1px #ffffff47,0 4px 14px #0a84ff57}
-        button.primary:hover:where(html:not(.touch-ui) *):not(:disabled){background:#2997ff;border-color:#ffffff4d}
+        button.primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:600}
+        button.primary:hover:where(html:not(.touch-ui) *):not(:disabled){background:#00688f;border-color:#00688f}
         button.pill{border-radius:999px;padding-inline:14px}
         kbd{font:10px var(--font-mono);opacity:.75;margin-left:6px;padding:1px 5px;border-radius:5px;background:#0004}
         .icon-btn,.link{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:transparent;border-color:transparent}
@@ -217,63 +217,48 @@
         .error{color:var(--err)}
         .success{color:var(--ok)}
         .studio{height:100vh;height:100dvh;width:100%;overflow:hidden;isolation:isolate}
-        .glass-bar,.panel,.glass-chip,dialog,.modal-overlay .modal-box{
-            background:var(--glass);border:1px solid var(--edge);border-radius:18px;
-            box-shadow:var(--shine),var(--shadow);backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
-        }
-        .glass-bar,.glass-chip{background:var(--bar);border-radius:14px}
-        .glass-chip{border-radius:999px;box-shadow:var(--shine),0 8px 22px #0005}
+        .glass-bar,.panel,.glass-chip,dialog,.modal-overlay .modal-box{background:var(--sheet);border:1px solid var(--edge);border-radius:5px}
+        dialog,.popover-body.panel,.modal-overlay .modal-box{box-shadow:var(--shadow)}
+        .glass-chip{border-radius:4px}
         /* 页眉只放全站工具和当前产物的下载。未载入曲谱时不显示播放条和预览工具。 */
         .topbar,.top-left,.brand,.top-actions,.mode-switch,.tool-row,.inline,.group-heading,.field,.transport,.dialog-title,
         #resultBar,.chain-heading,.cmd-line,.source-footer,.audio-link,.compact-file{display:flex;align-items:center;min-width:0}
-        .topbar{position:fixed;top:14px;inset-inline:var(--inset);height:52px;z-index:22;justify-content:space-between;gap:12px;padding:0 12px}
+        .topbar.glass-bar{position:fixed;top:0;inset-inline:0;height:calc(var(--dock) - var(--inset));z-index:22;justify-content:space-between;gap:12px;padding:0 clamp(12px,2vw,34px);border-width:0 0 1px;border-radius:0}
         .top-left{gap:13px;flex:1}
         .topbar button,.top-actions a,.audio-link,.mode-switch button,#exitSample{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
         .brand{gap:9px;white-space:nowrap;flex:none}
-        .brand-block{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:white;
-            background:linear-gradient(155deg,#36a6ff,#0a84ff 55%,#0058c7);box-shadow:inset 0 1px #fff6,0 4px 12px #0a84ff59}
-        .brand-block svg{width:19px;height:19px}
-        .brand h1{font-size:15px;font-weight:600;letter-spacing:-.025em}
+        .brand-block{width:32px;height:32px;image-rendering:pixelated}
+        .brand h1{font-size:18px;font-weight:700;color:var(--accent)}
         .brand strong{font-weight:500;color:var(--ink-2)}
         #tagline{color:var(--muted);font-size:12px;padding-left:12px;margin-left:4px;border-left:1px solid var(--rule)}
         .top-actions{gap:4px;flex:none}
-        .top-actions :is(button:not(.primary),a){background:transparent;border:1px solid transparent;color:var(--ink-2);padding:6px 10px;border-radius:9px}
-        .top-actions :is(button:not(.primary),a):hover:where(html:not(.touch-ui) *){background:var(--raised);color:var(--ink);text-decoration:none}
+        .top-actions :is(a,button){font-size:13px}
+        .top-actions :is(button:not(.primary),a){background:transparent;border:1px solid transparent;color:var(--ink-2);padding:6px 10px;border-radius:4px}
+        .top-actions :is(button:not(.primary),a):hover:where(html:not(.touch-ui) *){background:var(--wash);color:var(--accent);text-decoration:none}
         .audio-link,#classicLink{white-space:nowrap}
         .audio-link i:last-child svg{width:12px;height:12px}
-        #exportBtn{margin-left:9px;padding:7px 14px;font-size:13px;border-radius:11px}
+        #exportBtn{margin-left:9px;padding:7px 14px;font-size:13px;border-radius:4px}
         #panelToggle{padding:5px 9px;flex-shrink:0}
         #panelToggle [data-icon=close]{display:none}
         .compact-file span,#sourceName,#sourceMeta,#trackName,#sceneStats,#exportFileName,#rollStats{
             white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
         .topbar .compact-file{display:none;padding:3px;background:none;border:none;min-width:0}
-        .news-badge{color:var(--accent);border:1px solid #0a84ff59;background:#0a84ff29}
 
         /* 载入曲谱和选择产物共用一个面板，按实际用途展开选项。 */
         .workspace{--left:calc(var(--drawer) + 2 * var(--inset));--bar-height:46px;--bar-top:var(--dock);
             --stage-top:calc(var(--bar-top) + var(--bar-height) + var(--stage-gap,11px) + var(--warning-space,0px));--lower:80px;
-            position:absolute;inset:0;background:radial-gradient(ellipse at 49% 12%,#435770,#26313e 55%,#10151d)}
-        [data-theme=light] .workspace{background:radial-gradient(ellipse at 49% 12%,#eef7ff,#b7cedc 86%)}
+            position:absolute;inset:0;background:var(--paper)}
         .workspace.empty{--lower:var(--inset)}
         .workspace.sample{--lower:var(--inset)}
         .workspace.collapsed{--left:var(--inset)}
         .inspector{position:fixed;z-index:19;top:var(--dock);left:var(--inset);bottom:var(--inset);width:var(--drawer);
             display:flex;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 17px}
         .collapsed .inspector{display:none}
-        .empty .inspector{bottom:auto;max-height:calc(100dvh - var(--dock) - var(--inset))}
         .inspector>div{flex-shrink:0}
         .source-area{padding:16px 0;border-bottom:1px solid var(--rule)}
         .group-heading,.field,.dialog-title,.chain-heading,#resultBar{justify-content:space-between;gap:10px}
         .group-heading{margin:0 0 11px}
         .group-heading h2,.inspector h2{font-size:13px;font-weight:600}
-        #chooseFile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;white-space:normal;
-            width:100%;padding:23px 12px;border:1px dashed color-mix(in srgb,var(--ink),transparent 60%);border-radius:13px;
-            background:color-mix(in srgb,var(--ink) 4%,transparent)}
-        #chooseFile:hover:where(html:not(.touch-ui) *){background:var(--raised);border-color:var(--ink-2)}
-        #chooseFile i{color:var(--accent);margin-bottom:4px}
-        #chooseFile svg{width:28px;height:28px}
-        #chooseFile strong{font-size:15px;font-weight:600}
-        #chooseFile span{font-size:12px;color:var(--ink-2)}
         #sourceBox{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 10px;background:var(--raised)}
         #sourceBox:hover:where(html:not(.touch-ui) *){border-color:var(--rule-strong);background-color:var(--hover)}
         #sourceBox>i{color:var(--accent)}
@@ -289,14 +274,13 @@
         .source-footer .audio-link{display:none;margin-left:auto;font-size:11.5px}
         .workspace:not(.empty) .source-footer{display:none}
         .target-area{padding:16px 0 3px}
-        .empty .target-area{padding:18px 0}
         #buildMode,#toneModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
         #buildMode label,#toneModes label{position:relative;display:flex;align-items:center;justify-content:center;
-            cursor:pointer;font-size:12px;border:1px solid var(--rule);border-radius:10px;min-width:0;background:var(--raised);color:var(--ink-2)}
+            cursor:pointer;font-size:12px;border:1px solid var(--rule);border-radius:4px;min-width:0;background:var(--sheet);color:var(--ink-2)}
         #buildMode input,#toneModes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
         :is(#buildMode,#toneModes) label:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
         :is(#buildMode,#toneModes) label:hover:where(html:not(.touch-ui) *){background:var(--hover)}
-        :is(#buildMode,#toneModes) label:has(:checked){background:var(--ink);border-color:transparent;color:var(--sheet)}
+        :is(#buildMode,#toneModes) label:has(:checked){background:var(--wash);border-color:var(--accent);color:var(--accent)}
         #buildMode label{gap:5px;flex-direction:column;padding:9px 1px}
         #buildMode i{width:22px;height:19px;color:var(--accent)}
         #buildMode i svg{width:19px;height:19px;stroke-width:2}
@@ -306,15 +290,7 @@
         [data-theme=light] #buildMode i[data-icon=wave]{color:#087b70}
         #buildMode strong{font-weight:500;display:block}
         #buildMode small{display:none;color:var(--muted);font-size:11.5px;margin-top:2px}
-        .empty #buildMode{grid-template-columns:minmax(0,1fr);gap:7px}
-        .empty #buildMode label{flex-direction:row;justify-content:flex-start;text-align:left;gap:11px;padding:10px 12px}
-        .empty #buildMode i{width:31px;height:31px;border-radius:9px;background:var(--well)}
-        .empty #buildMode strong{font-size:13px;font-weight:600}
-        .empty #buildMode small{display:block}
         #buildMode label:has(:checked) i{color:inherit;background:transparent}
-        #buildMode label:has(:checked) small{color:inherit;opacity:.76}
-        .empty #buildMode label:has(:checked)::after{content:"";width:6px;height:11px;border:solid currentColor;
-            border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 3px auto;flex-shrink:0}
         #paramBox{padding-bottom:16px}
         .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
         .two-col>div:only-child,.two-col>div[hidden]+div{grid-column:1/-1}
@@ -326,15 +302,15 @@
         .field>span:first-child{margin-bottom:5px}
         #paramBox .field select,#paramBox .field input{font-size:13px;font-weight:400;color:var(--ink)}
         label.check,.popover-body label.check{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink);margin:11px 0 0;cursor:pointer}
-        #exportInfo{margin-top:12px;background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+        #exportInfo{margin-top:12px;border-left:3px solid var(--rule-strong);padding:2px 10px}
         #exportFileName{display:block;color:var(--ink-2);font:11.5px/1.45 var(--font-mono)}
         #formatHint:not(:empty),#exportCaution:not(:empty),#soundHint:not(:empty),#rsBlockWarn{margin:5px 0 0}
         #fixLayout{margin-top:6px;white-space:normal}
         #paramBox section+section,#soundPane,#structureStats{margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
         #paramBox #fileOptions{margin-top:0;padding-top:0;border:0}
         #toneModes{display:flex;margin:10px 0;gap:5px}
-        #paramBox #toneModes label{display:flex;text-align:center;flex:1;font-size:12px;color:var(--ink-2);margin:0;padding:6px 1px;border-radius:8px}
-        #paramBox #toneModes label:has(:checked){color:var(--sheet)}
+        #paramBox #toneModes label{display:flex;text-align:center;flex:1;font-size:12px;color:var(--ink-2);margin:0;padding:6px 1px;border-radius:4px}
+        #paramBox #toneModes label:has(:checked){color:var(--accent);font-weight:600}
         #shiftRow select,#wavRateRow input#wavSampleRate{width:49%}
         #shiftRow,#wavRateRow{margin-top:10px}
         #paramBox #shiftRow label,#paramBox #wavRateRow label{margin:0}
@@ -356,20 +332,24 @@
         /* 结果区根据当前目标切换指令、3D 和试听。 */
         #resultBar{height:var(--bar-height);padding:6px 9px;position:fixed;z-index:17;top:var(--bar-top);left:var(--left);right:var(--inset)}
         #resultBar:has(#displayMenu[open]){z-index:18}
-        .mode-switch{background:var(--well);border:1px solid #ffffff16;padding:3px;gap:2px;border-radius:11px}
-        .mode-switch button{font-weight:500;padding:5px 12px;background:transparent;border:0;color:var(--muted);border-radius:8px}
+        .mode-switch{gap:4px;padding:0}
+        .mode-switch button{font-weight:500;padding:6px 12px;background:transparent;border:0;color:var(--ink-2);border-radius:0}
         .mode-switch button:hover:where(html:not(.touch-ui) *):not(:disabled){background:var(--raised);color:var(--ink)}
         .mode-switch [aria-selected=true],.mode-switch [aria-selected=true]:hover:where(html:not(.touch-ui) *):not(:disabled){
-            background:var(--selected);box-shadow:0 1px 4px #0004,inset 0 1px #ffffff21;color:var(--ink)}
+            background:var(--wash);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
         #mediaFormat label{position:relative;cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;
-            gap:7px;padding:5px 14px;flex:1;color:var(--muted);border-radius:8px}
+            gap:7px;padding:5px 14px;flex:1;color:var(--muted)}
         #mediaFormat label:hover:where(html:not(.touch-ui) *){background:var(--raised);color:var(--ink)}
-        #mediaFormat label:has(:checked){background:var(--selected);color:var(--ink);box-shadow:var(--shine)}
+        #mediaFormat label:has(:checked){background:var(--wash);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
         #mediaFormat input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
         #mediaFormat label:has(:focus-visible){outline:2px solid var(--focus)}
         .tool-row{gap:6px}
         .tool-row button,#exitSample,.view-popover summary{font-size:12px;padding:5px 10px}
         #rollTools{font-size:12px;color:var(--ink-2)}
+        #rollStats{display:flex;flex-wrap:wrap;justify-content:flex-end;line-height:1.3;column-gap:8px;font-variant-numeric:tabular-nums}
+        #rollStats span{overflow:hidden;text-overflow:ellipsis}
+        #rollDuration{color:var(--ink);font-weight:500}
+        #wfDuration{display:none}
         #previewStatus{color:var(--warn);font-size:11px}
         #refreshModel{border-color:var(--accent);color:var(--accent)}
         /* 参数面板收起时，影响导出完整性的提示仍可直接打开。 */
@@ -377,12 +357,12 @@
         .collapsed:has(#layoutWarning:not([hidden])){--warning-space:39px}
         #layoutWarning{position:fixed;z-index:15;top:calc(var(--bar-top) + var(--bar-height) + 6px);
             left:var(--left);right:var(--inset);height:33px;color:var(--warn);font-size:12px;
-            padding:4px 8px;border-color:color-mix(in srgb,var(--warn) 45%,transparent);border-radius:10px}
+            padding:4px 8px;border-color:color-mix(in srgb,var(--warn) 45%,transparent);border-radius:5px}
         #layoutWarning::after{content:"›";margin-left:8px;font-size:16px;line-height:1;vertical-align:-1px}
         #outputBox{position:absolute;inset:0;overflow:auto;padding:18px 22px 22px;overscroll-behavior:contain}
         #setupCommands summary{font-size:15px;font-weight:600}
         .cmd-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-        .cmd-setup>div{position:relative;background:var(--field);border:1px solid var(--rule);border-radius:10px;padding:11px 13px 6px}
+        .cmd-setup>div{position:relative;background:var(--field);border:1px solid var(--rule);border-radius:5px;padding:11px 13px 6px}
         .cmd-setup>div:first-child{grid-column:1/-1}
         .cmd-setup h3,.chain-heading h2{font-weight:600;font-size:13px}
         .cmd-setup h3{margin-bottom:5px}
@@ -412,10 +392,10 @@
         .cmd-meta{color:var(--muted)}
         .stage{position:absolute;inset:var(--stage-top) var(--inset) var(--lower) var(--left);pointer-events:none}
         .stage>*{pointer-events:auto}
-        #modelView,#viewEmpty{position:fixed;inset:0;overflow:hidden;background:var(--sky)}
+        #modelView{position:fixed;inset:0;overflow:hidden;background:var(--sky)}
         #walkToggle[aria-pressed=true]{background:var(--accent);color:white}
         #modelView.walking #scene{cursor:crosshair}
-        #modelView.walking :is(#axis,#sceneInfo,#gestureHint){display:none}
+        #modelView.walking :is(#axis,#gestureHint){display:none}
         #walkHud{position:absolute;inset:0;z-index:5;pointer-events:none;user-select:none;-webkit-user-select:none}
         #walkCross{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 1px #000)}
         #walkCross:before,#walkCross:after{content:'';position:absolute;inset:8px 0;background:white;border-radius:1px;box-shadow:0 0 1px #111}
@@ -444,6 +424,19 @@
             max-width:calc(100% - var(--left) - 36px);transition:left .26s cubic-bezier(.22,1,.36,1)}
         #trackName{display:block;font-size:12.5px;font-weight:600}
         #sceneStats{display:block;font-size:11px;color:var(--ink-2);margin-top:1px}
+        #blockLegend{display:flex;align-items:center;flex-wrap:wrap;gap:4px 13px;max-width:640px;font-size:12px;line-height:18px;
+            border-top:1px solid var(--edge);margin-top:6px;padding-top:6px}
+        #blockLegend strong{font-weight:500;color:var(--ink-2)}
+        #blockLegend .legend-item{flex-wrap:nowrap;white-space:nowrap}
+        #blockLegend .legend-dot{width:12px;height:12px;box-shadow:inset 0 0 0 1px #0002}
+        #modelView.walking #sceneInfo:has(#blockLegend[hidden]),#modelView.walking :is(#sceneStats,#trackName){display:none}
+        #modelView.walking #blockLegend{border:0;padding:0;margin:0}
+        #modelView.walking:has(#walkHud.touch) #blockLegend{flex-wrap:nowrap;white-space:nowrap;overflow:auto;pointer-events:auto;scrollbar-width:none}
+        #modelView.walking #sceneInfo:has(#blockLegend:not([hidden]))~#walkHud #walkTouchHelp{top:calc(var(--stage-top) + 40px)}
+        @media(max-width:720px),(max-height:540px){
+            #blockLegend{font-size:11px;gap:3px 10px;margin-top:4px;padding-top:4px;max-height:68px;overflow:auto;overscroll-behavior:contain;pointer-events:auto}
+            #blockLegend .legend-item{gap:4px}
+        }
         #axis{position:absolute;left:var(--left);bottom:var(--lower);width:72px;height:72px;pointer-events:none}
         #gestureHint{pointer-events:none;position:absolute;bottom:var(--lower);right:var(--inset);font-size:10.5px;
             padding:5px 11px;white-space:nowrap;color:var(--ink-2);z-index:4}
@@ -463,17 +456,7 @@
         #modelView:has(#renderMessage:not([hidden])) #textureWarning{display:none}
         #renderMessage{position:absolute;top:50%;left:calc(50% + var(--left) / 2);transform:translate(-50%,-50%);
             width:max-content;max-width:min(430px,calc(100% - var(--left) - 30px));text-align:center;padding:18px 22px}
-        #viewEmpty{z-index:6;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;
-            padding:var(--dock) 24px var(--dock);
-            background:radial-gradient(circle at 52% 40%,#0a84ff24 0%,#0b0c10a6 56%,#090a0ee0 100%),var(--sky)}
-        #homeNews{display:flex;flex-direction:column;align-items:center;gap:17px;width:min(464px,100%);max-height:min(510px,100%);
-            min-width:0;min-height:0;padding:24px 28px;pointer-events:auto}
-        .news-head{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
-        .news-badge{font-size:11px;font-weight:600;border-radius:999px;padding:3px 11px}
-        #homeDate{font-variant-numeric:tabular-nums;color:var(--ink-2)}
         #homeFeed,.ann-scroll{min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
-        #homeHeadline{font-size:22px;letter-spacing:-.03em;font-weight:600;text-align:center;margin:0 0 12px}
-        #homeNotice{font-size:13px;color:var(--ink-2);text-align:center}
         .ann-line,.ann-subtitle{font-size:13px;line-height:1.72;color:var(--ink-2)}
         .ann-line+.ann-line{margin-top:7px}
         .ann-line img,.ann-subtitle img{display:block;max-width:100%;height:auto;margin:6px auto;border-radius:7px}
@@ -519,9 +502,11 @@
 
         /* 使用同一时钟的悬浮播放条 */
         .transport{position:fixed;bottom:var(--inset);left:var(--left);right:var(--inset);
-            padding:9px 13px;border-radius:14px;z-index:17;gap:10px;font-size:11.5px}
+            padding:9px 13px;border-radius:5px;z-index:17;gap:10px;font-size:11.5px}
         .transport button{padding:5px 10px}
-        .transport #playBtn{padding:5px 15px}
+        .transport #playBtn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border-radius:50%}
+        #playBtn svg{width:18px;height:18px;fill:currentColor;pointer-events:none}
+        #playTime{min-width:var(--clock-width,5ch);text-align:right}
         .transport .clock{font:11.5px var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
         .transport label{font-size:11px;color:var(--muted)}
         .transport input#seekTick{width:66px;padding:4px 6px;font:11.5px var(--font-mono);text-align:right}
@@ -585,26 +570,22 @@
             :root{--drawer:316px;--inset:12px;--dock:74px}
             .inspector{padding-inline:14px}
             #tagline{display:none}
-            .topbar{top:10px}
             #resultBar{gap:6px}
             .mode-switch button{padding-inline:9px}
             .tool-row{gap:5px}
             .tool-row button,.view-popover summary{padding-inline:8px}
-            #viewEmpty{padding-left:clamp(24px,calc(2 * var(--left) + 496px - 100vw),var(--left))}
         }
         @media(max-width:1080px){
             .mode-switch button i,.top-actions #news span,.top-actions #prefs span,#previewStatus{display:none}
             .cmd-setup{grid-template-columns:1fr}
             #outputBox{padding:14px}
             #resultBar{padding-inline:6px}
-            #homeNews{padding:21px 23px;gap:14px}
             #exportBtn{margin-left:4px}
             .top-actions{gap:3px}
             .top-actions :is(button:not(.primary),a){padding-inline:8px}
         }
         @media(max-width:980px){
             :root{--drawer:290px;--inset:10px;--dock:68px}
-            .topbar{top:8px;height:50px}
             .workspace{--lower:70px;--bar-height:42px}
             .topbar .audio-link,.top-actions #openLibrary span,#gestureHint{display:none}
             .source-footer .audio-link,.prefs-converter{display:inline-flex}
@@ -616,7 +597,7 @@
             .mode-switch button{flex:1 0 auto}
             #cameraTools{justify-content:flex-end}
             #cameraTools select#camera{width:95px}
-            #rollStats{max-width:135px}
+            #rollStats{font-size:11px}
             #mediaFormat label{padding-inline:9px}
             #mediaFormat i{display:none}
             #buildMode label{font-size:11.5px}
@@ -632,11 +613,11 @@
         }
         @media(max-width:720px){
             :root{--inset:8px;--dock:62px;--drawer:min(370px,100vw - 16px)}
-            .topbar{padding-inline:8px;gap:6px;top:8px;height:46px}
+            .topbar.glass-bar{padding-inline:10px;gap:6px}
             .top-left{gap:6px}
             .brand{gap:7px}
             .brand h1{font-size:14px}
-            .brand-block{width:26px;height:26px}
+            .brand-block{width:28px;height:28px}
             .top-actions{gap:1px}
             .topbar #panelToggle,.top-actions :is(button:not(.primary),a){padding-inline:6px}
             #panelToggle[aria-expanded=true] [data-icon=sliders]{display:none}
@@ -645,45 +626,21 @@
             .studio:has(.workspace:not(.empty)) .brand{display:none}
             .topbar .compact-file{display:inline-flex;flex:0 1 auto;color:var(--ink-2)}
             .workspace{--left:var(--inset);--bar-height:43px;--bar-top:calc(var(--dock) + 51px);--lower:65px}
-            .workspace.empty{--intro:262px}
             .workspace:not(.empty).model:not(.sample){--bar-height:80px}
             .workspace:not(.empty).model:not(.sample) #resultBar{flex-wrap:wrap;gap:4px;justify-content:center}
             .workspace:not(.empty).model:not(.sample) .mode-switch{width:100%}
             .workspace:not(.empty).model:not(.sample) #cameraTools{width:100%}
             #cameraTools select#camera{flex:1}
             #cameraTools #snapshot{padding-inline:6px}
-            #viewEmpty{padding:var(--dock) 9px calc(var(--intro) + 16px)}
-            #homeNews{padding:15px 17px;width:min(470px,100%);gap:11px}
-            #homeHeadline{font-size:18px;margin-bottom:7px}
-            .ann-line{line-height:1.6}
-            .ann-line+.ann-line{margin-top:5px}
-            #homeNewsAction{padding:5px 14px;font-size:12px}
-            #updateModal{padding:12px 16px}
-            .empty .inspector{width:calc(100% - 16px);top:auto;bottom:8px;height:var(--intro);padding:0 14px}
-            .empty .group-heading{margin-bottom:8px}
-            .empty .source-area{padding:11px 0}
-            .empty #chooseFile{padding:10px;display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:1px}
-            .empty #chooseFile i{grid-row:span 2;margin:0}
-            .empty #chooseFile svg{width:21px;height:21px}
-            .empty #chooseFile strong,.empty #chooseFile span{text-align:left}
-            .empty #chooseFile strong{font-size:14px}
-            .empty #chooseFile span{font-size:11.5px}
-            .empty .source-footer{padding:11px 0}
-            .empty .target-area{padding:11px 0}
-            .empty #buildMode{grid-template-columns:repeat(3,minmax(0,1fr))}
-            .empty #buildMode label{flex-direction:column;text-align:center;padding:6px 0;gap:3px}
-            .empty #buildMode i{height:19px;width:22px;background:none}
-            .empty #buildMode small,.empty #buildMode label:has(:checked)::after{display:none}
-            .empty #buildMode strong{font-size:12px;font-weight:500}
             .workspace:not(.empty) .inspector:not([hidden]){bottom:var(--inset)}
-            .workspace:not(.empty):not(.collapsed) .inspector{background:color-mix(in srgb,var(--sheet) 94%,transparent)}
+            .workspace:not(.empty):not(.collapsed) .inspector{background:var(--sheet)}
             .workspace:not(.empty):not(.collapsed) .target-area{order:-1;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-            .collapsed .inspector{display:block;width:calc(100% - 16px);min-height:0;height:44px;padding:4px;border-radius:13px;overflow:visible}
+            .collapsed .inspector{display:block;width:calc(100% - 16px);min-height:0;height:44px;padding:4px;border-radius:5px;overflow:visible}
             .collapsed .inspector>.source-area,.collapsed #paramBox,.collapsed .group-heading{display:none}
             .collapsed .target-area{padding:0}
             .collapsed #buildMode{gap:3px}
-            .collapsed #buildMode label{flex-direction:row;height:34px;border-radius:9px;background:transparent;border-color:transparent;gap:4px}
-            .collapsed #buildMode label:has(:checked){background:var(--ink);color:var(--sheet)}
+            .collapsed #buildMode label{flex-direction:row;height:34px;border-radius:3px;background:transparent;border-color:transparent;gap:4px}
+            .collapsed #buildMode label:has(:checked){background:var(--wash);color:var(--accent)}
             .collapsed #buildMode i{width:16px;height:16px}
             .collapsed #buildMode svg{width:16px;height:16px}
             #resultBar{gap:4px}
@@ -697,7 +654,7 @@
             .cmd-setup>div,#chainList .cmd-block{padding:9px}
             #outputBox pre{font-size:11.5px}
             .transport{padding:6px 8px;gap:6px}
-            .transport button,.transport #playBtn{font-size:11.5px;padding:5px 9px}
+            .transport button{font-size:11.5px;padding:5px 9px}
             .transport .clock{font-size:11px}
             #speedPreset{width:54px;font-size:11.5px}
             #progressBar{min-width:28px}
@@ -708,13 +665,13 @@
             #mediaFormat i{display:inline-flex}
             .mode-switch button{padding-inline:5px}
             #rollTools,.compact-file i{display:none}
+            #wfDuration{display:inline;white-space:nowrap;font-variant-numeric:tabular-nums}
             .workspace.sample #cameraTools #snapshot{display:none}
             #commandTools #importToGameBtn{padding-inline:6px}
             #outputBox button{font-size:11px;padding:4px 7px}
             .transport{gap:5px}
             #playMenu summary{padding:5px 6px}
             .transport #stopBtn{width:20px}
-            .transport #playBtn{padding-inline:7px}
             .transport .clock{font-size:10.5px}
             .source-footer{font-size:11px}
         }
@@ -730,107 +687,148 @@
             .top-actions{gap:0}
             #exportBtn i,.collapsed #buildMode i{display:none}
             .top-actions :is(button:not(.primary),a){padding-inline:5px}
-            .transport #playBtn{font-size:11px;padding-inline:6px}
             #speedPreset{width:49px}
             #cameraTools{gap:4px}
             .view-popover summary,.tool-row button,.mode-switch button,#exitSample{padding-inline:5px;font-size:11px}
-            #homeNews{padding:11px 14px;gap:7px}
-            .empty #chooseFile span,.source-footer,.source-footer .audio-link{font-size:10.5px}
             .source-footer{gap:4px}
-        }
-        @media(max-height:670px) and (max-width:720px){
-            .workspace.empty{--intro:224px}
-            .empty .source-area{padding:8px 0}
-            .empty .source-area .group-heading{display:none}
-            .empty .target-area{padding:9px 0}
-            .empty .source-footer{padding:8px 0}
-            #homeNews{gap:7px;padding:11px 13px}
-            #homeHeadline{font-size:16px;margin-bottom:4px}
-            #homeNews .ann-line{font-size:12px}
         }
         @media(orientation:landscape) and (max-height:540px){
             :root{--inset:7px;--dock:53px}
-            .topbar{top:6px;height:40px}
             .workspace{--lower:57px}
-            .workspace.empty{--drawer:clamp(244px,43vw,300px)}
-            .empty .inspector{width:var(--drawer);top:var(--dock);bottom:auto;height:auto;max-height:calc(100dvh - var(--dock) - 8px);padding-inline:11px}
-            .empty .source-area .group-heading,.empty .source-footer>i,.empty .source-footer>span,.empty #buildMode small,.empty #buildMode label:has(:checked):after{display:none}
-            .empty .source-area,.empty .source-footer,.empty .target-area{padding:8px 0}
-            .empty #chooseFile{padding:8px 4px}
-            .empty #chooseFile span{font-size:10px}
-            .empty #chooseFile i{display:none}
-            .empty #buildMode{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-            html[lang=ja] .empty #buildMode{grid-template-columns:1fr 1.5fr 1fr}
-            .empty #buildMode label{padding:5px 1px;flex-direction:column;text-align:center;gap:3px}
-            .empty #buildMode strong{font-size:11px}
-            .empty #buildMode i{width:18px;height:18px;background:none}
-            .empty #chooseFile{display:flex;text-align:center}
-            #viewEmpty{padding:var(--dock) 8px 7px calc(var(--drawer) + 14px)}
-            #homeNews{padding:9px 12px;gap:6px}
-            #homeHeadline{font-size:16px;margin-bottom:4px}
-            #homeNews .ann-line{font-size:12px}
-            #sceneInfo,#gestureHint,#axis{display:none}
+            #sceneInfo:has(#blockLegend[hidden]),#sceneStats,#trackName,#gestureHint,#axis{display:none}
+            #blockLegend{border:0;padding:0;margin:0;max-height:20px;flex-wrap:nowrap;white-space:nowrap}
+            #blockLegend>*{flex:none}
             .transport{padding-block:4px}
             #resultBar{padding-block:3px}
             .workspace:not(.empty){--bar-height:40px;--stage-gap:5px}
         }
-        /* 首屏把本地文件与在线曲库并列。选曲后，曲库按钮回到顶栏。 */
+        .workspace.empty{--landing:min(1110px,calc(100% - 9vw));--banner:clamp(298px,42dvh,440px);top:calc(var(--dock) - var(--inset));overflow:auto;background:var(--sheet);display:grid;grid-template-columns:1fr minmax(0,var(--landing)) 1fr;grid-template-rows:var(--banner) auto;align-content:start}
+        .empty .inspector{display:contents}
+        .empty .source-area,.empty .target-area,.empty .stage,.empty .source-footer{grid-column:2;position:relative;inset:auto;z-index:1;min-width:0}
+        .empty .source-area{grid-row:1;width:min(540px,56%);align-self:center;padding:26px 30px;background:var(--sheet);border:0;border-radius:5px;box-shadow:0 4px 16px #12365619}
+        .empty .source-area h2{font-size:23px;line-height:1.35;letter-spacing:0}
+        .empty .source-area .group-heading{margin-bottom:17px}
+        .empty #scoreEntry{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;padding-bottom:26px}
+        .empty #scoreEntry button{display:flex;justify-content:center;align-items:center;gap:9px;position:relative;height:52px;font-size:15px;padding:4px;white-space:normal;line-height:1.3}
+        #chooseFile{color:var(--accent);border:1px dashed var(--accent);background:var(--wash)}
+        #chooseFile:hover:where(html:not(.touch-ui) *){background:var(--selected)}
+        #chooseFile span{position:absolute;white-space:nowrap;left:0;top:calc(100% + 9px);font-size:12px;line-height:1.5;font-weight:400;color:var(--muted);pointer-events:none}
+        .empty #openLibrary{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:600}
+        .empty #openLibrary:hover:where(html:not(.touch-ui) *){background:#00688f}
         #openLibrary small,#openLibrary i:last-child,#chooseFile small{display:none}
-        .empty #scoreEntry{display:grid;gap:10px}
-        .empty #chooseFile{padding:17px 8px}
-        .empty #openLibrary{
-            display:flex;align-items:center;justify-content:center;gap:9px;min-height:51px;padding:10px 14px;
-            background:linear-gradient(#198dff,#0071e5);color:#fff;font-size:14px;font-weight:600;
-            border:1px solid #ffffff25;border-radius:13px;box-shadow:var(--shine),0 5px 14px #0067da2b}
-        .empty #openLibrary:hover:where(html:not(.touch-ui) *){background:linear-gradient(#2997ff,#087aff)}
-        .empty #openLibrary small{display:block;margin-left:auto;font-size:12px;font-weight:500;opacity:.95}
-        .empty #openLibrary i:last-child{display:flex}
-        .empty #openLibrary i:first-child svg{width:20px;height:20px}
-        @media(max-width:720px),(max-height:540px) and (orientation:landscape){
-            .empty #scoreEntry{grid-template-columns:1fr 1fr;gap:8px}
-            .empty #scoreEntry button{display:grid;align-items:center;grid-template-columns:auto auto;grid-template-rows:auto auto;
-                padding:7px 4px;gap:1px 6px;min-height:60px;font-size:13.5px}
-            .empty #scoreEntry button i:first-child{display:flex;grid-row:1/-1;margin:0}
-            .empty #scoreEntry button i:first-child svg{width:19px;height:19px}
-            .empty #scoreEntry button span,.empty #scoreEntry button strong{text-align:left;font-size:inherit}
-            .empty #scoreEntry button small{text-align:left;display:block;margin:0;font-size:10.5px;font-weight:400}
-            .empty #scoreEntry #chooseFile span,.empty #scoreEntry #openLibrary i:last-child{display:none}
+        .empty #scoreEntry button i:first-child svg{width:20px;height:20px}
+        .empty #openLibrary small{display:block;position:absolute;right:0;top:calc(100% + 9px);font-size:12px;font-weight:400;color:var(--muted)}
+        .empty .target-area,.empty .stage{grid-row:2;align-self:start;width:47%;padding:30px 0 26px}
+        .empty .stage{justify-self:end}
+        .empty .stage:has(#homeNews[hidden]){display:none}
+        .empty:has(#homeNews[hidden]) .target-area{width:100%}
+        .empty .source-footer{grid-row:3;justify-content:flex-start}
+        .empty .target-area .group-heading,.news-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+        .empty .target-area h2,.news-badge{font-size:17px;font-weight:600}
+        .empty #buildMode{grid-template-columns:1fr;gap:0}
+        .empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+        .empty #buildMode label{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 10px;border:0;border-bottom:1px solid var(--rule);border-radius:0}
+        .empty #buildMode label:has(:checked){background:var(--wash);color:var(--accent)}
+        .empty #buildMode label:has(:checked):after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 3px auto;flex-shrink:0}
+        .empty #buildMode strong{font-size:14px;font-weight:600}
+        .empty #buildMode small{display:block;font-size:12px}
+        .empty #buildMode i{flex:none}
+        #homeNews{border:0;background:none}
+        #homeDate{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+        #homeFeed{max-height:clamp(130px,22vh,300px);padding:10px 0;line-height:1.75}
+        #homeHeadline{font-size:16px;font-weight:600;margin:0 0 8px}
+        #homeNewsAction{color:var(--accent);background:transparent;border:0;padding:5px 0;border-radius:0;font-size:13px}
+        #homeNewsAction:hover:where(html:not(.touch-ui) *){text-decoration:underline}
+        #homeNotice{color:var(--muted)}
+        .score-landscape{grid-area:1/1/2/-1;overflow:hidden;position:relative;pointer-events:none}
+        .score-landscape{--haze:#35506c;--ridge:#355774;--grove:#24405a;--hill:#1b354a;--lawn:#16313c;--leaves:#286051;--mist:#455f7c;--sky-top:#0e2340;--sun:#fff7ce}
+        [data-theme=light] .score-landscape{--haze:#fff2ca;--ridge:#b3d9d2;--grove:#81bdb3;--hill:#49988c;--lawn:#86bd62;--leaves:#428767;--mist:#fffdf3;--sky-top:#73c9ed;--sun:#fffde0}
+        .score-landscape svg{width:100%;height:100%;position:absolute;inset:0;shape-rendering:crispEdges}
+        .score-landscape .instruments{inset:auto max(3%,calc((100% - 1180px)/2)) 1% auto;width:min(45%,610px);height:96%}
+        .studio:has(.workspace.empty) .topbar{padding-inline:max(4.5vw,calc((100% - 1110px)/2))}
+        @media(max-width:980px){.studio:has(.workspace.empty) .topbar{padding-inline:16px}.score-landscape .instruments{right:0;width:41%}}
+        @media(max-width:720px){.score-landscape .instruments{inset:0 0 auto;width:100%}.studio:has(.workspace.empty) .topbar{padding-inline:12px}}
+        .workspace:not(.empty) .score-landscape{display:none}
+        .score-landscape .instruments{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+        #homePiano{pointer-events:all;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+        #homePiano [data-note]{fill:#fffbe9;stroke:#384656;stroke-width:.48;outline:none}
+        #homePiano .black{fill:#1c2b39;stroke:#101d2a}
+        #homePiano .lip{fill:#bdcbd0;pointer-events:none}
+        #homePiano .glint{fill:#475667;pointer-events:none}
+        #homePiano [data-note]:focus-visible{stroke:#078fcd;stroke-width:1.25}
+        #homePiano [data-note].pressed{fill:#ffca59}
+        #homePiano .black.pressed{fill:#e98728}
+        #homePiano .pressed+.lip,#homePiano .pressed+.glint{fill:#c57024}
+        .empty .source-area:has(#recentSongs:not([hidden])){padding-block:13px}
+        @media(max-width:980px){
+            .workspace.empty{--landing:calc(100% - 40px)}
+            .empty .source-area{padding:22px 18px;width:58%}
+            .empty #scoreEntry button{font-size:14px}
+            .score-landscape .instruments{height:min(96%,25vw)}
         }
-        @media(max-width:370px),(max-height:540px) and (orientation:landscape){
-            .empty #scoreEntry button{grid-template-columns:auto;gap:2px;font-size:12.5px;min-height:52px}
-            .empty #scoreEntry button i:first-child{display:none}
-            .empty #scoreEntry button small,.empty #scoreEntry button span,.empty #scoreEntry button strong{text-align:center}
-            .empty #scoreEntry button small{font-size:10px}
+        @media(max-width:720px){
+            .workspace.empty{--landing:calc(100% - 32px);--banner:clamp(226px,35dvh,320px)}
+            .score-landscape .instruments{height:calc(100% - 145px)}
+            .score-landscape .high-cloud{translate:52px 0}
+            .ann-line{line-height:1.6}
+            .ann-line+.ann-line{margin-top:5px}
+            #updateModal{padding:12px 16px}
+            .empty .source-area{padding:15px 17px;width:min(100%,470px);justify-self:center;align-self:end;margin-bottom:16px}
+            .empty .source-area h2{font-size:18px}
+            .empty .source-area .group-heading{margin-bottom:10px}
+            .empty #scoreEntry{grid-template-columns:1.25fr 1fr;gap:9px;padding-bottom:22px}
+            .empty #scoreEntry button{height:45px;font-size:13px;gap:6px}
+            .empty #scoreEntry button i:first-child svg{width:16px;height:16px}
+            #chooseFile span{display:none}
+            #chooseFile small,.empty #openLibrary small{display:block;position:absolute;top:calc(100% + 5px);font-size:11px;color:var(--muted);font-weight:400}
+            .empty .target-area,.empty .stage{width:100%;padding:17px 0 0}
+            .empty .stage{grid-row:3;padding-bottom:12px}
+            .empty .source-footer{grid-row:4;margin-top:12px}
+            .empty .target-area .group-heading,.news-head{margin:0;padding-bottom:8px}
+            .empty .target-area h2,.news-badge{font-size:15px}
+            .empty #buildMode,.empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+            .empty #buildMode label{flex-direction:column;padding:11px 0;gap:6px}
+            .empty #buildMode strong{font-size:12px}
+            .empty #buildMode small,.empty #buildMode label:has(:checked):after{display:none}
+            #homeFeed{max-height:clamp(64px,calc(100dvh - var(--banner) - 312px),240px)}
         }
-
+        @media(max-width:370px){.empty #scoreEntry button i{display:none}.empty .source-area{padding:12px}.score-landscape .instruments{height:calc(100% - 132px)}}
+        @media(max-height:540px) and (orientation:landscape){
+            .workspace.empty{--banner:clamp(160px,47vh,214px)}
+            .score-landscape .instruments{height:94%;inset:auto 0 0 auto;width:40%}
+            .empty .source-area{width:58%;justify-self:start;align-self:center;margin:0;padding:12px 15px}
+            .empty .source-area .group-heading{margin-bottom:8px}
+            .empty .source-area h2{font-size:17px}
+            .empty .target-area,.empty .stage{padding-top:12px}
+            .empty #scoreEntry button{font-size:13px;height:42px}
+        }
         /* 曲库使用一个滚动区域。搜索和返回始终可见，换歌不经过第二个弹窗。 */
         #library{
-            --library-side:clamp(18px,5vw,80px);--card-gap:16px;--cover-size:84px;--tile-pad:10px;
+            --library-side:clamp(18px,5vw,80px);--card-gap:20px;--cover-size:68px;--tile-pad:11px;
             --pick-ratio:1.93;--pick-caption:66px;--caption-inset:12px;
             width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;inset:0;
             overflow:hidden;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
-            background:radial-gradient(ellipse at 42% 2%,#222b3b 0%,transparent 68%),#101218}
-        [data-theme=light] #library{background:linear-gradient(165deg,#f8faff,#e9edf5)}
+            background:var(--sheet)}
         #library[open]{display:flex;flex-direction:column}
         #library::backdrop{background:var(--paper);backdrop-filter:none}
-        .library-width{width:min(1260px,calc(100% - 2 * var(--library-side)));margin-inline:auto}
+        .library-width{width:min(1170px,calc(100% - 2 * var(--library-side)));margin-inline:auto}
         .library-top{overflow:hidden;scrollbar-gutter:stable both-edges;background:var(--glass);border-bottom:1px solid var(--rule)}
         .library-top .library-width,.library-name,.library-section,.picks-actions,#apiSortBar,#libraryPager,
         .library-jump,.catalog-heading,.song-facts,.song-stat,#shuffleSongs{
             display:flex;align-items:center;min-width:0}
         .library-top .library-width,.library-section{justify-content:space-between;gap:16px}
         .library-top .library-width{padding:16px 0}
-        #library .icon-btn{border:1px solid var(--rule);background:var(--raised);width:34px;height:34px;border-radius:10px}
+        #library .icon-btn{border:1px solid var(--rule);background:var(--raised);width:34px;height:34px;border-radius:5px}
         #library button:not(.playlist-item,.song-expand):not(:disabled):hover:where(html:not(.touch-ui) *){background:var(--hover)}
         .library-name{gap:13px}
-        #library #closePlaylistBtn{width:39px;height:39px;border-radius:12px}
+        #library #closePlaylistBtn{width:39px;height:39px;border-radius:5px}
         #closePlaylistBtn svg{width:20px;height:20px}
         .library-name h2{font-weight:650;font-size:21px;letter-spacing:-.03em;white-space:nowrap}
         #libraryTotal,#libraryMatches{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
         #librarySearchForm{position:relative;display:flex;align-items:center;flex:0 1 454px;min-width:0}
         #librarySearchForm>i{position:absolute;left:14px;color:var(--ink-2)}
         #librarySearchForm>i svg{width:18px;height:18px}
-        #librarySearchForm input{height:41px;font-size:14px;border-radius:12px;padding:0 45px 0 42px;background:var(--raised);appearance:none}
+        #librarySearchForm input{height:41px;font-size:14px;border-radius:5px;padding:0 45px 0 42px;background:var(--raised);appearance:none}
         #librarySearchForm input::placeholder{color:var(--muted)}
         #librarySearchForm input::-webkit-search-cancel-button{display:none}
         #librarySearchForm kbd{position:absolute;right:12px;margin:0;background:none;color:var(--ink-2);border:1px solid var(--rule-strong);padding:3px 7px;pointer-events:none}
@@ -840,7 +838,7 @@
         #libraryScroll .library-width{padding:26px 0 25px}
         @media(hover:none){#libraryScroll,.library-top{scrollbar-gutter:auto}}
         .library-section{margin-bottom:14px}
-        .library-section h3{font-size:19px;font-weight:650;line-height:1.4;letter-spacing:-.025em}
+        .library-section h3{font-size:18px;font-weight:600;line-height:1.4}
         .picks-actions,#apiSortBar,.catalog-heading{gap:8px}
         #library #shuffleSongs{gap:7px;padding:6px 12px;font-size:13px;background:transparent}
         #shuffleSongs svg{width:15px;height:15px}
@@ -863,25 +861,23 @@
         #apiSortField{font-size:13px;width:auto;min-width:104px;max-width:185px;padding:6px 10px;background:var(--raised);height:34px}
         #apiSortDir[data-order=asc] i{transform:scaleY(-1)}
         /* 详情独占一整行，后续卡片自动补齐上方空位，列数变化时仍跟随所选曲目。 */
-        #playlistList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:14px var(--card-gap)}
+        #playlistList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:0 var(--card-gap);border-top:1px solid var(--rule)}
         .song-tile{position:relative;min-width:0}
-        #library .playlist-item{position:relative;display:flex;min-width:0;width:100%;border-radius:14px;border:1px solid var(--edge);
-            color:var(--ink);background:var(--raised);white-space:normal;padding:0;overflow:hidden;text-align:left;
+        #library .playlist-item{position:relative;display:flex;min-width:0;width:100%;border-radius:5px;border:1px solid var(--edge);
+            color:var(--ink);background:var(--sheet);white-space:normal;padding:0;overflow:hidden;text-align:left;
             transition:background-color .16s,border-color .16s}
         #library .playlist-item:hover:where(html:not(.touch-ui) *){background:var(--hover);border-color:var(--rule-strong)}
         #library .playlist-item:focus-visible{outline-offset:2px}
         #library #latestSongs .playlist-item:focus-visible{outline-offset:-3px}
         #library .playlist-item[aria-busy=true]{cursor:wait;opacity:.75}
-        #library .playlist-item[aria-current=true]{border-color:var(--ink-2)}
         #library .playlist-item:active{transform:none}
         #latestSongs .playlist-item{flex-direction:column;align-items:stretch;gap:0}
         #library .song-expand{display:grid;place-items:center;position:absolute;right:1px;top:50%;translate:0 -50%;width:44px;height:44px;
-            border:0;border-radius:10px;background:transparent;padding:0;color:var(--ink-2)}
+            border:0;border-radius:5px;background:transparent;padding:0;color:var(--ink-2)}
         #library .song-expand:before{content:"i";grid-area:1/1;width:17px;height:17px;border:1.5px solid currentColor;
             border-radius:50%;font:bold 14px/17px Georgia,serif;text-align:center;box-sizing:content-box}
         #library .song-expand[aria-expanded=true]:before{content:"×";font-family:inherit}
         #library .song-expand:is(:hover:where(html:not(.touch-ui) *),[aria-expanded=true]):after{content:"";grid-area:1/1;width:32px;height:32px;border-radius:50%;background:var(--hover)}
-        #library .song-tile:has([aria-expanded=true]) .playlist-item{border-color:var(--ink-2)}
         #library #latestSongs .song-expand{top:auto;bottom:1px;translate:none;height:var(--pick-caption);width:36px;
             right:3px;padding-bottom:calc(var(--pick-caption) - 2 * var(--caption-inset) - 20px)}
         #library #latestSongs .song-expand:focus-visible{outline-offset:-2px}
@@ -892,7 +888,7 @@
             box-shadow:inset 0 0 0 1px #ffffff40,inset 0 0 0 3px #101115,0 2px 4px #0004}
         .vinyl svg{position:absolute;inset:27%;width:46%;height:46%;border-radius:50%;box-shadow:0 0 0 2px #0a0b0e,0 0 0 3px #ffffff21}
         .vinyl:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid #ffffff18;box-shadow:inset 0 0 0 1px #0004}
-        #latestSongs .song-art{width:100%;aspect-ratio:var(--pick-ratio);background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 11%,var(--sheet)),color-mix(in srgb,var(--ink) 4%,var(--sheet)));border-bottom:1px solid var(--rule)}
+        #latestSongs .song-art{width:100%;aspect-ratio:var(--pick-ratio);background:var(--well);border-bottom:1px solid var(--rule)}
         #latestSongs .vinyl{height:87%}
         .song-play,.song-duration,.song-number{display:inline-flex;justify-content:center;align-items:center;
             position:absolute;color:#fff;z-index:1;background:#0b0d15c9;border-radius:6px;padding:2px 6px;line-height:1.45;
@@ -905,7 +901,8 @@
         .song-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty;
             width:100%;overflow-wrap:anywhere;font-size:14.5px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
         .pick-caption{height:var(--pick-caption);padding:var(--caption-inset) 42px 0 13px}
-        #playlistList .playlist-item{padding:var(--tile-pad) 46px var(--tile-pad) var(--tile-pad);gap:12px;align-items:center}
+        #playlistList .playlist-item{padding:var(--tile-pad) 46px var(--tile-pad) 4px;gap:14px;align-items:center;background:var(--sheet);border-width:0 0 1px;border-radius:0}
+        #library .playlist-item[aria-current=true],#library .song-tile:has([aria-expanded=true]) .playlist-item{background:var(--wash);border-color:var(--accent)}
         #playlistList .song-art{width:var(--cover-size);aspect-ratio:1;border-radius:9px}
         #playlistList .song-play{top:50%;left:50%;transform:translate(-50%,-50%);opacity:0}
         #playlistList .playlist-item:is(:hover:where(html:not(.touch-ui) *),:focus-visible) .song-play{opacity:1}
@@ -918,7 +915,7 @@
         .song-stat{gap:4px;flex-shrink:0;max-width:38%}
         .song-stat svg{width:13px;height:13px}
         .song-details{grid-column:1/-1;min-width:0;padding:16px 19px;border:1px solid var(--rule-strong);
-            border-radius:14px;background:var(--sheet);overflow-wrap:anywhere;user-select:text}
+            border-radius:5px;background:var(--sheet);overflow-wrap:anywhere;user-select:text}
         #playlistQuick .song-details{margin-top:12px}
         .song-details h4{margin:0;font-size:15px;line-height:1.45;font-weight:600}
         .song-details h4 .song-id{display:inline-block;margin-right:9px;font-size:13px;font-weight:450;font-variant-numeric:tabular-nums}
@@ -928,7 +925,7 @@
         .song-meta dd{min-width:0;margin:0;color:var(--ink-2)}
         .song-meta .song-source{flex-basis:100%;border-top:1px solid var(--rule);padding-top:9px;margin-top:3px;white-space:pre-wrap}
         .song-details p{margin:8px 0 0;font-size:12px;color:var(--muted)}
-        .library-skeleton{background:var(--raised);border-radius:14px;border:1px solid transparent}
+        .library-skeleton{background:var(--raised);border-radius:5px;border:1px solid transparent}
         #playlistList .library-skeleton{height:calc(var(--cover-size) + 2 * var(--tile-pad) + 2px)}
         #latestSongs .library-skeleton{padding-bottom:var(--pick-caption)}
         #latestSongs .library-skeleton:before{content:"";display:block;aspect-ratio:var(--pick-ratio)}
@@ -977,7 +974,7 @@
             #apiSortBar label{display:none}
             #apiSortField{max-width:138px;min-width:90px;padding:5px 7px;font-size:12px}
             #apiSortBar,.picks-actions{gap:5px}
-            #playlistList{grid-template-columns:1fr;gap:10px}
+            #playlistList{grid-template-columns:1fr;gap:0}
             .song-name{font-size:14px}
             .song-facts{font-size:11.5px}
             .song-details{padding:13px}
@@ -1111,7 +1108,7 @@
                 <i data-icon="sliders"></i><i data-icon="close"></i><span data-i18n="parameters"></span>
             </button>
             <div class="brand">
-                <span class="brand-block" aria-hidden="true"><i data-icon="music"></i></span>
+                <img class="brand-block" width="32" height="32" alt="" draggable="false">
                 <h1>CB <strong>NoteBlock</strong></h1>
                 <span id="tagline" data-i18n="product"></span>
             </div>
@@ -1132,6 +1129,60 @@
         </nav>
     </header>
     <div class="workspace empty">
+        <div class="score-landscape">
+            <svg aria-hidden="true" viewBox="0 0 480 120" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="daylight" x2="0" y2="1"><stop stop-color="var(--sky-top)"/><stop offset=".77" stop-color="var(--haze)"/></linearGradient>
+                    <path id="cloudbank" d="M0 9h8V6h6V3h8V0h13v3h6v3h11v3h8v2H0ZM8 14h23v1H8z"/>
+                    <g id="fir"><path d="M0 0h2v4h2v4h2v3H4v2h3v4h2v3H2v4H0v-4h-7v-3h2v-4h3v-2h-2V8h2V4h2Z"/><path fill="#112942" opacity=".2" d="M1 0h1v4h2v4h2v3H4v2h3v4h2v3H1z"/></g>
+                    <g id="copse"><use href="#fir"/><use href="#fir" transform="translate(13 9) scale(.8)"/><use href="#fir" transform="translate(26 -6) scale(1.3)"/><use href="#fir" x="44" y="4"/></g>
+                </defs>
+                <path fill="url(#daylight)" d="M0 0h480v120H0z"/>
+                <g fill="var(--mist)"><use href="#cloudbank" x="-17" y="18"/><use href="#cloudbank" x="152" y="5"/><use href="#cloudbank" x="228" y="36"/><use href="#cloudbank" x="406" y="22"/><use class="high-cloud" href="#cloudbank" transform="translate(318 12) scale(.55)"/><use href="#cloudbank" transform="translate(25 44) scale(1.2)"/></g>
+                <path fill="var(--ridge)" d="M0 55h21v-9h16v7h8v5h10v7h10v6h44V54h55v8h29v7h24v-6h18v-6h16v-7h13v-6h16v6h10v6h10v5h15v7h36v7h52v-9h14v-8h15v-6h13v-9h16v-6h19v83H0z"/>
+                <path fill="var(--grove)" d="M0 71h19v7h40v14h69V74h92v4h23v8h29v-4h22v-7h18v-6h18v-6h15v6h18v6h21v7h52v-8h17v-7h27v53H0z"/>
+                <g fill="var(--hill)"><use href="#copse" x="4" y="58"/><use href="#copse" x="170" y="66"/><use href="#copse" x="294" y="72"/><use href="#copse" x="411" y="70"/><use href="#copse" x="455" y="52"/>
+                    <path d="M0 76h20v4h23v7h54V70h74v12h24v5h17v6h15v5h18v6h32v-6h10v-7h20v-5h54v11h68v-9h15v-6h13v-7h23v45H0z"/></g>
+                <path fill="var(--leaves)" d="M0 89h23v7h59v5h40v-4h20v-5h21v6h16v5h29v5h26v5h20v-4h35v-6h44v-4h40v9h46v-7h28v-5h12v-6h21v30H0z"/>
+                <path fill="var(--lawn)" d="M0 98h17v7h21v4h40v-3h47v-3h22v-3h11v6h29v6h26v5h40v-4h21v-4h18v-5h23v-4h30v-4h32v6h35v3h35v-5h33v20H0z"/>
+                <path fill="#fff9ab" opacity=".5" d="M6 104h8v1H6zM29 109h5v1h-5zM68 115h16v1H68zM107 109h7v1h-7zM122 107h5v1h-5zM144 103h6v1h-6zM170 113h8v1h-8zM292 111h9v1h-9zM316 115h18v1h-18zM443 109h5v1h-5zM451 106h13v1h-13z"/>
+            </svg>
+            <svg class="instruments" viewBox="0 0 200 110">
+                <defs>
+                    <pattern id="speaker" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="#80472e" d="M0 0h4v4H0z"/><path fill="#492c29" d="M0 0h2v2H0zM2 2h2v2H2z"/><path fill="#be7742" d="M0 2h2v1H0zM2 0h2v1H2z"/></pattern>
+                    <g id="cabinet">
+                        <path fill="#402627" d="M0 12 8 0h32v32l-8 12H0Z"/>
+                        <path fill="#edb46c" d="M3 11 9 2h28l-6 9Z"/>
+                        <path fill="#cc8449" d="M8 9l4-6h21l-4 6Z"/>
+                        <path fill="#9c5636" d="m33 13 6-9v27l-6 9Z"/>
+                        <path fill="#603127" d="m34 16 4-6v19l-4 6Z"/>
+                        <path fill="#cf8950" d="M2 14h28v28H2z"/>
+                        <path fill="url(#speaker)" stroke="#653321" stroke-width="2" d="M5 17h22v22H5z"/>
+                        <path fill="#ffe0a2" d="M2 14h28v1H2zM2 15h1v26H2z"/>
+                    </g>
+                    <path id="melody" d="M5 0h3v1h2v2h2v3h-2V5H8v8H7v1H2v-1H0V9h2V8h3Z"/>
+                    <g id="sprig"><path fill="#32714a" d="M3 1h1v9H3V8H1V6H0V5h2v1h1zM4 5h2V3h2v2H6v1H4z"/><path fill="currentColor" d="M1 0h1v-1h3v1h1v2H5v1H2V2H1Z"/><path fill="#ffce47" d="M3 0h1v2H3z"/></g>
+                </defs>
+                <path fill="var(--sun)" d="M153 6h17v17h-17z"/>
+                <g transform="translate(37.5 26) scale(.81 .7)">
+                <path fill="#20323f" opacity=".28" d="M15 98h12v-6h130v5h16v5h-12v2H26v-2H15z"/>
+                <path fill="var(--leaves)" d="M26 83h7V72h12v-5h42v-6h20v-5h33v5h15v5h13v5h17v9h-8v6H26Z"/>
+                <path fill="var(--lawn)" d="M30 86V76h11v-5h9v-2h42v-4h17v-3h36v3h12v5h12v5h12v11Z"/>
+                <path fill="#182b32" opacity=".35" d="M105 67l8-10h40l-8 10zM40 75l8-10h55l-8 10z"/>
+                <use href="#cabinet" transform="translate(111 23) scale(.96)"/>
+                <use href="#cabinet" transform="translate(48 18) scale(1.25)"/>
+                <use href="#cabinet" transform="translate(84 45) scale(.72)"/>
+                <use href="#melody" x="68" y="-2" fill="#9352bd"/>
+                <use href="#melody" transform="translate(99.5 28) scale(.78)" fill="#e25b39"/>
+                <use href="#melody" transform="translate(126 5) scale(.83)" fill="#0085b5"/>
+                <path fill="#1a2938" d="M24 95 38 74H182V80L168 101H24Z"/>
+                <path fill="#405568" d="m168 95 14-21v6l-14 21z"/>
+                <g id="homePiano" role="group" aria-label="Harp" transform="translate(26 76)"></g>
+                </g>
+                <use href="#sprig" x="20" y="91" color="#fff9e2"/><use href="#sprig" x="31" y="95" color="#ec6e54"/>
+                <use href="#sprig" x="181" y="90" color="#ffd853"/><use href="#sprig" x="190" y="86" color="#fff5d5"/>
+            </svg>
+        </div>
         <aside class="inspector panel" id="inspector" data-i18n-aria="parameters">
             <div class="source-area">
                 <div class="group-heading">
@@ -1345,7 +1396,7 @@
             <div id="commandTools" class="tool-row">
                 <button id="importToGameBtn" data-i18n="placeManually"></button>
             </div>
-            <div id="rollTools" class="tool-row"><span id="rollStats"></span></div>
+            <div id="rollTools" class="tool-row"><span id="rollStats"><span id="rollCounts"></span> <span id="rollDuration"></span></span></div>
             <div class="tool-row" id="cameraTools" role="group" data-i18n-aria="display">
                 <span id="previewStatus" role="status" hidden></span>
                 <button id="refreshModel" data-i18n="refreshModel" hidden></button>
@@ -1433,6 +1484,7 @@
                 <div id="sceneInfo" class="glass-chip" aria-live="polite" hidden>
                     <strong id="trackName"></strong>
                     <span id="sceneStats"><span id="modelLabel"></span> · <span id="blockCount"></span> · <span id="dimensions"></span></span>
+                    <div id="blockLegend" hidden></div>
                 </div>
                 <canvas id="axis" width="152" height="152" aria-hidden="true" hidden></canvas>
                 <div id="gestureHint" class="glass-chip" data-i18n="gesture"></div>
@@ -1456,7 +1508,7 @@
             </section>
             <section id="waterfallWrapper" role="tabpanel" aria-labelledby="tabNotes" class="panel" hidden>
                 <div class="note-screen"><canvas id="waterfallCanvas" height="220"></canvas></div>
-                <div class="waterfall-label"><span id="wfNoteCount"></span><div id="wfLegend"></div></div>
+                <div class="waterfall-label"><span id="wfNoteCount"></span><span id="wfDuration"></span><div id="wfLegend"></div></div>
             </section>
             <div id="viewEmpty">
                 <section id="homeNews" class="panel" aria-labelledby="announcementTitle" data-nosnippet hidden>
@@ -1475,7 +1527,7 @@
         </main>
         <section class="transport panel" data-i18n-aria="6ba6" hidden>
             <button id="stopBtn" class="icon-btn" data-i18n-title="restart" data-i18n-aria="restart" disabled><i data-icon="start"></i></button>
-            <button id="playBtn" class="primary pill" data-i18n="29ab" disabled></button>
+            <button id="playBtn" class="primary pill" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg></button>
             <span class="clock" id="playTime">00:00</span>
             <div id="progressBar" role="slider" data-i18n-aria="timeline" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" tabindex="0">
                 <canvas id="timeline"></canvas><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -1528,6 +1580,13 @@
             <option value="zh-TW">繁體中文</option>
             <option value="en">English</option>
             <option value="ja">日本語</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="progressUnit" data-i18n="progressUnit"></label>
+        <select id="progressUnit">
+            <option value="time" data-i18n="clockTime"></option>
+            <option value="tick">Tick</option>
         </select>
     </div>
     <details id="advancedPane">
@@ -1795,8 +1854,26 @@ const STUDIO_WORDS={
     textureZipError:['Cannot read this archive. Select block PNGs directly.','无法读取这个压缩包，请直接选择方块 PNG。','無法讀取這個壓縮檔，請直接選擇方塊 PNG。','このアーカイブは読み込めません。ブロックの PNG を選択してください。'],
     ground:['Ground','地面','地面','地面'],
     noteColors:['Note block colors','音符盒颜色','音階盒顏色','音符ブロックの色'],
+    blockBelow:['Block below','底部方块','底部方塊','下のブロック'],
+    base_dirt:['Dirt','泥土','泥土','土'],
+    base_oak_planks:['Oak Planks','橡木木板','橡木材','オークの板材'],
+    base_cobblestone:['Cobblestone','圆石','鵝卵石','丸石'],
+    base_sand:['Sand','沙子','沙','砂'],
+    base_glass:['Glass','玻璃','玻璃','ガラス'],
+    base_white_wool:['White Wool','白色羊毛','白色羊毛','白色の羊毛'],
+    base_clay:['Clay','黏土块','黏土塊','粘土'],
+    base_gold_block:['Block of Gold','金块','金方塊','金ブロック'],
+    base_packed_ice:['Packed Ice','浮冰','冰磚','氷塊'],
+    base_bone_block:['Bone Block','骨块','骨塊','骨ブロック'],
+    base_iron_block:['Block of Iron','铁块','鐵方塊','鉄ブロック'],
+    base_soul_sand:['Soul Sand','灵魂沙','靈魂砂','ソウルサンド'],
+    base_pumpkin:['Pumpkin','南瓜','南瓜','カボチャ'],
+    base_emerald_block:['Block of Emerald','绿宝石块','綠寶石方塊','エメラルドブロック'],
+    base_hay_block:['Hay Bale','干草捆','乾草捆','干草の俵'],
+    base_glowstone:['Glowstone','荧石','螢光石','グロウストーン'],
     noteClicks:['Note block click counts','音符盒点击次数','音階盒點擊次數','音符ブロックのクリック回数'],
-    repeaterDelay:['Repeater delay','中继器档位','中繼器檔位','リピーターの遅延段階'],
+    repeaterDelay:['Repeater delay & direction','中继器档位与方向','中繼器檔位與方向','リピーターの遅延と向き'],
+    repeaterOutput:['Output {axis}','输出 {axis}','輸出 {axis}','出力 {axis}'],
     softLight:['Soft lighting','柔和光照','柔和光照','ソフトライト'],
     gridShort:['Grid','网格','格線','グリッド'],
     axes:['Coordinate axes','坐标轴','座標軸','座標軸'],
@@ -1900,6 +1977,8 @@ const STUDIO_WORDS={
     walkUse:['Use','交互','互動','操作'],
     gesture:['Drag to orbit · Right-drag to pan · Scroll to zoom · Double-click to focus','左键旋转 · 右键平移 · 滚轮缩放 · 双击聚焦','拖曳旋轉　右鍵平移　滾輪縮放　按兩下聚焦','ドラッグで回転　右ドラッグで移動　ホイールでズーム　ダブルクリックで注視'],
     timeline:['Seek','播放进度','播放進度','再生位置'],
+    progressUnit:['Progress unit','播放进度单位','播放進度單位','再生位置の単位'],
+    clockTime:['Time','时间','時間','時間'],
     resetSpeed:['Reset speed','重置播放速度','重設播放速度','速度をリセット'],
     sample:['Example layout','示例结构','範例結構','構造サンプル'],
     blocks:['{n} blocks','{n} 个方块','{n} 個方塊','{n} ブロック'],
@@ -2339,7 +2418,9 @@ function updateProgressVisual(tick){
 function syncPlaybackButtons(){
     syncPreviewControls();
     const play=document.getElementById('playBtn');
-    play.textContent=play.title=t(isPlaying?'44f9':'29ab');
+    play.title=t(isPlaying?'44f9':'29ab');
+    play.setAttribute('aria-label',play.title);
+    play.querySelector('path').setAttribute('d',isPlaying?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3.8a1 1 0 0 1 1.5-.86l13 8.2a1 1 0 0 1 0 1.72l-13 8.2A1 1 0 0 1 6 20.2Z');
 }
 let redstoneStartPulse=false;
 function startPreview(){
@@ -3099,7 +3180,7 @@ let importColorCache=null;
         if(saved==='classic'||saved==='dark-yellow')saved='dark';
         if(saved==='light-blue')saved='light';
         if(saved==='dark'||saved==='light'||saved==='auto')return saved;
-        return 'dark';
+        return 'light';
     }
     select.addEventListener('change',function(){applyTheme(this.value);});
     const onSystemChange=function(){if(select.value==='auto')applyTheme('auto');};
@@ -4468,6 +4549,9 @@ const instrumentColors=[0x976448,0xde9d58,0x6c7e8f,0xf3d39b,0x9ccbd5,0xe0e2ee,0x
     0x52baf1,0xefe4c9,0xbed1da,0x705044,0xe67731,0x2bb48e,0xdcb440,0xf8cc61];
 const overlayControls=['noteColors','noteClicks','repeaterDelay'];
 const noteDigits=[31599,11415,29671,29647,23497,31183,31215,29257,31727,31695];
+// 中继器的 facing 指向输入端。方向编号成对排列，反向才是信号输出端。
+const repeaterOutput=b=>commandFacingId(b.facing)^1;
+const arrowHeights=[1,1,1,3,2,1,0];
 const noteTints=WF_INSTRUMENT_COLORS.map(color=>parseInt(color.slice(1),16));
 const surface={solid:0,note:1,command:2,wire:3,glass:4,light:5,slab:6,sign:7,handle:8};
 function supportColor(block){
@@ -4484,6 +4568,7 @@ function sceneGeometry(layout,maxY,supports,separation=0){
     const blocks=[],boxes=[],details=[],moving=[],ticks=new Map(),power=new Map();
     const wires=new Set(),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
     const [width,,depth]=layout.size;
+    let noteMask=0;
     const cell=(x,y,z)=>(y*(depth+2)+z+1)*(width+2)+x+1;
     const dirs={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]};
     const baseType=b=>b.t==='solid'||b.t==='support'||b.t==='glass'||b.t==='instrument';
@@ -4514,7 +4599,9 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             }
         }
         if(type==='noteblock'){
-            cube(1,1,1,noteTints[b.ins]??noteTints[0],surface.note,0,0,0,b.note??0);
+            const ins=noteTints[b.ins]==null?0:b.ins;
+            noteMask|=1<<ins;
+            cube(1,1,1,noteTints[ins],surface.note,0,0,0,b.note??0);
             atTick(b.rsTick??b.tick,index);
         }else if(type==='wire'){
             // 连线在每个单元中心相接，只连接实际相邻的导线、按钮和中继器。
@@ -4526,10 +4613,11 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             }
             cube(n ? .28 : .4,.048,n ? .28 : .4,0x991a14,surface.wire);
         }else if(type==='repeater'){
-            // 正负号区分中继器所在轴，档位印在正面两支火把旁的空白区域。
-            cube(.96,.13,.96,blockPalette.repeater,surface.slab,0,0,0,(dx?-1:1)*(b.delay||1));
+            // 低两位存档位 0..3；高位存输出方向，顶面材质和两种渲染器共用。
+            const output=repeaterOutput(b),delay=b.delay||1;
+            cube(.96,.13,.96,blockPalette.repeater,surface.slab,0,0,0,output*4+delay-1);
             cube(dx ? .76 : .13,.025,dz ? .76 : .13,0xbd2530,surface.wire,0,.13);
-            for(const distance of [-.31,.05+.085*((b.delay||1)-1)]){
+            for(const distance of [-.31,.05+.085*(delay-1)]){
                 cube(.115,.22,.115,0x884533,surface.solid,dx*distance,.13,dz*distance);
                 cube(.195,.15,.195,0xb11a15,surface.light,dx*distance,.35,dz*distance);
             }
@@ -4579,7 +4667,7 @@ function sceneGeometry(layout,maxY,supports,separation=0){
         else cube(1,1,1,baseType(b)?baseColor:blockPalette[type]||baseColor);
     }
     detailIndices.set(boxes,details);
-    return {blocks,boxes,moving,ticks,power,min,max,separation};
+    return {blocks,boxes,moving,ticks,power,min,max,separation,noteMask};
 }
 
 function setControlPose(box,pose){
@@ -4899,7 +4987,9 @@ async function readPreviewPack(files){
 }
 
 // 在线预览只访问固定版本、固定文件名的 PNG。方块 ID、曲名和本地文件路径不会拼到 URL 中。
-const bedrockBlockRoot='https://raw.githubusercontent.com/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks/';
+const bedrockPath='8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks/';
+const bedrockMirror='https://cdn.jsdelivr.net/gh/Mojang/bedrock-samples@'+bedrockPath;
+const bedrockBlockRoot='https://raw.githubusercontent.com/Mojang/bedrock-samples/'+bedrockPath;
 const bedrockFiles=new Map([...textureNames].map(name=>[name,name]));
 for(const [file,key] of textureAliases)bedrockFiles.set(key,file);
 for(const key of ['deepslate','deepslate_top'])bedrockFiles.set(key,'deepslate/'+key);
@@ -4961,7 +5051,8 @@ async function tileBytes(response){
     return bytes;
 }
 async function fetchBedrockTile(key,controller){
-    const url=bedrockBlockRoot+bedrockFiles.get(key)+'.png';
+    // 镜像和原站固定到同一提交，用原站 URL 兼容旧版本缓存。
+    const file=bedrockFiles.get(key)+'.png',url=bedrockBlockRoot+file;
     const grass=key==='grass_block_top',signal=controller.signal;
     let timer;
     const hit=await Promise.race([
@@ -4970,35 +5061,28 @@ async function fetchBedrockTile(key,controller){
     ]);
     clearTimeout(timer);
     if(hit)return hit;
-    for(let attempt=0;attempt<2;attempt++){
+    for(const src of [bedrockMirror+file,url]){
         if(signal.aborted||!navigator.onLine)throw Error('offline');
         const request=new AbortController(),abort=()=>request.abort();
         signal.addEventListener('abort',abort,{once:true});
-        const timeout=setTimeout(abort,8000);
-        let bytes;
+        const timeout=setTimeout(abort,src===url?8000:3500);
         try{
-            const response=await fetch(url,{
+            const response=await fetch(src,{
                 signal:request.signal,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'
             });
-            if(!response.ok){
-                const temporary=[408,500,502,503,504].includes(response.status);
-                throw Object.assign(Error('http'),{permanent:!temporary});
-            }
-            bytes=await tileBytes(response);
-        }catch(error){
-            if(attempt||signal.aborted||!navigator.onLine||error.invalid||error.permanent)throw error;
-        }finally{
-            clearTimeout(timeout);
-            signal.removeEventListener('abort',abort);
-        }
-        if(bytes){
+            if(!response.ok)throw Error('http');
+            const bytes=await tileBytes(response);
             let tile;
             try{tile=await decodeBlockTile(bytes,grass);}catch(_){throw invalidTile();}
             if(!signal.aborted)void saveTile(url,bytes).catch(()=>{});
             return tile;
+        }catch(error){
+            // 镜像缺图、超时或数据损坏时只回源一次，取消加载时不再发起请求。
+            if(src===url||signal.aborted||!navigator.onLine)throw error;
+        }finally{
+            clearTimeout(timeout);
+            signal.removeEventListener('abort',abort);
         }
-        // 短暂断连只补试一次，不重试 404、无权访问、限流或无法解码的文件。
-        await new Promise(resolve=>setTimeout(resolve,350+Math.random()*350));
     }
 }
 function createPreviewMaterials(redraw){
@@ -5243,7 +5327,7 @@ function boxTextureFaces(pack,box,block){
     const name=blockTextureName(block);
     if(!name)return null;
     const cmd=box.material===surface.command;
-    const dir=cmd?commandVectors[box.rotation]:name==='repeater'?commandVectors[commandFacingId(block.facing)]:null;
+    const dir=cmd?commandVectors[box.rotation]:name==='repeater'?commandVectors[box.rotation>>2]:null;
     const key=dir?name+':'+block.facing:name;
     if(pack.faces.has(key))return pack.faces.get(key);
     const ids=pack.ids,all=ids.get(name);
@@ -5455,6 +5539,7 @@ function makeGLRenderer(gl){
         const vec3 directions[6]=vec3[6](${commandVectors.map(v=>'vec3('+v.join(',')+')').join(',')});
         // 每个数字用五行三列的像素字形；音符盒复用朝向字段传递点击次数。
         const int digits[10]=int[10](${noteDigits.join(',')});
+        const int arrow[7]=int[7](${arrowHeights.join(',')});
         uniform bvec3 uOverlays;
         bool noteInk(vec2 p,int n){
             float halfWidth=n<10?1.5:3.5;
@@ -5558,8 +5643,14 @@ function makeGLRenderer(gl){
                     if(noteInk(glyph,int(rotation)))c=vec3(1.,.985,.925);
                     else if(noteInk(glyph+vec2(-.22,.22),int(rotation)))c*=.24;
                 }else if(material==6.&&uOverlays.z&&faceScale>=19.){
-                    vec2 glyph=(uv+(rotation<0.?vec2(.28,0.):vec2(0.,.28)))*16.;
-                    if(noteInk(glyph,int(abs(rotation))))c=vec3(.16,.09,.08);
+                    int code=int(rotation);
+                    vec2 dir=directions[code>>2].xz;
+                    vec2 side=abs(dir.yx);
+                    vec2 glyph=(uv+side.yx*.28125)*16.;
+                    vec2 plane=vec2(p.x,-p.y);
+                    int column=int(floor(dot(plane,dir)*16.+3.5));
+                    float across=abs(dot(plane,side)+.28125)*20.;
+                    if(noteInk(glyph,(code&3)+1)||(column>=0&&column<7&&across<float(arrow[column])+.5))c=vec3(.16,.09,.08);
                 }
             }
             color=vec4(c,1.);
@@ -5845,10 +5936,15 @@ function makeCanvasRenderer(ctx){
         if(!delayTiles.has(value)){
             const tile=document.createElement('canvas');
             tile.width=tile.height=160;
-            const ctx=tile.getContext('2d'),mask=noteDigits[Math.abs(value)];
+            const ctx=tile.getContext('2d'),mask=noteDigits[(value&3)+1];
+            const [dx,,dz]=commandVectors[value>>2];
             ctx.fillStyle='#291714';
-            const left=value<0?20:65,top=value<0?55:100;
+            const left=dx?20:65,top=dx?55:100;
             for(let j=0;j<15;j++)if(mask&(1<<(14-j)))ctx.fillRect(left+j%3*10,top+Math.floor(j/3)*10,10,10);
+            // 字模整体逆时针旋转 90°，图中横轴对应 -Z，纵轴对应 +X。
+            ctx.translate(dx?125:80,dx?80:35);
+            ctx.transform(-dz,dx,-dx,-dz,0,0);
+            arrowHeights.forEach((h,i)=>ctx.fillRect(i*10-35,-(h+.5)*8,10,(2*h+1)*8));
             delayTiles.set(value,tile);
         }
         drawTile(f,corners,2,3,delayTiles.get(value));
@@ -6328,7 +6424,25 @@ function createStructureView(isStale,materials,display,walkPanel){
         if(isPlaying||previewPaused||previewCurrentTick)progress(previewCurrentTick);
         request();
     }
+    function updateLegend(){
+        const legend=el('blockLegend');
+        const mask=mode.startsWith('rs:')&&el('noteColors').checked?geo.noteMask:0;
+        legend.hidden=!mask;
+        if(!mask)return;
+        const title=document.createElement('strong');
+        title.textContent=t('blockBelow');
+        legend.replaceChildren(title);
+        RS_INS_BLOCKS.forEach(({java},i)=>{
+            if(!(mask&(1<<i)))return;
+            const item=document.createElement('span'),dot=document.createElement('span');
+            item.className='legend-item';dot.className='legend-dot';
+            dot.style.backgroundColor=WF_INSTRUMENT_COLORS[i];
+            item.append(dot,t('base_'+java.slice(10)));
+            legend.append(item);
+        });
+    }
     function updateBlockCount(){
+        updateLegend();
         el('blockCount').textContent=layout?t(geo.blocks.length===layout.blocks.length?'blocks':'shown',{
             n:geo.blocks.length.toLocaleString(),total:layout.blocks.length.toLocaleString()
         }):'';
@@ -6589,7 +6703,8 @@ function createStructureView(isStale,materials,display,walkPanel){
         if(b.block)title+=' · '+b.block.replace('minecraft:','');
         if(b.delay)title+=' · '+b.delay+' rt';
         if(b.t==='chain')title+=' #'+(b.index+1);
-        if(b.facing&&commandAxes[commandFacingId(b.facing)])title+=' · '+commandAxes[commandFacingId(b.facing)];
+        if(b.t==='repeater')title+=' · '+t('repeaterOutput',{axis:commandAxes[repeaterOutput(b)]});
+        else if(b.facing&&commandAxes[commandFacingId(b.facing)])title+=' · '+commandAxes[commandFacingId(b.facing)];
         const tick=blockTick(b);
         if(select&&(b.t==='noteblock'||b.t==='sign'||b.index!=null)){
             showDetails(b,title,tick);
@@ -6706,6 +6821,7 @@ function createStructureView(isStale,materials,display,walkPanel){
     el('zoomIn').addEventListener('click',()=>zoom(1.28));
     el('zoomOut').addEventListener('click',()=>zoom(1/1.28));
     for(const id of ['gridToggle','groundToggle','softLight',...overlayControls])el(id).addEventListener('change',request);
+    el('noteColors').addEventListener('change',updateLegend);
     el('axisToggle').onchange=function(){el('axis').hidden=!this.checked;request();};
     el('sliceLayer').addEventListener('change',function(){
         display.setLayer(mode,this.value);setCamera(false);rebuild();
@@ -6744,6 +6860,98 @@ function createStructureView(isStale,materials,display,walkPanel){
     return {setLayout,resize,progress,clearHighlight,clearSelection,request,notify,localize,exitWalk:()=>toggleWalk(false)};
 }
 
+function initHomePiano(piano){
+    const svg=piano.ownerSVGElement,held=new Map(),white=[0,2,4,5,7,9,11];
+    let count=0;
+    function release(id){
+        const voice=held.get(id);
+        if(!voice)return;
+        held.delete(id);
+        voice.up=true;
+        if(!Array.from(held.values()).some(v=>v.key===voice.key))voice.key.classList.remove('pressed');
+        voice.fade?.();
+    }
+    function reset(){for(const id of held.keys())release(id);}
+    function draw(){
+        const size=piano.getScreenCTM()?.a;
+        if(!size)return;
+        const keys=size*10<19?8:14;
+        if(count===keys)return;
+        reset();count=keys;
+        const w=140/count;
+        let fronts='',sharps='';
+        for(let i=0;i<count;i++){
+            const note=48+white[i%7]+12*Math.floor(i/7),x=w*i;
+            const attrs=n=>' data-note="'+n+'" role="button" aria-label="'+getNoteName(n)+'" tabindex="'+(n===48?0:-1)+'"';
+            fronts+='<path'+attrs(note)+' d="M'+(x+12)+' 0h'+w+'l-12 18v4H'+x+'v-4Z"/><path class="lip" d="M'+(x+.3)+' 18h'+(w-.6)+'v3.6H'+(x+.3)+'Z"/>';
+            if(i<count-1&&![2,6].includes(i%7)){
+                const start=x+12+w*.68,wide=w*.64;
+                sharps+='<path class="black"'+attrs(note+1)+' d="M'+start+' 0h'+wide+'l-7 10.5v1.5h-'+wide+'v-1.5Z"/><path class="glint" d="M'+(start-6.6)+' 9.5h'+(wide-.8)+'v1h-'+(wide-.8)+'Z"/>';
+            }
+        }
+        piano.innerHTML=fronts+sharps;
+    }
+    const resize=new ResizeObserver(draw);
+    resize.observe(svg);draw();
+    async function sound(voice){
+        const ctx=ensureAudioChain();
+        if(!ctx)return;
+        if(ctx.state!=='running')void Promise.resolve(ctx.resume()).catch(()=>{});
+        if(!sampleBuffers.harp)await preloadAllSamples();
+        if(!sampleBuffers.harp||ctx!==previewContext||ctx.state==='closed'||document.hidden||!svg.clientWidth||performance.now()-voice.time>400)return;
+        const source=ctx.createBufferSource(),gain=ctx.createGain(),now=ctx.currentTime;
+        source.buffer=sampleBuffers.harp;
+        source.playbackRate.value=notePlaybackRate(Number(voice.key.dataset.note),0);
+        gain.gain.value=previewVolume*.55;
+        source.connect(gain);gain.connect(masterGain);source.start(now);
+        source.onended=()=>{source.disconnect();gain.disconnect();voice.fade=null;};
+        voice.fade=()=>{
+            const end=Math.max(now+.065,ctx.currentTime);
+            gain.gain.setTargetAtTime(0,end,.065);
+            source.stop(end+.35);
+        };
+        if(voice.up)voice.fade();
+    }
+    function press(id,key){
+        if(held.get(id)?.key===key)return;
+        release(id);
+        if(!key)return;
+        const voice={key,time:performance.now()};
+        held.set(id,voice);key.classList.add('pressed');
+        void sound(voice).catch(error=>console.warn(error));
+    }
+    function noteAt(x,y){
+        const key=document.elementFromPoint(x,y);
+        return key?.hasAttribute('data-note')&&piano.contains(key)?key:null;
+    }
+    piano.onpointerdown=e=>{
+        if(e.button!==0||!e.target.hasAttribute('data-note'))return;
+        e.preventDefault();piano.setPointerCapture(e.pointerId);
+        press(e.pointerId,e.target);
+    };
+    piano.onpointermove=e=>{
+        if(piano.hasPointerCapture(e.pointerId))press(e.pointerId,noteAt(e.clientX,e.clientY));
+    };
+    piano.onpointerup=e=>{
+        if(previewContext?.state==='suspended')void resumePreviewAudio(previewContext);
+        release(e.pointerId);
+    };
+    piano.onpointercancel=piano.onlostpointercapture=e=>release(e.pointerId);
+    piano.oncontextmenu=e=>e.preventDefault();
+    piano.onkeydown=e=>{
+        const k=e.key;
+        if(k==='Enter'||k===' '){e.preventDefault();if(!e.repeat)press('keyboard',e.target);return;}
+        if(k!=='ArrowLeft'&&k!=='ArrowRight')return;
+        e.preventDefault();
+        const key=piano.querySelector('[data-note="'+(Number(e.target.dataset.note)+(k==='ArrowLeft'?-1:1))+'"]');
+        if(key){e.target.tabIndex=-1;key.tabIndex=0;key.focus();}
+    };
+    piano.onkeyup=e=>{if(e.key===' '||e.key==='Enter')release('keyboard');};
+    piano.onfocusout=()=>release('keyboard');
+    window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
+    return reset;
+}
+
 function initStudio(){
     const el=id=>document.getElementById(id);
     const all=selector=>document.querySelectorAll(selector);
@@ -6754,6 +6962,8 @@ function initStudio(){
     const hasBuild=()=>currentGoal()!=='media'&&!isTextExport()&&(hasScore()||sample);
     let view='',buildView='waterfallWrapper',sample=false,scene,stale=false,renderTimer=0;
     let lastFile=null,lastGoal='',desktopCollapsed=false;
+    const releasePiano=initHomePiano(el('homePiano'));
+    document.querySelector('.brand-block').src=document.querySelector('link[rel="icon"]').href;
     loadStudioIcons();
 
     // 材质仅留在当前页面内存。切换曲谱、重建结构或恢复 WebGL 上下文时仍可复用。
@@ -6859,6 +7069,7 @@ function initStudio(){
             btn.tabIndex=selected?0:-1;
             el(id).hidden=!selected;
         }
+        if(!empty)releasePiano();
         space.classList.toggle('empty',empty);
         space.classList.toggle('sample',sample);
         space.classList.toggle('model',model);
@@ -7047,11 +7258,28 @@ function initStudio(){
         const s=Math.max(0,Math.floor(tick*previewTimePerTick/1000));
         return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
     }
-    function progress(tick){
-        el('playTime').textContent=time(tick);
-        if(document.activeElement!==el('seekTick'))el('seekTick').value=Math.floor(tick);
+    const progressUnit=el('progressUnit'),playTime=el('playTime'),endTime=el('endTime');
+    try{if(localStorage.getItem('cbnd_progress_unit')==='tick')progressUnit.value='tick';}catch(_){}
+    function progressLabel(tick){return progressUnit.value==='tick'?Math.floor(tick)+'t':time(tick);}
+    function showPosition(tick){
+        const label=progressLabel(tick);
+        if(playTime.textContent!==label)playTime.textContent=label;
         bar.setAttribute('aria-valuenow',tick);
-        bar.setAttribute('aria-valuetext',time(tick)+' / '+time(previewSongLength));
+        bar.setAttribute('aria-valuetext',progressUnit.value==='tick'?tick+' / '+previewSongLength+' Tick':label+' / '+endTime.textContent);
+    }
+    function syncProgressUnit(){
+        const total=progressLabel(previewSongLength);
+        endTime.textContent=total;
+        playTime.style.setProperty('--clock-width',total.length+'ch');
+        showPosition(isDraggingProgress?dragTargetTick:previewCurrentTick);
+    }
+    progressUnit.onchange=()=>{
+        try{localStorage.setItem('cbnd_progress_unit',progressUnit.value);}catch(_){}
+        syncProgressUnit();
+    };
+    function progress(tick){
+        showPosition(tick);
+        if(document.activeElement!==el('seekTick'))el('seekTick').value=Math.floor(tick);
         if(view==='waterfallWrapper'&&(!isPlaying||isDraggingProgress))requestWaterfallDraw();
         if(view==='modelView'){
             if(isPlaying||previewPaused||tick||isDraggingProgress)scene?.progress(tick);
@@ -7069,7 +7297,7 @@ function initStudio(){
         bar.tabIndex=disabled?-1:0;
         bar.setAttribute('aria-disabled',String(disabled));
         bar.setAttribute('aria-valuemax',previewSongLength);
-        el('endTime').textContent=time(previewSongLength);
+        syncProgressUnit();
         if(newFile||tickSource!==previewNotes){
             noteTicks=Array.from(previewNotesByTick.keys()).sort((a,b)=>a-b);
             tickSource=previewNotes;
@@ -7323,7 +7551,8 @@ function initStudio(){
         const fileType=currentFileOrigin==='online'?t('library'):(currentFileType||'').toUpperCase();
         el('sourceMeta').textContent=loaded?[fileType,t('0cee',{n:currentNotes.length}),time(previewSongLength)].join(' · '):'';
         el('sourceBox').title=loaded?originalFileName+' · '+t('replace'):t('openOrDrop');
-        el('rollStats').textContent=loaded?[t('instruments',{n:count}),t('0cee',{n:previewNotes.length}),time(previewSongLength)].join(' · '):'';
+        el('rollCounts').textContent=loaded?t('instruments',{n:count})+' · '+t('0cee',{n:previewNotes.length}):'';
+        el('rollDuration').textContent=el('wfDuration').textContent=loaded?time(previewSongLength)+' · '+previewSongLength+' Tick':'';
         el('recentSongs').hidden=!recent.some(item=>item.data!==currentFileArrayBuffer);
         document.querySelector('.transport').hidden=!loaded;
         syncCustomSound();

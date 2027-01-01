@@ -28,7 +28,7 @@ ROWS = [
     dict(id=106, name="Gesture pulse", sec=4, group=1),
 ]
 TILE_ROOT = (
-    "https://raw.githubusercontent.com/Mojang/bedrock-samples/"
+    "https://cdn.jsdelivr.net/gh/Mojang/bedrock-samples@"
     "8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks/"
 )
 

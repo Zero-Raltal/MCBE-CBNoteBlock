@@ -7,6 +7,7 @@ import asyncio
 import functools
 import http.server
 import json
+import os
 from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
@@ -16,15 +17,10 @@ from urllib.parse import urlsplit
 
 from playwright.async_api import Error, TimeoutError, async_playwright, expect
 
-from studio import pulses, texture_png
+from studio import MIRROR_HOST, RAW_HOST, TILE_PATHS, pulses, texture_png
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXTURE_HOST = 'raw.githubusercontent.com'
-TEXTURE_PREFIX = (
-    '/Mojang/bedrock-samples/8f675ac1018d3c170a8cc1027421275c7867ad2b/'
-    'resource_pack/textures/blocks/'
-)
 FIXTURE_NAMES = {
     f'{block}_{side}.png'
     for block in ('command_block', 'chain_command_block', 'repeating_command_block')
@@ -91,7 +87,7 @@ class Scene:
             await context.add_init_script(f"""(() => {{
                 const original = window.setTimeout;
                 window.setTimeout = (callback, delay, ...args) =>
-                    original(callback, delay === 8000 ? {timer_ms} : delay, ...args);
+                    original(callback, delay === 3500 ? {timer_ms} : delay, ...args);
             }})();""")
         return scene
 
@@ -122,11 +118,12 @@ class Scene:
                 else:
                     await route.fulfill(json=SAFE_API[url.path], headers=CORS)
                 return
-            if url.hostname != TEXTURE_HOST or not url.path.startswith(TEXTURE_PREFIX):
+            prefix = TILE_PATHS.get(url.hostname)
+            if not prefix or not url.path.startswith(prefix):
                 self.unexpected.append(request.url)
                 await route.abort()
                 return
-            name = url.path.removeprefix(TEXTURE_PREFIX)
+            name = url.path.removeprefix(prefix)
             headers = await request.all_headers()
             if (name not in FIXTURE_NAMES or url.query or url.fragment or request.post_data
                 or {'referer', 'cookie', 'authorization'} & headers.keys()):
@@ -137,7 +134,7 @@ class Scene:
             mode = self.handlers.get(name, self.default)
             if isinstance(mode, tuple):
                 mode = mode[min(attempt - 1, len(mode) - 1)]
-            self.calls.append({'name': name, 'mode': mode, 'time': monotonic()})
+            self.calls.append({'name': name, 'host': url.hostname, 'mode': mode, 'time': monotonic()})
             self.active += 1
             self.max_active = max(self.max_active, self.active)
             try:
@@ -167,6 +164,8 @@ class Scene:
     async def draw(self, lang='zh-CN', expect_scene=True):
         await self.page.goto(f'{self.origin}/?notice=false&lang={lang}')
         await expect(self.page.locator('#loadingOverlay')).to_be_hidden()
+        # Use the structure fixture, not the default world with a sign and lever.
+        await self.page.select_option('#structureFormat', 'structure', force=True)
         await self.page.locator('#generate').click()
         if expect_scene:
             await expect(self.page.locator('#scene')).to_be_visible()
@@ -212,7 +211,7 @@ class Scene:
                 keys.push(...(await cache.keys()).map(request => request.url));
             }
             return keys.filter(url => url.startsWith(prefix)).map(url => url.slice(prefix.length));
-        }""", f'https://{TEXTURE_HOST}{TEXTURE_PREFIX}')
+        }""", f'https://{RAW_HOST}{TILE_PATHS[RAW_HOST]}')
 
     async def offline(self):
         self.browser_offline = True
@@ -232,7 +231,7 @@ class Scene:
             return {'requests': [], 'max_observed_requests_in_flight': 0}
         start = self.calls[0]['time']
         calls = [
-            {'name': item['name'], 'response': item['mode'], 'offset_ms': round((item['time'] - start) * 1000)}
+            {'name': item['name'], 'host': item['host'], 'response': item['mode'], 'offset_ms': round((item['time'] - start) * 1000)}
             for item in self.calls
         ]
         return {'requests': calls, 'max_observed_requests_in_flight': self.max_active}
@@ -245,6 +244,7 @@ async def normal_and_cached(browser, origin, entry, _reports):
         await scene.draw()
         await scene.status('vanillaReady', 10)
         assert scene.counts() == Counter({name: 1 for name in FIXTURE_NAMES}), scene.counts()
+        assert all(call['host'] == MIRROR_HOST for call in scene.calls)
         assert 1 < scene.max_active <= 4, scene.summary()
         await expect(scene.page.locator('#textureWarning')).to_be_hidden()
         vanilla = await scene.snapshot()
@@ -298,7 +298,9 @@ async def retry_failed_tiles(browser, origin, entry, reports):
         warning = await scene.assert_warning()
         await scene.page.screenshot(path=reports / 'partial-failure.png')
         counts = scene.counts()
-        assert counts[missing] == counts[corrupt] == 1, counts
+        assert counts[missing] == counts[corrupt] == 2, counts
+        for name in scene.handlers:
+            assert [call['host'] for call in scene.calls if call['name'] == name] == [MIRROR_HOST, RAW_HOST]
         assert counts[cors] == counts[network] == 2, counts
         assert max(counts.values()) == 2, counts
         assert scene.max_active <= 4, scene.summary()
@@ -325,7 +327,7 @@ async def corrupt_payloads_are_distinguished(browser, origin, entry, reports):
         await scene.draw()
         await scene.status('tileInvalid', 0)
         warning = await scene.assert_warning()
-        assert len(scene.calls) == 10 and len(scene.counts()) == 10
+        assert scene.counts() == Counter({name: 2 for name in FIXTURE_NAMES})
         assert not await scene.cached_tiles()
         await scene.snapshot()
         await scene.page.screenshot(path=reports / 'invalid-data.png')
@@ -368,6 +370,31 @@ async def rendering_fallback_is_separate(browser, origin, entry, reports):
     return result
 
 
+async def mirror_fallback(browser, origin, entry, _reports):
+    scene = await Scene.open(browser, origin, entry)
+    scene.handlers = {
+        'grass_top.png': ('corrupt', 'ok'),
+        'command_block_front.png': ('missing', 'ok'),
+        'chain_command_block_back.png': ('cors', 'ok'),
+        'chain_command_block_side.png': ('network', 'ok'),
+    }
+    try:
+        await scene.draw()
+        await scene.status('vanillaReady', 10)
+        for name in FIXTURE_NAMES:
+            hosts = [call['host'] for call in scene.calls if call['name'] == name]
+            assert hosts == ([MIRROR_HOST, RAW_HOST] if name in scene.handlers else [MIRROR_HOST]), hosts
+        await expect(scene.page.locator('#textureWarning')).to_be_hidden()
+        before = len(scene.calls)
+        await scene.offline()
+        await scene.draw()
+        await scene.status('vanillaReady', 10)
+        assert len(scene.calls) == before
+        return scene.summary()
+    finally:
+        await scene.close()
+
+
 async def timeout_then_recover(browser, origin, entry, _reports):
     scene = await Scene.open(browser, origin, entry, timer_ms=130)
     file = 'command_block_front.png'
@@ -378,7 +405,8 @@ async def timeout_then_recover(browser, origin, entry, _reports):
         attempts = [entry for entry in scene.calls if entry['name'] == file]
         assert len(attempts) == 2 and len(scene.calls) == 11, scene.summary()
         gap_ms = (attempts[1]['time'] - attempts[0]['time']) * 1000
-        assert gap_ms > scene.timer_ms + 20, gap_ms
+        assert [call['host'] for call in attempts] == [MIRROR_HOST, RAW_HOST]
+        assert gap_ms >= scene.timer_ms - 25, gap_ms
         await expect(scene.page.locator('#textureWarning')).to_be_hidden()
         await asyncio.sleep(0.36)
         return {**scene.summary(), 'timeout_then_retry_gap_ms': round(gap_ms)}
@@ -425,6 +453,7 @@ async def uncached_offline_and_languages(browser, origin, entry, reports):
                     'name': 'texture-test-impulses.mid', 'mimeType': 'audio/midi', 'buffer': pulses(12),
                 })
                 await scene.page.wait_for_function("currentFileOrigin==='local' && currentNotes.length===12")
+                await scene.page.locator('#tab3d').click()
                 await scene.assert_warning()
                 async with scene.page.expect_download() as requested:
                     await scene.page.locator('#exportBtn').click()
@@ -454,14 +483,15 @@ async def uncached_offline_and_languages(browser, origin, entry, reports):
 async def run(root, reports, dev):
     cases = [
         normal_and_cached, retry_failed_tiles, corrupt_payloads_are_distinguished,
-        rendering_fallback_is_separate, timeout_then_recover, uncached_offline_and_languages,
+        rendering_fallback_is_separate, mirror_fallback, timeout_then_recover, uncached_offline_and_languages,
     ]
     entry = root / ('dev.html' if dev else 'index.html')
     assert entry.is_file(), entry
     async with async_playwright() as driver:
         installed = Path(driver.chromium.executable_path).is_file()
         browser = await driver.chromium.launch(
-            channel=None if installed else 'chrome',
+            executable_path=os.environ.get('CHROME_PATH'),
+            channel=None if installed or os.environ.get('CHROME_PATH') else 'chrome',
             args=[
                 '--disable-background-networking',
                 '--no-proxy-server',

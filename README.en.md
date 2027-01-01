@@ -130,7 +130,7 @@ The ground, grid, lighting, axes, layer spacing and visibility controls help you
 
 Opening the 3D view draws the model immediately using built-in materials. The browser requests vanilla textures for visible blocks from [Mojang's bedrock-samples repository](https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/blocks). Faces that fail to load keep their built-in appearance. You can continue working and exporting, or use **View → Retry** to fetch missing textures.
 
-Clear **Load vanilla textures online** under **View** to stop requests. The browser remembers this choice. Requests use predefined GitHub paths. They never include scores or local files. The site does not bundle these textures. See the [repository license](https://github.com/Mojang/bedrock-samples/blob/main/LICENSE.md) and the [Minecraft EULA](https://www.minecraft.net/en-us/eula).
+Clear **Load vanilla textures online** under **View** to stop requests. The browser remembers this choice. Local packs and cached textures take priority. When a download is needed, the browser tries the jsDelivr mirror first, then GitHub for the same pinned PNG if the mirror fails. Requests use predefined paths and never include scores or local files. The site does not bundle these textures. See the [repository license](https://github.com/Mojang/bedrock-samples/blob/main/LICENSE.md) and the [Minecraft EULA](https://www.minecraft.net/en-us/eula).
 
 **Local textures take priority.** Open **View → Load local pack**. Choose one unencrypted `.mcpack` or `.zip` resource pack, select multiple block PNGs, or drop the files onto the page. Use assets you have permission to use.
 
