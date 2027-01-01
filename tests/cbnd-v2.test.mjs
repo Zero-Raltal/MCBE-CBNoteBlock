@@ -17,7 +17,7 @@ test('普通 script 只暴露 CBNDv2，CJS 与实验入口共享实现',()=>{
     vm.runInContext(source,context);
     assert.deepEqual(Object.keys(context),['CBNDv2']);
     for(const api of [codec,context.CBNDv2]){
-        assert.deepEqual(Object.keys(api).sort(),['decodeV2','encodeV2','levelOf','lz77Decode','versionOf']);
+        assert.deepEqual(Object.keys(api).sort(),['decodeV2','encodeV2','levelOf','lz77Decode','stripRights','versionOf']);
         assert.deepEqual(Buffer.from(api.encodeV2(single)),minimal);
         assert.equal(api.decodeV2(minimal).notes[0].key,60);
     }
@@ -38,6 +38,23 @@ test('冻结草案 0.2 原型向量：最大时间轴、扩展、音分和 LZ77'
     const notes=Array.from({length:64},(_,tick)=>({instrument:0,key:60,tick,pitch:[0,25,0,-25][tick%4],velocity:[16,80,112,32][tick%4]}));
     assert.deepEqual(Buffer.from(encodeV2({...single,songLength:64,notes})),packed);
     assert.deepEqual(encodeV2(decodeV2(packed),{compress:false}),encodeV2({...single,songLength:64,notes},{compress:false}));
+});
+
+test('去许可只移除 TLV 1/4/6，跨长度边界，保留循环、未知扩展及原始压缩方式',()=>{
+    const notes=Array.from({length:2048},(_,tick)=>({tick,key:60,instrument:0,pitch:tick%2?12:-37,velocity:tick%2?16:80}));
+    const score={...single,notes,songLength:10000,loop:{enabled:true,startTick:200,totalLoops:4},
+        songName:'作品',songAuthor:'制谱',originalAuthor:'原作',description:'原备注',extensions:[[233,Uint8Array.of(1,4,6)]]};
+    const rights={sourceType:2,licenseType:6,source:'原始出处'.repeat(50),licenseURL:'https://example.org/by'};
+    for(const input of [single,score])for(const compress of [false,true]){
+        const original=encodeV2(input,{compress});
+        if(input===score)assert.equal(!!(original[5]&8),compress);
+        const licensed=encodeV2({...input,...rights},{compress}),copy=licensed.slice();
+        const raw=codec.stripRights(licensed);
+        assert.deepEqual(raw,original);assert.deepEqual(codec.stripRights(raw),raw);
+        assert.deepEqual(licensed,copy);assert.notEqual(raw.buffer,licensed.buffer);
+    }
+    for(const b of [hex('140000'),hex('43424e440282d00f01020101'),hex('43424e440282d00f01030402ff0107800000')])
+        assert.throws(()=>codec.stripRights(b));
 });
 
 test('拒绝畸形 ULEB、TLV、事件计数、尾部及超大正文',()=>{

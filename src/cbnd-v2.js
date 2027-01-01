@@ -85,11 +85,13 @@ function metadata(s){
     }
     return out.bytes;
 }
-function readMeta(s,b){
+function readMeta(s,b,keep){
     const r=new Reader(b);let last=0;
     while(r.left){
+        const start=r.bits/8;
         const tag=r.get(8);check(tag>last);last=tag;
         const v=r.take(r.v());
+        if(keep&&tag!==1&&tag!==4&&tag!==6)keep.write(b.subarray(start,r.bits/8));
         if(tag===1){
             check(v.length===1&&v[0]);
             if(v[0]>>4)s.sourceType=uint(v[0]>>4,4);
@@ -324,13 +326,33 @@ function readBody(r,length,tuned,notes){
     check(r.left<8&&r.get(r.left)===0,'Trailing data or nonzero padding');
     return start;
 }
-function decodeV2(input){
-    const bytes=asBytes(input);check(versionOf(bytes)===2);
-    let r=new Reader(bytes);r.take(5);const flags=r.get(8);check((flags&240)===128,'Unsupported v2 profile');
+function readHeader(bytes,keep){
+    check(versionOf(bytes)===2);
+    const r=new Reader(bytes);r.take(5);const flags=r.get(8);check((flags&240)===128,'Unsupported v2 profile');
     const tempo=r.v()/100,songLength=r.v();check(tempo>0&&songLength>0);
     const s={tempo,songLength,notes:[],loop:null};
     if(flags&1)s.loop={enabled:true,startTick:uint(r.v(),songLength-1),totalLoops:r.v(),songLength};
-    if(flags&2){const n=uint(r.v(),MAX_META);check(n);readMeta(s,r.take(n));}
+    const metaStart=r.bits/8;
+    if(flags&2){const n=uint(r.v(),MAX_META);check(n);readMeta(s,r.take(n),keep);}
+    return {r,flags,s,metaStart};
+}
+// For a previously validated v2 import, reverse the server's download-time TLV injection.
+// Never re-encode the body: valid writers can choose different delta modes or LZ77 tokens.
+function stripRights(input){
+    const bytes=asBytes(input),keep=new Writer(MAX_META);
+    const {r,metaStart}=readHeader(bytes,keep);
+    check(r.left>0&&r.left/8<=MAX_BODY+5);
+    const header=new Writer(MAX_META+32);
+    header.write(bytes.subarray(0,metaStart));
+    if(keep.length){header.v(keep.length);header.write(keep.bytes);}
+    else header.data[5]&=~2;
+    const body=bytes.subarray(r.bits/8),out=new Uint8Array(header.length+body.length);
+    out.set(header.bytes);out.set(body,header.length);
+    return out;
+}
+function decodeV2(input){
+    let {r,flags,s}=readHeader(asBytes(input));
+    const {songLength}=s;
     if(flags&8){
         const size=r.v();r=new Reader(lz77Decode(r.take(r.left/8),size));
     }else check(r.left/8<=MAX_BODY);
@@ -340,6 +362,6 @@ function decodeV2(input){
     readBody(r,songLength,flags&4,s.notes);
     return s;
 }
-return {encodeV2,decodeV2,versionOf,levelOf,lz77Decode};
+return {encodeV2,decodeV2,stripRights,versionOf,levelOf,lz77Decode};
 })();
 if(typeof module==='object'&&module&&module.exports)module.exports=CBNDv2;

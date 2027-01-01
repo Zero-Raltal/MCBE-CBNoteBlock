@@ -1615,7 +1615,7 @@ def check_import_recovery(browser, filename):
     assert params == dict(name=['credited.cbnd'], sourceType=['2'], licenseType=['3'], source=['credit'])
     assert page.evaluate("""data=>{
         const score=parseCBND(Uint8Array.from(data).buffer);
-        return score.cbndVersion===2 && score.songName==='credited' &&
+        return score.cbndVersion===2 && !('songName' in score) &&
             !['sourceType','licenseType','source'].some(key=>key in score);
     }""", list(body))
     session.close()

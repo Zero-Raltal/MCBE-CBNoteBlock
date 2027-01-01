@@ -50,8 +50,10 @@ async function start(t,file,extra='',initScript,quota={},online={}){
             case '/api/upload/quota':return reply({data:{},...quota});
             case '/api/upload/check':
                 checks.push(url.searchParams.get('sha256'));
+                if(online.dedupe&&checks.length>1&&checks.at(-1)===checks[0])return reply({exists:true,where:'library'});
                 return reply({exists:false});
             case '/api/upload':
+                if(online.dedupe)online.headers.push(req.headers()['x-content-sha256']);
                 posts.push({query:Object.fromEntries(url.searchParams),bytes:req.postDataBuffer()});
                 return reply({id:9876,status:'pending'});
             default:return route.abort();
@@ -113,6 +115,32 @@ for(const studio of [true,false])for(const leaf of ['dev.html','index.html']){
         assert.equal(await page.inputValue('#cbnd_songAuthor'),'');
         const upgraded=await save();assert.equal(codec.versionOf(upgraded),2);
         assert.deepEqual(upgraded,Buffer.from(codec.encodeV2(core.parseCBND(Uint8Array.from(cbnd).buffer))));
+    });
+    test(file+' 同谱不同许可：查重与请求头使用未注入授权的原始 v2 字节，第二次不发送 POST',async t=>{
+        const headers=[];
+        const {page,checks,posts}=await start(t,file,'',undefined,{}, {dedupe:true,headers});
+        const notes=Array.from({length:512},(_,tick)=>({tick,instrument:0,key:54,velocity:tick%2?32:80,pitch:tick%3?25:0}));
+        const score={tempo:20,songLength:800,notes,originalAuthor:'原作者',description:'保留备注',extensions:[[231,Uint8Array.of(0,1,4,6)]]};
+        // Simulate a server that retained a valid, non-default choice of note encoding.
+        const stored=Buffer.from(codec.encodeV2(score,{compress:false}));
+        assert.ok(codec.encodeV2(score)[5]&8);
+        const digest=hash(stored);
+        for(const [i,license] of [3,6].entries()){
+            const name='Copy'+i,source='Source '+i;
+            const download=Buffer.from(codec.encodeV2({...score,sourceType:2,licenseType:license,source,licenseURL:'https://example.org/'+i},{compress:false}));
+            assert.notEqual(hash(download),digest);
+            await input(page,download,name+'.cbnd');
+            await page.waitForFunction(n=>currentFile?.name===n,name);
+            if(studio)await page.click('#publish');
+            await page.fill('#apiUploadName','Title '+i);
+            await page.click('#apiUploadBtn');
+            await page.waitForFunction(()=>!document.getElementById('apiUploadBtn').disabled&&!!document.getElementById('apiUploadStatus').textContent);
+            assert.deepEqual(checks,Array(i+1).fill(digest));
+            assert.deepEqual(headers,[digest]);
+            assert.deepEqual(posts,[{query:{name:'Title 0.cbnd',sourceType:'2',licenseType:'3',source:'Source 0'},bytes:stored}]);
+            assert.equal(await page.evaluate(()=>scores.current.score.licenseType),license);
+            if(studio)await page.keyboard.press('Escape');
+        }
     });
     for(const path of ['local','plain','api','list','missing'])test(file+' CBND 和 NBS 许可转存 '+path,async t=>{
         const isLocal=path==='local'||path==='plain';

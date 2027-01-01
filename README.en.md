@@ -209,7 +209,7 @@ While the service is online, select **Submit to library** next to **Score** to s
 
 - Choose a source type and license. By default, derivative works and reposts require a source description. It is optional for original works and works based on public domain material. Switching types preserves your text.
 - A blank optional field omits the `source` parameter. When you enter a source, the page trims surrounding whitespace and sends it with the score.
-- Submissions always use v2. Source and license fields travel separately from the uploaded bytes for the server to verify and write. The page builds the `.cbnd` file locally and computes SHA-256. If the duplicate check finds a match, the page skips the file upload.
+- Submissions always use v2. The server stores source and license fields separately and adds them to downloads. The client removes those fields before hashing the upload with SHA-256. If the duplicate check finds a match, the page skips the file upload.
 - Each file can be up to 512 KB. The dialog shows when the hourly quota for your IP address resets.
 - The page shows the review ID once your submission enters the **review queue**. The song appears in the library after approval.
 

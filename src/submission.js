@@ -75,8 +75,12 @@ async function apiUploadCurrentSong({signal}={}){
         let bytes;
         try{
             validateFileRights(scores.current.score,draft);
-            // Server writes the reviewed rights. Never include even inherited rights in POST bytes.
-            bytes=apiBuildCBNDBytes({songName:name,sourceType:0,licenseType:0,source:'',licenseURL:''});
+            // The server stores rights separately and injects them only when downloading.
+            // For v2, keep the original title (even if absent) and encoded note stream.
+            // The preflight, SHA-256 header and POST must all refer to this one payload.
+            const {score,buffer}=scores.current;
+            const v2=score.cbndVersion===2?buffer:apiBuildCBNDBytes({songName:name});
+            bytes=CBNDv2.stripRights(v2);
         }catch(e){throw new Error(t('43c2')+e.message);}
         if(!apiRightsLoaded)await apiLoadRights();
         if(!current())return;

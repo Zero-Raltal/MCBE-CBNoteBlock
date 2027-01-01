@@ -1,6 +1,6 @@
 // ESM compatibility entry for the original draft tests. The codec lives in src.
 import CBNDv2 from '../src/cbnd-v2.js';
-export const {encodeV2,decodeV2,versionOf,levelOf,lz77Decode}=CBNDv2;
+export const {encodeV2,decodeV2,stripRights,versionOf,levelOf,lz77Decode}=CBNDv2;
 
 // Prototype command parameter. Fold the combined pitch, not the integral key alone.
 function check(ok,message='Invalid CBND v2'){if(!ok)throw new Error(message);}

@@ -124,7 +124,7 @@ async function simulateDuplicate(bytes) {
 
 1. 选择文件、打开分享或下载歌曲前创建新的 `scores.begin()` 标识。只有最新操作能确认曲谱。格式不支持、读取失败、严格校验或绘制异常时恢复先前文件、试听、参数、分享身份和草稿。首次失败时没有可投稿的文件。两页的绘制适配不同，确认和编码接口相同。
 2. 新文件完成提交后才调用 `bindUploadDraft`。经典页通过 `cbnote:file-loaded` 事件通知，Studio 经 `apiResetUploadDraft` 同步。相同路径、同名或复用同一个 `ArrayBuffer` 的新导入都有独立的 `scores.current.file`。成功换曲后清空旧来源、许可和说明，再用当前文件的 v2 声明预填。同曲调整不创建新身份。
-3. `apiBuildCBNDBytes(metadata)` 只生成 CBND v2。投稿时在确认快照上覆盖曲名，清除 sourceType、licenseType、source、licenseURL，原谱不变。绘制候选视图时禁止发起投稿。丢失绑定的草稿也不能提交。
+3. `apiBuildCBNDBytes(metadata)` 只生成 CBND v2。直接投稿已验证的 v2 文件时，`CBNDv2.stripRights` 只移除 TLV 1、4、6，保留文件内原曲名（包括缺失）、未知字段和压缩流。表单标题仅作请求参数。MIDI、NBS 和 v1 先按原有规则转换成 v2，再执行相同的去许可步骤。原谱不变。绘制候选视图时禁止发起投稿。丢失绑定的草稿也不能提交。
 4. `apiUploadCurrentSong({signal})` 在首次等待前固定名称、来源、许可和说明。检查本地声明、生成文件后等待配额并按实际投稿字节预检。`client.submit` 通过 `isCurrent` 在异步边界核对请求与文件。`onUploading` 标识即将发送文件的阶段。切换成功时取消旧预检，旧 POST 回执无法改写新表单。编辑后立即重试时不复用已经取消的同摘要请求。
 5. Studio 在预检中编辑会取消本次预检，已发出 POST 后编辑会保留新草稿。经典页允许原请求按点击时的值完成，成功回执到达后仅在四项原值仍相同时清空授权字段。两种界面均保留新输入，不会自动重试已发出的 POST。
 6. 列表展示参数和正在输入的草稿独立保存。切换语言只更新文字，不重新请求曲库，不重置待跳转页码。客户端不可用时仍可离线导入和导出本地文件。
