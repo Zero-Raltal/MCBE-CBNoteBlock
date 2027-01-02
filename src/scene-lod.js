@@ -35,6 +35,7 @@ function createSceneLOD(boxes,blocks){
                 const center=boxes[next-1];
                 for(let j=i;j<next;j++){
                     const part=boxes[j];
+                    if(part.h>=1){proxies.push(part);continue;}
                     x0=Math.min(x0,part.cx-part.w/2);x1=Math.max(x1,part.cx+part.w/2);
                     z0=Math.min(z0,part.cz-part.d/2);z1=Math.max(z1,part.cz+part.d/2);
                 }

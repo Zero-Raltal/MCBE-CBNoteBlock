@@ -106,6 +106,8 @@ Use **Choose a file** under **Open a score**, or drop a `.mid`, `.midi`, `.nbs` 
 
 **Mini World** exports a standalone ZIP directly. Default and NBS Classic share a single folded structure with a button at (0, 9, 2). Choose from 24 settings across drums, electronic and mixed instruments. The 16 default mappings are player-calibrated. The description lists the license, duration, ticks and notes. The v9 thumbnail format was confirmed in-game. Do not open v1–4 music maps.
 
+**Official version (user-tested):** Create an empty world and return to the world list. Verify that it is the new world, then delete only the files inside its `M0` folder. Keep the folder. Extract the ZIP and copy all files from `w<number>/m0/` directly into the empty `M0` folder. Reopen the new world without restarting the game. Windows 0.44.2 uses the entire exported world folder instead.
+
 See [implementation notes and validation (Chinese)](docs/mini-world.md).
 
 - **Platform**
@@ -192,7 +194,7 @@ Choose **Redstone** to inspect the circuit layout and support material in 3D. If
 
 - **Circuit style**
   - **Default** – splits the timeline into rows by "Row length", up to 22 note blocks per step.
-  - **NBS Classic** – stacks simultaneous notes in layers. Above nine layers, the input section expands to fit the extra delay needed by the upper layers without reducing notes per row. Long branches add signal repeaters at the same positions on every layer, increasing startup time equally without changing note spacing.
+  - **NBS Classic** – stacks simultaneous notes in layers. Smaller circuits reclaim space for the first row; above nine layers the input expands as needed. Long branches use matching repeaters on every layer to preserve note spacing. Studio playback includes startup time: the stone button releases after 10 redstone ticks, and each torch inverts one tick after its support changes power.
 - **Row length** – **Auto** estimates a span from timing and simultaneous notes. Set a multiple of 16 between 16 and 256 to override it. Choose 64 to use the previous default.
 - **Notes per row** – notes per row in NBS Classic style (even number).
 - **Circuit block ID** – block used to replace the supporting stone, e.g. `minecraft:oak_planks`. Empty = stone.

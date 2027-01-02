@@ -314,9 +314,12 @@
         #formatHint:not(:empty),#exportCaution:not(:empty),#soundHint:not(:empty),#rsBlockWarn{margin:5px 0 0}
         #fixLayout{margin-top:6px;white-space:normal}
         #paramBox section+section,#soundPane,#structureStats{margin-top:16px;padding-top:15px;border-top:1px solid var(--rule)}
-        #miniImport{margin:10px 0 12px;padding-inline-start:10px;border-inline-start:2px solid var(--accent);color:var(--ink-2);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
-        #miniImport strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
-        #miniImport code{font:11.5px var(--font-mono);user-select:all}
+        #miniImport{margin:8px 0 12px;color:var(--ink-2);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+        #miniImport summary{color:var(--accent);cursor:pointer;font-size:13px;font-weight:600;padding:6px 0}
+        #miniImport ol{margin:0 0 6px;padding-inline-start:1.6em}
+        #miniImport li+li{margin-top:4px}
+        #miniImport li::marker{color:var(--ink);font-weight:600}
+        #miniImport code{font:11.5px var(--font-mono);user-select:all;display:block;margin:4px 0}
         #miniOptions select{width:100%;min-width:0}
         #miniOptions [hidden]{display:none}
         #miniLayoutOptions #miniPerRowWrap{grid-column:2}
@@ -1400,11 +1403,22 @@
                     </div>
                 </section>
                 <div id="miniOptions" hidden>
-                    <p id="miniImport">
-                        <strong data-i18n="miniExperimental"></strong>
-                        <span data-i18n="miniImportSteps"></span>
-                        <code dir="ltr">%APPDATA%\miniworddata1\data</code>
-                    </p>
+                    <div id="miniImport">
+                        <details name="miniGuide" open>
+                            <summary data-i18n="miniOfficial"></summary>
+                            <ol>
+                                <li data-i18n="miniCreateWorld"></li>
+                                <li data-i18n="miniClearWorld"></li>
+                                <li data-i18n="miniCopyWorld"></li>
+                                <li data-i18n="miniReenterWorld"></li>
+                            </ol>
+                        </details>
+                        <details name="miniGuide">
+                            <summary data-i18n="miniLegacy"></summary>
+                            <span data-i18n="miniImportSteps"></span>
+                            <code dir="ltr">%APPDATA%\miniworddata1\data</code>
+                        </details>
+                    </div>
                     <div id="miniLayoutOptions">
                         <div class="two-col">
                             <div><label for="miniStyle" data-i18n="7a7e"></label>
@@ -1895,7 +1909,12 @@ const STUDIO_WORDS={
     goalTitle:['Output type','生成目标','產生目標','出力の種類'],
     miniGoal:['Mini World','迷你世界','迷你世界','ミニワールド'],
     miniDesc:['0.44 · Circuit map ZIP','0.44 · 电路存档 ZIP','0.44 · 電路存檔 ZIP','0.44 · 回路マップ ZIP'],
-    miniExperimental:['Experimental · Tested only on 0.44. Compatibility with other versions is unknown.','实验性功能：仅 0.44 版测试通过，其他版本兼容性未知。','實驗性功能 · 僅在 0.44 版測試通過，其他版本相容性未知。','試験機能 · 0.44 版でのみ動作確認済み。他のバージョンとの互換性は不明です。'],
+    miniOfficial:['Import into the official version','官方版导入方法','官方版匯入方法','公式版への導入方法'],
+    miniCreateWorld:['Create a new empty world, then exit to the world list. Keep the game open.','新建一个空存档，退出到存档列表，不用关闭游戏。','建立一個空白存檔，返回存檔列表，不用關閉遊戲。','空のワールドを新規作成し、ゲームを終了せずにワールド一覧に戻ります。'],
+    miniClearWorld:['In your file manager, verify that this is the new empty world. Delete only the files inside its M0 folder. Keep the folder.','在文件管理器中确认是刚建的空存档。只删除其 M0 文件夹内的所有文件，保留文件夹。','在檔案管理員中確認是剛建立的空白存檔。只刪除其 M0 資料夾內的所有檔案，保留資料夾。','ファイル管理アプリで新規作成した空のワールドであることを確認し、M0 内のファイルだけをすべて削除します。フォルダーは残します。'],
+    miniCopyWorld:['Extract the ZIP. Open the folder starting with w, then open m0. Copy all files inside it directly into the empty M0 folder.','解压 ZIP，打开 w 开头的文件夹，再打开 m0。把里面的全部文件直接复制到刚清空的 M0 中。','解壓縮 ZIP，開啟 w 開頭的資料夾，再開啟 m0。把裡面的所有檔案直接複製到剛清空的 M0 中。','ZIP を展開し、w で始まるフォルダーの中の m0 を開きます。中のファイルをすべて、空にした M0 に直接コピーします。'],
+    miniReenterWorld:['Reopen the new world to see the circuit. No restart needed.','直接进入刚建的存档即可看到电路，无需重启游戏。','直接進入剛建立的存檔即可看到電路，無需重新啟動遊戲。','ゲームを再起動せずに、新しいワールドに入り直すと回路が表示されます。'],
+    miniLegacy:['Import into PC 0.44.2 (Windows)','旧版导入方法（Windows 0.44.2）','舊版匯入方法（Windows 0.44.2）','旧版への導入方法（Windows 0.44.2）'],
     miniImportSteps:['Close the game and unzip the file. Copy the w… folder into the Windows save directory without overwriting an existing world:','关闭游戏并解压 ZIP，将 w 开头的文件夹放入以下 Windows 存档目录，不要覆盖已有存档：','關閉遊戲並解壓縮 ZIP，將 w 開頭的資料夾放入下列 Windows 存檔目錄，請勿覆蓋已有存檔：','ゲームを終了して ZIP を展開し、w で始まるフォルダーを次の Windows 保存先にコピーします。既存のワールドは上書きしないでください。'],
     miniFreshHint:['Press the button at (0, 9, 2). Stay near the circuit for longer tracks.','进图后按 (0, 9, 2) 的按钮播放。长曲请跟随电路，避免超出加载或听音范围。','進圖後按 (0, 9, 2) 的按鈕播放。長曲請跟隨電路，以免超出載入或聽音範圍。','(0, 9, 2) のボタンで再生。長い曲は回路に沿って移動してください。'],
     miniTimbre:['Instrument mapping','音色映射','音色映射','音色マッピング'],
@@ -2798,19 +2817,20 @@ function studioOptions(platform=renderPlatform(),settings=currentShareParams(),c
         enableVelocity:cmd&&!!settings.vel
     };
 }
-let redstonePreview=false;
+let redstonePreview=false,redstoneStartup=0;
 function redstonePosition(tick,ms){return tick>0?1+Math.round(tick*ms/RS_MS_PER_TICK):0;}
 function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=scores.view?.score.timePerTick||50,config){
     const goal=config?.buildMode??currentGoal();
     if(goal==='rs'){
-        const {notes:renderNotes,msPerTick}=CBNoteCore.buildRedstonePlayback(notes,{
+        const {notes:renderNotes,msPerTick,startup}=CBNoteCore.buildRedstonePlayback(notes,{
+            simulateStart:true,
             msPerTick:sourceMs,style:config?.rsStyle??document.getElementById('rsStyle').value,
             octaveShift:options.octaveShift,soundMode:options.soundMode
         });
         const indexes=buildPreviewIndexes(renderNotes,[]);
         ensureAudioChain();
-        return {renderNotes,effectiveOctaveShift:0,harpOnly:false,chainCmds:[],indexes,msPerTick,
-            loopStart:loop?.enabled?redstonePosition(loop.startTick,sourceMs):null};
+        return {renderNotes,effectiveOctaveShift:0,harpOnly:false,chainCmds:[],indexes,msPerTick,startup,
+            loopStart:loop?.enabled?(loop.startTick?startup+redstonePosition(loop.startTick,sourceMs):0):null};
     }
     const {prepared,chainCmds:generated}=compiled||compileScore(notes,{...options,loop});
     const chainCmds=goal==='cmd'?generated:[];
@@ -2827,8 +2847,9 @@ function renderResults(prepared,songLength,timePerTick,reparsed){
     chainCmdByTick=indexes.commandsByTick;
     previewNotes=renderNotes;
     redstonePreview=prepared.msPerTick!=null;
+    redstoneStartup=prepared.startup||0;
     previewLoopStart=prepared.loopStart??null;
-    previewSongLength=redstonePreview?Math.max((renderNotes.at(-1)?.tick??0)+1,1+Math.ceil(songLength*timePerTick/prepared.msPerTick)):songLength;
+    previewSongLength=redstonePreview?Math.max((renderNotes.at(-1)?.tick??0)+1,1+redstoneStartup+Math.ceil(songLength*timePerTick/prepared.msPerTick)):songLength;
     previewHarpOnly=harpOnly;
     previewCurrentTick=0;
     previewTimePerTick=prepared.msPerTick??timePerTick;
@@ -2859,13 +2880,17 @@ function updateRenderAndRestoreState(preferred){
     if(!currentNotes.length)return;
     const rs=currentGoal()==='rs',sourceMs=scores.current.score.timePerTick;
     const position=rs===redstonePreview?previewCurrentTick:rs?redstonePosition(previewCurrentTick,sourceMs):
-        Math.round(Math.max(0,previewCurrentTick-1)*RS_MS_PER_TICK/sourceMs);
+        Math.round(Math.max(0,previewCurrentTick-redstoneStartup-1)*RS_MS_PER_TICK/sourceMs);
+    const oldStartup=redstoneStartup;
     let reset;
     if(updateScoreOptions(studioOptions(),({score,compiled},reparsed)=>{
         const prepared=prepareResults(score.notes,score.loop,compiled);
         renderResults(prepared,score.songLength,score.timePerTick,reparsed);
         reset=studio?.prepareView(preferred);
-    },saveScoreState,{resetPlayer:true,position})){
+    },saveScoreState,{resetPlayer:true,position:()=>{
+        if(!rs||!position)return position;
+        return position<=oldStartup?Math.min(position,redstoneStartup):position-oldStartup+redstoneStartup;
+    }})){
         studio?.updateLayout(reset);
         syncPlaybackButtons();
     }
@@ -3561,11 +3586,11 @@ function initShareUi(){
 // 刷新界面期间保留旧曲谱的引用，不复制音符、指令和索引。播放计时器在切换成功后才停止。
 function saveScoreState(){
     const old={lastChainCmds,previewNotes,previewSongLength,previewHarpOnly,previewCurrentTick,
-        previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet,copiedCommands,progressChain};
+        previewTimePerTick,previewLoopStart,redstonePreview,redstoneStartup,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet,copiedCommands,progressChain};
     const restoreView=studio?.saveView();
     return ()=>{
         ({lastChainCmds,previewNotes,previewSongLength,previewHarpOnly,previewCurrentTick,
-            previewTimePerTick,previewLoopStart,redstonePreview,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet,copiedCommands,progressChain}=old);
+            previewTimePerTick,previewLoopStart,redstonePreview,redstoneStartup,cachedOctaveShift,previewNotesByTick,chainCmdByTick,importSeq,importCopiedSet,copiedCommands,progressChain}=old);
         refreshResultViews();
         restoreView?.();
         updateProgressVisual(previewCurrentTick);
@@ -3977,7 +4002,7 @@ function getRedstoneOptions(){
 function buildCurrentRedstoneLayout(){
     if(!currentNotes.length)return null;
     const {octaveShift,soundMode}=studioOptions();
-    return buildRedstoneLayout(currentNotes,{...getRedstoneOptions(),octaveShift,soundMode,includeTicks:true});
+    return buildRedstoneLayout(currentNotes,{...getRedstoneOptions(),octaveShift,soundMode,includeTicks:true,simulateStart:true});
 }
 function updateRedstoneInfo(L){
     var el=document.getElementById('rsInfo');
@@ -4635,7 +4660,7 @@ function fitsRedstonePreview(notes,manual=false){
     if(classic){
         // 沙音乐器每层只有两个安全槽；按层数上界计入同步区的新增方块。
         const layers=Math.ceil(voices/2),row=rsNormalizeNotesPerRow(document.getElementById('rsNotesPerRow').value);
-        const length=Math.max(6,Math.ceil((steps+2)/row)*RS_NBS_LAYER_H+1);
+        const length=Math.max(6,Math.ceil((steps+3)/row)*RS_NBS_LAYER_H+1);
         estimate=steps*(24+12*layers)+nbsSyncOverhead(layers,length);
     }
     return Number.isFinite(estimate)&&estimate<(manual?2400000:460000);
@@ -4669,7 +4694,7 @@ function supportColor(block){
 }
 function sceneGeometry(layout,maxY,supports,separation=0){
     const blocks=[],boxes=[],details=[],moving=[],ticks=new Map(),power=new Map();
-    const wires=new Set(),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+    const wires=new Map(),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
     const [width,,depth]=layout.size;
     let noteMask=0;
     const cell=(x,y,z)=>(y*(depth+2)+z+1)*(width+2)+x+1;
@@ -4679,9 +4704,17 @@ function sceneGeometry(layout,maxY,supports,separation=0){
     const classic=layout.style==='nbs'||layout.stats?.nbsClassic;
     for(const block of layout.blocks){
         if(block.y>maxY||(!supports&&baseType(block)))continue;
-        if(['wire','repeater','button','torch'].includes(block.t))wires.add(cell(block.x,block.y,block.z));
+
         blocks.push(block);
     }
+    // 连接关系取自完整电路，隐藏支撑不应把被实体挡住的两层接在一起。
+    if(!layout.commandCount&&(classic||blocks.some(b=>b.t==='wire'))){
+        for(const b of layout.blocks){
+            if(classic||b.t==='wire'||b.t==='repeater'||b.t==='button'||b.t==='torch')wires.set(cell(b.x,b.y,b.z),b);
+        }
+    }
+    const connections=Object.values(dirs);
+    const conducting=b=>b&&(b.t==='solid'||b.t==='support'||b.t==='wool'||b.t==='instrument'||b.t==='noteblock');
     const atTick=(tick,index)=>{
         if(!ticks.has(tick))ticks.set(tick,[]);
         ticks.get(tick).push(index);
@@ -4708,19 +4741,35 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             cube(1,1,1,noteTints[ins],surface.note,0,0,0,b.note??0);
             atTick(b.rsTick??b.tick,index);
         }else if(type==='wire'){
-            // 连线在每个单元中心相接，只连接实际相邻的导线、按钮和中继器。
-            let n=0;
-            for(const [sx,sz] of Object.values(dirs)){
-                if(!wires.has(cell(x+sx,y,z+sz)))continue;
-                cube(sx ? .51 : .16,.035,sz ? .51 : .16,blockPalette.wire,surface.wire,sx*.25,.007,sz*.25);
-                n++;
+            // 四位分别为北、东、南、西。低侧负责贴墙上爬，高侧只画到格边。
+            let links=0,climb=0;
+            const above=classic&&wires.get(cell(x,y+1,z));
+            for(let i=0;i<4;i++){
+                const [sx,sz]=connections[i],nx=x+sx,nz=z+sz;
+                const neighbor=wires.get(cell(nx,y,nz));
+                if(neighbor?.t==='wire'||neighbor?.t==='button'||neighbor?.t==='torch'||
+                    (neighbor?.t==='repeater'&&!!dirs[neighbor.facing]?.[0]===!!sx))links|=1<<i;
+                else if(classic&&conducting(neighbor)&&!conducting(above)&&y+1<=maxY&&wires.get(cell(nx,y+1,nz))?.t==='wire'){
+                    links|=1<<i;climb|=1<<i;
+                }else if(classic&&!conducting(neighbor)&&conducting(wires.get(cell(x,y-1,z)))&&wires.get(cell(nx,y-1,nz))?.t==='wire')links|=1<<i;
             }
-            // 经典布局独立粉默认四向伸展；有邻居时仍按实际接线绘制。
-            if(!n&&classic){
-                cube(1,.035,.16,blockPalette.wire,surface.wire,0,.007);
-                cube(.16,.035,1,blockPalette.wire,surface.wire,0,.007);
+            // 原版只有一个连接方向时延伸到对边。独立粉为十字，不把普通弯线补成十字。
+            if(classic){
+                if(!links)links=15;
+                else if(!(links&(links-1)))links|=(links<<2|links>>2)&15;
             }
-            const middle=(n||classic) ? .28 : .4;
+            for(const axis of [0,1]){
+                const a=!!(links&1<<axis),b=!!(links&4<<axis);
+                if(!a&&!b)continue;
+                const span=a&&b?1:.51,offset=(+a-b)*.25;
+                cube(axis?span:.16,.035,axis ? .16 : span,blockPalette.wire,surface.wire,axis?offset:0,.007,axis?0:-offset);
+            }
+            if(!separation&&climb)for(let i=0;i<4;i++){
+                if(!(climb&1<<i))continue;
+                const [sx,sz]=connections[i];
+                cube(sx ? .035 : .16,1.035,sz ? .035 : .16,blockPalette.wire,surface.wire,sx*.485,.007,sz*.485);
+            }
+            const middle=links ? .28 : .4;
             cube(middle,.048,middle,0x991a14,surface.wire);
         }else if(type==='repeater'){
             // 低两位存档位 0..3；高位存输出方向，顶面材质和两种渲染器共用。
@@ -4760,12 +4809,13 @@ function sceneGeometry(layout,maxY,supports,separation=0){
                 // att 指向支撑方块，根部贴墙，顶端从墙面向外倾斜。两段共用同一轴线。
                 const [sx,sz]=wall,angle=(sx||sz)*Math.PI/8;
                 const cos=Math.cos(angle),sin=Math.sin(angle);
-                const part=(width,height,along,tint)=>{
+                const part=(width,height,along,tint,head=false)=>{
                     const offset=.5-Math.abs(sin)*along;
                     cube(width,height,width,tint,sx?surface.torchXY:surface.torchZY,
                         sx*offset,.22+cos*along-height/2,sz*offset,angle);
                     const piece=boxes.at(-1);
                     piece.cos=cos;piece.sin=sin;piece.tiltZ=!!sz;
+                    piece.torchHead=head;
                     const half=(width*cos+height*Math.abs(sin))/2;
                     const vertical=(height*cos+width*Math.abs(sin))/2;
                     piece.extents=[sx?half:width/2,vertical,sz?half:width/2];
@@ -4776,7 +4826,7 @@ function sceneGeometry(layout,maxY,supports,separation=0){
                     }
                 };
                 part(2/16,8/16,4/16,0x945545);
-                part(4/16,3/16,9.5/16,color);
+                part(4/16,3/16,9.5/16,color,true);
             }
         }else if(type==='button'){
             details.push(boxes.length);

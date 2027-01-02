@@ -67,7 +67,8 @@ test('NBS 空延时列接收沙音，发声刻与原刻分离；多层、转弯�
     assert.ok(playback.notes.slice(0,2).every(n=>n.sourceTick===11&&n.instrument===3));
     const main=layout.blocks.filter(b=>b.t==='repeater'&&b.rsStart>0);
     assert.deepEqual(main.map(b=>[b.delay,b.rsStart]),[[4,4],[4,4],[4,8],[4,8],[4,12],[4,12]]);
-    assert.ok(layout.blocks.filter(b=>b.t==='wire'&&b.rsStart===4).length>2);
+    assert.equal(layout.blocks.filter(b=>b.t==='wire'&&b.rsStart===4).length,2);
+    assert.ok(layout.blocks.filter(b=>b.t==='wire'&&b.rsStart===8).length>2);
 });
 
 test('NBS 安全槽全占用时，保持原导出的跨列同层互换顺序',()=>{
@@ -78,7 +79,7 @@ test('NBS 安全槽全占用时，保持原导出的跨列同层互换顺序',()
 
 test('NBS 同步区按实际层数增长，每条支路的火把和中继器总延时相等',()=>{
     // 从实际方块反查主线入口，不依赖生成器的宽度公式。
-    for(const [layers,extra,relays] of [[1,0,0],[8,0,0],[9,0,0],[10,1,0],[11,1,0],[12,2,0],
+    for(const [layers,extra,relays] of [[1,0,0],[2,0,0],[3,0,0],[4,0,0],[5,0,0],[6,0,0],[8,0,0],[9,0,0],[10,1,0],[11,1,0],[12,2,0],
         [25,8,0],[26,10,1],[53,23,1],[54,25,2],[80,38,2]]){
         const notes=Array.from({length:layers*4},()=>({tick:0,key:54,instrument:0}));
         const layout=core.buildRedstoneLayout(notes,{style:'nbs',msPerTick:100,notesPerRow:8,includeTicks:true});
@@ -91,7 +92,7 @@ test('NBS 同步区按实际层数增长，每条支路的火把和中继器总�
         assert.equal(first.length,layers);
         for(const input of first){
             const a=(input.y-2)/3,fromTop=layers-1-a,start=2-fromTop%2;
-            assert.equal(input.x,7+extra);
+            assert.equal(input.x,layers===1?3:layers<=5?5:7+extra);
             assert.equal(input.z,1);
             let ticks=2*fromTop,run=0;
             for(let x=start;x<input.x;x++){
@@ -134,4 +135,31 @@ test('NBS 按沙音安全槽分层扩容，极端和弦在分配同步区前报�
     const layout=core.buildRedstoneLayout(chord(20),options);
     assert.equal(layout.stats.layers,10);assert.equal(layout.size[0],20);
     assert.throws(()=>core.buildRedstoneLayout(chord(6000),options),{code:'RS_TOO_LONG'});
+});
+
+test('NBS 入口脉冲经附着方块反相，恢复波沿火把塔下传，音符与主线同步',()=>{
+    for(const layers of [1,2,3,10,26,54]){
+        const notes=Array.from({length:layers*4},()=>({tick:0,key:54,instrument:0}));
+        const options={style:'nbs',simulateStart:true,includeTicks:true,msPerTick:100,notesPerRow:8};
+        const {blocks,size}=core.buildRedstoneLayout(notes,options);
+        const audio=core.buildRedstonePlayback(notes,options);
+        const at=(x,y,z)=>blocks.find(b=>b.x===x&&b.y===y&&b.z===z);
+        const pulse=(b,t)=>!!b.lit!==(t>=b.rsStart&&t<b.rsEnd);
+        const input=at(0,size[1]-2,2),upper=at(0,size[1]-1,3);
+        assert.equal(input.rsStart,0);assert.equal(upper.rsEnd,10);
+        const torches=blocks.filter(b=>b.t==='torch').sort((a,b)=>a.rsStart-b.rsStart);
+        assert.equal(torches.length,layers*2);
+        for(const [i,torch] of torches.entries()){
+            const [dx,dz]={south:[0,1],west:[-1,0],east:[1,0]}[torch.att];
+            const support=at(torch.x+dx,torch.y,torch.z+dz);
+            assert.equal(support.t,'solid');
+            const source=at(support.x,support.y+1,support.z);
+            assert.equal(source.t,'wire');
+            assert.equal(torch.rsStart,i+1);
+            for(const t of [0,1,2,9,10,11,i+1,i+10,i+11])assert.equal(pulse(torch,t),!pulse(source,t-1));
+        }
+        assert.equal(audio.startup,layers*2+Math.floor((layers+2)/28));
+        assert.ok(blocks.filter(b=>b.t==='noteblock').every(b=>b.rsTick===audio.startup+1));
+        assert.ok(audio.notes.every(n=>n.tick===audio.startup+1));
+    }
 });

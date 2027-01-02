@@ -252,7 +252,14 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
         assert.equal(await page.locator('#miniVoiceList label').nth(10).locator('span').textContent(),iron);
     }
     await page.click('#preferences [data-close]');
-    assert.match(await page.innerText('#miniImport'),/实验性功能.*0\.44.*兼容性未知/);
+    const guide=page.locator('#miniImport');
+    assert.equal(await guide.locator('ol li').count(),4);
+    assert.match(await guide.innerText(),/官方版导入方法[\s\S]*新建一个空存档[\s\S]*只删除其 M0[\s\S]*保留文件夹[\s\S]*解压 ZIP[\s\S]*打开 m0[\s\S]*直接复制[\s\S]*无需重启游戏/);
+    assert.equal(await guide.locator('code').isVisible(),false);
+    await guide.locator('summary').last().click();
+    assert.match(await guide.innerText(),/0\.44\.2[\s\S]*关闭游戏/);
+    assert.ok(await guide.locator('code').isVisible());
+    await guide.locator('summary').first().click();
     assert.equal(await page.textContent('#miniImport code'),String.raw`%APPDATA%\miniworddata1\data`);
     for(const width of [320,390,570,571,725,1280]){
         await page.setViewportSize({width,height:740});

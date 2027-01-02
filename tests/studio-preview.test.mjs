@@ -147,8 +147,30 @@ for(const file of ['dev.html','index.html'])for(const touch of [false,true]){
         await page.waitForFunction(()=>!isPlaying);
         await hitControl('button');
         await page.waitForFunction(()=>isPlaying&&previewCurrentTick>12);
-        assert.equal(await page.evaluate(()=>drawn.geo.boxes[drawn.geo.moving[0]].pose),0);
+        await page.waitForFunction(()=>drawn.geo.boxes[drawn.geo.moving[0]].pose===0);
         await page.click('#stopBtn');
+        const style=value=>page.evaluate(value=>{
+            const field=document.getElementById('rsStyle');field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));
+        },value);
+        await style('nbs');
+        await page.waitForFunction(()=>drawn.geo.blocks.some(b=>b.t==='torch'));
+        await page.evaluate(()=>{
+            window.buttonFrames=[];
+            const original=setControlPose;
+            setControlPose=(box,p)=>{if(box.pushAxis)buttonFrames.push(p);original(box,p);};
+        });
+        await hitControl('button');
+        await page.waitForFunction(()=>isPlaying&&buttonFrames.includes(1));
+        await page.waitForFunction(()=>previewCurrentTick>=10&&buttonFrames.at(-1)===0);
+        assert.ok(await page.evaluate(()=>{
+            const peak=buttonFrames.indexOf(1),mid=v=>v>0&&v<1;
+            const torch=drawn.geo.blocks.find(b=>b.t==='torch'&&b.att==='south');
+            return buttonFrames.slice(0,peak).some(mid)&&buttonFrames.slice(peak+1).some(mid)&&
+                torch.rsStart===1&&torch.rsEnd===11&&redstoneStartup>=2&&
+                previewNotes.every(n=>drawn.geo.ticks.has(n.tick));
+        }));
+        await page.click('#stopBtn');
+        await style('default');
         await page.click('#goalMedia');
         assert.ok(await page.evaluate(()=>{
             const src=previewNotes,idx=previewNotesByTick,compiled=scores.current.compiled;

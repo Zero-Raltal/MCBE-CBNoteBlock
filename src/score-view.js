@@ -164,7 +164,7 @@ function updateScoreOptions(options,render,saveView,{resetPlayer=false,position=
         return false;
     }
     if(resetPlayer||scores.current.score!==previous.score){
-        previewCurrentTick=Math.min(position,previewSongLength-1);
+        previewCurrentTick=Math.min(typeof position==='function'?position():position,previewSongLength-1);
         updateProgressVisual(previewCurrentTick);
         if(wasPlaying)startPreview();
         else syncPreviewControls();

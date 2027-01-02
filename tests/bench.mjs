@@ -44,7 +44,7 @@ async function samplePair(pages,action) {
                 const start=performance.now();
                 const layout=buildRedstoneLayout(currentNotes,options);
                 const elapsed=performance.now()-start;
-                if(layout.blocks.length!==(style==='nbs'?14972:6694))throw Error('布局方块数不符');
+                if(layout.blocks.length!==(style==='nbs'?(second?14964:14972):6694))throw Error('布局方块数不符');
                 return elapsed;
             },{action,second:i%2===1});
             if(i>=warmup)samples[side].push(elapsed);

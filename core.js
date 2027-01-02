@@ -1246,19 +1246,20 @@ function arrangeNbsSlots(plan){
 function buildRedstonePlayback(notes,options){
     const opt={msPerTick:50,...options,includeTicks:true};
     const plan=groupRedstoneNotes(notes,opt);
-    if(rsNormalizeStyle(opt.style)===RS_STYLE_NBS)arrangeNbsSlots(plan);
+    const layers=rsNormalizeStyle(opt.style)===RS_STYLE_NBS?arrangeNbsSlots(plan):0;
+    const startup=layers&&opt.simulateStart?nbsStartupTicks(layers):0;
     const result=[];
     const ticks=plan.byTick.size===plan.targets.length?plan.targets:[...plan.byTick.keys()].sort((a,b)=>a-b);
     for(const tick of ticks)for(const n of plan.byTick.get(tick)){
-        if(n)result.push({tick,sourceTick:n.tick,key:RS_KEY_MIN+n.note,instrument:n.ins,velocity:n.velocity});
+        if(n)result.push({tick:tick+startup,sourceTick:n.tick,key:RS_KEY_MIN+n.note,instrument:n.ins,velocity:n.velocity});
     }
-    return {notes:result,msPerTick:RS_MS_PER_TICK};
+    return {notes:result,msPerTick:RS_MS_PER_TICK,...(opt.simulateStart?{startup}:{})};
 }
 // 导出用石质按钮，输出持续 1 秒；中继器在延时结束后才与下游导线一起通电。
 // 预览才附加这些字段，避免改变普通布局的序列化和导出。
 function markRedstoneTime(block,tick){
     if(block.t==='noteblock')block.rsTick=tick;
-    else if(block.t==='wire'||block.t==='repeater'){
+    else if(block.t==='wire'||block.t==='repeater'||block.t==='torch'){
         block.rsStart=tick;
         block.rsEnd=tick+1000/RS_MS_PER_TICK;
     }
@@ -1268,13 +1269,18 @@ function markRedstoneTime(block,tick){
 const NBS_SYNC_BASE=6,NBS_SYNC_STRIDE=15;
 function nbsSyncEnd(layers){
     const slots=Math.ceil(2*(layers-1)/RS_MAX_DELAY);
-    const end=Math.max(NBS_SYNC_BASE,2+slots);
+    // 首行向入口回收完整的两格音符单元，保持后面折返的奇偶性和每行容量。
+    const end=2+(slots<4?Math.ceil(slots/2)*2:slots);
     // 每 14 个普通位置后预留一个公共续信位，不占用顶层的补偿容量。
     return end+Math.floor((end-1)/(NBS_SYNC_STRIDE-1));
 }
+// 每层一对反相火把，最下层的输入端再加上公共续信器延时。
+function nbsStartupTicks(layers){
+    return layers*2+Math.floor(nbsSyncEnd(layers)/NBS_SYNC_STRIDE);
+}
 // 额外的每一列包括各层电路和支撑，以及贯穿歌曲的顶板和底板。
 function nbsSyncOverhead(layers,length){
-    return 2*(nbsSyncEnd(layers)-NBS_SYNC_BASE)*(layers+length);
+    return 2*Math.max(0,nbsSyncEnd(layers)-NBS_SYNC_BASE)*(layers+length);
 }
 function buildNbsClassicLayout(notes,opt){
     const supportBlock=rsNormalizeBlockId(opt.supportBlock);
@@ -1292,18 +1298,23 @@ function buildNbsClassicLayout(notes,opt){
     }
     // V.1.6 增长的是同步区，不是每行容量。保持主线所有折返点相对原点不变。
     const syncEnd=nbsSyncEnd(layers),extra=syncEnd-NBS_SYNC_BASE;
-    const rowWidth=notesPerRow*2+3,wid=rowWidth+extra;
+    const rowWidth=notesPerRow*2+3,wid=rowWidth+Math.max(0,extra);
     const hei=RS_NBS_BASE_H+layers*RS_NBS_LAYER_H;
-    const len=Math.max(6,Math.ceil((perCol.length+2)/notesPerRow)*RS_NBS_LAYER_H+1);
+    const reclaimed=Math.max(0,-extra)/2;
+    const firstRow=Math.max(1,notesPerRow-3+reclaimed);
+    const rows=1+Math.ceil(Math.max(0,perCol.length-firstRow)/notesPerRow);
+    const len=Math.max(6,rows*RS_NBS_LAYER_H+1);
     // 极端密集的单和弦也可让同步区按层数平方增长，先拒绝超大分配。
     if(nbsSyncOverhead(layers,len)>4000000)throw new ScoreError('RS_TOO_LONG','Redstone synchronization area exceeds the block limit');
     // V.1.7 铺设
     const blocks=[];
-    // 各层共用主线输入为零点；按钮到各层的同步支路作为启动段。
+    // Studio 从按钮脉冲开始计时；常规谱面 API 继续从主线输入计时。
+    const simulate=opt.includeTicks&&opt.simulateStart;
+    const startup=simulate?nbsStartupTicks(layers):0;
     let outputTick=0;
     const put=(x,y,z,t,extra)=>{
         const block=Object.assign({x,y,z,t,row:0,part:'body'},extra||{});
-        if(opt.includeTicks)markRedstoneTime(block,outputTick);
+        if(opt.includeTicks&&(simulate||t!=='torch'))markRedstoneTime(block,outputTick);
         blocks.push(block);
     };
     const nb=(a,b,c,t,extra)=>put(wid-1-b,c,a,t,extra);
@@ -1325,9 +1336,14 @@ function buildNbsClassicLayout(notes,opt){
     circ(3,wid-1,hei-2);
     nb(2,wid-1,hei-2,'wire');
     circ(2,wid-1,hei-3);
+    if(simulate)outputTick=1;
     nb(1,wid-1,hei-3,'torch',{att:'south',lit:true});
     let c1=1;
     for(let a=layers-1;a>=0;a--){
+        // 入口粉给首支火把的附着方块充能。每支火把延迟 1 刻反相，
+        // 常亮粉线跟随上一支火把，各层输出再经过各自的补偿中继器。
+        const branchTick=2*(layers-a);
+        if(simulate)outputTick=branchTick;
         let remaining=a*2;
         const start=1+c1;
         for(let x=start;x<=syncEnd;x++){
@@ -1337,13 +1353,17 @@ function buildNbsClassicLayout(notes,opt){
             const relay=x%NBS_SYNC_STRIDE===0;
             const delay=relay?1:x===start?0:Math.min(RS_MAX_DELAY,remaining);
             if(delay){
+                if(simulate)outputTick+=delay;
                 nb(1,b,a*RS_NBS_LAYER_H+2,'repeater',{facing:'west',delay});
                 if(!relay)remaining-=delay;
             }else nb(1,b,a*RS_NBS_LAYER_H+2,'wire');
         }
+        if(simulate)outputTick=branchTick+1;
         if(a>0)nb(1,wid-1-c1,a*RS_NBS_LAYER_H+1,'torch',{att:'east',lit:true});
         circ(1,wid-1,a*RS_NBS_LAYER_H+3-c1);
-        nb(1,wid-1,a*RS_NBS_LAYER_H+4-c1,'wire');
+        if(simulate)outputTick=branchTick-1;
+        nb(1,wid-1,a*RS_NBS_LAYER_H+4-c1,'wire',simulate?{lit:true}:null);
+        if(simulate)outputTick=branchTick;
         nb(1,wid-2,a*RS_NBS_LAYER_H+3-c1,'torch',{att:'west',lit:false});
         c1=c1?0:1;
     }
@@ -1356,7 +1376,7 @@ function buildNbsClassicLayout(notes,opt){
     const stepTime=[];
     for(let a=0;a<perCol.length;a++){
         const col=perCol[a];
-        outputTick=col.tick;
+        outputTick=startup+col.tick;
         const list=col.list;
         const y1=yy+dir;
         const dirData=3*(dir===1?1:0)+(dir===-1?1:0);

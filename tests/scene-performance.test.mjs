@@ -264,10 +264,16 @@ for(const file of ['dev.html','index.html'])test(`${file} NBS 经典独立粉为
                 }else if(b.t==='wire'){
                     const links=Object.values(dirs).filter(([x,z])=>['wire','button','torch','repeater'].includes(peek(b,x,z)?.t));
                     const parts=geo.boxes.filter(q=>q.index===i);
-                    if(!links.length){
+                    const step=b.x===0&&(b.z===2||b.z===3);
+                    if(step){
+                        if(!parts.some(q=>q.d===1)||parts.some(q=>q.w===1))errors.push(['stairs',b]);
+                        if(b.z===2&&!parts.some(q=>q.h>=1&&Math.abs(q.cz-3)<.04))errors.push(['vertical',b]);
+                    }else if(!links.length){
                         if(!parts.some(q=>q.w===1)||!parts.some(q=>q.d===1))errors.push(['cross',b]);
                         wires++;
-                    }else if(parts.length!==links.length+1)errors.push(['links',b]);
+                    }else for(const [dx,dz] of links){
+                        if(!parts.some(q=>dx?q.w===1:q.d===1))errors.push(['straight',b]);
+                    }
                 }
             });
         }
@@ -294,6 +300,16 @@ for(const file of ['dev.html','index.html'])test(`${file} NBS 经典独立粉为
                 const geo=render({t:'torch',att,lit:true});
                 const u=100+x*48,v=100+z*48;
                 if(!red(u,v)||red(100,100)||pickBlock(frame,geo.boxes,u,v)!==0||pickBlock(frame,geo.boxes,100,100)!==-1)errors.push(['tilt',gpu,att]);
+            }
+            // 火把相对静止状态反相；移除脉冲后恢复，不能把木柄染成高亮青色。
+            for(const lit of [true,false]){
+                const geo=render({t:'torch',att:'east',lit});
+                const sample=()=>ctx.getImageData(148,100,1,1).data[0];
+                const idle=sample();
+                draw(frame,geo,new Set([0]),true,false,false);ctx.drawImage(canvas,0,0);
+                const active=sample();
+                draw(frame,geo,new Set(),true,false,false);ctx.drawImage(canvas,0,0);
+                if((lit?idle-active:active-idle)<50||sample()!==idle)errors.push(['inversion',gpu,lit,idle,active,sample()]);
             }
             const floor=render({t:'torch',att:'top',lit:true});
             if(!red(100,100)||pickBlock(frame,floor.boxes,100,100)!==0)errors.push(['floor',gpu]);

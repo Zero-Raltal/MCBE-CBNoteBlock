@@ -72,7 +72,7 @@ function createStructureView(isStale,materials,display,walkPanel){
     let layout=null,geo=empty,frame=null,pendingZoom=null,raf=0,hover=-1,lastTick=null,lastPlaying=false,active=new Set();
     let mode='',prevSize='',noteTimer=0,pickingTimer=0;
     let sounding=null,powered=null;
-    let motionTime=0,pressed=false,controlTap=false;
+    let motionTime=0,pressed=false,controlTap=false,buttonUntil=0;
     const walkButton=el('walkToggle'),hud=el('walkHud'),pad=el('walkPad'),knob=el('walkKnob'),cross=el('walkCross');
     const keys=new Set();
     let player=null,clock=0,stick=null,side=0,forward=0,look=null,locked=false;
@@ -268,21 +268,31 @@ function createStructureView(isStale,materials,display,walkPanel){
     walkAction('walkUse',()=>interact());
     function animateControls(now){
         if(!geo.moving?.length)return;
-        const speed=reduced.matches?1:Math.max(0,now-motionTime)/100;
+        const elapsed=Math.max(0,now-motionTime);
         motionTime=now;
         for(const id of geo.moving){
             const b=geo.boxes[id],handle=b.material===surface.handle;
-            const goal=handle?Number(isPlaying):Number(pressed);
+            const goal=handle?Number(isPlaying):Number(pressed||now<buttonUntil);
             if(goal===b.pose)continue;
-            const step=handle?speed:speed*2;
-            setControlPose(b,b.pose+clamp(goal-b.pose,-step,step));
+            if(handle||reduced.matches){
+                const step=reduced.matches?1:elapsed/100;
+                setControlPose(b,b.pose+clamp(goal-b.pose,-step,step));
+            }else{
+                // 石按钮保持贴墙的一面不动，按入一格像素，释放稍慢。
+                if(b.target!==goal){b.target=goal;b.from=b.pose;b.since=now-elapsed;}
+                const t=clamp((now-b.since)/(goal?90:130),0,1);
+                setControlPose(b,t===1?goal:b.from+(goal-b.from)*t*t*(3-2*t));
+            }
             if(b.pose!==goal)request();
+        }
+        if(buttonUntil&&!pressed){
+            if(now<buttonUntil)request();else buttonUntil=0;
         }
     }
     function syncControls(tick){
         const next=isPlaying&&redstoneStartPulse&&tick<10;
         if(next===pressed&&lastPlaying===isPlaying&&lastTick!==null)return;
-        pressed=next;motionTime=performance.now();request();
+        pressed=next;if(next)buttonUntil=0;motionTime=performance.now();request();
     }
     function notify(key){
         const status=el('renderStatus');
@@ -342,6 +352,7 @@ function createStructureView(isStale,materials,display,walkPanel){
         hideTip();
         clearTimeout(noteTimer);
         target=null;frame=null;active=new Set();lastTick=null;sounding=powered=null;
+        pressed=false;buttonUntil=0;
         const max=el('sliceHeight').hidden?el('sliceLayer').value:el('sliceHeight').value||'all';
         const g=layout?sceneGeometry(layout,max==='all'?Infinity:Number(max),el('showSupports').checked,el('explode').valueAsNumber):empty;
         geo=g.boxes.length?g:empty;
@@ -545,7 +556,7 @@ function createStructureView(isStale,materials,display,walkPanel){
     function clearHighlight(){
         clearTimeout(noteTimer);
         if(geo.moving?.length){
-            pressed=false;motionTime=performance.now();request();
+            pressed=false;buttonUntil=0;motionTime=performance.now();request();
         }
         lastTick=null;sounding=powered=null;
         if(active.size){active=new Set();request();}
@@ -673,6 +684,9 @@ function createStructureView(isStale,materials,display,walkPanel){
         const b=geo.blocks[hover];
         if(select&&(b.t==='lever'||b.t==='button')&&currentNotes.length){
             controlTap=true;hideTip();
+            if(b.t==='button'){
+                motionTime=performance.now();buttonUntil=motionTime+160;request();
+            }
             el('playBtn').click();
             return;
         }

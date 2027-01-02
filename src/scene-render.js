@@ -236,6 +236,10 @@ function makeGLRenderer(gl){
                 point.y=-.01;
             }
             base=tint;material=props.x;rotation=props.y;lit=highlight;origin=center;
+            // 0/1 为普通高亮，2/3 只覆盖火把头的灭/亮颜色。
+            if(highlight>1.){
+                base=highlight==2.?vec3(.53,.15,.16):vec3(1.,.28,.27);lit=0.;
+            }
             vec3 local=point-uCenter;
             float depth=dot(local,uNormal),k=1.-depth*uPerspective;
             vec2 pixel=vec2(dot(local,uRight),dot(local,uUp))*uScale;
@@ -542,6 +546,10 @@ function makeGLRenderer(gl){
             gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
             while(id<first.length)first[id++]=boxes.length;
             lit=new Uint8Array(count);
+            for(let i=0;i<count;i++){
+                const b=lod.instances[i];
+                if(b.material===surface.wire&&blocks[b.index].lit)lit[i]=1;
+            }
             gl.bindBuffer(gl.ARRAY_BUFFER,flags);
             gl.bufferData(gl.ARRAY_BUFFER,lit,gl.DYNAMIC_DRAW);
             cached=boxes;lastActive=null;base=-1;
@@ -564,7 +572,9 @@ function makeGLRenderer(gl){
             function mark(id,value){
                 const start=first[id],end=first[id+1];
                 if(start===end)return;
-                lit.fill(value,start,end);
+                const block=blocks[id];
+                if(block.t==='torch')lit[end-1]=value?(block.lit?2:3):0;
+                else lit.fill(block.t==='wire'&&block.lit?1-value:value,start,end);
                 lo=Math.min(lo,start);hi=Math.max(hi,end);
                 if(edits.length<17)edits.push(id);
             }
@@ -844,7 +854,10 @@ function makeCanvasRenderer(ctx){
                 const [x,y]=f.project(b.cx,b.cy,b.cz);
                 const size=Math.max(.65/ratio,pixelSize*Math.max(b.w,b.h,b.d));
                 const color=b.material===surface.note&&!noteColors.checked?blockPalette.noteblock:b.c;
-                ctx.fillStyle=active.has(b.index)?'#57f7ff':rgb(color,.9);
+                const changed=active.has(b.index);
+                if(b.material===surface.wire)ctx.fillStyle=changed!==!!blocks[b.index].lit?'#ff1709':rgb(color,.9);
+                else if(b.torchHead!=null)ctx.fillStyle=changed&&b.torchHead?(blocks[b.index].lit?'#872728':'#ff4846'):rgb(color,.9);
+                else ctx.fillStyle=changed?'#57f7ff':rgb(color,.9);
                 ctx.fillRect(x-size/2,y-size/2,size,size);continue;
             }
             const center=[b.cx,b.cy,b.cz],s=[b.w,b.h,b.d];
@@ -863,10 +876,12 @@ function makeCanvasRenderer(ctx){
             for(let axis=0;axis<3;axis++){
                 const eye=tilted?localEye[axis]:f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
                 if(Math.abs(eye)<=.5*s[axis]*f.invDistance+1e-8)continue;
-                const lit=active.has(b.index),note=b.material===surface.note;
+                const changed=active.has(b.index),note=b.material===surface.note;
+                const lit=b.torchHead!=null?false:changed!==(b.material===surface.wire&&!!blocks[b.index].lit);
                 const powered=lit&&(b.material===surface.wire||b.material===surface.light);
                 const lightness=powered?1:(light?[.72,1.03,.86]:[.54,1.17,.76])[axis];
-                const c=!lit||b.material===surface.solid?(note&&!noteColors.checked?blockPalette.noteblock:b.c):powered?(b.material===surface.light?0xff5e14:0xff1709):b.material===surface.slab?0xe5a199:0x57f7ff;
+                const torchColor=b.torchHead&&changed?(blocks[b.index].lit?0x872728:0xff4846):b.c;
+                const c=!lit||b.material===surface.solid?(note&&!noteColors.checked?blockPalette.noteblock:torchColor):powered?(b.material===surface.light?0xff5e14:0xff1709):b.material===surface.slab?0xe5a199:0x57f7ff;
                 const face=axis*2+(eye<0?1:0);
                 const plane=faces[axis*2+(eye>0?1:0)].map(j=>corners[j]);
                 const quad=f.eye?clipped(f,plane):plane;
