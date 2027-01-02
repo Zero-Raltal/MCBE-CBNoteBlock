@@ -82,7 +82,7 @@ for(const file of ['dev.html','index.html'])test(`${file} 移动端材质：乱�
 for(const file of ['dev.html','index.html'])test(`${file} 超窄屏生成目标保留图标、选中态和读屏名称`,async t=>{
     const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});
     t.after(()=>browser.close());
-    const p=await browser.newPage({viewport:{width:259,height:730},isMobile:true,hasTouch:true,offline:true});
+    const p=await browser.newPage({viewport:{width:279,height:730},isMobile:true,hasTouch:true,offline:true});
     await p.goto(pathToFileURL(resolve(file)).href+'?notice=false&lang=zh-CN');
     await p.waitForSelector('body:not(.loading)');
     const check=async width=>{
@@ -92,11 +92,11 @@ for(const file of ['dev.html','index.html'])test(`${file} 超窄屏生成目标�
             return [text.clipPath!=='none',icon.offsetWidth>0,l.getBoundingClientRect().right<=innerWidth];
         }));
         assert.equal(result.length,5);
-        for(const [hidden,icon,fits] of result){assert.equal(hidden,width<260);if(hidden)assert.ok(icon&&fits);}
+        for(const [hidden,icon,fits] of result){assert.equal(hidden,width<280);if(hidden)assert.ok(icon&&fits);}
     };
-    await check(259);
+    await check(279);
     await p.getByRole('radio',{name:'红石音乐'}).tap();
     await p.tap('#generate');await p.waitForSelector('.workspace.collapsed #buildMode');
-    await check(240);await check(259);await check(260);
+    await check(240);await check(260);await check(279);await check(280);
     assert.equal(await p.getByRole('radio',{name:'红石音乐'}).isChecked(),true);
 });

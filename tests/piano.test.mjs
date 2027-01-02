@@ -73,8 +73,8 @@ test('A0–C8 共 88 个独立键，命令链不外露，跨行和跨层仍能�
         assert.equal(parts.length,k.rects.reduce((a,[x,z,u,v])=>a+2*(u-x+1)*(v-z+1),0));
         assert.equal(k.y,k.black?63:62);
         for(const b of parts){
-            const [,a,,v]=k.rects.find(([x,,u])=>b.x>=x&&b.x<=u);
-            const rim=b.x!==5&&(b.x===34||b.z===a||b.z===v);
+            // 右边始终以四格宽的前端为准，不能跟着后段的凹槽向左移。
+            const rim=b.x===5||b.z===k.rects[0][3];
             assert.equal(b.block,k.black?'minecraft:black_terracotta':rim?'minecraft:white_concrete':'minecraft:smooth_quartz');
         }
     }
@@ -103,7 +103,7 @@ test('A0–C8 共 88 个独立键，命令链不外露，跨行和跨层仍能�
     assert.equal((lever.z+sign.z)/2,l.size[2]/2);assert.equal(lever.y,50);
     assert.equal(solids.get([l.spawn.x,l.spawn.y-1,l.spawn.z].join()).t,'solid');
     assert.ok(!solids.has(coords(l.spawn)));
-    const run=runFills(l);run(1,Array.from(l.events.get(0)));run(-1,[]);
+    const run=runFills(l);run(1,Array.from(l.events.get(0)));run(4,[]);run(1,Array.from(l.events.get(0)));run(-1,[]);
     // 超过一层，含同键不同乐器、不同音分。
     const big=build(Array.from({length:1200},(_,i)=>note(i%10,40+(i%48),0,{pitch:Math.floor(i/48)})));
     assert.ok(big.commandCount>1040);checkChain(big);

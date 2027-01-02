@@ -17,17 +17,14 @@ const PianoLayout=(()=>{
             [front,z,shoulder-1,right],
             [shoulder,z+Number(blackNotes.has((midi-1)%12)),end,right-Number(blackNotes.has((midi+1)%12))]
         ];
-        // 材质矩形既用于搭建两个高度的键面，也用于抬键。前沿整排保持石英，侧边沿黑键缺口收窄。
-        const faces=[];
-        if(black)faces.push([...rects[0],ebony]);
-        else for(const [x0,a,x1,b] of rects){
-            const start=x0===front?front+1:x0;
-            if(x0===front)faces.push([front,a,front,b,ivory]);
-            if(b-a===1){faces.push([start,a,x1,b,rim]);continue;}
-            faces.push([start,a,x1,a,rim],[start,b,x1,b,rim]);
-            if(x1===end)faces.push([end,a+1,end,b-1,rim]);
-            faces.push([start,a+1,x1===end?end-1:x1,b-1,ivory]);
-        }
+        // 俯视时只描下沿和整键的固定右列。黑键占去右列时到此截断，绝不沿键槽内移。
+        // 键芯、静止键面和复位命令共用这一组互不重叠的矩形。
+        const faces=black?[[...rects[0],ebony]]:[
+            [front,z,front,right,rim],
+            [front+1,right,rects[1][3]===right?end:shoulder-1,right,rim],
+            [front+1,z,shoulder-1,right-1,ivory],
+            [shoulder,rects[1][1],end,right-1,ivory]
+        ];
         keys.push({midi,black,rects,faces,y:bed+Number(black),block:black?ebony:ivory});
         if(!black)z+=whiteWidth;
     }

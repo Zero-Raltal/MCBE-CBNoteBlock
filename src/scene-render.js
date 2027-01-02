@@ -372,17 +372,6 @@ function makeGLRenderer(gl){
                 else if(material==1.)c=edge>.41?vec3(.54,1.,1.):c*1.24+vec3(.01,.085,.085);
                 else if(material!=0.)c=mix(c,vec3(.30,.95,1.),.56)+.18;
             }
-            // 琴键沿 X 延伸，只在 Z 边界画缝。远景保留亚像素分隔，近景限制缝宽。
-            if(material==${pianoKeySurface}.&&rotation>0.&&abs(normal.z)<.5){
-                float z=abs(normal.y)>.5?tex.y:tex.x;
-                float pixelWidth=abs(normal.y)>.5?abs(mx.x)+abs(my.x):abs(mx.y)+abs(my.y);
-                float seam=max(.026,min(.19,pixelWidth*.55));
-                // 低、高 Z 侧分别为 1 和 2。两格宽的白键中间不描缝，后半段按黑键槽收窄。
-                float side=abs(normal.y)>.5?normal.y:normal.x;
-                float edgeZ=side>0.?1.-z:z;
-                float gap=min(rotation==2.?1.:edgeZ,rotation==1.?1.:1.-edgeZ);
-                c=mix(vec3(.053,.055,.071),c,smoothstep(.0,seam*1.65,gap));
-            }
             bool note=material==1.&&uOverlays.y;
             if(top&&(note||(material==6.&&uOverlays.z))){
                 // origin 是实例中心；同一标记的所有片元共享透明度，不沿屏幕扫描线切字。
@@ -687,20 +676,6 @@ function makeCanvasRenderer(ctx){
     const shades=new WeakMap();
     let defaultGrass,defaultDirt;
     let groundTile,grass,cachedBoxes,visible,lod,cachedFrame,cachedList,cachedRevision,cachedRatio;
-    // 与 WebGL 一样只描键间长边，避免整键变成棋盘格；贴图模式也保留分界。
-    function keyFace(f,plane,quad,axis,color,pixelSize,edges){
-        if(color)polygon(quad,color);
-        if(axis===2)return;
-        ctx.save();
-        ctx.strokeStyle='#12141cea';ctx.lineWidth=clamp(pixelSize*.055,.65,2.5);
-        for(const [a,b,mask] of axis===0?[[0,1,1],[2,3,2]]:[[0,3,1],[1,2,2]]){
-            if(!(edges&mask))continue;
-            const edge=[plane[a],plane[b]],line=f.eye?clipped(f,edge):edge;
-            if(line.length<2)continue;
-            ctx.beginPath();for(const p of line)ctx.lineTo(p[0],p[1]);ctx.stroke();
-        }
-        ctx.restore();
-    }
     // 角点按屏幕上的左上、右上、右下、左下排列，方向与着色器一致。
     const imageCorners=[[7,3,1,5],[2,6,4,0],[2,3,7,6],[4,5,1,0],[6,7,5,4],[3,2,0,1]];
     function shaded(tile,light,active){
@@ -936,7 +911,7 @@ function makeCanvasRenderer(ctx){
                 if(quad.length<3)continue;
                 if(key){
                     if(mapped?.[face])texturedFace(f,corners,face,mapped[face],pack,lightness,lit);
-                    keyFace(f,plane,quad,axis,mapped?.[face]?null:rgb(c,lightness),pixelSize,b.rotation);
+                    else polygon(quad,rgb(c,lightness));
                     continue;
                 }
                 if(mapped?.[face]){

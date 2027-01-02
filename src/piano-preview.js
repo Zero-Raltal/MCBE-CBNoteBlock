@@ -29,15 +29,8 @@ function pianoSceneGeometry(layout,maxY,supports,separation=0){
             groups.get(b.pianoKey).push(b);
         }
     }
-    const edges=new Map();
-    for(const parts of groups.values()){
-        const cells=new Set(parts.map(b=>(b.x*layout.size[1]+b.y)*layout.size[2]+b.z));
-        for(const b of parts){
-            const id=(b.x*layout.size[1]+b.y)*layout.size[2]+b.z;
-            edges.set(b,(cells.has(id-1)?0:1)|(cells.has(id+1)?0:2));
-            blocks.push(b);
-        }
-    }
+    // 分界线直接使用导出的白色混凝土，不沿黑键槽叠加轮廓。
+    for(const parts of groups.values())blocks.push(...parts);
     const geo=sceneGeometry({blocks,size:layout.size},maxY,true,separation);
     const piano=geo.piano=new Map();
     for(const box of geo.boxes){
@@ -56,7 +49,7 @@ function pianoSceneGeometry(layout,maxY,supports,separation=0){
         key.z0=Math.min(key.z0,b.z);key.z1=Math.max(key.z1,b.z+1);
         key.y=Math.max(key.y,box.cy);
         box.restY=box.cy;
-        box.material=pianoKeySurface;box.rotation=edges.get(b);
+        box.material=pianoKeySurface;
     }
     // 同一组白键和黑键共用固定的前后、上下取景中心，避免每次切换黑白键都跳动。
     const keys=[...piano.values()];
