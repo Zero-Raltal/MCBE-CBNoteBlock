@@ -171,12 +171,15 @@ def verify(archive, expected=None):
     if expected:
         src=json.loads(Path(expected).read_text(encoding='utf-8'))
         if src.get('title'):assert title==src['title'][:12]
-        want=[];wanted_voices=[];mapping=src.get('mapping',[16,8,1,3,4,17,21,22,13,10,14,11,20,9,23,15])
+        want=[];wanted_voices=[];mapping=src.get('mapping',[16,8,1,'auto',4,17,21,22,13,10,14,11,20,9,23,15])
         for tick,k,pitch,*ins in src['notes']:
+            if ins:
+                voice=mapping[ins[0]]
+                if ins[0]==3 and voice=='auto':voice=3 if k*100+pitch<4800 else 4
+                wanted_voices.append(voice)
             k+=math.floor(pitch/100+.5)
             if not 36<=k<72:k=48+k%12
             want.append((math.floor(tick*src['step']/100+.5),k))
-            if ins:wanted_voices.append(mapping[ins[0]])
         delay=min(out)[0]-min(want)[0];assert delay>=1
         out=[(tick-delay,key) for tick,key in out]
         assert sorted(out)==sorted(want), 'decoded circuit differs from the source score'

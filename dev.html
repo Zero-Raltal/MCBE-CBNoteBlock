@@ -1883,6 +1883,7 @@ const STUDIO_WORDS={
     miniFreshHint:['Press the button at (0, 9, 2). Stay near the circuit for longer tracks.','进图后按 (0, 9, 2) 的按钮播放。长曲请跟随电路，避免超出加载或听音范围。','進圖後按 (0, 9, 2) 的按鈕播放。長曲請跟隨電路，以免超出載入或聽音範圍。','(0, 9, 2) のボタンで再生。長い曲は回路に沿って移動してください。'],
     miniTimbre:['Instrument mapping','音色映射','音色映射','音色マッピング'],
     miniTimbreHint:['Defaults were calibrated in game. 0 leaves the block untouched; 1–7 are click counts.','默认音色已按游戏实测设置。0 表示不点击，1–7 表示点击次数。','預設音色已按遊戲實測設定。0 表示不點擊，1–7 表示點擊次數。','ゲーム内で確認した音色を初期設定に使用します。0 は操作なし、1–7 はクリック回数です。'],
+    miniSnareAuto:['Below C4: Drums 3. C4 and above: Drums 4.','低于 C4 用鼓 3，C4 及以上用鼓 4。','低於 C4 用鼓 3，C4 及以上用鼓 4。','C4 未満はドラム 3、C4 以上はドラム 4。'],
     miniVoiceTypes:['Drums|Electronic|Mixed','鼓|电子|综合','鼓|電子|綜合','ドラム|電子|総合'],
     miniRestoreTimbre:['Reset instruments','恢复音色映射','還原音色映射','音色をリセット'],
     miniCoverError:['Cover generation failed. Use a current browser.','封面生成失败，请使用新版浏览器。','封面產生失敗，請使用新版瀏覽器。','カバーを作成できません。ブラウザーを更新してください。'],
@@ -2732,7 +2733,10 @@ function miniOptions(){
     const value=id=>document.getElementById(id).value;
     return {octave:cachedOctaveShift,harp:previewHarpOnly,lang:LANG,style:value('miniStyle'),
         rowSpan:Number(value('miniSpan')),notesPerRow:Number(value('miniPerRow')),
-        voices:MiniWorldCircuit.voices.map((_,i)=>Number(value('miniVoice'+i)))};
+        voices:MiniWorldCircuit.voices.map((_,i)=>{
+            const voice=value('miniVoice'+i);
+            return voice==='auto'?voice:Number(voice);
+        })};
 }
 function renderPlatform(){
     return isMusicGoal()?'bedrock':document.getElementById('targetPlatform').value;
@@ -7574,6 +7578,7 @@ function initStudio(){
     MiniWorldCircuit.voices.forEach((v,i)=>{
         const label=document.createElement('label'),select=document.createElement('select');
         label.append(document.createElement('span'),select);select.id='miniVoice'+i;miniDefaults[select.id]=String(v);
+        if(v==='auto')select.add(new Option('',v));
         for(let family=0;family<3;family++){
             const group=document.createElement('optgroup');select.append(group);
             for(let slot=0;slot<8;slot++)group.append(new Option('',String(family*8+slot)));
@@ -7593,10 +7598,19 @@ function initStudio(){
             const active=new Set(scores.view?.score?.notes.map(n=>effectiveInstrument(n.instrument,previewHarpOnly)));
             MiniWorldCircuit.voices.forEach((_,i)=>{
                 const select=el('miniVoice'+i),label=select.parentElement;label.hidden=active.size>0&&!active.has(i);
+                select.title=select.value==='auto'?t('miniSnareAuto'):'';
                 if(select.lang===LANG)return;
                 select.lang=LANG;label.firstChild.textContent=instrumentLabel(i);
-                for(const [family,group] of Array.from(select.children).entries())group.label=types[family];
-                for(const option of select.options)option.textContent=types[Math.floor(option.index/8)]+' · '+option.index%8;
+                for(const [family,group] of select.querySelectorAll('optgroup').entries())group.label=types[family];
+                for(const option of select.options){
+                    if(option.value==='auto'){
+                        option.textContent=t('automatic')+' · '+types[0]+' 3/4';
+                        option.title=t('miniSnareAuto');
+                    }else{
+                        const slot=Number(option.value);
+                        option.textContent=types[Math.floor(slot/8)]+' · '+slot%8;
+                    }
+                }
             });
         }
         const readout=el('miniReadout');readout.classList.remove('error');

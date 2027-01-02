@@ -6,14 +6,16 @@ var MiniWorldCircuit=(()=>{
     // Player-calibrated 0.44.2 settings in NBS order. Zero means an untouched block.
     const drum=n=>n,electronic=n=>8+n,mixed=n=>16+n;
     const voices=Object.freeze([
-        mixed(0),electronic(0),drum(1),drum(3),drum(4), // harp, bass, bd, snare, hat
+        mixed(0),electronic(0),drum(1),'auto',drum(4), // harp, bass, bd, snare, hat
         mixed(1),mixed(5),mixed(6),electronic(5),electronic(2), // guitar, flute, bell, chime, xylophone
         electronic(6),electronic(3),mixed(4),electronic(1),mixed(7),electronic(7) // iron_xylophone, cowbell, didgeridoo, bit, banjo, pling
     ]);
     function fail(code){throw Object.assign(new RangeError(code),{code});}
-    function instrument(index,options){
+    function instrument(index,options,pitchCents){
         const ins=options.harp&&!(index>=2&&index<=4)?0:index;
-        const n=options.voices?.[ins]??voices[ins]??voices[0];
+        let n=options.voices?.[ins]??voices[ins]??voices[0];
+        // C4 is key 48. Compare before rounding or folding into the block's range.
+        if(ins===3&&n==='auto')n=pitchCents>=48*100?drum(4):drum(3);
         if(!Number.isInteger(n)||n<0||n>=24)fail('miniPitchError');
         return [693+Math.floor(n/8),n%8];
     }
@@ -29,9 +31,11 @@ var MiniWorldCircuit=(()=>{
             if(!Number.isSafeInteger(step)||step<0)fail('miniLengthError');
             maxErrorMs=Math.max(maxErrorMs,Math.abs(step*100-ms));
             const cents=n.pitch??0;if(cents%100)detuned++;
-            let key=n.key+octave*12+Math.round(cents/100);
+            const shifted=n.key+octave*12;
+            const [top,data]=instrument(n.instrument,options,shifted*100+cents);
+            let key=shifted+Math.round(cents/100);
             if(key<36||key>=72){key=48+((key%12)+12)%12;folded++;}
-            const [top,data]=instrument(n.instrument,options),note={step,key,top,data};
+            const note={step,key,top,data};
             if(!groups.has(step))groups.set(step,[]);
             const group=groups.get(step);group.push(note);notes.push(note);peak=Math.max(peak,group.length);
         }

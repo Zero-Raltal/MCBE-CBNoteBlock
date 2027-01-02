@@ -28,7 +28,7 @@ v6 已实测可以免模板进入地图并播放，旧直线布局有后段声�
 
 | 乐器方块 | 源乐器与点击次数 |
 | --- | --- |
-| 鼓 693 | bd 1、snare 3、hat 4 |
+| 鼓 693 | bd 1、snare 低于 C4 时为 3，C4 及以上为 4（按移调和微调后、取整和折叠前的音高判断）、hat 4 |
 | 电子 694 | bass 0、bit 1、xylophone 2、cowbell 3、chime 5、iron_xylophone 6、pling 7 |
 | 综合 695 | harp 0、guitar 1、didgeridoo 4、flute 5、bell 6、banjo 7 |
 

@@ -41,12 +41,25 @@ test('Map description contains only license, mm:ss, source ticks and note count'
 });
 test('Calibrated defaults place all 16 NBS instruments on their requested block and click count',async()=>{
     const {default:c}=await import('../src/mini-circuit.js');
-    const expected=[[695,0],[694,0],[693,1],[693,3],[693,4],[695,1],[695,5],[695,6],
+    const expected=[[695,0],[694,0],[693,1],[693,4],[693,4],[695,1],[695,5],[695,6],
         [694,5],[694,2],[694,6],[694,3],[695,4],[694,1],[695,7],[694,7]];
     const notes=expected.map((_,instrument)=>({instrument,tick:instrument,key:48,velocity:100}));
     for(const style of ['default','nbs']){
         const layout=c.saveLayout({notes,timePerTick:100,songLength:16},{style});
         assert.deepEqual(layout.cells.filter(c=>c[3]>=693&&c[3]<=695).map(c=>c.slice(3)),expected);
+    }
+});
+test('Snare splits at C4 before pitch rounding and folding, unless a fixed voice is selected',async()=>{
+    const {default:c}=await import('../src/mini-circuit.js');
+    const notes=[[24,0],[47,0],[48,-1],[48,0],[47,100],[49,0],[72,0]].map(([key,pitch],tick)=>
+        ({key,pitch,tick,velocity:100,instrument:3}));
+    const song={notes,timePerTick:100,songLength:notes.length};
+    for(const style of ['default','nbs']){
+        const drums=opts=>c.plan(song,{style,...opts}).cells.filter(cell=>cell[3]===693).map(cell=>cell[4]);
+        assert.deepEqual(drums({}),[3,3,3,4,4,4,4]);
+        assert.deepEqual(drums({harp:true,octave:1}),[3,4,4,4,4,4,4]);
+        assert.deepEqual(drums({octave:-1}),[3,3,3,3,3,3,4]);
+        for(const slot of [0,3,4])assert.deepEqual(drums({voices:{3:slot}}),notes.map(()=>slot));
     }
 });
 test('Both layouts lock the sky at noon and disable natural spawning without pausing simulation',async()=>{
@@ -157,8 +170,21 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
     await page.click('#goalMini');
     assert.equal(await page.isVisible('#generate'),false);
     assert.equal(await page.locator('#miniMode,#miniTrigger,#miniMusic,#miniSoundFields').count(),0);
-    await page.setInputFiles('#fileInput',{name:'test.cbnd',mimeType:'application/octet-stream',buffer:Buffer.from(codec.encodeV2(score))});
+    await page.setInputFiles('#fileInput',{name:'test.cbnd',mimeType:'application/octet-stream',buffer:Buffer.from(codec.encodeV2({...score,notes:score.notes.map((n,i)=>i===0?{...n,instrument:3}:n)}))});
     await page.waitForSelector('#miniReadout');
+    await page.click('#miniVoiceBox summary');
+    const snare=page.locator('#miniVoice3');
+    assert.equal(await snare.inputValue(),'auto');
+    assert.match(await snare.getAttribute('title'),/C4/);
+    assert.equal(await snare.locator('option[value="3"]').textContent(),'鼓 · 3');
+    assert.equal(await snare.locator('option[value="23"]').textContent(),'综合 · 7');
+    await snare.selectOption('3');
+    assert.equal(await page.evaluate(()=>miniOptions().voices[3]),3);
+    assert.equal(await page.evaluate(()=>studio.readShared(studio.sharedChanges()).data.miniVoice3),'3');
+    await page.click('#miniVoiceReset');
+    assert.equal(await page.evaluate(()=>miniOptions().voices[3]),'auto');
+    assert.equal(await page.evaluate(()=>Object.hasOwn(studio.sharedChanges(),'miniVoice3')),false);
+    await page.click('#miniVoiceBox summary');
     for(const id of ['gameOptions','mediaFormat','tabCode','tab3d','fileOptions'])assert.equal(await page.isVisible('#'+id),false,id);
     assert.ok(await page.isVisible('#waterfallWrapper'));
     assert.equal(await page.locator('#miniLua,#miniClock').count(),0);
@@ -185,7 +211,9 @@ for(const file of ['dev.html','index.html'])test(file+' Studio 独立目标，�
     assert.equal(await page.locator('#miniVoice0 option').count(),24);
     await page.click('#prefs');
     await page.locator('#advancedPane').evaluate(e=>e.open=true);
+    await page.waitForFunction(()=>document.getElementById('configEditor').value.length>0);
     const config=JSON.parse(await page.inputValue('#configEditor'));
+    assert.equal(config.miniVoice3,'auto');
     assert.equal(config.buildMode,'mini');assert.ok(!('miniMode' in config));assert.equal(config.miniVoiceSlots,8);
     assert.ok(!('miniClock' in config));assert.ok(!('miniFormat' in config));
     delete config.miniVoiceSlots;Object.assign(config,{miniClock:'Game.RunTime',miniFormat:'builder',miniMode:'trigger',miniRoot:'54',miniMusic:'67',miniVolume:'50',miniVoice0:'13'});
