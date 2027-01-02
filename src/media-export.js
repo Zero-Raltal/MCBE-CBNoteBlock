@@ -104,6 +104,11 @@ function exportFileNameFor(type){
         case 'text':return (raw||'commandblock_export')+'.txt';
         case 'structure_be':return (raw||'structure')+'.mcstructure';
         case 'structure_java':return javaNbtFileName();
+        case 'schem_java':
+        case 'rs_schem_java':{
+            const stem=raw.trim().replace(/[\x00-\x1f<>:"/\\|?*\s]+/g,'_').replace(/^\.+|\.+$/g,'')||'music';
+            return stem+(type==='rs_schem_java'?'_redstone':'')+'.schem';
+        }
         case 'mcworld':return ((raw||currentSongName||'CommandBlockMusic').trim()||'CommandBlockMusic')+'.mcworld';
         case 'rs_structure_be':return ((raw||currentSongName||'redstone').trim()||'redstone')+'_redstone.mcstructure';
         case 'rs_structure_java':return javaNbtFileName();

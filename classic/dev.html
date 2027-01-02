@@ -639,9 +639,11 @@
                     <option value="" data-i18n="0dd8">------请选择文件类型------</option>
                     <option value="structure_be" data-i18n="a30e">指令音乐-基岩版结构文件(.mcstructure)</option>
                     <option value="structure_java" data-i18n="51b3">指令音乐-Java版结构文件(.nbt)</option>
+                    <option value="schem_java">Java · WorldEdit (.schem)</option>
                     <option value="mcworld" data-i18n="6b28">指令音乐-基岩版存档(.mcworld)</option>
                     <option value="rs_structure_be" data-i18n="3ced">红石音乐-基岩版结构文件(.mcstructure)</option>
                     <option value="rs_structure_java" data-i18n="cba0">红石音乐-Java版结构文件(.nbt)</option>
+                    <option value="rs_schem_java">Java · Redstone · WorldEdit (.schem)</option>
                     <option value="rs_mcworld" data-i18n="5dd3">红石音乐-基岩版存档(.mcworld)</option>
                     <option value="cbnd" data-i18n="1685">CBND序列(.cbnd)</option>
                     <option value="nbs" data-i18n="f386">NBS工程文件(.nbs)</option>
@@ -670,6 +672,7 @@
                     <span class="wiz-label">03</span>
                     <span class="seg" id="wizL3Java">
                         <button type="button" data-wiz="structure" data-i18n="a64f">结构 (.nbt)</button>
+                        <button type="button" data-wiz="schem" data-i18n-title="schemHint">WorldEdit (.schem)</button>
                     </span>
                     <span class="seg" id="wizL3Bedrock">
                         <button type="button" data-wiz="world" data-i18n="9e25">存档 (.mcworld)</button>
@@ -2492,7 +2495,7 @@ function initShareUi(){
                 return;
             }
             const file=currentFile;
-            const link=buildShareLink(currentSongId);
+            const link=buildShareLink(currentSongId,wizShareOptions());
             const markCopied=function(){
                 btn.classList.add('copied');
                 btn.textContent=t("3887");
@@ -2807,12 +2810,30 @@ const WIZ={kind:'',edition:'',form:'',layout:''};
 function wizTypeValue(){
     if(WIZ.kind==='cbnd'||WIZ.kind==='nbs'||WIZ.kind==='wav'||WIZ.kind==='text')return WIZ.kind;
     if(!WIZ.kind||!WIZ.edition||!WIZ.form)return '';
+    if(WIZ.form==='schem'){
+        if(WIZ.edition!=='java'||(WIZ.kind==='cmd'&&!WIZ.layout))return '';
+        return WIZ.kind==='rs'?'rs_schem_java':'schem_java';
+    }
     const ed=WIZ.edition==='java'?'java':'be';
     if(WIZ.kind==='cmd'){
         if(!WIZ.layout)return '';
         return WIZ.form==='world'?'mcworld':'structure_'+ed;
     }
     return WIZ.form==='world'?'rs_mcworld':'rs_structure_'+ed;
+}
+function wizShareOptions(){
+    if(WIZ.edition!=='java'||WIZ.form!=='schem')return {};
+    const params={plat:'java',structureFormat:'schem'};
+    if(WIZ.kind==='rs'){
+        params.buildMode='rs';
+        // Links open in Studio, where automatic span (not Classic's fixed 64) is the default.
+        const defaults={rsStyle:'default',rsRowLen:'auto',rsNotesPerRow:'20',rsSupportBlock:''};
+        for(const [key,value] of Object.entries(defaults)){
+            const field=document.getElementById(key).value.trim();
+            if(field!==value)params[key]=field;
+        }
+    }else if(WIZ.layout&&WIZ.layout!=='default')params.cmdLayout=WIZ.layout;
+    return params;
 }
 function wizRender(){
     const kind=WIZ.kind;
@@ -2890,6 +2911,7 @@ function wizSetFromType(type){
     WIZ.kind='';WIZ.edition='';WIZ.form='';WIZ.layout='';
     if(type==='cbnd'||type==='nbs'||type==='wav'||type==='text'){WIZ.kind=type;}
     else if(type==='structure_be'||type==='structure_java'){WIZ.kind='cmd';WIZ.edition=type==='structure_java'?'java':'bedrock';WIZ.form='structure';}
+    else if(type==='schem_java'||type==='rs_schem_java'){WIZ.kind=type==='schem_java'?'cmd':'rs';WIZ.edition='java';WIZ.form='schem';}
     else if(type==='mcworld'){WIZ.kind='cmd';WIZ.edition='bedrock';WIZ.form='world';}
     else if(type==='rs_structure_be'||type==='rs_structure_java'){WIZ.kind='rs';WIZ.edition=type==='rs_structure_java'?'java':'bedrock';WIZ.form='structure';}
     else if(type==='rs_mcworld'){WIZ.kind='rs';WIZ.edition='bedrock';WIZ.form='world';}
@@ -2911,10 +2933,12 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
             case 'wav':await doExportWAV();break;
             case 'structure_be':await exportBedrockNBTStructure();break;
             case 'structure_java':await exportJavaNBTStructure();break;
+            case 'schem_java':await exportJavaNBTStructure(true);break;
             case 'mcworld':await exportMcWorld();break;
             case 'text':doExportText();break;
             case 'rs_structure_be':await doExportRedstone('bedrock_structure');break;
             case 'rs_structure_java':await doExportRedstone('java_structure');break;
+            case 'rs_schem_java':await doExportRedstone('java_schem');break;
             case 'rs_mcworld':await doExportRedstone('bedrock_world');break;
         }
     }catch(e){

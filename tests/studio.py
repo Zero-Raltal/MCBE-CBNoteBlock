@@ -41,6 +41,11 @@ def offline_page(browser, filename, errors, api=None, **options):
                 '/app/src/library-client.js',
                 '/app/src/submission.js',
                 '/app/src/share.js',
+                '/app/src/visual-quality.js',
+                '/app/src/scene-camera.js',
+                '/app/src/scene-lod.js',
+                '/app/src/scene-render.js',
+                '/app/src/scene-view.js',
         }:
             route.fulfill(path=ROOT / url.path.removeprefix('/app/'), content_type='text/javascript')
         elif api and url.hostname == 'api.c.zero0.asia':
@@ -524,6 +529,7 @@ def open_model(browser, filename, fallback, init=None):
         };
     }""")
     drop(page, 'mapping.mid', two_instruments())
+    page.click('#tab3d')
     page.wait_for_selector('#scene')
     page.select_option('#camera', 'top')
     page.wait_for_function('window.drawn?.frame.normal[1]===1 && pointAt("chain",1)')
@@ -549,18 +555,23 @@ def check_zero_tick(browser, filename, fallback):
             starts.push(previewCurrentTick);
         };
     """)
-    # Pick the first command block while decoding. Its delayed handler must leave Stop available.
+    # Inspecting a command must not seek or invalidate a pending audio start.
     page.click('#playBtn')
     page.click('#progressBar')
     assert page.evaluate('previewCurrentTick>0')
     pos = page.evaluate("pointAt('chain',0)")
     page.mouse.click(pos['x'], pos['y'])
-    page.wait_for_function("previewCurrentTick===0 && pointAt('chain',0)?.lit")
+    page.wait_for_selector('#blockTip.pinned pre')
+    assert page.evaluate('previewCurrentTick>0') and not page.query_selector('#blockTip .tip-seek')
+    page.click('#blockTip button.link')
+    page.focus('#progressBar')
+    page.keyboard.press('Home')
+    page.wait_for_function('previewCurrentTick===0')
     assert page.get_attribute('#playBtn', 'aria-busy') == 'true' and page.is_disabled('#playBtn')
     assert page.is_enabled('#stopBtn')
     page.click('#stopBtn')
     page.wait_for_function('!drawn.active.size')
-    # Stop can also win the race with the 240 ms single-click / double-click delay.
+    # Stop must also cancel pending playback with a block inspector pinned.
     page.click('#playBtn')
     page.click('#progressBar')
     assert page.evaluate('previewCurrentTick>0')
@@ -611,7 +622,9 @@ def check_zero_tick(browser, filename, fallback):
 
     pause_on(0, 0)
     drop(page, 'mapping.mid', pulses(3))
-    page.wait_for_function('currentNotes.length===3 && drawn.geo!==oldGeometry && !drawn.active.size')
+    page.wait_for_function('currentNotes.length===3')
+    page.click('#tab3d')
+    page.wait_for_function('drawn.geo!==oldGeometry && !drawn.active.size')
     assert page.evaluate('!isPlaying && previewCurrentTick===0') and page.is_disabled('#stopBtn')
     assert not errors, errors
     page.close()
@@ -626,13 +639,22 @@ def check_model_snapshot(browser, filename, fallback):
         page.mouse.move(pos['x'], pos['y'])
         page.wait_for_selector('#blockTip')
         tip = page.inner_text('#blockTip')
-        assert 'Tick 11' in tip, tip
+        if kind == 'chain':
+            assert '#' + str(n + 1) in tip, tip
+        else:
+            assert 'Tick ' + str(page.evaluate('previewNotes.at(-1).tick')) in tip, tip
         return pos
 
     def locate(kind, n):
         pos = inspect(kind, n)
         page.mouse.click(pos['x'], pos['y'])
-        page.wait_for_function('args=>previewCurrentTick===11 && pointAt(...args)?.lit', arg=[kind, n])
+        page.wait_for_selector('#blockTip.pinned')
+        if kind == 'chain':
+            assert page.inner_text('#blockTip pre') and not page.query_selector('#blockTip .tip-seek')
+        page.click('#blockTip button.link')
+        # A stale snapshot has no seek button. Use the transport clock, not its block index.
+        page.evaluate('seekToTick(previewNotes.at(-1).tick)')
+        page.wait_for_function('args=>previewCurrentTick===previewNotes.at(-1).tick && pointAt(...args)?.lit', arg=[kind, n])
         page.click('#displayMenu summary')
         page.check('#follow')
         page.keyboard.press('Escape')
@@ -653,7 +675,7 @@ def check_model_snapshot(browser, filename, fallback):
         drop(page, 'replacement.mid', pulses(12))
         page.wait_for_function("s=>document.querySelector('.toast.t-error')?.textContent.includes(s)", arg=stage)
         assert page.is_visible('#refreshModel') and page.is_disabled('#snapshot') and page.is_checked('#follow')
-        assert page.evaluate("originalFileName==='mapping' && previewCurrentTick===11 && drawn.geo===oldGeometry")
+        assert page.evaluate("originalFileName==='mapping' && previewCurrentTick===previewNotes.at(-1).tick && drawn.geo===oldGeometry")
         assert inspect(kind, index)['lit']
         page.evaluate("document.getElementById('toastStack').replaceChildren()")
 

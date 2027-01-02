@@ -35,10 +35,10 @@ To explore an example without a score, select **Commands** or **Redstone**, clic
 - **Velocity support** – optionally keep MIDI velocities by grouping notes into volume tiers (increases command block count).
 - **Live preview** – built-in Web Audio synth, adjustable playback speed, click/drag the progress bar to seek.
 - **3D view** – inspect the build in orthographic, top or perspective view, reveal lower layers, follow playback and save PNG snapshots.
-- **Waterfall visualizer** – animated note view with playhead highlight; drops into a low-power mode on frame loss (click the canvas to resume).
+- **Waterfall visualizer** – animated note view with playhead highlight; Studio can simplify effects during sustained stutter and restore them automatically.
 - **Manual import** – copy commands in order from a dedicated results tab, useful for placing command blocks on mobile.
 - **CBND format** – export a bit-packed `.cbnd` sequence and import it back later; much smaller files.
-- **Structure export** – Java `.nbt` and Bedrock `.mcstructure`, loadable directly with a structure block.
+- **Structure export** – Java `.nbt` and Bedrock `.mcstructure`, loadable directly with a structure block. Java also supports `.schem` for WorldEdit.
 - **Bedrock world export** – `.mcworld` with the command block array already built in.
 - **Redstone music export** – encodes timing into **repeater delay lines** instead of command blocks; same three output formats.
 - **NBS / WAV export** – round-trip back to `.nbs`, or offline-render a `.wav` with the built-in instrument samples.
@@ -69,10 +69,10 @@ The [upstream demo](https://zero-raltal.github.io/MCBE-CBNoteBlock/) may differ 
 | Export | Output | Notes |
 | --- | --- | --- |
 | Command music · Bedrock structure | `.mcstructure` | Command block array, load with a structure block |
-| Command music · Java structure | `.nbt` | Java structure file |
+| Command music · Java structure | `.nbt` / `.schem` | Vanilla structure blocks / WorldEdit, including commands, facing and automatic activation |
 | Command music · Bedrock world | `.mcworld` | Open the world and the array is already built |
 | Redstone music · Bedrock structure | `.mcstructure` | Repeater delay line circuit, no command blocks |
-| Redstone music · Java structure | `.nbt` | Same, Java block states |
+| Redstone music · Java structure | `.nbt` / `.schem` | Note pitches, instruments, repeater delays and signs |
 | Redstone music · Bedrock world | `.mcworld` | Same, ready to open and listen |
 | CBND sequence | `.cbnd` | Bit-packed, re-importable |
 | NBS project | `.nbs` | Back into Note Block Studio |
@@ -83,6 +83,16 @@ The [upstream demo](https://zero-raltal.github.io/MCBE-CBNoteBlock/) may differ 
 ---
 
 ## Usage
+
+### Import a Java build with WorldEdit
+
+Select **Commands** or **Redstone** → **Java** → **WorldEdit (.schem)**. Both Studio and Classic export [Sponge Schematic v2](https://github.com/SpongePowered/Schematic-Specification/blob/master/versions/schematic-2.md) offline using Java 1.19.2 block data. For a vanilla structure block, keep `.nbt` instead.
+
+1. Put the file in WorldEdit's `schematics` folder, e.g. `demo.schem` for commands or `demo_redstone.schem` for redstone.
+2. In a clear area with editing permissions, use `//schem load demo` (or `//schem load demo_redstone`), then `//paste -a`. The `-a` flag skips air, so existing obstacles stay in place.
+3. For command music, create and initialize the scoreboard objective as shown in the app. Servers must enable command blocks.
+
+Each side is limited to 65,535 blocks. The browser exporter allows a bounding volume of 67,108,864 cells including air. If necessary, use the compact layout, adjust redstone row span or shorten the score. World height and server limits still apply.
 
 ### 1. Open a score
 
@@ -117,18 +127,24 @@ See [implementation notes and validation (Chinese)](docs/mini-world.md).
 
 ### 3. Inspect the build and listen
 
-Use the playback bar to play, pause or return to the beginning. Open **…** to advance by one tick with `+1t`, enter a tick or jump to the next note, previous note or a time marker. Drag the playhead or click a note block or chain command block with a tick in its tooltip to seek. Enable **Follow playback** under **View** to move the camera to the active notes. Manual rotation, zoom or pan exits follow mode.
+Use the playback bar to play, pause or return to the beginning. Open **…** to advance by one tick with `+1t`, enter a tick or jump to the next note, previous note or a time marker. Drag the playhead or use the seek button in a note block’s details. Enable **Follow playback** under **View** to move the camera to the active notes. Manual rotation, zoom or pan exits follow mode.
 
 | Action | Controls |
 | --- | --- |
 | Orbit, pan, zoom | Drag to orbit, right-drag or Shift-drag to pan, scroll to zoom. On touchscreens, use two fingers to pan and pinch |
-| Focus or fit | Double-click a block to focus. Press `F` or click the fit button to reset |
+| Perspective camera | Scroll to move the camera along the cursor ray. Right-drag to move across the view. |
+| Ortho and Perspective | Focus the canvas. `W` / `S` move forward and back horizontally, regardless of pitch. `A` / `D` strafe, Space rises and `Shift` descends |
+| Focus or reset | Double-click a block to focus. Press `F` or click **Reset** to restore the initial view |
 | Inspect | Hover for block type, relative position and available pitch, delay or tick data |
 | Read command direction | Arrows point along the chain. A solid dot points out of the face, a ring points into it |
 | See inside | Open **View** at the top right to increase **Layer separation**, hide supports or limit the visible height. Above 512 layers, enter the highest visible Y value or clear the field for all layers |
-| Keyboard | Focus the canvas and press Space to play or pause. Use arrow keys to orbit, Shift with arrows to pan and `+` / `-` to zoom. On the timeline, Left and Right seek about one second. Home and End jump to the first and last ticks |
+| Keyboard | In top view, focus the canvas and press Space to play or pause. Use arrow keys to orbit, Shift with arrows to pan and `+` / `-` to zoom. On the timeline, Left and Right seek about one second. Home and End jump to the first and last ticks |
 
-The ground, grid, lighting, axes, layer spacing and visibility controls help you inspect the model. Snapshots capture the visible scene. Structure exports include the complete layout.
+Only world previews use the ground setting, with grass above and dirt below. Structure and `.schem` previews skip the ground but still offer an optional grid. Layer spacing and visibility never crop exports. If a large preview pauses, select **Continue rendering** to try the current layout. If it still exceeds the safety limit, shorten the score or choose a more compact layout.
+
+Distant digits soften and fade as they shrink. Small projections use simpler circuit parts and merge adjacent solid blocks of the same color. Moving closer restores detail. Picking and exports still use the original blocks.
+
+**Preferences → Adjust visual quality automatically** is on by default. Sustained stutter reduces the rendering resolution and refresh rate first, then disables shadows and simplifies waterfall effects if necessary. Quality returns in stages after performance stabilizes. The preference stays in this browser and does not affect notes, playback speed, snapshot quality or exports.
 
 #### 3D preview textures
 

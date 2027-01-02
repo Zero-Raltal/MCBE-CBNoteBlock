@@ -81,7 +81,6 @@ function preloadAllSamples(){
 function retryAudioSamples(){
     return sampleLoadPromise||(sampleStatus==='ready'?Promise.resolve(getAudioSampleState()):beginAudioSampleLoad());
 }
-async function loadSample(soundName){return sampleBuffers[soundName]||null;}
 let previewContext=null,previewNotes=[],previewSongLength=0,previewCurrentTick=0,previewHarpOnly=false,previewVolume=1,previewSpeed=1.0,activeSources=[],isPlaying=false,cachedOctaveShift=0;
 // A paused first tick still owns its selection, even though its position is zero.
 let previewPaused=false;
@@ -180,12 +179,11 @@ function prepareAudioPlayback(){
     void resumePreviewAudio(ctx);
     return false;
 }
-async function playNoteSynthesizer(note){
-    const notes=currentNotes;
+function playNoteSynthesizer(note,when){
     const {soundName,playbackRate,gain:noteGain}=previewNoteParams(note,cachedOctaveShift,previewHarpOnly);
     const volume=previewVolume*noteGain;
-    const buffer=await loadSample(soundName);
-    if(!buffer||notes!==currentNotes)return;
+    const buffer=sampleBuffers[soundName];
+    if(!buffer)return;
     const ctx=ensureAudioChain();
     if(!ctx)return;
     const now=ctx.currentTime;
@@ -196,32 +194,63 @@ async function playNoteSynthesizer(note){
     gain.gain.value=volume;
     source.connect(gain);
     gain.connect(masterGain);
-    source.start(now);
+    source.start(when??now);
+    if(when>now)pendingAudio.set(source,when);
     activeSources.push(source);
-    source.onended=()=>{const idx=activeSources.indexOf(source);if(idx>-1)activeSources.splice(idx,1);};
+    source.onended=()=>{
+        pendingAudio.delete(source);
+        const idx=activeSources.indexOf(source);
+        if(idx!==-1)activeSources.splice(idx,1);
+    };
+}
+// Studio 提前向音频线程提交一小段音符。显示刻仍由原来的时钟推进，不提前点亮方块。
+const pendingAudio=new Map();
+let audioThrough=-1,audioOrigin=0;
+function cancelScheduledAudio(){
+    for(const [source,when] of pendingAudio){
+        if(when>previewContext.currentTime)source.stop();
+    }
+    pendingAudio.clear();audioThrough=-1;
+}
+function scheduleAudioWindow(tick){
+    const ctx=previewContext;
+    if(!ctx||ctx.state!=='running')return;
+    const duration=previewTimePerTick/previewSpeed;
+    if(!(duration>0))return;
+    const now=ctx.currentTime;
+    if(audioThrough<0){
+        audioOrigin=now+(playbackStartTime-performance.now())/1000;
+        audioThrough=tick-1;
+    }
+    for(const [source,when] of pendingAudio)if(when<=now)pendingAudio.delete(source);
+    // 返回后台标签时不追播数分钟的过期音符；普通主线程尖峰由已排队的音符覆盖。
+    const ahead=visualQuality.level?180:115;
+    const end=Math.min(previewSongLength-1,tick+Math.min(128,Math.floor(ahead/duration)));
+    const start=Math.max(audioThrough+1,tick-Math.min(32,Math.floor(150/duration)));
+    for(let i=start;i<=end;i++){
+        const notes=previewNotesByTick.get(i);
+        if(!notes)continue;
+        const when=Math.max(now,audioOrigin+i*duration/1000);
+        for(const note of notes)playNoteSynthesizer(note,when);
+    }
+    audioThrough=Math.max(audioThrough,end);
 }
 function playNoteAtTick(tick){
-    const arr=previewNotesByTick.get(tick);
-    if(arr){for(let i=0;i<arr.length;i++)playNoteSynthesizer(arr[i]);}
+    if(typeof visualQuality!=='undefined')scheduleAudioWindow(tick);
+    else{
+        const notes=previewNotesByTick.get(tick);
+        if(notes)for(const note of notes)playNoteSynthesizer(note);
+    }
     highlightPlayingCommand(tick);
 }
 function highlightPlayingCommand(tick){
-    if(lowPerformanceMode){
-        if(window._lastHighlighted){
-            for(const idx of window._lastHighlighted){
-                const el=document.getElementById(`cmd-block-${idx}`);
-                if(el)el.classList.remove('playing');
-            }
-            window._lastHighlighted=null;
-        }
-        return;
-    }
     if(window._lastHighlighted){
         for(const idx of window._lastHighlighted){
             const el=document.getElementById(`cmd-block-${idx}`);
             if(el)el.classList.remove('playing');
         }
     }
+    if(typeof lowPerformanceMode!=='undefined'&&lowPerformanceMode){window._lastHighlighted=null;return;}
     const idxs=chainCmdByTick.get(tick);
     if(idxs&&idxs.length){
         for(const idx of idxs){
@@ -238,12 +267,17 @@ function performTick(){
     const realTickFloat=(performance.now()-playbackStartTime)/tickDuration;
     const realTickInt=Math.floor(realTickFloat);
     let nextTick=previewCurrentTick+1;
-    if(realTickInt>nextTick){if(dropStatEnabled)dropStatAccum+=(realTickInt-nextTick);nextTick=realTickInt;}
+    const studioAudio=typeof visualQuality!=='undefined';
+    if(studioAudio&&(realTickFloat-nextTick)*tickDuration>24)visualQuality.audioLate();
+    if(realTickInt>nextTick){
+        if(!studioAudio&&dropStatEnabled)dropStatAccum+=realTickInt-nextTick;
+        nextTick=realTickInt;
+    }
     if(nextTick>previewSongLength)nextTick=previewSongLength;
     previewCurrentTick=nextTick;
-    updateProgressVisual(previewCurrentTick);
     if(previewCurrentTick<previewSongLength)playNoteAtTick(previewCurrentTick);
-    if(dropStatEnabled){
+    updateProgressVisual(previewCurrentTick);
+    if(!studioAudio&&dropStatEnabled){
         const now=performance.now();
         if(dropStatLastCheck===0)dropStatLastCheck=now;
         else if(now-dropStatLastCheck>=LOW_PERF_CHECK_INTERVAL){
@@ -265,6 +299,7 @@ function previewLoopActive(){
 function resumePreviewLoopAtEnd(){
     if(!previewLoopActive())return false;
     const start=previewLoopStart??currentLoop.startTick,tickDuration=previewTimePerTick/previewSpeed;
+    cancelScheduledAudio();
     previewCurrentTick=start;
     playbackStartTime=performance.now()-start*tickDuration;
     updateProgressVisual(start);
@@ -288,6 +323,7 @@ function pausePreviewClock(){
     return true;
 }
 function stopPreviewClean(){
+    cancelScheduledAudio();
     isPlaying=false;
     previewPaused=false;
     if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}

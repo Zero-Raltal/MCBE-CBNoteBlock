@@ -99,11 +99,88 @@ function buildScoreboardDat(objectiveName){
     return new Uint8Array(out);
 }
 
+// Sponge Schematic v2: https://github.com/SpongePowered/Schematic-Specification/blob/master/versions/schematic-2.md
+// Use 1.19.2 for both layouts: note-block states and the pre-1.20 Text1..4 sign schema.
+function spongeSchematic(size,placeBlocks){
+    const [width,height,length]=size,volume=width*height*length;
+    // BlockData is dense even for sparse builds. Bound the browser's working set before allocation.
+    const limit=()=>new RangeError(t('schemLimit'));
+    if(size.some(n=>!Number.isInteger(n)||n<1||n>65535)||volume>64*1024*1024)throw limit();
+    const states=new Uint16Array(volume),palette=new Map([['minecraft:air',0]]);
+    const parts=[];
+    let entities=[],count=0,byteCount=volume;
+    function flush(){parts.push(Uint8Array.from(entities));entities=[];}
+    function place({x,y,z},name,props,nbt){
+        if(!(x>=0&&x<width&&y>=0&&y<height&&z>=0&&z<length))throw limit();
+        const keys=Object.keys(props).sort();
+        const state=keys.length?name+'['+keys.map(k=>k+'='+props[k]).join(',')+']':name;
+        if(!palette.has(state))palette.set(state,palette.size);
+        const index=palette.get(state),pos=x+width*(z+length*y);
+        // The available command and redstone states fit in a 16-bit index.
+        if(index>65535)throw limit();
+        const extra=n=>(n>=128?1:0)+(n>=16384?1:0);
+        byteCount+=extra(index)-extra(states[pos]);
+        states[pos]=index;
+        if(!nbt?.length)return;
+        // Sponge v2 puts the payload beside Pos and Id, not in a nested Data compound.
+        nbPutTag(entities,NBT_TYPE.IntArray,'Pos',[x,y,z]);
+        for(const tag of nbt){
+            let value=tag.value;
+            // Preserve supplementary characters in JSON sign text for Java's modified UTF-8 reader.
+            if(tag.type===NBT_TYPE.String&&tag.name.startsWith('Text')){
+                value=value.replace(/[\ud800-\udfff]/g,c=>'\\u'+c.charCodeAt(0).toString(16));
+            }
+            if(tag.type===NBT_TYPE.String&&NBT_ENCODER.encode(value).length>65535)throw limit();
+            nbPutTag(entities,tag.type,tag.name==='id'?'Id':tag.name,value);
+        }
+        entities.push(NBT_TYPE.End);count++;
+        if(entities.length>=262144)flush();
+    }
+    placeBlocks(place);
+    if(entities.length)flush();
+    const data=new Uint8Array(byteCount);
+    let p=0;
+    for(let n of states){
+        while(n>=128){data[p++]=(n&127)|128;n>>>=7;}
+        data[p++]=n;
+    }
+    const header=[NBT_TYPE.Compound];nbPutString(header,'Schematic');
+    nbPutTag(header,NBT_TYPE.Int,'Version',2);
+    nbPutTag(header,NBT_TYPE.Int,'DataVersion',3120);
+    nbPutTag(header,NBT_TYPE.Short,'Width',width);
+    nbPutTag(header,NBT_TYPE.Short,'Height',height);
+    nbPutTag(header,NBT_TYPE.Short,'Length',length);
+    nbPutTag(header,NBT_TYPE.IntArray,'Offset',[0,0,0]);
+    nbPutTag(header,NBT_TYPE.Int,'PaletteMax',palette.size);
+    nbPutTag(header,NBT_TYPE.Compound,'Palette',Array.from(palette,([name,value])=>({name,type:NBT_TYPE.Int,value})));
+    header.push(NBT_TYPE.ByteArray);nbPutString(header,'BlockData');nbPutInt(header,data.length);
+    const list=[NBT_TYPE.List];nbPutString(list,'BlockEntities');list.push(NBT_TYPE.Compound);nbPutInt(list,count);
+    // Keep the dense byte array and command batches out of the JS number array used for the header.
+    return new Blob([Uint8Array.from(header),data,Uint8Array.from(list),...parts,Uint8Array.of(NBT_TYPE.End)]);
+}
+async function downloadSchematic(type,size,placeBlocks){
+    if(typeof CompressionStream==='undefined')throw new Error(t('5a62'));
+    const filename=exportFileNameFor(type),nbt=spongeSchematic(size,placeBlocks);
+    const compressed=nbt.stream().pipeThrough(new CompressionStream('gzip'));
+    downloadBlobBytes(await new Response(compressed).blob(),filename);
+}
 // Java / Bedrock 结构
-async function exportJavaNBTStructure(){
+async function exportJavaNBTStructure(schematic=false){
     const data=getExportData('java');
     if(!data.chainCmds.length){showToast(t("5a0f"),'warn');return;}
     const {size,total,blockAt}=buildCommandLayout(data,{layout:currentBlockLayout()});
+    if(schematic)return downloadSchematic('schem_java',size,place=>{
+        for(let i=0;i<total;i++){
+            const b=blockAt(i);
+            place(b,b.blockName,{facing:b.facing,conditional:'false'},[
+                {name:'Id',type:NBT_TYPE.String,value:'minecraft:command_block'},
+                {name:'Command',type:NBT_TYPE.String,value:b.cmd},
+                {name:'auto',type:NBT_TYPE.Byte,value:b.auto},
+                {name:'conditionMet',type:NBT_TYPE.Byte,value:0},
+                {name:'powered',type:NBT_TYPE.Byte,value:0}
+            ]);
+        }
+    });
     const paletteMap=new Map();
     const palette=[{Name:'minecraft:air'}];
     function getStateIdx(name,props){
@@ -1325,7 +1402,14 @@ async function doExportRedstone(kind){
     var s=L.stats;
     var warn=checkRedstoneFeasibility(L);
     if(warn&&!confirm(warn+'\n\n'+t("97f1")))return;
-    if(kind==='java_structure'){
+    if(kind==='java_schem'){
+        return downloadSchematic('rs_schem_java',L.size,place=>{
+            for(const b of L.blocks){
+                const {name,props}=rsJavaBlock(b);
+                place(b,name,props,rsJavaBlockNbt(b));
+            }
+        });
+    }else if(kind==='java_structure'){
         var root=rsJavaStructureNBT(L.size,L.blocks);
         var gz=await gzipBytes(serializeNBTCompound(root));
         downloadBlobBytes(gz,javaNbtFileName());

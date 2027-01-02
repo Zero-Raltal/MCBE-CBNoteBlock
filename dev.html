@@ -300,6 +300,7 @@
         #paramBox{padding-bottom:16px}
         .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
         .two-col>div:only-child,.two-col>div[hidden]+div{grid-column:1/-1}
+        #gameOptions>.two-col:has(#targetPlatform [value=java]:checked){grid-template-columns:minmax(0,1fr) minmax(152px,1fr)}
         .inline{gap:8px}
         .inline select{flex:1}
         #paramBox label:not(.check),.field>span,.popover-body label{
@@ -485,6 +486,8 @@
         #textureWarning:not([hidden]){display:flex;align-items:center;gap:12px}
         #retryVisibleTextures{flex:none;padding:6px 10px}
         #modelView:has(#renderMessage:not([hidden])) #textureWarning{display:none}
+        .reduce-effects :is(.toast,#sceneInfo,.mode-switch button,.transport button){transition:none}
+        #continueRender{display:block;margin:9px auto 0;text-decoration:underline;text-underline-offset:3px;min-height:36px}
         #renderMessage{position:absolute;top:50%;left:calc(50% + var(--left) / 2);transform:translate(-50%,-50%);
             width:max-content;max-width:min(430px,calc(100% - var(--left) - 30px));text-align:center;padding:18px 22px}
         #homeFeed,.ann-scroll{min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
@@ -1308,6 +1311,7 @@
                             <label for="structureFormat" data-i18n="format"></label>
                             <select id="structureFormat">
                                 <option value="structure" data-i18n="structureFile"></option>
+                                <option value="schem" hidden disabled>WorldEdit (.schem)</option>
                                 <option value="world" data-i18n="worldFile" selected></option>
                                 <option value="text" data-i18n="commandText"></option>
                             </select>
@@ -1591,7 +1595,10 @@
                     <span id="textureWarningText" role="status"></span>
                     <button type="button" id="retryVisibleTextures" data-i18n="retry"></button>
                 </div>
-                <div id="renderMessage" class="panel" role="status" hidden></div>
+                <div id="renderMessage" class="panel" hidden>
+                    <span id="renderStatus" role="status"></span>
+                    <button type="button" id="continueRender" class="link" data-i18n="continueRender" hidden></button>
+                </div>
             </section>
             <section id="waterfallWrapper" role="tabpanel" aria-labelledby="tabNotes" class="panel" hidden>
                 <div id="miniScopeNote" hidden></div>
@@ -1680,6 +1687,8 @@
             <option value="tick">Tick</option>
         </select>
     </div>
+    <label class="check"><input id="autoQuality" type="checkbox" checked aria-describedby="qualityHint"><span data-i18n="autoQuality"></span></label>
+    <p id="qualityHint" class="hint" data-i18n="qualityHint"></p>
     <details id="advancedPane">
         <summary data-i18n="settingsFile"></summary>
         <div class="inline">
@@ -1841,9 +1850,17 @@
 <script src="src/library-client.js"></script>
 <script src="src/submission.js"></script>
 <script src="src/share.js"></script>
+<script src="src/visual-quality.js"></script>
+<script src="src/scene-camera.js"></script>
+<script src="src/scene-lod.js"></script>
+<script src="src/scene-render.js"></script>
+<script src="src/scene-view.js"></script>
 <script>// A 全局状态与图标
 // A.1 文件与播放状态
 let studio=null;
+const visualQuality=createVisualQuality(()=>{
+    requestWaterfallDraw();studio?.repaint();
+});
 let previewTimePerTick=50,previewTimer=null,playbackStartTime=0,dragTargetTick=0,isDraggingProgress=false,importSeq=0,importCopiedSet=new Set(),importCanvas=null,importCtx=null,importFlashUntil=0;
 let elProgressFill=null,elTickDisplay=null;
 let shareBtnTimer=null,pendingShareSong=null,shareParamsImported=false;
@@ -1945,7 +1962,7 @@ const STUDIO_WORDS={
     allNews:['All announcements','全部公告','全部公告','すべて見る'],
     retry:['Retry','重新加载','重新載入','再読み込み'],
     newsUnavailable:['Unable to load announcements. You can still use local files.','暂时无法载入公告，可继续使用本地文件。','暫時無法載入公告，可繼續使用本機檔案。','お知らせを取得できません。ローカルファイルは引き続き利用できます。'],
-    fitShort:['Fit','适配','符合','全体'],
+    fitShort:['Reset','重置','重設','リセット'],
     photo:['Snapshot','截图','截圖','撮影'],
     displayShort:['View','显示','顯示','表示'],
     onlineTextures:['Load vanilla textures online','在线加载原版材质','線上載入原版材質','バニラのテクスチャを取得'],
@@ -2073,7 +2090,7 @@ const STUDIO_WORDS={
     snapshot:['Save a PNG','保存 PNG 截图','儲存 PNG 截圖','PNG で保存'],
     zoomIn:['Zoom in','放大','放大','拡大'],
     zoomOut:['Zoom out','缩小','縮小','縮小'],
-    fit:['Fit to view (F)','全览 (F)','顯示全貌 (F)','全体表示 (F)'],
+    fit:['Reset view (F)','重置视角 (F)','重設視角 (F)','視点をリセット (F)'],
     walkEnter:['Walk','漫游','漫遊','歩く'],
     walkExit:['Exit','退出','退出','戻る'],
     walkTitle:['Toggle first-person view','切换第一人称漫游','切換第一人稱漫遊','一人称視点を切り替え'],
@@ -2086,14 +2103,21 @@ const STUDIO_WORDS={
     flyTouchHelp:['Hold Up or Down · Double-tap Up to stop flying','长按升降 · 双击上升键退出飞行','長按升降 · 連按兩次上升鍵結束飛行','長押しで昇降 · 上昇を2回押して飛行解除'],
     walkJump:['Jump','跳跃','跳躍','ジャンプ'],
     walkUse:['Use','交互','互動','操作'],
+    isoGesture:['Drag to orbit · Right-drag to pan · Scroll to zoom · WASD move · Space / Shift up / down','左键旋转 · 右键平移 · 滚轮缩放 · WASD 平移 · 空格上升 · Shift 下降','左鍵旋轉 · 右鍵平移 · 滾輪縮放 · WASD 平移 · 空白鍵上升 · Shift 下降','ドラッグで回転 · 右ドラッグで平行移動 · ホイールで拡大縮小 · WASD 移動 · Space / Shift 上昇・下降'],
+    cameraGesture:['Drag to orbit · Right-drag to pan · Scroll to dolly · WASD move · Space / Shift up / down','左键旋转 · 右键平移 · 滚轮推拉 · WASD 平移 · 空格上升 · Shift 下降','左鍵旋轉 · 右鍵平移 · 滾輪推拉 · WASD 移動 · 空白鍵上升 · Shift 下降','ドラッグで回転 · 右ドラッグで平行移動 · ホイールで前後移動 · WASD 移動 · Space / Shift 上昇・下降'],
     gesture:['Drag to orbit · Right-drag to pan · Scroll to zoom · Double-click to focus','左键旋转 · 右键平移 · 滚轮缩放 · 双击聚焦','拖曳旋轉　右鍵平移　滾輪縮放　按兩下聚焦','ドラッグで回転　右ドラッグで移動　ホイールでズーム　ダブルクリックで注視'],
     timeline:['Seek','播放进度','播放進度','再生位置'],
+    autoQuality:['Adjust visual quality automatically','自动调整画质','自動調整畫質','画質を自動調整'],
+    qualityHint:['If playback or rendering stutters, reduce 3D and waterfall effects temporarily to prioritize audio.','卡顿时暂时简化 3D 和瀑布图效果，优先保证播放流畅。稳定后恢复原画质。','卡頓時暫時簡化 3D 和瀑布圖效果，優先確保播放順暢。穩定後恢復原畫質。','負荷が高いときは音声を優先し、3D と音符表示の画質を一時的に下げます。安定すると元に戻ります。'],
     progressUnit:['Progress unit','播放进度单位','播放進度單位','再生位置の単位'],
     clockTime:['Time','时间','時間','時間'],
     resetSpeed:['Reset speed','重置播放速度','重設播放速度','速度をリセット'],
     sample:['Example layout','示例结构','範例結構','構造サンプル'],
     blocks:['{n} blocks','{n} 个方块','{n} 個方塊','{n} ブロック'],
     shown:['{n} of {total} blocks','显示 {n} / {total} 个方块','顯示 {n} / {total} 個方塊','{n} / {total} ブロック'],
+    continueRender:['Continue rendering','继续渲染','繼續算繪','描画を続ける'],
+    renderingLarge:['Preparing the 3D preview…','正在生成 3D 预览…','正在產生 3D 預覽…','3D プレビューを準備中…'],
+    previewTooLarge:['Too large to preview safely. Try a shorter score or a more compact layout.','结构过大，无法安全预览。请缩短曲谱或尝试更紧凑的布局。','結構過大，無法安全預覽。請縮短樂譜或改用緊湊佈局。','構造が大きすぎます。曲を短くするか、より小さな配置にしてください。'],
     previewLimit:['Large score. Automatic 3D preview is paused. The waterfall and exports are still available.','曲谱规模较大，自动 3D 预览已暂停。仍可使用瀑布图和导出。','樂譜較大，已暫停自動 3D 預覽。仍可使用瀑布圖及匯出。','大きな楽譜のため 3D プレビューを停止しました。音符表示と書き出しは利用できます。'],
     noModel:['No visible blocks. Change the layer or enable support blocks.','当前没有可见方块，请调整层级或打开支撑方块。','目前沒有可見方塊，請調整層級或開啟支撐方塊。','表示可能なブロックがありません。レイヤーや支持ブロックを変更してください。'],
     failed3d:['Unable to draw the structure. Try the waterfall view.','无法绘制结构，可切换到瀑布图。','無法繪製結構，可切換到瀑布圖。','構造を描画できません。音符表示をお試しください。'],
@@ -2472,6 +2496,7 @@ function seekToTick(newTick){
     if(newTick<0)newTick=0;
     if(newTick>previewSongLength)newTick=previewSongLength;
     const wasPlaying=isPlaying;
+    cancelScheduledAudio();
     if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
     previewCurrentTick=newTick;
     redstoneStartPulse=false;
@@ -2504,6 +2529,7 @@ function initProgressBar(){
         isDraggingProgress=true;
         document.body.classList.add('dragging');
         bar.classList.add('dragging');
+        cancelScheduledAudio();
         if(previewTimer){clearTimeout(previewTimer);previewTimer=null;}
         update(e);
     });
@@ -2550,7 +2576,7 @@ function startPreview(){
     syncPlaybackButtons();
     const tickDuration=previewTimePerTick/previewSpeed;
     playbackStartTime=performance.now()-previewCurrentTick*tickDuration;
-    if(dropStatEnabled){dropStatAccum=0;dropStatLastCheck=0;}
+    visualQuality.watch();
     playNoteAtTick(previewCurrentTick);
     scheduleNextTick();
     ensureWaterfallRunning();
@@ -2594,6 +2620,8 @@ function updateSpeed(){
         previewSpeed=newSpeed;
         const newTickDuration=previewTimePerTick/previewSpeed;
         playbackStartTime=performance.now()-fractionalTick*newTickDuration;
+        cancelScheduledAudio();
+        scheduleAudioWindow(previewCurrentTick+1);
         scheduleNextTick();
     }else previewSpeed=newSpeed;
 }
@@ -2963,9 +2991,6 @@ window.addEventListener('DOMContentLoaded',function(){
     });
     preloadAllSamples();
     initWaterfall(null,0);
-    document.getElementById('waterfallCanvas').addEventListener('click',function(){
-        if(lowPerformanceMode)exitLowPerformanceMode();
-    });
     loadPlaylist();
     initPlaylistEvents();
     initImportCanvas();
@@ -2988,9 +3013,12 @@ const waterfallInstruments=new Set();
 function getInstrumentColor(id){
     return WF_INSTRUMENT_COLORS[effectiveInstrument(id,previewHarpOnly)%WF_INSTRUMENT_COLORS.length]||'#888888';
 }
-let waterfallCtx=null,waterfallCanvas=null,waterfallWidth=0,waterfallHeight=WF_BASE_HEIGHT,waterfallRafId=null,waterfallAllNotes=[],waterfallWindowTicks=10,resizeObserver=null,waterfallMinKey=0,waterfallMaxKey=127,waterfallBuckets=new Map(),waterfallNeedsDraw=false,waterfallDisplayTick=null,lowPerformanceMode=false,dropStatEnabled=true,dropStatAccum=0,dropStatLastCheck=0;
-const LOW_PERF_DROP_THRESHOLD=5;
-const LOW_PERF_CHECK_INTERVAL=1000;
+let waterfallCtx=null,waterfallCanvas=null,waterfallWidth=0,waterfallHeight=WF_BASE_HEIGHT,waterfallRafId=null,waterfallAllNotes=[],waterfallWindowTicks=10,resizeObserver=null,waterfallMinKey=0,waterfallMaxKey=127,waterfallBuckets=new Map(),waterfallNeedsDraw=false,waterfallDisplayTick=null;
+let lastWaterfallFrame=0;
+function waterfallRatio(){
+    const native=window.devicePixelRatio||1;
+    return visualQuality.level?Math.min(native,visualQuality.profile.dpr):native;
+}
 // L.2 初始化瀑布图
 function initWaterfall(notes,songLength){
     const canvas=document.getElementById('waterfallCanvas');
@@ -3018,7 +3046,7 @@ function initWaterfall(notes,songLength){
         waterfallMinKey=minKey;
         waterfallMaxKey=maxKey;
     }else{waterfallMinKey=0;waterfallMaxKey=127;}
-    const dpr=window.devicePixelRatio||1;
+    const dpr=waterfallRatio();
     const rect=canvas.getBoundingClientRect();
     const displayWidth=rect.width||canvas.parentElement.clientWidth||600;
     canvas.width=displayWidth*dpr;
@@ -3057,7 +3085,6 @@ function getWfColors(){
 }
 function drawWaterfall(){
     if(!waterfallCanvas||!waterfallCanvas.clientWidth)return;
-    if(lowPerformanceMode){drawLowPerfMessage();return;}
     const ctx=waterfallCtx;
     const canvas=waterfallCanvas;
     if(!ctx||!canvas)return;
@@ -3089,7 +3116,9 @@ function drawWaterfall(){
     const displayTick=waterfallDisplayTick;
     const displayWidth=waterfallWidth;
     const displayHeight=waterfallHeight;
-    const dpr=window.devicePixelRatio||1;
+    const dpr=waterfallRatio();
+    if(canvas.width!==Math.floor(displayWidth*dpr))canvas.width=displayWidth*dpr;
+    if(canvas.height!==Math.floor(displayHeight*dpr))canvas.height=displayHeight*dpr;
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.scale(dpr,dpr);
@@ -3126,7 +3155,7 @@ function drawWaterfall(){
     const TOP_BUFFER_TICKS=3;
     // 按实际播放时间保留触底反馈，避免高画布或倍速播放时一帧跨过底线。
     const flashMs=120,msPerTick=previewTimePerTick/previewSpeed;
-    const flashing=isPlaying&&!isDraggingProgress&&msPerTick>0;
+    const flashing=visualQuality.level<2&&isPlaying&&!isDraggingProgress&&msPerTick>0;
     const flashes=new Map();
     const drawStart=Math.floor(displayTick-(flashing?flashMs/msPerTick:0));
     const drawEnd=Math.ceil(displayTick+windowTicks+TOP_BUFFER_TICKS);
@@ -3153,7 +3182,10 @@ function drawWaterfall(){
             const x=((key-minKey)/keyRange)*displayWidth;
             const clampedX=Math.max(0,Math.min(x,displayWidth));
             const drawX=clampedX-noteWidthBase/2;
-            if(notes.length===1){
+            if(visualQuality.level===2){
+                ctx.fillStyle=getInstrumentColor(notes[0].instrument);
+                ctx.fillRect(drawX,y,noteWidthBase,noteHeight);
+            }else if(notes.length===1){
                 const n=notes[0];
                 const color=getInstrumentColor(n.instrument);
                 const alpha=0.7+(n.velocity||80)/200;
@@ -3196,49 +3228,7 @@ function drawWaterfall(){
         ctx.restore();
     }
 }
-// L.4 低性能模式绘制
-function drawLowPerfMessage(){
-    const ctx=waterfallCtx;
-    const canvas=waterfallCanvas;
-    if(!ctx||!canvas)return;
-    const rootStyles=getComputedStyle(document.documentElement);
-    const bgColor=rootStyles.getPropertyValue('--bg-waterfall').trim()||'#0a151a';
-    const textColor=rootStyles.getPropertyValue('--text-primary').trim()||'#ffffff';
-    const accentColor=rootStyles.getPropertyValue('--border-waterfall-current').trim()||'#57b984';
-    const displayWidth=waterfallWidth;
-    const displayHeight=waterfallHeight;
-    const dpr=window.devicePixelRatio||1;
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.scale(dpr,dpr);
-    ctx.fillStyle=bgColor;
-    ctx.fillRect(0,0,displayWidth,displayHeight);
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    ctx.font='14px monospace';
-    ctx.fillStyle=textColor;
-    ctx.fillText(t("e7f1"),displayWidth/2,displayHeight/2-14);
-    ctx.fillStyle=accentColor;
-    ctx.fillText(t("0456"),displayWidth/2,displayHeight/2+14);
-    ctx.textAlign='start';
-    ctx.textBaseline='alphabetic';
-}
-function enterLowPerformanceMode(){
-    if(lowPerformanceMode)return;
-    lowPerformanceMode=true;
-    dropStatEnabled=false;
-    dropStatAccum=0;
-    document.querySelectorAll('.cmd-block.playing').forEach(el=>el.classList.remove('playing'));
-    window._lastHighlighted=null;
-    if(waterfallRafId){cancelAnimationFrame(waterfallRafId);waterfallRafId=null;}
-    drawWaterfall();
-}
-function exitLowPerformanceMode(){
-    if(!lowPerformanceMode)return;
-    lowPerformanceMode=false;
-    ensureWaterfallRunning();
-}
-// L.5 条纹矩形与循环
+// L.4 条纹矩形与循环
 function drawStripedRect(ctx,x,y,w,h,colors){
     const n=colors.length;
     if(n===1){ctx.fillStyle=colors[0];ctx.fillRect(x,y,w,h);return;}
@@ -3260,8 +3250,11 @@ function drawStripedRect(ctx,x,y,w,h,colors){
 }
 function waterfallLoop(timestamp){
     if(!waterfallCanvas||!waterfallCanvas.clientWidth){waterfallRafId=null;return;}
-    drawWaterfall();
-    if(lowPerformanceMode){waterfallRafId=null;return;}
+    visualQuality.watch();
+    if(!isPlaying||isDraggingProgress||timestamp-lastWaterfallFrame>=visualQuality.profile.interval-1){
+        lastWaterfallFrame=timestamp;
+        drawWaterfall();
+    }
     if(isPlaying||isDraggingProgress)waterfallRafId=requestAnimationFrame(waterfallLoop);
     else if(waterfallNeedsDraw){waterfallNeedsDraw=false;waterfallRafId=requestAnimationFrame(waterfallLoop);}
     else waterfallRafId=null;
@@ -3277,7 +3270,7 @@ function resizeWaterfall(){
     if(!displayWidth)return;
     const displayHeight=parent.clientHeight||WF_BASE_HEIGHT;
     waterfallHeight=displayHeight;
-    const dpr=window.devicePixelRatio||1;
+    const dpr=waterfallRatio();
     canvas.width=displayWidth*dpr;
     canvas.height=displayHeight*dpr;
     canvas.style.width=displayWidth+'px';
@@ -3938,10 +3931,12 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
             case 'wav':await doExportWAV();break;
             case 'structure_be':await exportBedrockNBTStructure();break;
             case 'structure_java':await exportJavaNBTStructure();break;
+            case 'schem_java':await exportJavaNBTStructure(true);break;
             case 'mcworld':await exportMcWorld();break;
             case 'text':doExportText();break;
             case 'rs_structure_be':await doExportRedstone('bedrock_structure');break;
             case 'rs_structure_java':await doExportRedstone('java_structure');break;
+            case 'rs_schem_java':await doExportRedstone('java_schem');break;
             case 'rs_mcworld':await doExportRedstone('bedrock_world');break;
         }
     }catch(e){
@@ -4620,12 +4615,12 @@ function previewCommandLayout(world){
         blocks.push({t:'lever',x:-1,y:0,z:0,facing:'west',open:false},
             {t:'sign',x:-1,y:0,z:1,rot:4,text:getRedstoneSignText()});
     }
-    return {blocks,size:grid.size};
+    return {blocks,size:grid.size,commandCount:grid.total};
 }
 
 // 自动预览的内存预算不约束用户主动发起的导出。长休止及极密和弦也会扩展成大量方块。
-function fitsRedstonePreview(notes){
-    if(notes.length>60000)return false;
+function fitsRedstonePreview(notes,manual=false){
+    if(notes.length>(manual?350000:60000))return false;
     const sourceMs=scores.view?.score.timePerTick||50;
     const times=new Map(),classic=document.getElementById('rsStyle').value==='nbs';
     let last=0,voices=0;
@@ -4636,7 +4631,8 @@ function fitsRedstonePreview(notes){
         last=Math.max(last,t);
     }
     const steps=times.size+Math.ceil(last/4);
-    return Number.isFinite(steps)&&(classic?steps*(24+12*Math.ceil(voices/2)):steps*8+notes.length*4)<460000;
+    const estimate=classic?steps*(24+12*Math.ceil(voices/2)):steps*8+notes.length*4;
+    return Number.isFinite(estimate)&&estimate<(manual?2400000:460000);
 }
 
 // 所有几何均为参数化几何。未加载贴图的面仍使用内置材质。
@@ -4723,7 +4719,11 @@ function sceneGeometry(layout,maxY,supports,separation=0){
                 cube(.195,.15,.195,0xb11a15,surface.light,dx*distance,.35,dz*distance);
             }
         }else if(type==='impulse'||type==='repeat'||type==='chain'){
-            cube(1,1,1,blockPalette[type],surface.command,0,0,0,commandFacingId(b.facing));
+            // 紧凑阵列逐层填充。仅在上、下层都完整时省略被六邻包围的立方体。
+            // block 编号和时间索引不变；切层或拉开层距时按新的可见范围重建。
+            const interior=separation===0&&x>0&&z>0&&x<width-1&&z<depth-1&&y>0&&
+                y<maxY&&(y+2)*width*depth<=layout.commandCount;
+            if(!interior)cube(1,1,1,blockPalette[type],surface.command,0,0,0,commandFacingId(b.facing));
             if(b.ticks)for(const tick of b.ticks)atTick(tick,index);
         }else if(type==='instrument')cube(1,1,1,instrumentColors[b.ins]);
         else if(type==='sign'){
@@ -4785,175 +4785,6 @@ function setControlPose(box,pose){
         box['c'+axis]=box.rest-box.direction*pose/32;
     }
 }
-const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-function cameraFrame(cam,bounds,width,height,rect){
-    const sa=Math.sin(cam.yaw),ca=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch);
-    const right=[ca,0,-sa],up=[-sa*sp,cp,-ca*sp],normal=[sa*cp,sp,ca*cp];
-    const half=bounds.max.map((v,i)=>(v-bounds.min[i])/2);
-    const center=bounds.min.map((v,i)=>v+half[i]);
-    const radius=Math.max(1,Math.hypot(...half));
-    const invDistance=cam.perspective?1/(radius*2.85):0;
-    let xs=0,ys=0;
-    for(let i=0;i<8;i++){
-        const p=half.map((v,j)=>i&(1<<j)?v:-v),k=1-dot3(p,normal)*invDistance;
-        xs=Math.max(xs,Math.abs(dot3(p,right)/k));
-        ys=Math.max(ys,Math.abs(dot3(p,up)/k));
-    }
-    const fit=Math.min(rect.w/Math.max(1,2*xs),rect.h/Math.max(1,2*ys),150);
-    if(!cam.fit)cam.fit=fit;
-    const scale=cam.fit*cam.zoom,ox=rect.x+cam.panX,oy=rect.y+cam.panY;
-    const project=(x,y,z)=>{
-        const rel=[x-center[0],y-center[1],z-center[2]];
-        const dist=dot3(rel,normal),pixels=scale/(1-dist*invDistance);
-        return [ox+dot3(rel,right)*pixels,oy-dot3(rel,up)*pixels,dist];
-    };
-    return {width,height,right,up,normal,center,invDistance,scale,ox,oy,radius,project,rect};
-}
-// 第一人称共用正交预览的场景和材质，成像平面位于眼前一格。
-function createWalker(geo){
-    // 空间索引只在进入漫游时创建；移动只检查脚下和周围一圈格子。
-    const columns=new Map(),stride=Math.ceil(geo.max[2]-geo.min[2])+64;
-    const cell=(x,z)=>x*stride+z;
-    let target;
-    for(const b of geo.boxes){
-        const block=geo.blocks[b.index];
-        if(block.t==='button'||block.t==='lever'&&b.material!==surface.handle){target=b;continue;}
-        if(b.w<.9||b.d<.9||b.h<.1)continue;
-        const key=cell(Math.floor(b.cx),Math.floor(b.cz));
-        let col=columns.get(key);
-        if(!col)columns.set(key,col=[]);
-        col.push(b);
-    }
-    target??=geo.boxes[0];
-    const tx=target.cx,ty=target.cy,tz=target.cz;
-    const west=geo.blocks[target.index].t==='lever';
-    const nearbyBoxes=geo.boxes.filter(b=>Math.abs(b.cx-tx)<5&&Math.abs(b.cz-tz)<5);
-    const radius=.28,height=1.8;
-    const player={x:tx,y:0,z:tz,yaw:0,pitch:0,vy:0,grounded:true,flying:false};
-    let grace=0,buffer=0;
-    function jump(){
-        if(player.flying)return;
-        if(!player.grounded&&grace<=0){buffer=.14;return;}
-        buffer=grace=0;
-        player.vy=8.05;player.grounded=false;
-    }
-    function fly(on){
-        player.flying=on;player.vy=0;player.grounded=false;
-        buffer=grace=0;
-    }
-    function nearby(x,z,visit){
-        for(let i=Math.floor(x-radius);i<=Math.floor(x+radius);i++){
-            for(let j=Math.floor(z-radius);j<=Math.floor(z+radius);j++){
-                const col=columns.get(cell(i,j));
-                if(col)for(const b of col)visit(b.cy-b.h/2,b.cy+b.h/2);
-            }
-        }
-    }
-    function fits(x,y,z){
-        let free=true;
-        nearby(x,z,(lo,hi)=>{if(y+height>lo+.0001&&y<hi-.0001)free=false;});
-        return free;
-    }
-    function reset(){
-        fly(false);
-        // 从开关前方进入，若被其他线路占用则换方向寻找能站立的位置。
-        let best=Infinity;
-        for(let i=0;i<(west?12:36);i++){
-            const n=i%12,distance=i<12?3:i<24?2:1.5;
-            const a=(west?-.5:-1)*Math.PI+(n%2?-1:1)*Math.ceil(n/2)*Math.PI/6;
-            const x=tx+Math.sin(a)*distance,z=tz+Math.cos(a)*distance;
-            let y=0;
-            nearby(x,z,(_,hi)=>{y=Math.max(y,hi);});
-            const pitch=Math.atan2(y+1.62-ty,distance);
-            const score=n*.045+Math.abs(ty-y-(west ? .6 : 0))+(3-distance)*.26;
-            if(score>=best)continue;
-            const candidate={x,y,z,yaw:a,pitch,vy:0,grounded:true};
-            const view=walkFrame(candidate,2,2,{x:1,y:1,w:2,h:2});
-            const visible=pickBlock(view,nearbyBoxes,1,1)===target.index;
-            const rank=score+(visible?0:10);
-            if(rank<best){best=rank;Object.assign(player,candidate);}
-            if(visible&&west)break;
-        }
-    }
-    function slide(x,z){
-        if(x<geo.min[0]-16||x>geo.max[0]+16||z<geo.min[2]-16||z>geo.max[2]+16)return;
-        let step=player.y;
-        nearby(x,z,(lo,hi)=>{
-            if(lo<player.y+height-.0001&&hi>step)step=hi;
-        });
-        if(step>player.y+.0001&&(!player.grounded||step>player.y+.55||!fits(x,step,z)))return;
-        player.x=x;player.z=z;player.y=step;
-    }
-    function advance(dt,side,forward,run,vertical=0){
-        const length=Math.max(1,Math.hypot(side,forward));
-        const speed=(player.flying?7:run?6.3:4.3)/length,sa=Math.sin(player.yaw),ca=Math.cos(player.yaw);
-        const vx=(ca*side-sa*forward)*speed,vz=(-sa*side-ca*forward)*speed;
-        // 整帧均分，避免 60ms 拆分后只余浮点误差，误把高度未变当成撞顶。
-        const steps=Math.max(1,Math.ceil(dt/.012)),h=dt/steps;
-        for(let i=0;i<steps;i++){
-            if(vx)slide(player.x+vx*h,player.z);
-            if(vz)slide(player.x,player.z+vz*h);
-            buffer=Math.max(0,buffer-h);
-            grace=player.grounded ? .085 : Math.max(0,grace-h);
-            player.vy=player.flying?vertical*5:Math.max(-30,player.vy-25*h);
-            const y=player.y;
-            let floor=0,ceiling=geo.max[1]+32;
-            nearby(player.x,player.z,(lo,hi)=>{
-                if(hi<=y+.0001)floor=Math.max(floor,hi);
-                if(lo>=y+height-.0001)ceiling=Math.min(ceiling,lo-height);
-            });
-            const next=y+player.vy*h;
-            player.grounded=!player.flying&&player.vy<0&&next<=floor;
-            if(next<=floor||next>=ceiling)player.vy=0;
-            player.y=clamp(next,floor,ceiling);
-            if(player.grounded&&buffer>0)jump();
-        }
-    }
-    reset();
-    return Object.assign(player,{reset,advance,jump,fly});
-}
-function walkFrame(player,width,height,rect){
-    const {yaw,pitch,x,y,z}=player;
-    const sa=Math.sin(yaw),ca=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
-    const right=[ca,0,-sa],up=[-sa*sp,cp,-ca*sp],normal=[sa*cp,sp,ca*cp];
-    const eye=[x,y+1.62,z],center=eye.map((v,i)=>v-normal[i]);
-    const ox=rect.x,oy=rect.y,scale=Math.min(rect.w*.88,rect.h*.73);
-    function project(px,py,pz){
-        const dx=px-x,dy=py-eye[1],dz=pz-z;
-        const k=-(dx*normal[0]+dy*normal[1]+dz*normal[2]),m=scale/(k||1e-9);
-        return [ox+(dx*ca-dz*sa)*m,oy-(dx*up[0]+dy*cp+dz*up[2])*m,1-k];
-    }
-    return {walk:true,eye,center,width,height,normal,right,up,scale,invDistance:1,ox,oy,rect,project,radius:96};
-}
-// 反投影到视线，与实际几何包围盒求交。正交和透视共用，鼠标静止时无轮询。
-function pickBlock(frame,boxes,x,y){
-    const {right,up,normal,center,scale,ox,oy,invDistance}=frame;
-    const offset=right.map((v,i)=>(v*(x-ox)+up[i]*(oy-y))/scale);
-    const start=center.map((v,i)=>v+offset[i]);
-    const inverse=normal.map((v,i)=>1/(v-invDistance*offset[i]||1e-12));
-    let id=-1,nearest=frame.walk?1-6/Math.hypot(1,...offset):-Infinity;
-    const near=frame.walk?1-.045:Infinity;
-    for(const b of boxes){
-        if(b.material===surface.handle){
-            // 把拾取射线转回手柄局部坐标，防止空白处也能拨动拉杆。
-            const x=b.cx-start[0],y=b.cy-start[1],u=1/inverse[0],v=1/inverse[1];
-            const ix=1/(b.cos*u+b.sin*v||1e-12),iy=1/(b.cos*v-b.sin*u||1e-12);
-            const a=(b.cos*x+b.sin*y)*ix,c=(b.cos*y-b.sin*x)*iy,e=(b.cz-start[2])*inverse[2];
-            const w=Math.abs(b.w*ix)/2,h=Math.abs(b.h*iy)/2,d=Math.abs(b.d*inverse[2])/2;
-            const hi=Math.min(a+w,c+h,e+d);
-            if(hi<=near&&hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
-            continue;
-        }
-        const a=(b.cx-start[0])*inverse[0],w=Math.abs(b.w*inverse[0])*.5;
-        const c=(b.cy-start[1])*inverse[1],h=Math.abs(b.h*inverse[1])*.5;
-        const e=(b.cz-start[2])*inverse[2],d=Math.abs(b.d*inverse[2])*.5;
-        const hi=Math.min(a+w,c+h,e+d);
-        if(hi<=near&&hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
-    }
-    return id;
-}
-
 // 本地资源包只读取预览中使用的方块 PNG，不加载脚本、音频、模型或远程引用。
 const textureAliases=new Map([
     ['noteblock','note_block'],['planks_oak','oak_planks'],['wool_colored_white','white_wool'],
@@ -5062,7 +4893,7 @@ async function decodeBlockTile(data,grass){
 function makePreviewPack(images){
     const tiles=[],ids=new Map();
     for(const [key,tile] of images)ids.set(key,tiles.push(tile));
-    return {tiles,ids,grass:images.get('grass_block_top'),faces:new Map()};
+    return {tiles,ids,grass:images.get('grass_block_top'),dirt:images.get('dirt'),faces:new Map()};
 }
 async function readPreviewPack(files){
     const queue=new Map(),images=new Map();
@@ -5107,7 +4938,7 @@ function visibleTextureKeys(blocks,ground){
             if(bedrockFiles.has(name+suffix))keys.add(name+suffix);
         }
     }
-    if(ground)keys.add('grass_block_top');
+    if(ground)keys.add(ground==='below'?'dirt':'grass_block_top');
     return keys;
 }
 // 只缓存能正常解码的官方 PNG。键为包含固定版本与方块文件名的完整 URL。
@@ -5450,7 +5281,23 @@ function boxTextureFaces(pack,box,block){
 }
 
 
-// 在内存中生成 8 × 8 格地表。两种渲染方式共用这份像素图。
+// 地面两侧使用独立的内置纹理，仅在需要时生成。
+function makeDirtTile(){
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=16;
+    const ctx=tile.getContext('2d');
+    const colors=['#644532','#76503a','#886044','#94694a','#a47c58','#826957','#72695e'];
+    let seed=431;
+    for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        const value=seed>>>24;
+        ctx.fillStyle=colors[value<12?6:value<24?5:1+value%4];
+        ctx.fillRect(x,y,1,1);
+        if(value%8===0){ctx.fillStyle=colors[0];ctx.fillRect(x-1,y,1,1);}
+    }
+    return tile;
+}
+// 草地纹理平铺 8 × 8 格。
 function makeGrassTile(){
     const tile=document.createElement('canvas');
     tile.width=tile.height=128;
@@ -5468,1548 +5315,6 @@ function makeGrassTile(){
     }
     return tile;
 }
-// 方块按电路顺序生成。保留原顺序和实例编号，分段缓存包围盒，仅提交与视窗相交的连续段。
-function makeViewBatches(boxes){
-    const step=128,batches=[];
-    for(let start=0,end;start<boxes.length;start=end){
-        end=Math.min(boxes.length,start+step);
-        let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
-        for(let i=start;i<end;i++){
-            const b=boxes[i];
-            // 长排地基换行时切段，避免一个包围盒跨过整张电路。
-            if(i>start&&(b.cx<x0-16||b.cx>x1+16||b.cz<z0-16||b.cz>z1+16)){
-                end=i;break;
-            }
-            if(b.material===surface.handle){
-                x0=Math.min(x0,b.pivot[0]-.7);x1=Math.max(x1,b.pivot[0]+.1);
-                y0=Math.min(y0,b.pivot[1]-.52);y1=Math.max(y1,b.pivot[1]+.52);
-            }
-            x0=Math.min(x0,b.cx-b.w/2);x1=Math.max(x1,b.cx+b.w/2);
-            y0=Math.min(y0,b.cy-b.h/2);y1=Math.max(y1,b.cy+b.h/2);
-            z0=Math.min(z0,b.cz-b.d/2);z1=Math.max(z1,b.cz+b.d/2);
-        }
-        batches.push({start,end,x0,x1,y0,y1,z0,z1});
-    }
-    return function visible(f,shadow,draw,margin=0){
-        const {right,up,normal,center,invDistance,scale,ox,oy,width,height,radius}=f;
-        const pad=margin+2+1e-6*(radius*scale+Math.abs(ox)+Math.abs(oy));
-        // 将四条屏幕边界反变换到世界空间，透视除法前做测试。阴影单独裁剪，保留画外投影。
-        function plane(axis,sign,offset){
-            const d=offset+pad,k=d*invDistance;
-            const x=sign*scale*axis[0]-k*normal[0],y=sign*scale*axis[1]-k*normal[1],z=sign*scale*axis[2]-k*normal[2];
-            const w=d-x*center[0]-y*center[1]-z*center[2];
-            return shadow?{x,y:.37*x+.28*z,z,w:w-.01*y}:{x,y,z,w};
-        }
-        const planes=[plane(right,1,ox),plane(right,-1,width-ox),plane(up,-1,oy),plane(up,1,height-oy)];
-        if(f.walk){
-            const [x,y,z]=normal,d=dot3(f.eye,normal);
-            const depth=(k,w)=>shadow?{x:x*k,y:(.37*x+.28*z)*k,z:z*k,w:w-.01*y*k}:{x:x*k,y:y*k,z:z*k,w};
-            planes.push(depth(-1,d-.045),depth(1,96-d));
-        }
-        let start=-1,end=0;
-        for(const b of batches){
-            let outside=false;
-            for(const {x,y,z,w} of planes){
-                if(x*(x<0?b.x0:b.x1)+y*(y<0?b.y0:b.y1)+z*(z<0?b.z0:b.z1)+w<0){outside=true;break;}
-            }
-            if(!outside){
-                if(start<0)start=b.start;
-                end=b.end;
-            }else if(start>=0){draw(start,end);start=-1;}
-        }
-        if(start>=0)draw(start,end);
-    };
-}
-function makeGLRenderer(gl){
-    const overlays=overlayControls.map(id=>document.getElementById(id));
-    const uniforms=`
-        uniform vec3 uRight,uUp,uNormal,uCenter;
-        uniform vec2 uViewport,uOffset;
-        uniform float uScale,uPerspective,uRadius;
-        uniform bool uLight,uGrid,uGround,uWalk;
-    `;
-    const shape=`
-        const vec2 corners[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));
-    `;
-    function shader(type,source){
-        const s=gl.createShader(type);
-        gl.shaderSource(s,'#version 300 es\nprecision highp float;\nprecision highp int;\n'+uniforms+source);
-        gl.compileShader(s);
-        if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
-        return s;
-    }
-    function program(vs,fs){
-        const p=gl.createProgram();
-        for(const s of [shader(gl.VERTEX_SHADER,vs),shader(gl.FRAGMENT_SHADER,fs)]){
-            gl.attachShader(p,s);gl.deleteShader(s);
-        }
-        gl.linkProgram(p);
-        if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-        const u={};
-        for(const name of ['Right','Up','Normal','Center','Viewport','Offset','Scale','Perspective','Radius','Grid','Light','Shadow','Ground','GrassSize','Walk']){
-            u[name]=gl.getUniformLocation(p,'u'+name);
-        }
-        return {p,u};
-    }
-    const floor=program(shape+`
-        out vec2 pixel;
-        void main(){
-            vec2 uv=corners[gl_VertexID];
-            pixel=uv*uViewport;
-            gl_Position=vec4(uv*2.-1.,0.,1.);
-        }`,`
-        in vec2 pixel;
-        uniform sampler2D uGrass;
-        uniform float uGrassSize;
-        out vec4 color;
-        float grid(vec2 world,float stepSize){
-            vec2 uv=world/stepSize,derivative=max(fwidth(uv),vec2(.0001));
-            vec2 edge=abs(fract(uv-.5)-.5)/derivative;
-            return (1.-smoothstep(.12,1.,min(edge.x,edge.y)))*(1.-smoothstep(.22,.65,max(derivative.x,derivative.y)));
-        }
-        void main(){
-            vec2 pos=pixel-uOffset;
-            vec3 plane=(pos.x*uRight+pos.y*uUp)/uScale;
-            vec3 ray=uNormal-uPerspective*plane;
-            float depth=(-uCenter.y-plane.y)/max(ray.y,.001);
-            vec2 ground=(uCenter+plane+ray*depth).xz;
-            vec3 sky=vec3(.718,.808,.863);
-            vec3 grass=texture(uGrass,ground/uGrassSize).rgb;
-            float visible=smoothstep(.015,.075,ray.y);
-            vec3 bg=uGround?mix(sky,grass,visible):sky;
-            float cell=exp2(max(0.,ceil(log2(9./uScale))));
-            float lines=grid(ground,cell)*.54+grid(ground,cell*4.)*.46;
-            if(uGrid)bg=mix(bg,vec3(.12,.16,.19),lines*.64*visible);
-            color=vec4(bg,1.);
-        }`);
-    const model=program(shape+`
-        layout(location=0) in vec3 center;
-        layout(location=1) in vec3 size;
-        layout(location=2) in vec3 tint;
-        layout(location=3) in vec2 props;
-        layout(location=4) in float highlight;
-        layout(location=5) in vec3 facesA;
-        layout(location=6) in vec3 facesB;
-        uniform bool uShadow;
-        flat out vec3 normal,base,origin;
-        flat out float material,rotation,lit,layer;
-        out vec2 tex,packUV;
-        void main(){
-            int face=gl_VertexID/6;
-            bool handle=props.x==8.;
-            vec3 eye=uNormal;
-            mat2 turnXY=mat2(1.);
-            if(handle){
-                float ca=cos(props.y),sa=sin(props.y);
-                turnXY=mat2(ca,sa,-sa,ca);
-                eye.xy=eye.xy*turnXY;
-            }
-            if(!uShadow&&uPerspective==0.)face=face*2+(eye[face]<0.?1:0);
-            tex=corners[gl_VertexID%6];
-            int code=int(face<3?facesA[face]:facesB[face-3]);
-            layer=float(code/4-1);
-            int turn=code%4;
-            vec2 st=vec2(tex.x,1.-tex.y);
-            packUV=turn==1?vec2(st.y,1.-st.x):turn==2?1.-st:turn==3?vec2(1.-st.y,st.x):st;
-            vec2 uv=tex-.5;
-            float s=face%2==0?1.:-1.;
-            vec3 v;
-            if(face<2){v=vec3(.5*s,uv.y,-uv.x*s);normal=vec3(s,0,0);}
-            else if(face<4){v=vec3(uv.x,.5*s,-uv.y*s);normal=vec3(0,s,0);}
-            else{v=vec3(uv.x*s,uv.y,.5*s);normal=vec3(0,0,s);}
-            vec3 delta=v*size;
-            if(handle){delta.xy=turnXY*delta.xy;normal.xy=turnXY*normal.xy;}
-            vec3 point=center+delta;
-            if(uShadow){
-                point.xz+=point.y*vec2(.37,.28);
-                point.y=-.01;
-            }
-            base=tint;material=props.x;rotation=props.y;lit=highlight;origin=center;
-            vec3 local=point-uCenter;
-            float depth=dot(local,uNormal),k=1.-depth*uPerspective;
-            vec2 pixel=vec2(dot(local,uRight),dot(local,uUp))*uScale;
-            float z=uWalk?((96.+.045)*k-2.*96.*.045)/(96.-.045):-depth/(2.*uRadius);
-            gl_Position=vec4((pixel+uOffset*k)*2./uViewport-k,z,k);
-        }`,`
-        in vec2 tex,packUV;
-        flat in vec3 normal,base,origin;
-        flat in float material,rotation,lit,layer;
-        uniform bool uShadow;
-        uniform highp sampler2DArray uTiles;
-        out vec4 color;
-        const vec3 directions[6]=vec3[6](${commandVectors.map(v=>'vec3('+v.join(',')+')').join(',')});
-        // 每个数字用五行三列的像素字形；音符盒复用朝向字段传递点击次数。
-        const int digits[10]=int[10](${noteDigits.join(',')});
-        const int arrow[7]=int[7](${arrowHeights.join(',')});
-        uniform bvec3 uOverlays;
-        bool noteInk(vec2 p,int n){
-            float halfWidth=n<10?1.5:3.5;
-            ivec2 q=ivec2(floor(vec2(p.x+halfWidth,2.5-p.y)));
-            if(q.x<0||q.x>=int(2.*halfWidth)||q.x==3||q.y<0||q.y>=5)return false;
-            int digit=n<10||q.x>=4?n%10:n/10;
-            return ((digits[digit]>>(14-q.y*3-q.x%4))&1)==1;
-        }
-        float noise(vec2 p){
-            vec3 v=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
-            v+=dot(v,v.yzx+19.19);
-            return fract((v.x+v.y)*v.z);
-        }
-        void main(){
-            vec2 p=tex-.5;
-            float edge=max(abs(p.x),abs(p.y));
-            if(uShadow){
-                color=vec4(.08,.075,.047,uLight ? .34 : .51);
-                return;
-            }
-            vec2 pixel=floor(tex*16.);
-            float grain=noise(pixel+floor(origin.xz)*13.);
-            float amount=clamp((uScale-6.)/18.,0.,1.);
-            bool top=normal.y>.5;
-            vec3 wood=vec3(.588,.337,.192);
-            vec3 c=material==1.?wood:base;
-            float ambient=mix(.94,1.,clamp(origin.y*.9,0.,1.));
-            float sun=top?1.03:(abs(normal.x)>.5 ? .73 : .86);
-            if(!uLight)sun=top?1.17:(abs(normal.x)>.5 ? .54 : .76);
-            vec2 du=dFdx(packUV),dv=dFdy(packUV);
-            if(layer>=0.){
-                vec4 pixelColor=textureGrad(uTiles,vec3(packUV,layer),du,dv);
-                if(pixelColor.a<.25)discard;
-                c=pixelColor.rgb;
-            }else if(material==0.){
-                float patchNoise=noise(floor(pixel*.25)+origin.xz);
-                c*=.94+(grain-.45)*.16+patchNoise*.11;
-                if(edge>.437)c*=.86;
-                if(!top)c*=.88+.12*tex.y;
-            }else if(material==1.){
-                // 音符盒的铜制外框、深色网孔与琴键标记。
-                float checker=mod(floor(pixel.x/2.)+floor(pixel.y/2.),2.);
-                c*=.82+grain*.27;
-                if(edge<.395)c=vec3(.37,.172,.09);
-                if(edge<.355)c=vec3(.63,.367,.181);
-                if(edge<.3125)c=mix(vec3(.271,.122,.063),vec3(.493,.25,.112),checker)+grain*.036;
-                if(top&&edge<.3125){
-                    c=mix(vec3(.40,.202,.09),vec3(.79,.432,.187),checker*.73+grain*.2);
-                    if(abs(p.x)<.067&&abs(p.y)<.067)c=vec3(.31,.138,.08);
-                }
-                if(min(abs(p.x),abs(p.y))>.36&&edge<.433)c=vec3(.965,.684,.34);
-            }else if(material==2.){
-                c*=.95+grain*.1;
-                if(edge<.39)c*=.5;
-                if(edge<.34)c=mix(base,vec3(1.),.3);
-                if(edge<.267){
-                    c=base*.35;
-                    vec3 dir=directions[int(rotation)];
-                    vec3 u=abs(normal.y)>.5?vec3(1.,0.,0.):vec3(normal.z,0.,-normal.x);
-                    vec2 along=vec2(dot(dir,u),dot(dir,cross(normal,u)));
-                    float side=abs(dot(vec2(along.y,-along.x),p));
-                    bool mark=side<.18&&abs(dot(along,p)+.87*side-.12)<.065;
-                    float face=dot(normal,dir);
-                    if(face>.5)mark=length(p)<.12;
-                    if(face<-.5)mark=abs(length(p)-.14)<.036;
-                    if(mark)c=vec3(.87,.98,1.);
-                }
-            }else if(material==3.){
-                c=base*vec3(1.,.7,.83)+vec3(0.,.055,.04)*(1.-smoothstep(.18,.46,edge));
-                sun=top?1.04:.77;
-            }else if(material==4.){
-                if(edge<.474&&abs(p.x+p.y-.24)>.02)discard;
-                c=base;
-            }else if(material==5.){
-                c=top?base*1.27:base;
-                sun=1.1;
-            }else if(material==6.){
-                c*=.99+grain*.035;
-            }
-            if(layer<0.&&(material<3.||material==6.)){
-                float seam=1.-.23*smoothstep(.45,.49,edge);
-                float bevel=top?min(tex.x,1.-tex.y):1.-tex.y;
-                c=mix(material==1.?wood:base,c,amount)*seam+amount*.052*(1.-smoothstep(0.,.044,bevel));
-            }
-            c=c*sun*ambient*vec3(1.,.989,.948)+vec3(.013,.01,.01);
-            if(material==1.&&uOverlays.x){
-                float relief=.64+.68*dot(c,vec3(.30,.59,.11));
-                c=mix(c,base*relief*(top?1.:sun),.84);
-            }
-            if(lit>0.){
-                if(material==3.)c=vec3(1.,.09,.035);
-                else if(material==5.)c=vec3(1.,.37,.08);
-                else if(material==6.)c=mix(c,vec3(1.,.21,.08),.22);
-                else if(material==1.)c=edge>.41?vec3(.54,1.,1.):c*1.24+vec3(.01,.085,.085);
-                else if(material!=0.)c=mix(c,vec3(.30,.95,1.),.56)+.18;
-            }
-            float faceScale=uWalk?uScale*gl_FragCoord.w:uScale;
-            if(top&&faceScale>=13.){
-                vec2 uv=vec2(p.y,-p.x);
-                if(material==1.&&uOverlays.y){
-                    vec2 glyph=uv*10.;
-                    if(noteInk(glyph,int(rotation)))c=vec3(1.,.985,.925);
-                    else if(noteInk(glyph+vec2(-.22,.22),int(rotation)))c*=.24;
-                }else if(material==6.&&uOverlays.z&&faceScale>=19.){
-                    int code=int(rotation);
-                    vec2 dir=directions[code>>2].xz;
-                    vec2 side=abs(dir.yx);
-                    vec2 glyph=(uv+side.yx*.28125)*16.;
-                    vec2 plane=vec2(p.x,-p.y);
-                    int column=int(floor(dot(plane,dir)*16.+3.5));
-                    float across=abs(dot(plane,side)+.28125)*20.;
-                    if(noteInk(glyph,(code&3)+1)||(column>=0&&column<7&&across<float(arrow[column])+.5))c=vec3(.16,.09,.08);
-                }
-            }
-            color=vec4(c,1.);
-        }`);
-    const shadowStencil=gl.getContextAttributes()?.stencil;
-    const grass=makeGrassTile(),floorTile=gl.createTexture(),faceData=gl.createBuffer();
-    model.u.Overlays=gl.getUniformLocation(model.p,'uOverlays');
-    gl.useProgram(model.p);gl.uniform1i(gl.getUniformLocation(model.p,'uTiles'),1);
-    let tiles=null,floorSource,uploaded=false;
-    const pixels=new WeakMap();
-    function rgba(tile){
-        if(!pixels.has(tile))pixels.set(tile,tile.getContext('2d').getImageData(0,0,tile.width,tile.height).data);
-        return pixels.get(tile);
-    }
-    function samplePixels(target,mip){
-        if(mip)gl.generateMipmap(target);
-        gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,mip?gl.NEAREST_MIPMAP_LINEAR:gl.NEAREST);
-        gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-    }
-    function uploadTiles(pack){
-        const ground=pack?.grass||grass;
-        if(floorSource!==ground){
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D,floorTile);
-            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,ground.width,ground.height,0,gl.RGBA,gl.UNSIGNED_BYTE,rgba(ground));
-            samplePixels(gl.TEXTURE_2D,true);
-            floorSource=ground;
-        }
-        // 移动端避免把多个 Canvas 直接拷入不同数组层。按本批面编号打包，整批成功后才切换。
-        const target=gl.TEXTURE_2D_ARRAY,depth=pack?.tiles.length||1,size=pack?previewTileSize:1;
-        const stride=size*size*4,bytes=new Uint8Array(stride*depth);
-        pack?.tiles.forEach((image,i)=>bytes.set(rgba(image),i*stride));
-        gl.activeTexture(gl.TEXTURE1);
-        for(const mip of [true,false]){
-            if(gl.isContextLost())break;
-            const next=gl.createTexture();
-            if(!next)break;
-            gl.bindTexture(target,next);
-            gl.texImage3D(target,0,gl.RGBA8,size,size,depth,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
-            if(gl.getError()!==gl.NO_ERROR){gl.deleteTexture(next);continue;}
-            samplePixels(target,mip);
-            if(gl.getError()===gl.NO_ERROR){
-                if(tiles)gl.deleteTexture(tiles);
-                tiles=next;
-                return true;
-            }
-            gl.deleteTexture(next);
-        }
-        // 两次都失败时禁用本批贴图编号，不让旧图层错配，也不阻断预览。
-        gl.bindTexture(target,tiles);
-        return false;
-    }
-    function bindFaces(boxes,blocks,pack){
-        gl.bindBuffer(gl.ARRAY_BUFFER,faceData);
-        if(!pack){
-            gl.disableVertexAttribArray(5);gl.disableVertexAttribArray(6);
-            gl.bufferData(gl.ARRAY_BUFFER,0,gl.STATIC_DRAW);
-            return;
-        }
-        // 每个实例增加 6 个短整数，整套材质仍在同一次绘制中使用。
-        const codes=new Uint16Array(boxes.length*6);
-        if(pack.ids.size===0&&pack.details){
-            for(const i of detailIndices.get(boxes))codes.set(pack.details.get(boxes[i]),i*6);
-        }else boxes.forEach((box,i)=>{
-            const faces=boxTextureFaces(pack,box,blocks[box.index]);
-            if(faces)codes.set(faces,i*6);
-        });
-        gl.bufferData(gl.ARRAY_BUFFER,codes,gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(5);gl.enableVertexAttribArray(6);
-    }
-    const data=gl.createBuffer(),flags=gl.createBuffer(),stride=11;
-    const instances=gl.createVertexArray();
-    gl.bindVertexArray(instances);
-    for(let i=0;i<7;i++){
-        if(i<5)gl.enableVertexAttribArray(i);
-        gl.vertexAttribDivisor(i,1);
-    }
-    // 每面复用四个角点。正交相机只需朝向镜头的三面；透视保留全部六面交由硬件剔除。
-    const indices=[];
-    for(let face=0;face<6;face++)for(const i of [0,1,2,0,2,5])indices.push(face*6+i);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint8Array(indices),gl.STATIC_DRAW);
-    let cached=null,lastActive=null,lit,cachedPack,first,visible,base=-1;
-    const motion=new Float32Array(stride),poses=new Map();
-    function pointAt(start){
-        if(start===base)return;
-        base=start;
-        const offset=start*stride*4;
-        gl.bindBuffer(gl.ARRAY_BUFFER,data);
-        gl.vertexAttribPointer(0,3,gl.FLOAT,false,stride*4,offset);
-        gl.vertexAttribPointer(1,3,gl.FLOAT,false,stride*4,offset+12);
-        gl.vertexAttribPointer(2,3,gl.FLOAT,false,stride*4,offset+24);
-        gl.vertexAttribPointer(3,2,gl.FLOAT,false,stride*4,offset+36);
-        gl.bindBuffer(gl.ARRAY_BUFFER,flags);
-        gl.vertexAttribPointer(4,1,gl.UNSIGNED_BYTE,false,1,start);
-        if(cachedPack&&uploaded){
-            gl.bindBuffer(gl.ARRAY_BUFFER,faceData);
-            gl.vertexAttribPointer(5,3,gl.UNSIGNED_SHORT,false,12,start*12);
-            gl.vertexAttribPointer(6,3,gl.UNSIGNED_SHORT,false,12,start*12+6);
-        }
-    }
-    function submit(f,shadow){
-        const count=shadow||f.invDistance?36:18;
-        visible(f,shadow,(start,end)=>{
-            pointAt(start);
-            gl.drawElementsInstanced(gl.TRIANGLES,count,gl.UNSIGNED_BYTE,0,end-start);
-        });
-    }
-    function use({p,u},f,light,grid,ground){
-        gl.useProgram(p);
-        gl.uniform2f(u.Viewport,f.width,f.height);
-        gl.uniform2f(u.Offset,f.ox,f.height-f.oy);
-        gl.uniform3fv(u.Right,f.right);
-        gl.uniform3fv(u.Up,f.up);
-        gl.uniform3fv(u.Normal,f.normal);
-        gl.uniform3fv(u.Center,f.center);
-        gl.uniform1f(u.Scale,f.scale);gl.uniform1f(u.Perspective,f.invDistance);
-        gl.uniform1f(u.Radius,f.radius);
-        gl.uniform1i(u.Walk,!!f.walk);
-        gl.uniform1i(u.Light,light);gl.uniform1i(u.Grid,grid);gl.uniform1i(u.Ground,ground);
-    }
-    return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
-        pack=detailPack(boxes,blocks,pack);
-        gl.bindVertexArray(instances);
-        if(cachedPack!==pack){uploaded=uploadTiles(pack);base=-1;}
-        if(cachedPack!==pack||(pack&&cached!==boxes))bindFaces(boxes,blocks,uploaded?pack:null);
-        cachedPack=pack;
-        if(cached!==boxes){
-            visible=makeViewBatches(boxes);
-            const values=new Float32Array(boxes.length*stride);
-            // 同一方块的子几何连续排列；以方块编号直接定位待更新的高亮字节。
-            first=new Uint32Array(blocks.length+1);
-            let j=0,id=0;
-            for(const b of boxes){
-                while(id<=b.index)first[id++]=j/stride;
-                values[j++]=b.cx;values[j++]=b.cy;values[j++]=b.cz;
-                values[j++]=b.w;values[j++]=b.h;values[j++]=b.d;
-                values[j++]=(b.c>>16)/255;values[j++]=((b.c>>8)&255)/255;values[j++]=(b.c&255)/255;
-                values[j++]=b.material;values[j++]=b.rotation;
-            }
-            gl.bindBuffer(gl.ARRAY_BUFFER,data);
-            gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
-            while(id<first.length)first[id++]=boxes.length;
-            lit=new Uint8Array(boxes.length);
-            gl.bindBuffer(gl.ARRAY_BUFFER,flags);
-            gl.bufferData(gl.ARRAY_BUFFER,lit,gl.DYNAMIC_DRAW);
-            cached=boxes;lastActive=null;base=-1;
-            poses.clear();
-            if(moving)for(const i of moving)poses.set(i,boxes[i].pose);
-        }else if(moving?.length){
-            for(const i of moving){
-                const b=boxes[i];
-                if(poses.get(i)===b.pose)continue;
-                poses.set(i,b.pose);
-                motion.set([b.cx,b.cy,b.cz,b.w,b.h,b.d,(b.c>>16)/255,((b.c>>8)&255)/255,(b.c&255)/255,b.material,b.rotation]);
-                gl.bindBuffer(gl.ARRAY_BUFFER,data);
-                gl.bufferSubData(gl.ARRAY_BUFFER,i*stride*4,motion);
-            }
-        }
-        if(active!==lastActive){
-            let lo=lit.length,hi=0;
-            function mark(id,value){
-                lit.fill(value,first[id],first[id+1]);
-                lo=Math.min(lo,first[id]);hi=Math.max(hi,first[id+1]);
-            }
-            if(lastActive)for(const id of lastActive)if(!active.has(id))mark(id,0);
-            for(const id of active)if(!lastActive?.has(id))mark(id,1);
-            if(lo<hi){
-                gl.bindBuffer(gl.ARRAY_BUFFER,flags);
-                gl.bufferSubData(gl.ARRAY_BUFFER,lo,lit,lo,hi-lo);
-            }
-            lastActive=active;
-        }
-        gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
-        gl.clear(gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
-        gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
-        gl.bindVertexArray(null);
-        use(floor,f,light,grid,ground);
-        gl.uniform1f(floor.u.GrassSize,pack?.grass?1:8);
-        gl.drawArrays(gl.TRIANGLES,0,6);
-        gl.bindVertexArray(instances);
-        use(model,f,light,grid,ground);
-        gl.uniform3i(model.u.Overlays,overlays[0].checked,overlays[1].checked,overlays[2].checked);
-        if(ground&&shadowStencil){
-            // 将方块投到地面。同一像素只混合一次，重叠的影子不会累积成黑块。
-            gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-            gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);
-            gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);
-            gl.uniform1i(model.u.Shadow,1);
-            submit(f,true);
-            gl.disable(gl.STENCIL_TEST);gl.disable(gl.BLEND);
-        }
-        gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
-        gl.uniform1i(model.u.Shadow,0);
-        submit(f,false);
-    };
-}
-
-// 关闭硬件加速时使用同一份三维模型和相机，在 Canvas 上绘制可见面。
-function makeCanvasRenderer(ctx){
-    const [noteColors,noteClicks,repeaterDelay]=overlayControls.map(id=>document.getElementById(id));
-    const rgb=(c,v)=>'rgb('+[c>>16,(c>>8)&255,c&255].map(n=>Math.round(n*v)).join(',')+')';
-    // 漫游坐标保留齐次分量 k，裁剪后才除；插值同时带上贴图 UV。
-    function walkPoint(f,x,y,z){
-        const p=[x-f.eye[0],y-f.eye[1],z-f.eye[2]],k=-dot3(p,f.normal);
-        return [f.ox*k+f.scale*dot3(p,f.right),f.oy*k-f.scale*dot3(p,f.up),k];
-    }
-    function clipped(f,pts){
-        for(let i=0;i<6&&pts.length;i++){
-            const distance=p=>i===0?p[2]-.045:i===1?96-p[2]:i===2?p[0]:i===3?f.width*p[2]-p[0]:i===4?p[1]:f.height*p[2]-p[1];
-            let a=pts[pts.length-1],da=distance(a);
-            const out=[];
-            for(const b of pts){
-                const db=distance(b);
-                if((da<0)!==(db<0))out.push(a.map((v,j)=>v+(b[j]-v)*da/(da-db)));
-                if(db>=0)out.push(b);
-                a=b;da=db;
-            }
-            pts=out;
-        }
-        return pts.map(([x,y,k,u,v])=>[x/k,y/k,k,u,v]);
-    }
-    function polygon(points,fill,stroke){
-        ctx.beginPath();
-        for(const p of points)ctx.lineTo(p[0],p[1]);
-        ctx.closePath();
-        if(fill){ctx.fillStyle=fill;ctx.fill();}
-        if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
-    }
-    const defaultGrass=makeGrassTile(),shades=new WeakMap();
-    let groundTile,grass,cachedBoxes,visible;
-    // 角点按屏幕上的左上、右上、右下、左下排列，方向与着色器一致。
-    const imageCorners=[[7,3,1,5],[2,6,4,0],[2,3,7,6],[4,5,1,0],[6,7,5,4],[3,2,0,1]];
-    function shaded(tile,light,active){
-        if(!shades.has(tile))shades.set(tile,new Map());
-        const cache=shades.get(tile),key=active?'active':light;
-        if(!cache.has(key)){
-            const out=document.createElement('canvas');
-            out.width=out.height=tile.width;
-            const c=out.getContext('2d');
-            c.drawImage(tile,0,0);
-            c.globalCompositeOperation='source-atop';
-            c.fillStyle=active?'#50ffffab':light<1?'rgba(0,0,0,'+(1-light)+')':'rgba(255,255,255,'+(light-1)+')';
-            c.fillRect(0,0,out.width,out.height);
-            cache.set(key,out);
-        }
-        return cache.get(key);
-    }
-    function texturedFace(f,corners,face,code,pack,light,active){
-        const tile=shaded(pack.tiles[(code>>2)-1],light,active);
-        drawTile(f,corners,face,code%4,tile);
-    }
-    function drawTile(f,corners,face,code,tile){
-        const ids=imageCorners[face];
-        const [a,b,c,d]=ids.map((_,i)=>corners[ids[(i+code)%4]]);
-        if(f.walk){
-            const pts=clipped(f,[[...a,0,0],[...b,1,0],[...c,1,1],[...d,0,1]]);
-            // 裁剪后不再是完整矩形，按三角形解出 UV 到屏幕的仿射变换。
-            for(let i=2;i<pts.length;i++){
-                const o=pts[0],p=pts[i-1],q=pts[i];
-                const u=p[3]-o[3],v=p[4]-o[4],s=q[3]-o[3],t=q[4]-o[4],det=u*t-v*s;
-                if(Math.abs(det)<1e-12)continue;
-                const dx=j=>((p[j]-o[j])*t-(q[j]-o[j])*v)/det;
-                const dy=j=>((q[j]-o[j])*u-(p[j]-o[j])*s)/det;
-                ctx.save();polygon([o,p,q]);ctx.clip();ctx.imageSmoothingEnabled=f.scale/o[2]<12;
-                ctx.transform(dx(0),dx(1),dy(0),dy(1),o[0],o[1]);ctx.drawImage(tile,-o[3],-o[4],1,1);
-                ctx.restore();
-            }
-            return;
-        }
-        // 正交投影是一次仿射变换。透视投影沿对角线将四边形分成两片。
-        function paint(o,x,y,reverse){
-            ctx.save();
-            ctx.imageSmoothingEnabled=f.scale<12;
-            ctx.transform(x[0]-o[0],x[1]-o[1],y[0]-o[0],y[1]-o[1],o[0],o[1]);
-            if(f.invDistance){
-                ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(1,0);ctx.lineTo(0,1);ctx.closePath();ctx.clip();
-            }
-            if(reverse)ctx.transform(-1,0,0,-1,1,1);
-            ctx.drawImage(tile,0,0,1,1);
-            ctx.restore();
-        }
-        paint(a,b,d,false);
-        if(f.invDistance)paint(c,d,b,true);
-    }
-    // 按点击数复用透明字模，使用与贴图相同的顶面顶点和透视分片。
-    const noteTiles=[];
-    function noteTile(clicks){
-        if(noteTiles[clicks])return noteTiles[clicks];
-        const tile=document.createElement('canvas');
-        tile.width=tile.height=80;
-        const brush=tile.getContext('2d'),digits=String(clicks);
-        for(const shift of [2,0]){
-            brush.fillStyle=shift?'#000b':'#fffbea';
-            for(let i=0;i<digits.length;i++){
-                const mask=noteDigits[digits[i]],left=(digits.length===1?28:12)+32*i;
-                for(let j=0;j<15;j++)if(mask&(1<<(14-j)))brush.fillRect(left+j%3*8+shift,20+Math.floor(j/3)*8+shift,8,8);
-            }
-        }
-        return noteTiles[clicks]=tile;
-    }
-    function noteFace(f,b,face,corners,quad,lit,lightness){
-        if(noteColors.checked){
-            ctx.globalAlpha=lit ? .64 : .81;
-            polygon(quad,rgb(b.c,lightness*.88));
-            ctx.globalAlpha=1;
-        }
-        if(face===2&&noteClicks.checked&&f.scale>=13)drawTile(f,corners,2,3,noteTile(b.rotation));
-    }
-    const delayTiles=new Map();
-    function delayFace(f,b,corners){
-        if(!repeaterDelay.checked||f.scale<19)return;
-        const value=b.rotation;
-        if(!delayTiles.has(value)){
-            const tile=document.createElement('canvas');
-            tile.width=tile.height=160;
-            const ctx=tile.getContext('2d'),mask=noteDigits[(value&3)+1];
-            const [dx,,dz]=commandVectors[value>>2];
-            ctx.fillStyle='#291714';
-            const left=dx?20:65,top=dx?55:100;
-            for(let j=0;j<15;j++)if(mask&(1<<(14-j)))ctx.fillRect(left+j%3*10,top+Math.floor(j/3)*10,10,10);
-            // 字模整体逆时针旋转 90°，图中横轴对应 -Z，纵轴对应 +X。
-            ctx.translate(dx?125:80,dx?80:35);
-            ctx.transform(-dz,dx,-dx,-dz,0,0);
-            arrowHeights.forEach((h,i)=>ctx.fillRect(i*10-35,-(h+.5)*8,10,(2*h+1)*8));
-            delayTiles.set(value,tile);
-        }
-        drawTile(f,corners,2,3,delayTiles.get(value));
-    }
-    function drawFloor(f,grid,ground){
-        const r=Math.max(f.width,f.height)*.65;
-        ctx.fillStyle='#b7cedc';ctx.fillRect(0,0,f.width,f.height);
-        if(f.walk){
-            // 无侧倾时同一屏幕行上的射线与地面相交于同一深度，沿行可精确平铺纹理。
-            const {eye,right,up,normal,scale,ox,oy}=f;
-            if(ground){
-                const step=groundTile===defaultGrass?16:groundTile.width;
-                ctx.save();ctx.fillStyle=grass;
-                for(let y=0;y<f.height;y++){
-                    const v=(oy-y-.5)/scale,k=eye[1]/(normal[1]-v*up[1]);
-                    if(!(k>=.045&&k<=96))continue;
-                    const x=eye[0]+k*(v*up[0]-normal[0]),z=eye[2]+k*(v*up[2]-normal[2]);
-                    const a=right[0]*scale/(step*k),b=right[2]*scale/(step*k);
-                    grass.setTransform(new DOMMatrix([a,-b,b,a,ox-step*(a*x+b*z),y+.5+step*(b*x-a*z)]));
-                    ctx.imageSmoothingEnabled=k*step>scale;
-                    ctx.fillRect(0,y,f.width,1);
-                }
-                ctx.restore();
-            }
-            if(grid){
-                const x=Math.floor(eye[0]),z=Math.floor(eye[2]);
-                function line(a,b,n){
-                    const pts=clipped(f,[a,b]);
-                    if(pts.length<2)return;
-                    ctx.strokeStyle=n%4?'#15212d55':'#17231d99';
-                    ctx.beginPath();for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.stroke();
-                }
-                ctx.lineWidth=.8;
-                for(let i=-48;i<=48;i++){
-                    line(walkPoint(f,x+i,0,z-48),walkPoint(f,x+i,0,z+48),x+i);
-                    line(walkPoint(f,x-48,0,z+i),walkPoint(f,x+48,0,z+i),z+i);
-                }
-            }
-            return;
-        }
-        if(ground){
-            const [x,y,z]=f.center,a=f.project(x,0,z),b=f.project(x+1,0,z),c=f.project(x,0,z+1);
-            const step=groundTile===defaultGrass?16:groundTile.width;
-            const map=new DOMMatrix([(b[0]-a[0])/step,(b[1]-a[1])/step,(c[0]-a[0])/step,(c[1]-a[1])/step,a[0],a[1]]);
-            grass.setTransform(map.translate(-x*step,-z*step));
-            ctx.fillStyle=grass;
-            ctx.save();ctx.imageSmoothingEnabled=f.scale<14;
-            const horizon=f.invDistance?Math.max(0,f.oy-f.normal[1]*f.scale/f.invDistance/Math.max(.01,f.up[1])):0;
-            ctx.fillRect(0,horizon,f.width,f.height-horizon);
-            ctx.restore();
-        }
-        if(!grid)return;
-        const step=Math.pow(2,Math.max(0,Math.ceil(Math.log2(14/f.scale))));
-        const size=Math.min(180*step,Math.ceil(3*r/f.scale/step)*step);
-        const [x,,z]=f.center.map(c=>Math.round(c/step)*step);
-        function line(a,b,strong){
-            if(f.invDistance){
-                // 截去相机后方的部分，避免投影翻转。
-                const limit=.94/f.invDistance;
-                const da=f.project(...a)[2],db=f.project(...b)[2];
-                if(da>=limit&&db>=limit)return;
-                if(da>limit||db>limit){
-                    const p=a.map((n,i)=>n+(b[i]-n)*(limit-da)/(db-da));
-                    if(da>limit)a=p;else b=p;
-                }
-            }
-            ctx.strokeStyle=strong?'#17231d99':'#15212d55';
-            ctx.beginPath();ctx.moveTo(...f.project(...a).slice(0,2));ctx.lineTo(...f.project(...b).slice(0,2));ctx.stroke();
-        }
-        ctx.lineWidth=.8;
-        for(let i=-size;i<=size;i+=step){
-            line([x+i,0,z-size],[x+i,0,z+size],(x+i)%(step*4)===0);
-            line([x-size,0,z+i],[x+size,0,z+i],(z+i)%(step*4)===0);
-        }
-    }
-    return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
-        pack=detailPack(boxes,blocks,pack);
-        const next=pack?.grass||defaultGrass;
-        if(groundTile!==next){groundTile=next;grass=ctx.createPattern(next,'repeat');}
-        const ratio=ctx.canvas.width/f.width;
-        ctx.setTransform(ratio,0,0,ratio,0,0);
-        drawFloor(f,grid,ground);
-        if(cachedBoxes!==boxes){cachedBoxes=boxes;visible=makeViewBatches(boxes);}
-        const list=[],pad=f.walk?0:f.scale*1.8;
-        const project=f.walk?(x,y,z)=>walkPoint(f,x,y,z):f.project;
-        visible(f,false,(start,end)=>{
-            for(let i=start;i<end;i++){
-                const b=boxes[i];
-                if(f.walk){
-                    const [x,y,k]=project(b.cx,b.cy,b.cz),r=.5*Math.hypot(b.w,b.h,b.d);
-                    const margin=r*(f.scale+Math.max(f.ox,f.width-f.ox,f.oy,f.height-f.oy));
-                    if(k+r<.045||k-r>96||x<-margin||x>f.width*k+margin||y<-margin||y>f.height*k+margin)continue;
-                    list.push([b,-((b.cx-f.eye[0])**2+(b.cy-f.eye[1])**2+(b.cz-f.eye[2])**2)]);
-                    continue;
-                }
-                const [x,y,d]=f.project(b.cx,b.cy,b.cz);
-                if(x<-pad||x>f.width+pad||y<-pad||y>f.height+pad)continue;
-                list.push([b,d]);
-            }
-        },pad);
-        if(ground&&f.scale>3){
-            ctx.beginPath();
-            for(const [b] of list){
-                if(b.h<.9)continue;
-                const halfX=b.w/2,halfZ=b.d/2,cx=b.cx+.37*b.cy,cz=b.cz+.28*b.cy;
-                const pts=[[cx-halfX,cz-halfZ],[cx+halfX,cz-halfZ],[cx+halfX,cz+halfZ],[cx-halfX,cz+halfZ]];
-                const shadow=pts.map(([x,z])=>project(x,0,z));
-                const outline=f.walk?clipped(f,shadow):shadow;
-                if(!outline.length)continue;
-                ctx.moveTo(outline[0][0],outline[0][1]);
-                for(let j=1;j<outline.length;j++)ctx.lineTo(outline[j][0],outline[j][1]);
-                ctx.closePath();
-            }
-            ctx.fillStyle=light?'#15130c55':'#15130c80';ctx.fill();
-        }
-        list.sort((a,b)=>a[1]-b[1]);
-        ctx.lineWidth=Math.min(.8,f.scale*.04);
-        const faces=[[0,2,6,4],[1,3,7,5],[0,4,5,1],[2,6,7,3],[0,1,3,2],[4,5,7,6]];
-        for(const [b] of list){
-            const center=[b.cx,b.cy,b.cz],s=[b.w,b.h,b.d];
-            const mapped=pack&&boxTextureFaces(pack,b,blocks[b.index]);
-            const corners=[];
-            const handle=b.material===surface.handle;
-            let localEye;
-            if(handle){
-                const [u,v,w]=f.normal.map((a,j)=>a+(f.center[j]-center[j])*f.invDistance);
-                localEye=[b.cos*u+b.sin*v,b.cos*v-b.sin*u,w];
-            }
-            for(let i=0;i<8;i++){
-                const x=b.w*(i&1 ? .5 : -.5),y=b.h*(i&2 ? .5 : -.5),z=b.cz+b.d*(i&4 ? .5 : -.5);
-                corners.push(handle?project(b.cx+b.cos*x-b.sin*y,b.cy+b.sin*x+b.cos*y,z):project(b.cx+x,b.cy+y,z));
-            }
-            for(let axis=0;axis<3;axis++){
-                const eye=handle?localEye[axis]:f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
-                if(Math.abs(eye)<=.5*s[axis]*f.invDistance+1e-8)continue;
-                const lit=active.has(b.index),note=b.material===surface.note;
-                const powered=lit&&(b.material===surface.wire||b.material===surface.light);
-                const lightness=powered?1:(light?[.72,1.03,.86]:[.54,1.17,.76])[axis];
-                const c=!lit||b.material===surface.solid?(note&&!noteColors.checked?blockPalette.noteblock:b.c):powered?(b.material===surface.light?0xff5e14:0xff1709):b.material===surface.slab?0xe5a199:0x57f7ff;
-                const face=axis*2+(eye<0?1:0);
-                const plane=faces[axis*2+(eye>0?1:0)].map(j=>corners[j]);
-                const quad=f.walk?clipped(f,plane):plane;
-                if(quad.length<3)continue;
-                if(mapped?.[face]){
-                    texturedFace(f,corners,face,mapped[face],pack,lightness,lit&&b.material!==surface.slab);
-                    if(note)noteFace(f,b,face,corners,quad,lit,lightness);
-                    else if(b.material===surface.slab){
-                        if(lit)polygon(quad,'#ff351438');
-                        if(face===2)delayFace(f,b,corners);
-                    }
-                    continue;
-                }
-                const glass=b.material===surface.glass;
-                polygon(quad,glass?null:rgb(c,lightness),glass?'#95c8e5':'#0a102845');
-                if(b.material===surface.slab&&face===2)delayFace(f,b,corners);
-                if(f.scale<10)continue;
-                const local=(u,v)=>plane[0].map((n,i)=>n+(plane[1][i]-n)*u+(plane[3][i]-n)*v);
-                const detail=(pts,fill,stroke)=>polygon(f.walk?clipped(f,pts):pts,fill,stroke);
-                function inset(x,y,w,h,color){
-                    detail([local(x,y),local(x+w,y),local(x+w,y+h),local(x,y+h)],color);
-                }
-                if(b.material===surface.note){
-                    inset(.1,.1,.8,.8,'#5a2b1b');inset(.15,.15,.7,.7,rgb(c,lightness));
-                    for(let y=0;y<5;y++)for(let x=0;x<5;x++){
-                        if((x+y)%2===0)inset(.19+x*.124,.19+y*.124,.124,.124,'#431c15b0');
-                    }
-                    noteFace(f,b,face,corners,quad,lit,lightness);
-                }else if(b.material===surface.command){
-                    inset(.12,.12,.76,.76,'#0e12377a');inset(.18,.18,.64,.64,rgb(c,lightness*1.2));
-                    inset(.27,.27,.46,.46,'#10243b90');
-                    const dir=commandVectors[b.rotation],color='#e2f4ff';
-                    if(dir[axis]){
-                        const face=dir[axis]*eye>0;
-                        const ring=Array.from({length:14},(_,i)=>{
-                            const angle=i*Math.PI/7;
-                            return local(.5+.13*Math.cos(angle),.5+.13*Math.sin(angle));
-                        });
-                        detail(ring,face?color:null,color);
-                    }else{
-                        const [u,v]=dir.filter((_,i)=>i!==axis);
-                        const arrow=(a,b)=>local(.5+u*a-v*b,.5+v*a+u*b);
-                        detail([arrow(.18,0),arrow(-.1,.19),arrow(-.1,-.19)],color);
-                    }
-                }
-            }
-        }
-    };
-}
-
-const layerModes=['cmd:default','cmd:vertical','cmd:horizontal','rs:default','rs:nbs'];
-function initDisplaySettings(){
-    const el=id=>document.getElementById(id),menu=el('displayMenu');
-    const switches=menu.querySelectorAll('input[type=checkbox]:not(#onlineTextures)');
-    const key='cbnote.display.v1',spacing=el('explode');
-    let data={};
-    try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'&&!Array.isArray(saved))data=saved;}catch(_){}
-    for(const box of switches)if(typeof data[box.id]==='boolean')box.checked=data[box.id];
-    if(Number.isFinite(data.explode)&&data.explode>=0&&data.explode<=12)spacing.value=data.explode;
-    el('explodeValue').value=spacing.value;
-    el('axis').hidden=!el('axisToggle').checked;
-    function save(){
-        for(const box of switches)data[box.id]=box.checked;
-        data.explode=spacing.valueAsNumber;
-        try{localStorage.setItem(key,JSON.stringify(data));}catch(_){}
-    }
-    menu.addEventListener('change',e=>{
-        if(e.target===spacing||e.target.type==='checkbox')save();
-    });
-    // Shared layers take effect in this view only; don't replace the recipient's saved layers.
-    let sharedLayers=null;
-    return {save,
-        layers(){
-            if(sharedLayers)return {...sharedLayers};
-            const layers={};
-            for(const mode of layerModes){
-                const n=data['layer:'+mode];
-                if(Number.isSafeInteger(n)&&n>=0)layers[mode]=n;
-            }
-            return layers;
-        },
-        useLayers(layers){sharedLayers=layers;},
-        layer(mode,height){
-            const n=sharedLayers?sharedLayers[mode]:data['layer:'+mode];
-            return Number.isInteger(n)&&n>=0&&n<height-1?String(n):'all';
-        },
-        setLayer(mode,value){
-            const n=value===''||value==='all'?null:Number(value);
-            if(sharedLayers){
-                if(n===null)delete sharedLayers[mode];else sharedLayers[mode]=n;
-            }
-            data['layer:'+mode]=n;
-            save();
-        }
-    };
-}
-function createStructureView(isStale,materials,display,walkPanel){
-    const el=id=>document.getElementById(id);
-    const wrapper=el('modelView'),stage=el('inputBox'),tip=el('blockTip'),message=el('renderMessage');
-    const follow=el('follow'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let target=null,followClock=0;
-    function endFollow(){
-        if(follow.checked){follow.checked=false;display.save();}
-        target=null;
-    }
-    const axis=el('axis').getContext('2d');
-    let canvas=el('scene'),render,gl;
-    try{
-        gl=canvas.getContext('webgl2',{antialias:true,alpha:false,stencil:true});
-        if(gl)render=makeGLRenderer(gl);
-    }catch(e){
-        console.warn(e);
-        const copy=canvas.cloneNode(false);
-        canvas.replaceWith(copy);
-        canvas=copy;gl=null;
-    }
-    if(!render)render=makeCanvasRenderer(canvas.getContext('2d'));
-    const empty={blocks:[],boxes:[],ticks:new Map(),min:[0,0,0],max:[12,3,16]};
-    const cam={yaw:0,pitch:0,perspective:false,zoom:1,panX:0,panY:0,fit:0};
-    let layout=null,geo=empty,frame=null,pendingZoom=null,raf=0,hover=-1,lastTick=null,lastPlaying=false,active=new Set();
-    let mode='',prevSize='',noteTimer=0,pickingTimer=0;
-    let sounding=null,powered=null;
-    let motionTime=0,pressed=false,controlTap=false;
-    const walkButton=el('walkToggle'),hud=el('walkHud'),pad=el('walkPad'),knob=el('walkKnob'),cross=el('walkCross');
-    const keys=new Set();
-    let player=null,clock=0,stick=null,side=0,forward=0,look=null,locked=false;
-    let lastJump=-Infinity,touchUp=false,touchDown=false;
-    function flightUI(){
-        const flying=!!player?.flying;
-        hud.classList.toggle('flying',flying);
-        el('walkDown').hidden=!flying;
-        el('walkJump').setAttribute('aria-pressed',String(flying));
-        for(const [id,key] of [['walkJump',flying?'walkUp':'walkJump'],['walkInfo',flying?'flyHelp':'walkHelp'],['walkTouchHelp',flying?'flyTouchHelp':'walkTouchHelp']]){
-            el(id).dataset.i18n=key;el(id).textContent=t(key);
-        }
-        if(player&&hud.classList.contains('touch')){
-            for(const hint of el('walkTouchHelp').getAnimations())hint.currentTime=0;
-        }
-    }
-    function jumpPress(){
-        const now=performance.now();
-        if(now-lastJump<=320){
-            lastJump=-Infinity;
-            player.fly(!player.flying);flightUI();
-        }else{
-            lastJump=now;
-            player.jump();
-        }
-        request();
-    }
-    function resetInput(){
-        lastJump=-Infinity;touchUp=touchDown=false;
-        keys.clear();stick=null;look=null;side=forward=0;clock=0;
-        knob.style.transform='';pad.classList.remove('active');
-    }
-    function toggleWalk(on,touch=false){
-        if(on===!!player||on&&geo===empty)return;
-        hideTip();resetInput();held.clear();target=null;pendingZoom=null;
-        player=on?createWalker(geo):null;
-        flightUI();
-        wrapper.classList.toggle('walking',on);hud.hidden=!on;
-        hud.classList.toggle('touch',touch);
-        walkPanel(on&&touch);
-        walkButton.setAttribute('aria-pressed',String(on));
-        walkButton.firstElementChild.hidden=on;walkButton.lastElementChild.hidden=!on;
-        for(const id of ['camera','followRow','zoomIn','zoomOut'])el(id).hidden=on;
-        canvas.setAttribute('aria-describedby',on?touch?'walkTouchHelp':'walkInfo':'gestureHint');
-        if(on){
-            canvas.focus({preventScroll:true});
-            if(!touch&&canvas.requestPointerLock){
-                try{canvas.requestPointerLock()?.catch(()=>{});}catch(_){}
-            }
-        }else{
-            if(document.pointerLockElement===canvas)document.exitPointerLock();
-            if(follow.checked)frame=null;
-        }
-        request();
-    }
-    walkButton.onclick=e=>toggleWalk(!player,e.pointerType==='touch'||!e.pointerType&&navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches);
-    document.addEventListener('pointerlockchange',()=>{
-        const wasLocked=locked;locked=document.pointerLockElement===canvas;
-        if(locked&&!player)document.exitPointerLock();
-        else if(wasLocked&&!locked&&player)toggleWalk(false);
-    });
-    function rotateWalk(dx,dy,sensitivity){
-        if(!player||!dx&&!dy)return;
-        player.yaw-=dx*sensitivity;player.pitch=clamp(player.pitch+dy*sensitivity,-1.53,1.53);
-        if(!pinned)hideTip();
-        request();
-    }
-    document.addEventListener('mousemove',e=>{if(locked)rotateWalk(e.movementX,e.movementY,.0026);});
-    function interact(point){
-        if(!player)return;
-        // 刚进入漫游时首帧可能还在排队，不能丢掉此时按下的交互键。
-        if(!frame?.walk){
-            if(raf)cancelAnimationFrame(raf);
-            draw();
-            if(!frame?.walk)return;
-        }
-        canvas.focus({preventScroll:true});
-        const wasPinned=pinned;
-        // 转向和交互可能落在同一帧，拾取使用最新视线而不是上次绘制的方向。
-        frame=walkFrame(player,frame.width,frame.height,frame.rect);
-        hideTip();inspect(point||{x:frame.ox,y:frame.oy},true);
-        if(wasPinned&&!pinned)hideTip();
-    }
-    function advanceWalk(now){
-        const dt=clock?Math.min(.06,(now-clock)/1000):1/60;clock=now;
-        const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
-        const x=side+axis('KeyD','KeyA'),z=forward+axis('KeyW','KeyS');
-        const dx=axis('ArrowRight','ArrowLeft'),dy=axis('ArrowDown','ArrowUp');
-        if(dx||dy)rotateWalk(dx,dy,dt*1.8);
-        const shift=keys.has('ShiftLeft')||keys.has('ShiftRight');
-        const vertical=Number(touchUp||keys.has('Space'))-Number(touchDown||shift);
-        if(x||z||(player.flying?vertical:!player.grounded)){
-            if(!pinned)hideTip();
-            player.advance(dt,x,z,shift,vertical);
-            request();
-        }
-    }
-    const walkKeys=new Set(['KeyW','KeyS','KeyA','KeyD','ArrowRight','ArrowLeft','ArrowDown','ArrowUp','ShiftLeft','ShiftRight','KeyE','KeyJ','Space','Escape','KeyR']);
-    document.addEventListener('keydown',e=>{
-        if(!player||!walkKeys.has(e.code)||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open],.modal-overlay:not(.hidden)'))return;
-        if(!locked&&e.target.closest('input,select,textarea,[contenteditable],summary,a'))return;
-        if(!locked&&e.code==='Space'&&e.target.closest('button')&&e.target!==walkButton&&e.target!==el('fit'))return;
-        if(e.code==='Escape'&&el('displayMenu').open)return;
-        e.preventDefault();e.stopPropagation();
-        if(e.repeat)return;
-        if(e.code==='Escape'){if(pinned)hideTip();else toggleWalk(false);return;}
-        if(e.code==='KeyE'){interact();return;}
-        if(e.code==='KeyJ'){if(pinned)tip.querySelector('.tip-seek')?.click();return;}
-        if(e.code==='Space'){keys.add('Space');jumpPress();return;}
-        else if(e.code==='KeyR'){resetInput();player.reset();flightUI();hideTip();}
-        else keys.add(e.code);
-        request();
-    },true);
-    document.addEventListener('keyup',e=>keys.delete(e.code),true);
-    window.addEventListener('blur',resetInput);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInput();});
-    function moveStick(e){
-        if(!player||e.pointerId!==stick)return;
-        const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
-        const travel=r.width*.28,d=Math.max(travel,Math.hypot(dx,dy));
-        side=dx/d;forward=-dy/d;
-        if(Math.hypot(side,forward)<.105)side=forward=0;
-        knob.style.transform='translate('+side*travel+'px,'+-forward*travel+'px)';
-        request();
-    }
-    pad.onpointerdown=e=>{
-        if(stick!==null||!player)return;
-        e.preventDefault();stick=e.pointerId;pad.setPointerCapture(stick);pad.classList.add('active');moveStick(e);
-    };
-    pad.onpointermove=moveStick;
-    pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
-        if(e.pointerId!==stick)return;
-        stick=null;side=forward=0;knob.style.transform='';pad.classList.remove('active');
-    };
-    // 持续推摇杆时，第二根手指不一定会触发兼容 click。
-    function walkAction(id,action,release=()=>{}){
-        const button=el(id);
-        button.onpointerdown=e=>{
-            if(!player||e.button!==0)return;
-            e.preventDefault();button.setPointerCapture(e.pointerId);
-            button.classList.add('active');action();
-        };
-        button.onpointerup=button.onlostpointercapture=button.onpointercancel=()=>{
-            button.classList.remove('active');release();
-        };
-        button.onclick=e=>{if(!e.detail&&player&&!e.pointerType){action();release();}};
-    }
-    walkAction('walkJump',()=>{canvas.focus({preventScroll:true});touchUp=true;jumpPress();},()=>{touchUp=false;});
-    walkAction('walkDown',()=>{touchDown=true;request();},()=>{touchDown=false;});
-    walkAction('walkUse',()=>interact());
-    function animateControls(now){
-        if(!geo.moving?.length)return;
-        const speed=reduced.matches?1:Math.max(0,now-motionTime)/100;
-        motionTime=now;
-        for(const id of geo.moving){
-            const b=geo.boxes[id],handle=b.material===surface.handle;
-            const goal=handle?Number(isPlaying):Number(pressed);
-            if(goal===b.pose)continue;
-            const step=handle?speed:speed*2;
-            setControlPose(b,b.pose+clamp(goal-b.pose,-step,step));
-            if(b.pose!==goal)request();
-        }
-    }
-    function syncControls(tick){
-        const next=isPlaying&&redstoneStartPulse&&tick<10;
-        if(next===pressed&&lastPlaying===isPlaying&&lastTick!==null)return;
-        pressed=next;motionTime=performance.now();request();
-    }
-    function notify(key){
-        message.textContent=key?t(key):'';
-        if(key)message.dataset.i18n=key;
-        else delete message.dataset.i18n;
-        message.hidden=!key;
-    }
-    function setCamera(reset=true){
-        target=null;pendingZoom=null;
-        const a=el('camera').value;
-        cam.perspective=a==='perspective';
-        if(reset){
-            const longX=layout&&layout.size[0]>layout.size[2];
-            const world=layout?.blocks.at(-2)?.t==='lever';
-            cam.yaw=a==='top'?(longX?0:Math.PI*.5):world?-Math.PI*.65:Math.PI*.25;
-            cam.pitch=a==='top'?Math.PI*.5:Math.PI*40/180;
-        }
-        cam.fit=0;cam.panX=cam.panY=0;cam.zoom=1;
-        hideTip();request();
-    }
-    function setLayout(next,key,force){
-        const size=next?.size.join('x')||'';
-        const reset=force||size!==prevSize||key!==mode;
-        layout=next;mode=key;prevSize=size;
-        el('followRow').hidden=!!player;
-        el('follow').disabled=!currentNotes.length||!next;
-        el('explode').disabled=!next||next.size[1]<2;
-        if(force||!next)target=null;
-        // 纵向命令链可能高达数万格，此时用数字输入，避免创建大量选项。
-        const layer=el('sliceLayer'),input=el('sliceHeight');
-        const height=next?.size[1]||0;
-        layer.hidden=height>512;
-        input.hidden=!layer.hidden;
-        el('sliceLabel').htmlFor=layer.hidden?'sliceHeight':'sliceLayer';
-        input.max=String(Math.max(0,height-1));
-        const saved=display.layer(mode,height);
-        input.value=saved==='all'?'':saved;
-        layer.replaceChildren(new Option(t('allLayers'),'all'));
-        if(!layer.hidden){
-            for(let y=height-2;y>=0;y--)layer.add(new Option(t('through',{n:y}),String(y)));
-            layer.value=saved;
-        }
-        layer.disabled=height<=1;
-        if(reset)setCamera();
-        rebuild();
-    }
-    function rebuild(){
-        hideTip();
-        clearTimeout(noteTimer);
-        target=null;frame=null;active=new Set();lastTick=null;sounding=powered=null;
-        const max=el('sliceHeight').hidden?el('sliceLayer').value:el('sliceHeight').value||'all';
-        const g=layout?sceneGeometry(layout,max==='all'?Infinity:Number(max),el('showSupports').checked,el('explode').valueAsNumber):empty;
-        geo=g.boxes.length?g:empty;
-        el('dimensions').textContent=layout?layout.size.join(' × '):'';
-        updateBlockCount();
-        el('zoomIn').disabled=el('zoomOut').disabled=geo===empty;
-        el('snapshot').disabled=geo===empty||isStale();
-        walkButton.disabled=geo===empty;
-        if(player){
-            if(geo===empty)toggleWalk(false);
-            else{resetInput();player=createWalker(geo);flightUI();}
-        }
-        el('follow').disabled=!currentNotes.length||geo===empty;
-        notify(layout?(geo===empty?'noModel':''):wrapper.hidden?'':'previewLimit');
-        if(isPlaying||previewPaused||previewCurrentTick)progress(previewCurrentTick);
-        request();
-    }
-    function updateLegend(){
-        const legend=el('blockLegend');
-        const mask=mode.startsWith('rs:')&&el('noteColors').checked?geo.noteMask:0;
-        legend.hidden=!mask;
-        if(!mask)return;
-        const title=document.createElement('strong');
-        title.textContent=t('blockBelow');
-        legend.replaceChildren(title);
-        RS_INS_BLOCKS.forEach(({java},i)=>{
-            if(!(mask&(1<<i)))return;
-            const item=document.createElement('span'),dot=document.createElement('span');
-            item.className='legend-item';dot.className='legend-dot';
-            dot.style.backgroundColor=WF_INSTRUMENT_COLORS[i];
-            item.append(dot,t('base_'+java.slice(10)));
-            legend.append(item);
-        });
-    }
-    function updateBlockCount(){
-        updateLegend();
-        el('blockCount').textContent=layout?t(geo.blocks.length===layout.blocks.length?'blocks':'shown',{
-            n:geo.blocks.length.toLocaleString(),total:layout.blocks.length.toLocaleString()
-        }):'';
-    }
-    function localize(){
-        for(const option of el('sliceLayer').options){
-            option.textContent=option.value==='all'?t('allLayers'):t('through',{n:option.value});
-        }
-        updateBlockCount();
-        hideTip();
-        request();
-    }
-    let axisYaw,axisPitch,axisTheme;
-    function drawAxis(){
-        const theme=document.documentElement.dataset.theme;
-        if(axisYaw===cam.yaw&&axisPitch===cam.pitch&&axisTheme===theme)return;
-        axisYaw=cam.yaw;axisPitch=cam.pitch;axisTheme=theme;
-        const {right,up,normal}=frame;
-        axis.clearRect(0,0,152,152);
-        axis.lineCap='round';axis.textAlign='center';axis.textBaseline='middle';
-        axis.lineWidth=3;axis.font='bold 19px system-ui';
-        const colors=document.documentElement.dataset.theme==='light'?['#d14450','#1d905b','#3474d2']:['#fa7788','#55d4a2','#64adff'];
-        for(const i of [0,1,2].sort((a,b)=>normal[a]-normal[b])){
-            const x=right[i],y=-up[i];
-            if(x*x+y*y<.04)continue;
-            axis.fillStyle=axis.strokeStyle=colors[i];
-            axis.beginPath();axis.moveTo(76,76);axis.lineTo(76+x*43,76+y*43);axis.stroke();
-            axis.fillText('XYZ'[i],76+x*63,76+y*63);
-        }
-        axis.beginPath();axis.arc(76,76,5,0,Math.PI*2);axis.fillStyle='#95a8bf';axis.fill();
-    }
-    function draw(){
-        raf=0;
-        if(wrapper.hidden||wrapper.closest('.empty')||!canvas.clientWidth||gl?.isContextLost())return;
-        const start=performance.now(),bounds=canvas.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
-        const width=bounds.width,height=bounds.height;
-        const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(5400000/(width*height)));
-        const w=Math.round(width*ratio),h=Math.round(height*ratio);
-        if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-        const tools=el('cameraTools').getBoundingClientRect();
-        const info=el('sceneInfo').getBoundingClientRect();
-        const padTop=Math.max(stageRect.top,tools.bottom,info.bottom)+6;
-        const padBottom=stageRect.bottom-(el('gestureHint').offsetHeight?27:6);
-        const rect={
-            x:stageRect.left-bounds.left+stageRect.width/2,
-            y:(padTop+padBottom)/2-bounds.top,
-            w:Math.max(100,(stageRect.width-(stageRect.width>580?116:70))*.96),
-            h:Math.max(60,(padBottom-padTop)*.91)
-        };
-        if(!player&&follow.checked&&target&&cam.fit){
-            if(!pinned)hideTip();else el('hoverFrame').hidden=true;
-            const [x,y]=target;
-            // 按实际帧间隔衰减；远距离跳转时不让发声方块长时间停在视窗外。
-            const dx=cam.panX-x,dy=cam.panY-y;
-            const lag=reduced.matches?0:Math.min(Math.exp(-(start-followClock)/95),
-                rect.w*.4/Math.max(1,Math.abs(dx)),rect.h*.4/Math.max(1,Math.abs(dy)));
-            followClock=start;
-            if((Math.abs(dx)+Math.abs(dy))*lag>.8){
-                cam.panX=x+dx*lag;cam.panY=y+dy*lag;request();
-            }else{cam.panX=x;cam.panY=y;target=null;}
-        }
-        const firstFrame=!frame;
-        if(player){
-            advanceWalk(start);
-            rect.w=stageRect.width;rect.h=Math.max(90,padBottom-padTop);
-            frame=walkFrame(player,width,height,rect);
-            if(cross.style.left!==rect.x+'px')cross.style.left=rect.x+'px';
-            if(cross.style.top!==rect.y+'px')cross.style.top=rect.y+'px';
-        }else frame=cameraFrame(cam,geo,width,height,rect);
-        if(!player&&pendingZoom){
-            const {factor,x,y}=pendingZoom;
-            pendingZoom=null;
-            applyZoom(factor,x,y);
-            frame=cameraFrame(cam,geo,width,height,rect);
-        }
-        // 新几何的坐标投影就绪后，再将跟随目标移到这一版的发声方块。
-        if(!player&&firstFrame&&follow.checked)focusCurrent();
-        animateControls(start);
-        const ground=el('groundToggle').checked;
-        try{
-            render(frame,geo,active,el('softLight').checked,el('gridToggle').checked,ground,materials.forView(geo.blocks,ground));
-        }catch(error){
-            console.warn(error);notify('failed3d');return;
-        }
-        if(!player)drawAxis();
-    }
-    function request(){
-        if(!wrapper.hidden&&!raf)raf=requestAnimationFrame(draw);
-    }
-    function resize(){cam.fit=0;target=null;hideTip();request();}
-    function focusPlaying(ids){
-        if(player||!frame||!ids?.length||!cam.fit)return;
-        const block=geo.blocks[ids[0]];
-        const point=blockCenter(block);
-        const zoom=Math.max(cam.zoom,Math.min(44,frame.rect.w/10)/cam.fit);
-        if(!target)followClock=performance.now();
-        // 一帧内可能经过多个 Tick；投影对应的是上一帧的比例，而非待绘制的 zoom。
-        const ratio=cam.fit*zoom/frame.scale;
-        target=[(frame.ox-point[0])*ratio,(frame.oy-point[1])*ratio];
-        cam.zoom=zoom;
-        request();
-    }
-    function progress(tick){
-        if(!layout||wrapper.hidden||!currentNotes.length)return;
-        // 暂停时固定当前刻的高亮，继续播放时重新计时。两次更新可能处于同一刻。
-        const playbackChanged=lastPlaying!==isPlaying;
-        if(!playbackChanged&&tick===lastTick)return;
-        if(geo.moving?.length)syncControls(tick);
-        lastTick=tick;
-        lastPlaying=isPlaying;
-        const playing=geo.ticks.get(tick);
-        // 电路状态按当前刻查表，音符闪烁则可越过空拍；只合并提交同一帧的最终状态。
-        if(playing||!isPlaying||isDraggingProgress){
-            clearTimeout(noteTimer);
-            sounding=playing||null;
-            if(playing&&follow.checked)focusPlaying(playing);
-            if(playing&&isPlaying)noteTimer=setTimeout(()=>{
-                sounding=null;updateActive();
-            },135);
-        }
-        const power=geo.power?.get(tick)||null;
-        if(playing||!isPlaying||isDraggingProgress||powered!==power){
-            powered=power;updateActive();
-        }
-    }
-    function updateActive(){
-        const next=new Set(sounding);
-        if(powered)for(const id of powered)next.add(id);
-        if(active.size===next.size){
-            let same=true;
-            for(const id of next)if(!active.has(id)){same=false;break;}
-            if(same)return;
-        }
-        active=next;request();
-    }
-    function clearHighlight(){
-        clearTimeout(noteTimer);
-        if(geo.moving?.length){
-            pressed=false;motionTime=performance.now();request();
-        }
-        lastTick=null;sounding=powered=null;
-        if(active.size){active=new Set();request();}
-    }
-    function clearSelection(){
-        hideTip();
-        clearHighlight();
-    }
-    function focusCurrent(){
-        focusPlaying(geo.ticks.get(previewCurrentTick)||geo.ticks.values().next().value);
-    }
-    follow.addEventListener('change',()=>{
-        if(follow.checked)focusCurrent();
-        else setCamera(false);
-    });
-    // 切换视角、窗口缩放后，下一帧才有正确的投影中心和适配比例。
-    function zoom(factor,x,y){
-        endFollow();hideTip();
-        if(frame&&cam.fit)applyZoom(factor,x,y);
-        else pendingZoom={factor:(pendingZoom?.factor??1)*factor,x,y};
-        request();
-    }
-    function applyZoom(factor,x=frame.rect.x,y=frame.rect.y){
-        const next=clamp(cam.zoom*factor,.15,Math.max(5,280/cam.fit)),k=next/cam.zoom;
-        cam.panX+=(x-frame.rect.x-cam.panX)*(1-k);
-        cam.panY+=(y-frame.rect.y-cam.panY)*(1-k);
-        cam.zoom=next;
-    }
-    function orbit(x,y){
-        endFollow();
-        if(el('camera').value==='top')el('camera').value='iso';
-        cam.yaw-=x*.009;cam.pitch=clamp(cam.pitch+y*.009,.13,Math.PI*.5);
-        hideTip();request();
-    }
-    function blockCenter(b){
-        return frame.project(b.x+.5,b.y*(1+geo.separation)+.5,b.z+.5);
-    }
-    let pinned=false;
-    function hideTip(){
-        pinned=false;
-        tip.classList.remove('pinned');
-        el('hoverFrame').hidden=true;
-        clearTimeout(pickingTimer);
-        hover=-1;tip.hidden=true;
-    }
-    // 单独绘制选中框，无需为一次悬停重新提交整条电路。
-    function outlineBlock(b){
-        const box=el('hoverFrame'),points=[];
-        const y=b.y*(1+geo.separation);
-        for(let i=0;i<8;i++)points.push(frame.project(b.x+(i&1),y+((i>>1)&1),b.z+((i>>2)&1)));
-        const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
-        const x0=Math.max(0,Math.floor(Math.min(...xs))-3),y0=Math.max(0,Math.floor(Math.min(...ys))-3);
-        const w=Math.min(frame.width,Math.ceil(Math.max(...xs))+3)-x0;
-        const h=Math.min(frame.height,Math.ceil(Math.max(...ys))+3)-y0;
-        if(w<=0||h<=0){box.hidden=true;return;}
-        const scale=Math.min(2,devicePixelRatio||1);
-        Object.assign(box.style,{left:x0+'px',top:y0+'px',width:w+'px',height:h+'px'});
-        box.width=Math.ceil(w*scale);box.height=Math.ceil(h*scale);
-        const ctx=box.getContext('2d');
-        ctx.setTransform(scale,0,0,scale,-x0*scale,-y0*scale);
-        ctx.beginPath();
-        for(let i=0;i<8;i++)for(const axis of [1,2,4]){
-            if(i&axis)continue;
-            ctx.moveTo(points[i][0],points[i][1]);ctx.lineTo(points[i|axis][0],points[i|axis][1]);
-        }
-        ctx.strokeStyle='#3727098c';ctx.lineWidth=2.5;ctx.stroke();
-        ctx.strokeStyle='#ffe99c';ctx.lineWidth=1.25;ctx.stroke();
-        box.hidden=false;
-    }
-    function blockTick(b){
-        if(!currentNotes.length||!b)return;
-        if(b.t==='noteblock')return b.rsTick??b.tick;
-    }
-    function showDetails(b,title,tick){
-        pinned=true;
-        tip.classList.add('pinned');
-        tip.replaceChildren();
-        const add=(tag,cls,text,parent=tip)=>{
-            const node=document.createElement(tag);
-            node.className=cls;node.textContent=text;parent.append(node);return node;
-        };
-        const head=add('div','tip-head','');
-        add('strong','',title,head);
-        const close=add('button','link',t('cd86'),head);
-        close.onclick=()=>{hideTip();canvas.focus({preventScroll:true});};
-        if(b.t==='noteblock'){
-            add('div','',t('blockSound',{name:instrumentLabel(b.ins)}));
-            add('div','',t('blockPitch',{pitch:getNoteName(b.note+RS_KEY_MIN),n:b.note}));
-        }
-        const seq=b.index!=null?t('blockPosition',{n:b.index+3})+' · ':'';
-        add('div','tip-meta',seq+'X '+b.x+'   Y '+b.y+'   Z '+b.z+(tick==null?'':'   ·   Tick '+tick));
-        if(b.command)add('pre','',b.command);
-        if(b.t==='sign'&&b.text)add('pre','',b.text.replace(/§./g,''));
-        if(b.t==='noteblock'&&tick!=null&&!isStale()){
-            const jump=add('button','primary tip-seek',t('blockSeek',{n:tick}));
-            if(player&&locked)jump.textContent+=' · J';
-            jump.onclick=()=>{
-                if(isStale()||wrapper.hidden)return;
-                seekToTick(tick);
-                if(!tick&&!isPlaying)progress(0);
-            };
-        }
-        tip.hidden=false;tip.scrollTop=0;
-    }
-    function inspect(p,select=false){
-        if(!frame||!geo.blocks.length)return;
-        hover=pickBlock(frame,geo.boxes,p.x,p.y);
-        if(hover<0){hideTip();return;}
-        const b=geo.blocks[hover];
-        if(select&&(b.t==='lever'||b.t==='button')&&currentNotes.length){
-            controlTap=true;hideTip();
-            el('playBtn').click();
-            return;
-        }
-        if(!player)outlineBlock(b);
-        let title=t(b.t==='solid'?'support':b.t);
-        if(!select&&b.t==='noteblock')title+=' · '+instrumentLabel(b.ins)+' / '+getNoteName(b.note+RS_KEY_MIN)+' ('+b.note+')';
-        if(b.t==='instrument')title+=' · '+RS_INS_BLOCKS[b.ins].java.replace('minecraft:','');
-        if(b.block)title+=' · '+b.block.replace('minecraft:','');
-        if(b.delay)title+=' · '+b.delay+' rt';
-        if(b.t==='chain')title+=' #'+(b.index+1);
-        if(b.t==='repeater')title+=' · '+t('repeaterOutput',{axis:commandAxes[repeaterOutput(b)]});
-        else if(b.facing&&commandAxes[commandFacingId(b.facing)])title+=' · '+commandAxes[commandFacingId(b.facing)];
-        const tick=blockTick(b);
-        if(select&&(b.t==='noteblock'||b.t==='sign'||b.index!=null)){
-            showDetails(b,title,tick);
-            return;
-        }
-        if(tick!=null)title+=' · Tick '+tick;
-        tip.textContent=title+'\nX '+b.x+'   Y '+b.y+'   Z '+b.z;
-        tip.hidden=false;
-    }
-    function pointer(e){
-        const r=canvas.getBoundingClientRect();
-        return {x:e.clientX-r.left,y:e.clientY-r.top};
-    }
-    const held=new Map();
-    let drag=0;
-    document.addEventListener('contextmenu',e=>{
-        if(e.target===canvas||player&&(document.pointerLockElement===canvas||wrapper.contains(e.target)))e.preventDefault();
-    },true);
-    canvas.addEventListener('pointerdown',e=>{
-        if(player){
-            if(look||e.button!==0&&e.button!==2)return;
-            if(e.button===2)e.preventDefault();
-            canvas.focus({preventScroll:true});
-            if(e.pointerType==='touch')hud.classList.add('touch');
-            if(locked){interact();return;}
-            look={id:e.pointerId,x:e.clientX,y:e.clientY,travel:0};
-            canvas.setPointerCapture(e.pointerId);return;
-        }
-        held.set(e.pointerId,pointer(e));canvas.setPointerCapture(e.pointerId);
-        controlTap=false;
-        drag=held.size>1?10:0;
-        hideTip();
-    });
-    canvas.addEventListener('pointermove',e=>{
-        if(player){
-            if(look?.id!==e.pointerId||locked)return;
-            const x=e.clientX-look.x,y=e.clientY-look.y;
-            look.x=e.clientX;look.y=e.clientY;look.travel+=Math.hypot(x,y);
-            if(look.travel>3)rotateWalk(x,y,e.pointerType==='touch'?.005:.004);
-            return;
-        }
-        const p=pointer(e),old=held.get(e.pointerId);
-        if(!old){
-            if(!pinned&&!held.size&&e.pointerType==='mouse'){
-                clearTimeout(pickingTimer);pickingTimer=setTimeout(()=>inspect(p),85);
-            }
-            return;
-        }
-        const dx=p.x-old.x,dy=p.y-old.y;
-        drag+=Math.hypot(dx,dy);
-        if(held.size>1){
-            const other=[...held.values()].find(v=>v!==old);
-            const len=Math.hypot(old.x-other.x,old.y-other.y);
-            if(len>5)zoom(Math.hypot(p.x-other.x,p.y-other.y)/len,(old.x+other.x)/2,(old.y+other.y)/2);
-            cam.panX+=dx*.5;cam.panY+=dy*.5;
-        }else if((e.buttons&6)||e.shiftKey){
-            endFollow();cam.panX+=dx;cam.panY+=dy;
-        }else if(drag>2)orbit(dx,dy);
-        held.set(e.pointerId,p);request();
-    });
-    canvas.addEventListener('pointerleave',()=>{if(!pinned)hideTip();});
-    wrapper.addEventListener('keydown',e=>{
-        if(e.key==='Escape'&&pinned){hideTip();canvas.focus({preventScroll:true});}
-    });
-    canvas.addEventListener('lostpointercapture',e=>{
-        if(look?.id===e.pointerId)look=null;
-        held.delete(e.pointerId);
-    });
-    canvas.addEventListener('pointerup',e=>{
-        if(player){
-            if(look?.id===e.pointerId&&look.travel<6)interact(pointer(e));
-            if(look?.id===e.pointerId)look=null;
-            return;
-        }
-        if(held.size===1&&drag<5&&e.button===0){
-            inspect(pointer(e),true);
-        }
-        held.delete(e.pointerId);
-    });
-    canvas.addEventListener('dblclick',e=>{
-        if(player||controlTap)return;
-        endFollow();
-        const p=pointer(e);inspect(p);
-        if(hover===-1){setCamera();return;}
-        const b=geo.blocks[hover],q=blockCenter(b);
-        const next=clamp(Math.max(cam.zoom*1.5,50/cam.fit),.5,Math.max(5,280/cam.fit));
-        cam.panX=(frame.ox-q[0])*next/cam.zoom;cam.panY=(frame.oy-q[1])*next/cam.zoom;
-        cam.zoom=next;endFollow();hideTip();request();
-    });
-    canvas.addEventListener('wheel',e=>{
-        e.preventDefault();
-        const p=pointer(e);
-        if(player)return;
-        zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?15:1),-160,160)*.0025),p.x,p.y);
-    },{passive:false});
-    canvas.addEventListener('keydown',e=>{
-        if(player)return;
-        const move={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
-        if(move){
-            endFollow();
-            if(e.shiftKey){cam.panX+=move[0]*3;cam.panY+=move[1]*3;request();}
-            else orbit(...move);
-        }else if(e.key==='+'||e.key==='=')zoom(1.25);
-        else if(e.key==='-')zoom(.8);
-        else if(e.key.toLowerCase()==='f'||e.key==='Home')el('fit').click();
-        else return;
-        e.preventDefault();
-    });
-    el('camera').addEventListener('change',()=>setCamera());
-    el('fit').addEventListener('click',()=>{
-        if(player){resetInput();player.reset();flightUI();hideTip();canvas.focus({preventScroll:true});request();return;}
-        endFollow();setCamera();
-    });
-    el('zoomIn').addEventListener('click',()=>zoom(1.28));
-    el('zoomOut').addEventListener('click',()=>zoom(1/1.28));
-    for(const id of ['gridToggle','groundToggle','softLight',...overlayControls])el(id).addEventListener('change',request);
-    el('noteColors').addEventListener('change',updateLegend);
-    el('axisToggle').onchange=function(){el('axis').hidden=!this.checked;request();};
-    el('sliceLayer').addEventListener('change',function(){
-        display.setLayer(mode,this.value);setCamera(false);rebuild();
-    });
-    el('sliceHeight').addEventListener('change',function(){
-        if(this.value!=='')this.value=Math.round(clamp(this.valueAsNumber,0,Number(this.max)));
-        display.setLayer(mode,this.value);
-        setCamera(false);rebuild();
-    });
-    el('showSupports').addEventListener('change',rebuild);
-    let explodeRequest=0;
-    el('explode').addEventListener('input',function(){
-        el('explodeValue').value=this.value;
-        if(!explodeRequest)explodeRequest=requestAnimationFrame(()=>{
-            explodeRequest=0;setCamera(false);rebuild();
-        });
-    });
-    el('snapshot').addEventListener('click',()=>{
-        if(raf)cancelAnimationFrame(raf);
-        draw();
-        const r=stage.getBoundingClientRect(),c=canvas.getBoundingClientRect();
-        const ratio=canvas.width/c.width,out=document.createElement('canvas');
-        out.width=Math.round(r.width*ratio);out.height=Math.round(r.height*ratio);
-        out.getContext('2d').drawImage(canvas,(c.left-r.left)*ratio,(c.top-r.top)*ratio);
-        out.toBlob(blob=>{
-            if(blob)downloadBinary(blob,(originalFileName||'noteblock')+'-3d.png','image/png');
-        },'image/png');
-    });
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();notify('failed3d');});
-    canvas.addEventListener('webglcontextrestored',()=>{
-        try{render=makeGLRenderer(gl);notify('');request();}
-        catch(error){console.warn(error);notify('failed3d');}
-    });
-    const observer=new ResizeObserver(resize);
-    observer.observe(stage);observer.observe(wrapper);
-    return {setLayout,resize,progress,clearHighlight,clearSelection,request,notify,localize,exitWalk:()=>toggleWalk(false)};
-}
-
 // 每次加载只生成一次风景；换主题只换色与天体，旋转屏幕时保留山形。
 function initLandscape(){
     const horizon=document.getElementById('horizon');
@@ -7212,8 +5517,8 @@ function initStudio(){
             scene=null;
             for(const id of ['camera','fit','zoomIn','zoomOut','snapshot','sliceLayer'])el(id).disabled=true;
             el('renderMessage').hidden=false;
-            el('renderMessage').dataset.i18n='failed3d';
-            el('renderMessage').textContent=t('failed3d');
+            el('renderStatus').dataset.i18n='failed3d';
+            el('renderStatus').textContent=t('failed3d');
         }
     }
     function collapse(shut){
@@ -7568,7 +5873,7 @@ function initStudio(){
         if(currentGoal()==='media')return mediaFormat();
         if(isTextExport())return 'text';
         const prefix=currentGoal()==='rs'?'rs_':'';
-        if(edition()==='java')return prefix+'structure_java';
+        if(edition()==='java')return prefix+(el('structureFormat').value==='schem'?'schem_java':'structure_java');
         return prefix+(el('structureFormat').value==='world'?'mcworld':'structure_be');
     }
     const miniDefaults={miniStyle:'default',miniSpan:'auto',miniPerRow:'20'};
@@ -7627,13 +5932,16 @@ function initStudio(){
         if(formatEdition!==edition()){
             if(!isMusicGoal(goal))goalFormats[formatEdition][goal]=selector.value;
             formatEdition=edition();
-            if(!isTextExport())selector.value=goalFormats[formatEdition][isMusicGoal(goal)?'cmd':goal];
+            const saved=goalFormats[formatEdition][goal];
+            if(!isTextExport()||saved==='schem')selector.value=saved??defaultFormats()[formatEdition].cmd;
         }
-        selector.options[1].hidden=selector.options[1].disabled=java;
-        selector.options[2].hidden=selector.options[2].disabled=!cmd;
-        if(selector.selectedOptions[0].disabled)selector.value='structure';
-        selector.disabled=java&&!cmd;
+        for(const option of selector.options){
+            option.hidden=option.disabled=!allowsFormat(edition(),goal,option.value);
+            if(option.value==='structure')option.textContent=t('structureFile')+(java?' (.nbt)':'');
+        }
+        if(!selector.value||selector.selectedOptions[0].disabled)selector.value='structure';
         el('gameOptions').hidden=media||mini;
+        el('groundToggle').closest('label').hidden=selector.value!=='world';
         el('fileOptions').hidden=!media||mediaFormat()==='nbs';
         el('cmdControl').hidden=!cmd;
         el('rsControl').hidden=el('supportControl').hidden=goal!=='rs';
@@ -7715,24 +6023,46 @@ function initStudio(){
         if(mobile.matches)collapse(true);
         el('tab3d').focus({preventScroll:true});
     };
+    // 仅在用户确认的曲谱和布局下放宽自动预览预算；不改变导出，也不把授权写进分享链接。
+    let allowedPreview=null,previewJob=0;
+    function layoutKey(){
+        return currentGoal()==='rs'?['rs',el('rsStyle').value,el('rsRowLen').value,el('rsNotesPerRow').value].join(':'):
+            'cmd:'+el('cmdLayout').value;
+    }
+    el('continueRender').onclick=()=>{
+        if(view!=='modelView'||!hasBuild()||!scene)return;
+        const ticket=++previewJob,file=currentFileArrayBuffer,key=layoutKey();
+        scene.notify('renderingLarge');
+        // 先绘制忙碌状态；若切换了曲谱、视图或布局，丢弃排队的旧操作。
+        requestAnimationFrame(()=>setTimeout(()=>{
+            if(ticket!==previewJob||view!=='modelView'||file!==currentFileArrayBuffer||key!==layoutKey())return;
+            allowedPreview={file,key};
+            drawStructure(true);
+        },0));
+    };
     function drawStructure(force){
+        ++previewJob;
         clearTimeout(renderTimer);renderTimer=0;
         const rs=currentGoal()==='rs';
         stale=false;
         let layout=null;
+        const manual=view==='modelView'&&allowedPreview?.file===currentFileArrayBuffer&&allowedPreview?.key===layoutKey();
         try{
             if(hasBuild()&&(rs||view==='modelView')){
                 if(rs){
                     if(sample)layout=sampleCircuit();
-                    else if(fitsRedstonePreview(currentNotes))layout=buildCurrentRedstoneLayout();
-                }else if(lastChainCmds.length<150000){
+                    else if(fitsRedstonePreview(currentNotes,manual))layout=buildCurrentRedstoneLayout();
+                }else if(lastChainCmds.length<(manual?1000000:150000)){
                     layout=previewCommandLayout(el('structureFormat').value==='world');
                 }
             }
             layoutDetails(layout&&{size:layout.size,total:layout.blocks.length,stats:layout.stats});
             modelReady=!!(scene&&layout&&view==='modelView');
             el('sceneInfo').hidden=!modelReady;
-            if(scene&&view==='modelView')scene.setLayout(layout,rs?'rs:'+el('rsStyle').value:'cmd:'+el('cmdLayout').value,force);
+            if(scene&&view==='modelView'){
+                scene.setLayout(layout,rs?'rs:'+el('rsStyle').value:'cmd:'+el('cmdLayout').value,force);
+                if(!layout&&manual)scene.notify('previewTooLarge');
+            }
             else if(scene&&!hasBuild())scene.setLayout(null,'',true);
             showLayoutStatus(!modelReady&&view==='modelView'?'limited':'');
         }catch(error){
@@ -7770,6 +6100,7 @@ function initStudio(){
         const fromSample=sample&&loaded;
         if(loaded||isMusicGoal())sample=false;
         if(newFile) {
+            allowedPreview=null;
             ++chainRenderToken;
             renderedCommands=null;
             el('chainList').replaceChildren();
@@ -7825,6 +6156,10 @@ function initStudio(){
         syncCustomSound();
         if(hasScore())updateRenderAndRestoreState();
         else refresh();
+    }
+    function allowsFormat(platform,goal,value){
+        return value==='structure'||(value==='world'&&platform==='bedrock')||
+            (value==='text'&&goal==='cmd')||(value==='schem'&&platform==='java'&&!isMusicGoal(goal));
     }
     const defaultFormats=()=>({bedrock:{cmd:'world',rs:'world'},java:{cmd:'structure',rs:'structure'}});
     let goalFormats=defaultFormats();
@@ -7896,7 +6231,8 @@ function initStudio(){
         for(const k of ['miniClock','miniFormat','miniMode','miniMusic','miniRoot','miniVolume'])delete data[k];
         for(const [k,v] of Object.entries(miniDefaults))if(!Object.hasOwn(data,k))data[k]=v;
         if(!['cmd','rs','media','mini'].includes(data.buildMode)||!['wav','nbs','cbnd'].includes(data.mediaFormat))return false;
-        if(data.buildMode!=='cmd'&&(data.soundMode==='custom'||data.structureFormat==='text'))return false;
+        if(!allowsFormat(data.targetPlatform,data.buildMode,data.structureFormat))return false;
+        if(data.buildMode!=='cmd'&&data.soundMode==='custom')return false;
         const keys=Object.keys(settings());
         if(Object.keys(data).length!==keys.length||!keys.every(k=>Object.hasOwn(data,k)))return false;
         if(!selectKeys.every(id=>Array.from(el(id).options).some(o=>o.value===data[id])))return false;
@@ -7906,7 +6242,7 @@ function initStudio(){
             if(!Number.isFinite(val)||val<Number(range.min)||val>Number(range.max)||Math.abs(steps-Math.round(steps))>1e-6)return false;
         }
         return ['multi','similar','harp','custom'].includes(data.soundMode)&&
-            !(data.targetPlatform==='java'&&(data.soundMode==='custom'||data.structureFormat==='world'))&&
+            !(data.targetPlatform==='java'&&data.soundMode==='custom')&&
             typeof data.customSoundInput==='string'&&sanitizeCustomSound(data.customSoundInput)===data.customSoundInput&&
             typeof data.scoreboardName==='string'&&sanitizeScoreboardName(data.scoreboardName)===data.scoreboardName&&
             typeof data.rsSupportBlock==='string'&&data.rsSupportBlock.length<=64;
@@ -7946,7 +6282,7 @@ function initStudio(){
     }
     for(const id of extraChecks)formDefaults[id]=el(id).defaultChecked;
     for(const id of ranges)formDefaults[id]=Number(el(id).defaultValue);
-    const formatKeys=[['bedrock','cmd','bedrockCmd'],['bedrock','rs','bedrockRs'],['java','cmd','javaCmd']];
+    const formatKeys=[['bedrock','cmd','bedrockCmd'],['bedrock','rs','bedrockRs'],['java','cmd','javaCmd'],['java','rs','javaRs']];
     function shareSnapshot(){
         const data=settings(),formats={bedrock:{...goalFormats.bedrock},java:{...goalFormats.java}};
         if(!isMusicGoal(data.buildMode))formats[data.targetPlatform][data.buildMode]=data.structureFormat;
@@ -7980,7 +6316,7 @@ function initStudio(){
         for(const [platform,goal,key] of formatKeys){
             const active=platform===common.plat&&goal===data.buildMode;
             const value=raw[active?'structureFormat':key];
-            if(value==='structure'||(goal==='cmd'&&value==='text')||(platform==='bedrock'&&value==='world'))formats[platform][goal]=value;
+            if(allowsFormat(platform,goal,value))formats[platform][goal]=value;
         }
         Object.assign(data,{
             targetPlatform:common.plat,octaveShift:String(common.oct),enableVelocity:!!common.vel,enableSnap:!!common.snap,

@@ -79,11 +79,11 @@ const shareDefaults={oct:0,mode:'multi',custom:'note.pling',vel:0,plat:'bedrock'
 function shareDelta(values,defaults){
     return Object.fromEntries(Object.entries(values).filter(([key,value])=>value!==defaults[key]));
 }
-function buildShareLink(songId){
+function buildShareLink(songId,output={}){
     const p=new URLSearchParams({shareid:String(songId)});
     const common=currentShareParams();
     if(common.mode!=='custom')delete common.custom;
-    const changes=shareDelta(common,shareDefaults);
+    const changes=shareDelta({...common,...output},shareDefaults);
     if(typeof studio!=='undefined'&&studio)Object.assign(changes,studio.sharedChanges());
     if(Object.keys(changes).length)p.set('pmt',encodeShareParams(changes));
     return SHARE_BASE+'?'+p.toString();

@@ -93,7 +93,7 @@
 
 默认分享链接为 `https://c.zero0.asia/?shareid=42`。只有非默认设置才写入 `pmt`（UTF-8 JSON，无填充 Base64URL）。旧字段 `oct`、`mode`、`custom`、`vel`、`plat`、`snap`、`sb` 仍可读取。自定义音色的初始值是 `note.pling`，未启用时无需携带空字符串。
 
-Studio 的 `buildMode` 默认为 `cmd`，另外三个值为 `rs`、`media`、`mini`。其他生成、播放和预览选项沿用配置文件字段名。当前平台与目标的输出格式用 `structureFormat`，不同于默认值的其他格式记忆用 `bedrockCmd`、`bedrockRs`、`javaCmd`；`commandSound` 记录切回命令方块时是否恢复自定义音色，`layers` 按布局记录显示层。文件、材质、投稿和署名草稿不写入链接。
+Studio 的 `buildMode` 默认为 `cmd`，另外三个值为 `rs`、`media`、`mini`。其他生成、播放和预览选项沿用配置文件字段名。当前平台与目标的输出格式用 `structureFormat`（Java 默认 `structure`，WorldEdit 为 `schem`）。不同于默认值的其他格式记忆用 `bedrockCmd`、`bedrockRs`、`javaCmd`、`javaRs`；`commandSound` 记录切回命令方块时是否恢复自定义音色，`layers` 按布局记录显示层。文件、材质、投稿和署名草稿不写入链接。
 
 接收端以应用默认值补全参数，在首次编译时使用链接目标；曲谱和参数一起确认，失败则恢复原状态。详情及下载请求只使用曲目 ID，不带 `pmt`。分享不自动播放，普通选歌自动试听。若公告尚未关闭，则延后弹出分享卡片。
 

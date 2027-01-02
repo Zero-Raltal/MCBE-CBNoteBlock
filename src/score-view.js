@@ -214,6 +214,8 @@ let chainCmdByTick=new Map();
 
 // Shared recovery messages for the two layouts. Keep audio diagnostics separate from texture requests.
 const RECOVERY_WORDS={
+    schemLimit:['Structure too large for .schem. Try a compact layout or a shorter score.','结构超出 .schem 导出限制，请改用紧凑布局或缩短曲谱。','結構超出 .schem 匯出限制，請改用緊湊佈局或縮短曲譜。','構造が .schem の出力上限を超えています。配置を小さくするか、曲を短くしてください。'],
+    schemHint:['WorldEdit: put the file in schematics, run //schem load <name>, then //paste -a in a clear area.','将文件放入 WorldEdit 的 schematics 目录，在空地执行 //schem load 文件名，再执行 //paste -a。','將檔案放入 WorldEdit 的 schematics 目錄，在空地執行 //schem load 檔名，再執行 //paste -a。','WorldEdit の schematics に保存し、空き地で //schem load ファイル名、続いて //paste -a を実行します。'],
     rsTooLong:['This circuit needs too many repeaters. Shorten long rests.','电路需要的中继器过多，请缩短长休止段。','電路需要的中繼器過多，請縮短長休止段。','リピーターが多すぎます。長い休符を短くしてください。'],
     cbndNew:['CBND v2 keeps fine pitch and credits, with 8 velocity levels. Compression is automatic.','导出为 CBND v2。保留微调音高与署名许可，力度分为 8 档，自动按需压缩。','匯出為 CBND v2。保留微調音高和署名授權，力度分為 8 級，自動按需壓縮。','CBND v2 で出力します。音高の微調整とクレジットを保持し、強さは8段階。必要に応じて圧縮します。'],
     cbndCredits:['Credits & license (optional)','署名与许可（选填）','署名與授權（選填）','クレジットとライセンス（任意）'],

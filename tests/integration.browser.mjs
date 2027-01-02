@@ -702,6 +702,31 @@ for(const studio of [true,false]){
 }
 
 for(const file of ['dev.html','index.html']){
+    test(file+' WorldEdit 分享：首次打开还原 Java 的命令和红石格式，不污染基岩版',async t=>{
+        const {page}=await start(t,file,'&shareid=72');
+        await page.click('#shareCloseBtn');
+        await page.selectOption('#targetPlatform','java');
+        await page.selectOption('#structureFormat','schem');
+        await page.click('#goalRs');
+        await page.selectOption('#structureFormat','schem');
+        const open=async(source,expected)=>{
+            const url=new URL(await source.evaluate(()=>buildShareLink(currentSongId)));
+            assert.deepEqual(JSON.parse(Buffer.from(url.searchParams.get('pmt'),'base64url')),expected);
+            const {page:other}=await start(t,file,'&'+url.search.slice(1));
+            await other.click('#shareCloseBtn');
+            assert.equal(await other.inputValue('#structureFormat'),'schem');
+            assert.equal(await other.evaluate(()=>buildShareLink(currentSongId)),url.href);
+            return other;
+        };
+        const rs=await open(page,{plat:'java',buildMode:'rs',structureFormat:'schem',javaCmd:'schem'});
+        assert.equal(await rs.evaluate(()=>studio.exportType()),'rs_schem_java');
+        await rs.click('#goalCmd');
+        const cmd=await open(rs,{plat:'java',structureFormat:'schem',javaRs:'schem'});
+        assert.equal(await cmd.evaluate(()=>studio.exportType()),'schem_java');
+        await cmd.selectOption('#targetPlatform','bedrock');
+        assert.equal(await cmd.inputValue('#structureFormat'),'world');
+        assert.equal(await cmd.evaluate(()=>studio.readShared({structureFormat:'schem'}).data.structureFormat),'world');
+    });
     test(file+' 分享差量：四个目标在新页面还原，默认值不继承本地设置',async t=>{
         const {page}=await start(t,file,'&shareid=72');
         await page.waitForSelector('#shareModal:not(.hidden)');await page.click('#shareCloseBtn');
