@@ -4631,7 +4631,13 @@ function fitsRedstonePreview(notes,manual=false){
         last=Math.max(last,t);
     }
     const steps=times.size+Math.ceil(last/4);
-    const estimate=classic?steps*(24+12*Math.ceil(voices/2)):steps*8+notes.length*4;
+    let estimate=steps*8+notes.length*4;
+    if(classic){
+        // 沙音乐器每层只有两个安全槽；按层数上界计入同步区的新增方块。
+        const layers=Math.ceil(voices/2),row=rsNormalizeNotesPerRow(document.getElementById('rsNotesPerRow').value);
+        const length=Math.max(6,Math.ceil((steps+2)/row)*RS_NBS_LAYER_H+1);
+        estimate=steps*(24+12*layers)+nbsSyncOverhead(layers,length);
+    }
     return Number.isFinite(estimate)&&estimate<(manual?2400000:460000);
 }
 
@@ -4650,7 +4656,7 @@ const noteDigits=[31599,11415,29671,29647,23497,31183,31215,29257,31727,31695];
 const repeaterOutput=b=>commandFacingId(b.facing)^1;
 const arrowHeights=[1,1,1,3,2,1,0];
 const noteTints=WF_INSTRUMENT_COLORS.map(color=>parseInt(color.slice(1),16));
-const surface={solid:0,note:1,command:2,wire:3,glass:4,light:5,slab:6,sign:7,handle:8};
+const surface={solid:0,note:1,command:2,wire:3,glass:4,light:5,slab:6,sign:7,handle:8,torchXY:9,torchZY:10};
 function supportColor(block){
     if(!block)return blockPalette.solid;
     const i=RS_INS_BLOCKS.findIndex(item=>item.java===block||item.be===block);
@@ -4670,6 +4676,7 @@ function sceneGeometry(layout,maxY,supports,separation=0){
     const dirs={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]};
     const baseType=b=>b.t==='solid'||b.t==='support'||b.t==='glass'||b.t==='instrument';
     const baseColor=supportColor(layout.stats?.supportBlock);
+    const classic=layout.style==='nbs'||layout.stats?.nbsClassic;
     for(const block of layout.blocks){
         if(block.y>maxY||(!supports&&baseType(block)))continue;
         if(['wire','repeater','button','torch'].includes(block.t))wires.add(cell(block.x,block.y,block.z));
@@ -4708,7 +4715,13 @@ function sceneGeometry(layout,maxY,supports,separation=0){
                 cube(sx ? .51 : .16,.035,sz ? .51 : .16,blockPalette.wire,surface.wire,sx*.25,.007,sz*.25);
                 n++;
             }
-            cube(n ? .28 : .4,.048,n ? .28 : .4,0x991a14,surface.wire);
+            // 经典布局独立粉默认四向伸展；有邻居时仍按实际接线绘制。
+            if(!n&&classic){
+                cube(1,.035,.16,blockPalette.wire,surface.wire,0,.007);
+                cube(.16,.035,1,blockPalette.wire,surface.wire,0,.007);
+            }
+            const middle=(n||classic) ? .28 : .4;
+            cube(middle,.048,middle,0x991a14,surface.wire);
         }else if(type==='repeater'){
             // 低两位存档位 0..3；高位存输出方向，顶面材质和两种渲染器共用。
             const output=repeaterOutput(b),delay=b.delay||1;
@@ -4739,8 +4752,32 @@ function sceneGeometry(layout,maxY,supports,separation=0){
             cube(sx?2/24:1,12/24,sz?2/24:1,blockPalette.sign,surface.sign,
                 sx*offset,wall?5/24:14/24,sz*offset,front);
         }else if(type==='torch'){
-            cube(.15,.58,.15,0x945545);
-            cube(.25,.22,.25,b.lit?0xff4846:0x872728,surface.light,0,.58);
+            const wall=dirs[b.att],color=b.lit?0xff4846:0x872728;
+            if(!wall){
+                cube(.15,.58,.15,0x945545);
+                cube(.25,.22,.25,color,surface.light,0,.58);
+            }else{
+                // att 指向支撑方块，根部贴墙，顶端从墙面向外倾斜。两段共用同一轴线。
+                const [sx,sz]=wall,angle=(sx||sz)*Math.PI/8;
+                const cos=Math.cos(angle),sin=Math.sin(angle);
+                const part=(width,height,along,tint)=>{
+                    const offset=.5-Math.abs(sin)*along;
+                    cube(width,height,width,tint,sx?surface.torchXY:surface.torchZY,
+                        sx*offset,.22+cos*along-height/2,sz*offset,angle);
+                    const piece=boxes.at(-1);
+                    piece.cos=cos;piece.sin=sin;piece.tiltZ=!!sz;
+                    const half=(width*cos+height*Math.abs(sin))/2;
+                    const vertical=(height*cos+width*Math.abs(sin))/2;
+                    piece.extents=[sx?half:width/2,vertical,sz?half:width/2];
+                    const center=[piece.cx,piece.cy,piece.cz];
+                    for(let i=0;i<3;i++){
+                        min[i]=Math.min(min[i],center[i]-piece.extents[i]);
+                        max[i]=Math.max(max[i],center[i]+piece.extents[i]);
+                    }
+                };
+                part(2/16,8/16,4/16,0x945545);
+                part(4/16,3/16,9.5/16,color);
+            }
         }else if(type==='button'){
             details.push(boxes.length);
             moving.push(boxes.length);

@@ -192,7 +192,7 @@ Choose **Redstone** to inspect the circuit layout and support material in 3D. If
 
 - **Circuit style**
   - **Default** – splits the timeline into rows by "Row length", up to 22 note blocks per step.
-  - **NBS Classic** – ports the Note Block Studio layout; no simultaneous-note cap (width controlled by "Notes per row").
+  - **NBS Classic** – stacks simultaneous notes in layers. Above nine layers, the input section expands to fit the extra delay needed by the upper layers without reducing notes per row. Long branches add signal repeaters at the same positions on every layer, increasing startup time equally without changing note spacing.
 - **Row length** – **Auto** estimates a span from timing and simultaneous notes. Set a multiple of 16 between 16 and 256 to override it. Choose 64 to use the previous default.
 - **Notes per row** – notes per row in NBS Classic style (even number).
 - **Circuit block ID** – block used to replace the supporting stone, e.g. `minecraft:oak_planks`. Empty = stone.

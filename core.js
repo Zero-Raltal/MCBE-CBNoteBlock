@@ -1263,6 +1263,19 @@ function markRedstoneTime(block,tick){
         block.rsEnd=tick+1000/RS_MS_PER_TICK;
     }
 }
+// 同步支路从 X=1 或 2 的红石粉开始，原终点为 X=6。每下降一层多经过两支火把，
+// 所以第 a 层（底层为 0）要补 2a 刻。顶层起点为 X=2，可用位置最少。
+const NBS_SYNC_BASE=6,NBS_SYNC_STRIDE=15;
+function nbsSyncEnd(layers){
+    const slots=Math.ceil(2*(layers-1)/RS_MAX_DELAY);
+    const end=Math.max(NBS_SYNC_BASE,2+slots);
+    // 每 14 个普通位置后预留一个公共续信位，不占用顶层的补偿容量。
+    return end+Math.floor((end-1)/(NBS_SYNC_STRIDE-1));
+}
+// 额外的每一列包括各层电路和支撑，以及贯穿歌曲的顶板和底板。
+function nbsSyncOverhead(layers,length){
+    return 2*(nbsSyncEnd(layers)-NBS_SYNC_BASE)*(layers+length);
+}
 function buildNbsClassicLayout(notes,opt){
     const supportBlock=rsNormalizeBlockId(opt.supportBlock);
     const notesPerRow=rsNormalizeNotesPerRow(opt.notesPerRow);
@@ -1277,10 +1290,13 @@ function buildNbsClassicLayout(notes,opt){
         perCol.push({list:byTick.get(tick)||[],rep:tick-previous,tick});
         previous=tick;
     }
-    // V.1.6 尺寸（照搬 schematicLength/Width/Height）
-    const wid=notesPerRow*2+3;
+    // V.1.6 增长的是同步区，不是每行容量。保持主线所有折返点相对原点不变。
+    const syncEnd=nbsSyncEnd(layers),extra=syncEnd-NBS_SYNC_BASE;
+    const rowWidth=notesPerRow*2+3,wid=rowWidth+extra;
     const hei=RS_NBS_BASE_H+layers*RS_NBS_LAYER_H;
     const len=Math.max(6,Math.ceil((perCol.length+2)/notesPerRow)*RS_NBS_LAYER_H+1);
+    // 极端密集的单和弦也可让同步区按层数平方增长，先拒绝超大分配。
+    if(nbsSyncOverhead(layers,len)>4000000)throw new ScoreError('RS_TOO_LONG','Redstone synchronization area exceeds the block limit');
     // V.1.7 铺设
     const blocks=[];
     // 各层共用主线输入为零点；按钮到各层的同步支路作为启动段。
@@ -1312,13 +1328,17 @@ function buildNbsClassicLayout(notes,opt){
     nb(1,wid-1,hei-3,'torch',{att:'south',lit:true});
     let c1=1;
     for(let a=layers-1;a>=0;a--){
-        let d=a*2;
-        for(let b=wid-2-c1;b>wid-8;b--){
+        let remaining=a*2;
+        const start=1+c1;
+        for(let x=start;x<=syncEnd;x++){
+            const b=wid-1-x;
             circ(1,b,a*RS_NBS_LAYER_H+1);
-            if(d>0&&b<wid-2-c1){
-                nb(1,b,a*RS_NBS_LAYER_H+2,'repeater',
-                   {facing:'west',delay:Math.min(4,d)});
-                d-=4;
+            // 保留入口粉。续信器在各层同一列、同为 1 刻，只增加公共启动时间。
+            const relay=x%NBS_SYNC_STRIDE===0;
+            const delay=relay?1:x===start?0:Math.min(RS_MAX_DELAY,remaining);
+            if(delay){
+                nb(1,b,a*RS_NBS_LAYER_H+2,'repeater',{facing:'west',delay});
+                if(!relay)remaining-=delay;
             }else nb(1,b,a*RS_NBS_LAYER_H+2,'wire');
         }
         if(a>0)nb(1,wid-1-c1,a*RS_NBS_LAYER_H+1,'torch',{att:'east',lit:true});
@@ -1332,7 +1352,7 @@ function buildNbsClassicLayout(notes,opt){
         nb(0,wid-1,cc,'ladder',{facing:'west'});
     }
     // V.1.8 主循环（照搬源码 layout>=2 分支）
-    let xx=1, yy=wid-7, dir=-1;
+    let xx=1, yy=wid-1-syncEnd, dir=-1;
     const stepTime=[];
     for(let a=0;a<perCol.length;a++){
         const col=perCol[a];
@@ -1366,7 +1386,7 @@ function buildNbsClassicLayout(notes,opt){
         stepTime.push(a);
         yy+=2*dir;
         let turn=0;
-        if(dir===1)turn=(yy>=wid-4)?1:0;
+        if(dir===1)turn=(yy>=rowWidth-4)?1:0;
         if(dir===-1)turn=(yy<=2)?1:0;
         if(a===perCol.length-1)turn=0;
         if(turn){

@@ -75,3 +75,63 @@ test('NBS 安全槽全占用时，保持原导出的跨列同层互换顺序',()
     const {playback}=compareLayout(notes,{style:'nbs',msPerTick:100});
     assert.deepEqual(playback.notes.map(n=>n.velocity),[56,57,52,53,54,55,50,51]);
 });
+
+test('NBS 同步区按实际层数增长，每条支路的火把和中继器总延时相等',()=>{
+    // 从实际方块反查主线入口，不依赖生成器的宽度公式。
+    for(const [layers,extra,relays] of [[1,0,0],[8,0,0],[9,0,0],[10,1,0],[11,1,0],[12,2,0],
+        [25,8,0],[26,10,1],[53,23,1],[54,25,2],[80,38,2]]){
+        const notes=Array.from({length:layers*4},()=>({tick:0,key:54,instrument:0}));
+        const layout=core.buildRedstoneLayout(notes,{style:'nbs',msPerTick:100,notesPerRow:8,includeTicks:true});
+        assert.equal(layout.stats.layers,layers);
+        assert.equal(layout.size[0],19+extra,`${layers} layers`);
+        assert.equal(layout.stats.width,layout.size[0]);
+        const cells=new Map(layout.blocks.map(b=>[[b.x,b.y,b.z].join(),b]));
+        assert.equal(cells.size,layout.blocks.length);
+        const first=layout.blocks.filter(b=>b.t==='repeater'&&b.rsStart===1);
+        assert.equal(first.length,layers);
+        for(const input of first){
+            const a=(input.y-2)/3,fromTop=layers-1-a,start=2-fromTop%2;
+            assert.equal(input.x,7+extra);
+            assert.equal(input.z,1);
+            let ticks=2*fromTop,run=0;
+            for(let x=start;x<input.x;x++){
+                const b=cells.get([x,input.y,1].join());
+                assert.equal(cells.get([x,input.y-1,1].join())?.t,'solid');
+                assert.equal(b.rsStart,0);
+                if(b.t==='repeater'){
+                    assert.equal(b.facing,'west');assert.ok(b.delay>=1&&b.delay<=4);
+                    ticks+=b.delay;run=0;
+                }else{
+                    assert.equal(b.t,'wire');assert.ok(++run<=14,'dust must reach the next repeater');
+                }
+            }
+            assert.equal(cells.get([start,input.y,1].join()).t,'wire');
+            assert.equal(ticks,2*(layers-1)+relays,`layer ${a+1} of ${layers}`);
+        }
+    }
+});
+
+test('NBS 加宽仅平移主线，不吞掉回折、改变每行容量或打乱音符时间',()=>{
+    for(const notesPerRow of [2,8,20,64]){
+        const make=count=>{
+            const notes=Array.from({length:count},()=>({tick:0,key:54,instrument:0}));
+            for(let i=1;i<=notesPerRow*3+1;i++)notes.push({tick:i*2,key:60,instrument:0});
+            return core.buildRedstoneLayout(notes,{style:'nbs',notesPerRow,msPerTick:100,includeTicks:true});
+        };
+        const low=make(36),high=make(40);
+        assert.equal(high.size[0],low.size[0]+1);
+        assert.equal(high.size[2],low.size[2]);
+        assert.equal(high.stats.noteCount,low.stats.noteCount+4);
+        const main=(layout,shift)=>layout.blocks.filter(b=>b.y<27&&(b.rsStart>0||b.t==='noteblock'))
+            .map(b=>[b.x-shift,b.y,b.z,b.t,b.facing,b.delay,b.rsStart,b.rsTick]);
+        assert.deepEqual(main(high,1),main(low,0));
+    }
+});
+
+test('NBS 按沙音安全槽分层扩容，极端和弦在分配同步区前报错',()=>{
+    const chord=n=>Array.from({length:n},()=>({tick:0,key:54,instrument:3}));
+    const options={style:'nbs',notesPerRow:8};
+    const layout=core.buildRedstoneLayout(chord(20),options);
+    assert.equal(layout.stats.layers,10);assert.equal(layout.size[0],20);
+    assert.throws(()=>core.buildRedstoneLayout(chord(6000),options),{code:'RS_TOO_LONG'});
+});

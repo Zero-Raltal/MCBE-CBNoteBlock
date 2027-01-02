@@ -164,6 +164,13 @@ function walkFrame(player,width,height,rect){
     frame.walk=true;
     return frame;
 }
+// 拉杆和墙上火把的局部竖轴在 XY 或 ZY 平面中旋转；拾取时使用逆变换。
+function turnSceneVector(b,vector,inverse=false){
+    const i=b.tiltZ?2:0,u=vector[i],v=vector[1],sin=inverse?-b.sin:b.sin;
+    vector[i]=b.cos*u-sin*v;
+    vector[1]=sin*u+b.cos*v;
+    return vector;
+}
 // 反投影到视线，与实际几何包围盒求交。正交和透视共用，鼠标静止时无轮询。
 function pickBlock(frame,boxes,x,y){
     const {right,up,normal,center,scale,ox,oy,invDistance}=frame;
@@ -181,19 +188,15 @@ function pickBlock(frame,boxes,x,y){
         if(exit<=nearest||exit<Math.max(Math.min(ax,bx),Math.min(ay,by),Math.min(az,bz)))continue;
         for(let i=batch.start;i<batch.end;i++){
             const b=boxes[i];
-            if(b.material===surface.handle){
-                // 把拾取射线转回手柄局部坐标，防止空白处也能拨动拉杆。
-                const x=b.cx-start[0],y=b.cy-start[1],u=1/inverse[0],v=1/inverse[1];
-                const ix=1/(b.cos*u+b.sin*v||1e-12),iy=1/(b.cos*v-b.sin*u||1e-12);
-                const a=(b.cos*x+b.sin*y)*ix,c=(b.cos*y-b.sin*x)*iy,e=(b.cz-start[2])*inverse[2];
-                const w=Math.abs(b.w*ix)/2,h=Math.abs(b.h*iy)/2,d=Math.abs(b.d*inverse[2])/2;
-                const hi=Math.min(a+w,c+h,e+d);
-                if(hi<=near&&hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
-                continue;
+            let dx=b.cx-start[0],dy=b.cy-start[1],dz=b.cz-start[2];
+            let ix=inverse[0],iy=inverse[1],iz=inverse[2];
+            if(b.cos!=null){
+                [dx,dy,dz]=turnSceneVector(b,[dx,dy,dz],true);
+                const dir=turnSceneVector(b,[1/ix,1/iy,1/iz],true);
+                ix=1/(dir[0]||1e-12);iy=1/(dir[1]||1e-12);iz=1/(dir[2]||1e-12);
             }
-            const a=(b.cx-start[0])*inverse[0],w=Math.abs(b.w*inverse[0])*.5;
-            const c=(b.cy-start[1])*inverse[1],h=Math.abs(b.h*inverse[1])*.5;
-            const e=(b.cz-start[2])*inverse[2],d=Math.abs(b.d*inverse[2])*.5;
+            const a=dx*ix,c=dy*iy,e=dz*iz;
+            const w=Math.abs(b.w*ix)*.5,h=Math.abs(b.h*iy)*.5,d=Math.abs(b.d*iz)*.5;
             const hi=Math.min(a+w,c+h,e+d);
             if(hi<=near&&hi>=Math.max(a-w,c-h,e-d)&&hi>nearest){nearest=hi;id=b.index;}
         }

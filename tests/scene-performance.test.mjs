@@ -238,3 +238,68 @@ for(const file of ['dev.html','index.html'])test(`${file} 同一帧按距离合�
     assert.equal(result.lit,result.mixed);assert.equal(result.far,result.again);
     assert.equal(result.hit,48);if(result.submitted!=null)assert.equal(result.submitted,result.mixed);
 });
+
+for(const file of ['dev.html','index.html'])test(`${file} NBS 经典独立粉为十字，墙上火把根部贴支撑、头部朝外`,async t=>{
+    const p=await start(t,file);
+    const checks=await p.evaluate(()=>{
+        const errors=[],dirs={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
+        let wires=0,torches=0;
+        for(const count of [1,5,9]){
+            const notes=Array.from({length:count},()=>({instrument:0,tick:0,key:54,velocity:100}));
+            const layout=buildRedstoneLayout(notes,{style:'nbs',msPerTick:50,notesPerRow:8});
+            const cells=new Map(layout.blocks.map(b=>[[b.x,b.y,b.z].join(),b]));
+            const geo=sceneGeometry(layout,Infinity,true);
+            const peek=(b,x,z)=>cells.get([b.x+x,b.y,b.z+z].join());
+            geo.blocks.forEach((b,i)=>{
+                if(b.t==='torch'){
+                    const [dx,dz]=dirs[b.att],parts=geo.boxes.filter(q=>q.index===i);
+                    const [stem,tip]=parts;
+                    const offset=q=>(q.cx-b.x-.5)*dx+(q.cz-b.z-.5)*dz;
+                    const base=turnSceneVector(stem,[0,-stem.h/2,0]);
+                    if(peek(b,dx,dz)?.t!=='solid'||Math.abs(offset(stem)+base[0]*dx+base[2]*dz-.5)>1e-6||
+                        !(offset(stem)>offset(tip)&&tip.cy>stem.cy))errors.push(['attachment',b]);
+                    const [fx,fz]=dirs[rsJavaBlock(b).props.facing];
+                    if(fx!==-dx||fz!==-dz||rsBedrockPaletteInfo(b).states[0].value!==b.att)errors.push(['export',b]);
+                    torches++;
+                }else if(b.t==='wire'){
+                    const links=Object.values(dirs).filter(([x,z])=>['wire','button','torch','repeater'].includes(peek(b,x,z)?.t));
+                    const parts=geo.boxes.filter(q=>q.index===i);
+                    if(!links.length){
+                        if(!parts.some(q=>q.w===1)||!parts.some(q=>q.d===1))errors.push(['cross',b]);
+                        wires++;
+                    }else if(parts.length!==links.length+1)errors.push(['links',b]);
+                }
+            });
+        }
+        const rect={x:100,y:100,w:200,h:200},frame=cameraFrame({yaw:0,pitch:Math.PI/2,panX:0,panY:0,zoom:1,fit:180},
+            {min:[0,0,0],max:[1,1,1]},200,200,rect);
+        for(const gpu of [false,true]){
+            const canvas=document.createElement('canvas'),copy=document.createElement('canvas');
+            canvas.width=copy.width=canvas.height=copy.height=200;
+            const ctx=copy.getContext('2d',{willReadFrequently:true});
+            const gl=gpu&&canvas.getContext('webgl2',{preserveDrawingBuffer:true});
+            if(gpu&&!gl)continue;
+            const draw=gpu?makeGLRenderer(gl):makeCanvasRenderer(canvas.getContext('2d'));
+            const render=b=>{
+                const geo=sceneGeometry({style:'nbs',size:[1,1,1],blocks:[{x:0,y:0,z:0,...b}]},Infinity,true);
+                draw(frame,geo,new Set(),true,false,false);ctx.drawImage(canvas,0,0);return geo;
+            };
+            const red=(x,y)=>{const [r,g]=ctx.getImageData(x,y,1,1).data;return r>g+50;};
+            const dust=render({t:'wire'});
+            if(red(150,150))errors.push(['dust corner',gpu]);
+            for(const [att,[x,z]] of Object.entries(dirs)){
+                if(!red(100+x*72,100+z*72)||pickBlock(frame,dust.boxes,100+x*72,100+z*72)!==0)errors.push(['arm',gpu,att]);
+            }
+            for(const [att,[x,z]] of Object.entries(dirs)){
+                const geo=render({t:'torch',att,lit:true});
+                const u=100+x*48,v=100+z*48;
+                if(!red(u,v)||red(100,100)||pickBlock(frame,geo.boxes,u,v)!==0||pickBlock(frame,geo.boxes,100,100)!==-1)errors.push(['tilt',gpu,att]);
+            }
+            const floor=render({t:'torch',att:'top',lit:true});
+            if(!red(100,100)||pickBlock(frame,floor.boxes,100,100)!==0)errors.push(['floor',gpu]);
+        }
+        return {wires,torches,errors};
+    });
+    t.diagnostic(JSON.stringify(checks));assert.deepEqual(checks.errors,[]);
+    assert.equal(checks.torches,12);assert.ok(checks.wires>0);
+});

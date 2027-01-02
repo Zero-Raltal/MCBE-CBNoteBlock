@@ -20,9 +20,10 @@ function sceneBatches(boxes){
                 x0=Math.min(x0,b.pivot[0]-.7);x1=Math.max(x1,b.pivot[0]+.1);
                 y0=Math.min(y0,b.pivot[1]-.52);y1=Math.max(y1,b.pivot[1]+.52);
             }
-            x0=Math.min(x0,b.cx-b.w/2);x1=Math.max(x1,b.cx+b.w/2);
-            y0=Math.min(y0,b.cy-b.h/2);y1=Math.max(y1,b.cy+b.h/2);
-            z0=Math.min(z0,b.cz-b.d/2);z1=Math.max(z1,b.cz+b.d/2);
+            const hx=b.extents?.[0]??b.w/2,hy=b.extents?.[1]??b.h/2,hz=b.extents?.[2]??b.d/2;
+            x0=Math.min(x0,b.cx-hx);x1=Math.max(x1,b.cx+hx);
+            y0=Math.min(y0,b.cy-hy);y1=Math.max(y1,b.cy+hy);
+            z0=Math.min(z0,b.cz-hz);z1=Math.max(z1,b.cz+hz);
         }
         batches.push({start,end,x0,x1,y0,y1,z0,z1});
     }
@@ -202,13 +203,14 @@ function makeGLRenderer(gl){
         out vec2 tex,packUV;
         void main(){
             int face=gl_VertexID/6;
-            bool handle=props.x==8.;
+            bool tilted=props.x==${surface.handle}.||props.x==${surface.torchXY}.||props.x==${surface.torchZY}.;
+            bool tiltZ=props.x==${surface.torchZY}.;
             vec3 eye=uShadow?vec3(-.37,1.,-.28):uNormal+(uCenter-center)*uPerspective;
-            mat2 turnXY=mat2(1.);
-            if(handle){
+            mat2 tilt=mat2(1.);
+            if(tilted){
                 float ca=cos(props.y),sa=sin(props.y);
-                turnXY=mat2(ca,sa,-sa,ca);
-                eye.xy=eye.xy*turnXY;
+                tilt=mat2(ca,sa,-sa,ca);
+                if(tiltZ)eye.zy=eye.zy*tilt;else eye.xy=eye.xy*tilt;
             }
             face=face*2+(eye[face]<0.?1:0);
             tex=corners[gl_VertexID%6];
@@ -224,7 +226,10 @@ function makeGLRenderer(gl){
             else if(face<4){v=vec3(uv.x,.5*s,-uv.y*s);normal=vec3(0,s,0);}
             else{v=vec3(uv.x*s,uv.y,.5*s);normal=vec3(0,0,s);}
             vec3 delta=v*size;
-            if(handle){delta.xy=turnXY*delta.xy;normal.xy=turnXY*normal.xy;}
+            if(tilted){
+                if(tiltZ){delta.zy=tilt*delta.zy;normal.zy=tilt*normal.zy;}
+                else{delta.xy=tilt*delta.xy;normal.xy=tilt*normal.xy;}
+            }
             vec3 point=center+delta;
             if(uShadow){
                 point.xz+=point.y*vec2(.37,.28);
@@ -845,18 +850,18 @@ function makeCanvasRenderer(ctx){
             const center=[b.cx,b.cy,b.cz],s=[b.w,b.h,b.d];
             const mapped=pixelSize*ratio>=5.5&&pack&&boxTextureFaces(pack,b,blocks[b.index]);
             const corners=[];
-            const handle=b.material===surface.handle;
+            const tilted=b.cos!=null;
             let localEye;
-            if(handle){
-                const [u,v,w]=f.normal.map((a,j)=>a+(f.center[j]-center[j])*f.invDistance);
-                localEye=[b.cos*u+b.sin*v,b.cos*v-b.sin*u,w];
-            }
+            if(tilted)localEye=turnSceneVector(b,f.normal.map((a,j)=>a+(f.center[j]-center[j])*f.invDistance),true);
             for(let i=0;i<8;i++){
-                const x=b.w*(i&1 ? .5 : -.5),y=b.h*(i&2 ? .5 : -.5),z=b.cz+b.d*(i&4 ? .5 : -.5);
-                corners.push(handle?project(b.cx+b.cos*x-b.sin*y,b.cy+b.sin*x+b.cos*y,z):project(b.cx+x,b.cy+y,z));
+                const x=b.w*(i&1 ? .5 : -.5),y=b.h*(i&2 ? .5 : -.5),z=b.d*(i&4 ? .5 : -.5);
+                if(tilted){
+                    const [u,v,w]=turnSceneVector(b,[x,y,z]);
+                    corners.push(project(b.cx+u,b.cy+v,b.cz+w));
+                }else corners.push(project(b.cx+x,b.cy+y,b.cz+z));
             }
             for(let axis=0;axis<3;axis++){
-                const eye=handle?localEye[axis]:f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
+                const eye=tilted?localEye[axis]:f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
                 if(Math.abs(eye)<=.5*s[axis]*f.invDistance+1e-8)continue;
                 const lit=active.has(b.index),note=b.material===surface.note;
                 const powered=lit&&(b.material===surface.wire||b.material===surface.light);
