@@ -45,6 +45,8 @@ def offline_page(browser, filename, errors, api=None, **options):
                 '/app/src/scene-camera.js',
                 '/app/src/scene-lod.js',
                 '/app/src/scene-render.js',
+                '/app/src/piano.js',
+                '/app/src/piano-preview.js',
                 '/app/src/scene-view.js',
         }:
             route.fulfill(path=ROOT / url.path.removeprefix('/app/'), content_type='text/javascript')

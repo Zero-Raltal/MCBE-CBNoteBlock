@@ -276,7 +276,7 @@
         .workspace:not(.empty) .source-footer{display:none}
         .target-area{padding:16px 0 3px}
         #buildMode,#toneModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-        #buildMode{grid-template-columns:repeat(4,minmax(0,1fr))}
+        #buildMode{grid-template-columns:repeat(5,minmax(0,1fr))}
         #buildMode label,#toneModes label{position:relative;display:flex;align-items:center;justify-content:center;
             cursor:pointer;font-size:12px;border:1px solid var(--rule);border-radius:4px;min-width:0;background:var(--sheet);color:var(--ink-2)}
         #buildMode input,#toneModes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
@@ -293,6 +293,13 @@
         #buildMode i[data-icon=mini]{color:#c79bff}
         [data-theme=light] #buildMode i[data-icon=mini]{color:#794bae}
         #buildMode strong{font-weight:500;display:block}
+        #buildMode i[data-icon=keys]{color:#f3bb58}
+        [data-theme=light] #buildMode i[data-icon=keys]{color:#955508}
+        .workspace:not(.empty) #buildMode{gap:3px}
+        .workspace:not(.empty) #buildMode label{font-size:12px;min-width:0}
+        #pianoInfo{font-size:12px;line-height:1.6;margin:10px 0;color:var(--ink-2)}
+        #pianoInfo strong{color:var(--ink);display:block;font-weight:600}
+        #gameOptions:has(#pianoInfo:not([hidden])) #cmdControl .two-col{grid-template-columns:1fr}
         #miniScopeNote{display:none}
         .collapsed #miniScopeNote{display:block;padding:5px 10px;font-size:11.5px;color:var(--ink-2);background:var(--wash);line-height:1.45}
         #buildMode small{display:none;color:var(--muted);font-size:11.5px;margin-top:2px}
@@ -775,7 +782,7 @@
         .empty .target-area .group-heading,.news-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
         .empty .target-area h2,.news-badge{font-size:17px;font-weight:600}
         .empty #buildMode{grid-template-columns:1fr;gap:0}
-        .empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+        .empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
         .empty #buildMode label{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:12px 10px;border:0;border-bottom:1px solid var(--rule);border-radius:0}
         .empty #buildMode label:has(:checked){background:var(--wash);color:var(--accent)}
         .empty #buildMode label:has(:checked):after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 3px auto;flex-shrink:0}
@@ -786,7 +793,16 @@
         html:is([lang=en],[lang=ja]) .workspace:not(.empty):not(.collapsed) #buildMode label{flex-direction:row;padding:7px 1px}
         @media(max-width:380px){
             html:is([lang=en],[lang=ja]) .workspace #buildMode strong{font-size:10.5px}
-            html[lang=ja] .workspace.collapsed #buildMode,html[lang=ja] .workspace.empty #buildMode{grid-template-columns: .81fr 1.16fr .81fr 1.12fr}
+            html[lang=ja] .workspace.collapsed #buildMode,html[lang=ja] .workspace.empty #buildMode{grid-template-columns:.84fr 1.25fr .9fr .85fr 1.16fr}
+        }
+        @media(max-width:365px){.workspace:not(.empty) #buildMode label{font-size:11px}}
+        html:is([lang=en],[lang=ja]) .workspace:not(.empty):not(.collapsed) #buildMode label:last-child{grid-column:1/-1}
+        @media(width < 260px){
+            /* 只折叠生成目标的可见文案，保留单选框的本地化名称。 */
+            #inspector #buildMode{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+            #inspector #buildMode label{grid-column:auto;justify-content:center;min-width:0;min-height:34px;padding:5px 0;gap:0}
+            #inspector #buildMode label>i{display:inline-flex;align-items:center;justify-content:center}
+            #inspector #buildMode label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
         }
         #homeNews{border:0;background:none}
         #homeDate{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
@@ -844,7 +860,7 @@
             .empty .source-footer{grid-row:4;margin-top:12px}
             .empty .target-area .group-heading,.news-head{margin:0;padding-bottom:8px}
             .empty .target-area h2,.news-badge{font-size:15px}
-            .empty #buildMode,.empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+            .empty #buildMode,.empty:has(#homeNews[hidden]) #buildMode{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
             .empty #buildMode label{flex-direction:column;padding:11px 0;gap:6px}
             .empty #buildMode strong{font-size:12px}
             .empty #buildMode small,.empty #buildMode label:has(:checked):after{display:none}
@@ -1289,6 +1305,11 @@
                         <span><strong data-i18n="redstoneGoal"></strong><small data-i18n="redstoneDesc"></small></span>
                     </label>
                     <label>
+                        <input type="radio" name="buildMode" value="piano" id="goalPiano">
+                        <i data-icon="keys"></i>
+                        <span><strong data-i18n="pianoGoal"></strong><small data-i18n="pianoDesc"></small></span>
+                    </label>
+                    <label>
                         <input type="radio" name="buildMode" value="media" id="goalMedia">
                         <i data-icon="convert"></i>
                         <span><strong data-i18n="fileGoal"></strong><small data-i18n="fileDesc"></small></span>
@@ -1319,6 +1340,10 @@
                                 <option value="text" data-i18n="commandText"></option>
                             </select>
                         </div>
+                    </div>
+                    <div id="pianoInfo" hidden>
+                        <strong data-i18n="pianoDesc"></strong>
+                        <span data-i18n="pianoHelp"></span>
                     </div>
                     <div id="cmdControl">
                         <div class="two-col">
@@ -1868,6 +1893,8 @@
 <script src="src/scene-camera.js"></script>
 <script src="src/scene-lod.js"></script>
 <script src="src/scene-render.js"></script>
+<script src="src/piano.js"></script>
+<script src="src/piano-preview.js"></script>
 <script src="src/scene-view.js"></script>
 <script>// A 全局状态与图标
 // A.1 文件与播放状态
@@ -1907,6 +1934,15 @@ const STUDIO_WORDS={
     samplePreview:['View sample','查看示例','查看範例','サンプルを見る'],
     endDemo:['Back','退出示例','離開範例','戻る'],
     goalTitle:['Output type','生成目标','產生目標','出力の種類'],
+    pianoEdition:['Bedrock 1.21.60+','基岩版 1.21.60+','基岩版 1.21.60+','統合版 1.21.60+'],
+    pianoGoal:['Piano','钢琴动画','鋼琴動畫','ピアノ'],
+    pianoDesc:['Bedrock · 88-key upright piano','基岩版 · 88 键立式钢琴','基岩版 · 88 鍵直立式鋼琴','統合版 · 88 鍵のアップライトピアノ'],
+    pianoHelp:['Use the lever below the keys to play. Switch it off to reset. Percussion plays without moving the keys.','打开键盘正中下方的拉杆播放，关闭后复位。打击乐只发声，不触发琴键。','開啟鍵盤正中央下方的控制桿播放，關閉後復位。打擊樂只發聲，不觸發琴鍵。','鍵盤下のレバーで再生し、オフにするとリセットします。打楽器では鍵盤は動きません。'],
+    pianoKey:['Piano key','琴键','琴鍵','鍵盤'],
+    pianoCase:['Piano case','琴身','琴身','ピアノ本体'],
+    pianoStructure:['Load the single .mcstructure without rotating or mirroring it. Enable command blocks and use a simulation distance of 12 chunks. The lever is under the center of the keyboard.','直接载入完整的 .mcstructure，不要旋转或镜像。请启用命令方块，模拟距离建议设为 12 个区块。拉杆在键盘正中下方。','直接載入完整的 .mcstructure，不要旋轉或鏡像。請啟用指令方塊，模擬距離建議設為 12 個區塊。控制桿在鍵盤正中央下方。','単一の .mcstructure を回転・反転せずに読み込み、コマンドブロックを有効にしてください。シミュレーション距離は 12 チャンクを推奨します。レバーは鍵盤の中央下にあります。'],
+    pianoWorld:['Stay near the center while playing. Use a simulation distance of 12 chunks.','播放时请留在琴身中部附近，模拟距离建议设为 12 个区块。','播放時請留在琴身中央附近，模擬距離建議設為 12 個區塊。','ピアノ中央の近くで再生してください。シミュレーション距離は 12 チャンクを推奨します。'],
+    pianoLimit:['This score is too large for the piano. Try a shorter section.','曲谱超出钢琴指令容量，请分段导出。','樂譜超出鋼琴指令容量，請分段匯出。','ピアノのコマンド容量を超えています。曲を分割してください。'],
     miniGoal:['Mini World','迷你世界','迷你世界','ミニワールド'],
     miniDesc:['0.44 · Circuit map ZIP','0.44 · 电路存档 ZIP','0.44 · 電路存檔 ZIP','0.44 · 回路マップ ZIP'],
     miniOfficial:['Import into the official version','官方版导入方法','官方版匯入方法','公式版への導入方法'],
@@ -2814,7 +2850,7 @@ function studioOptions(platform=renderPlatform(),settings=currentShareParams(),c
         platform,scoreboardName:settings.sb,soundMode,
         octaveShift:goal==='media'&&(config?.mediaFormat??mediaFormat())==='cbnd'?0:settings.oct,
         customSoundKey:soundMode==='custom'?settings.custom:null,
-        enableVelocity:cmd&&!!settings.vel
+        enableVelocity:(cmd||goal==='piano')&&!!settings.vel
     };
 }
 let redstonePreview=false,redstoneStartup=0;
@@ -2833,7 +2869,7 @@ function prepareResults(notes,loop,compiled,options=studioOptions(),sourceMs=sco
             loopStart:loop?.enabled?(loop.startTick?startup+redstonePosition(loop.startTick,sourceMs):0):null};
     }
     const {prepared,chainCmds:generated}=compiled||compileScore(notes,{...options,loop});
-    const chainCmds=goal==='cmd'?generated:[];
+    const chainCmds=goal==='cmd'||goal==='piano'?generated:[];
     const {previewNotes:renderNotes,effectiveOctaveShift}=prepared;
     const harpOnly=options.soundMode==='harp'||options.soundMode==='custom';
     const indexes=buildPreviewIndexes(renderNotes,chainCmds);
@@ -3908,7 +3944,7 @@ function updateBlockLayoutHint(){
 // T 导出下拉框与按钮
 function readCommandOptions(platform){return {...studioOptions(platform),loop:currentLoop};}
 function visibleCompilation(){
-    return currentGoal()==='cmd'&&scores.view?{notes:currentNotes,options:scores.view.options}:null;
+    return (currentGoal()==='cmd'||currentGoal()==='piano')&&scores.view?{notes:currentNotes,options:scores.view.options}:null;
 }
 function currentCommandPlatform(){return document.getElementById('targetPlatform').value;}
 // T.3 各导出的具体实现
@@ -3929,6 +3965,23 @@ async function doExportWAV(){
         studio.outputUI();
     }
 }
+function currentPianoLayout(){
+    return PianoLayout.build({notes:currentNotes,octaveShift:cachedOctaveShift,songLength:previewSongLength||1,
+        commands:currentNotes.length?getExportData('bedrock'):{...scoreboardCommands('t'),chainCmds:[]},
+        signText:getRedstoneSignText()});
+}
+function pianoFile(world){
+    return ((originalFileName||currentSongName||'Music').trim()||'Music')+'_piano.'+(world?'mcworld':'mcstructure');
+}
+async function exportPiano(world){
+    const layout=currentPianoLayout(),filename=pianoFile(world);
+    const sec=Math.round(previewSongLength*previewTimePerTick/1000);
+    const bytes=world?await buildPianoWorld(layout,filename.slice(0,-8),{
+        durationStr:Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'),
+        instrumentCount:new Set(currentNotes.map(n=>n.instrument)).size
+    }):buildPianoStructure(layout);
+    downloadBinary(bytes,filename,'application/octet-stream');
+}
 // T.4 工作台导出格式与文件名
 document.getElementById('exportBtn').addEventListener('click',async function(){
     if(window.flushScoreboardUpdate)window.flushScoreboardUpdate();
@@ -3938,6 +3991,14 @@ document.getElementById('exportBtn').addEventListener('click',async function(){
     if(!currentNotes||currentNotes.length===0){showToast(t("3ce0"),'warn');return;}
     try{
         switch(type){
+            case 'piano_world':case 'piano_structure':{
+                if(this.hasAttribute('aria-busy'))return;
+                this.setAttribute('aria-busy','true');this.disabled=true;
+                try{await exportPiano(type==='piano_world');}
+                catch(error){if(error.code==='PIANO_LIMIT')showToast(t('pianoLimit'),'warn');else throw error;}
+                finally{this.removeAttribute('aria-busy');studio.outputUI();}
+                break;
+            }
             case 'mini':{
                 if(this.getAttribute('aria-busy')==='true')break;
                 const name=miniFile();this.setAttribute('aria-busy','true');this.disabled=true;
@@ -4600,6 +4661,7 @@ function loadStudioIcons(){
         share:'M9 12h6M10 7H7a5 5 0 0 0 0 10h3m4-10h3a5 5 0 0 1 0 10h-3',
         upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
         convert:'M3 5h16l-3-3M21 19H5l3 3M3 12h3m3-2v4m3-6v8m3-6v4m3-2h3',
+        keys:'M2 4h20v16H2zM7 4v16m5-16v16m5-16v16M6 5v8h2V5m8 0v8h2V5',
         mini:'M3 9l9-4 9 4v9l-9 4-9-4ZM3 9l9 4 9-4M12 13v9M12 6Q12 2 7 2M12 6q1-4 5-4M6 11v3m3-2v4m9-5v3',
         reset:'M4 5v6h6M4 11a8 8 0 1 1 2 7',
         clipboard:'M9 5H5v16h14V5h-4M9 3h6v4H9ZM8 13l3 3 5-6',
@@ -4693,6 +4755,7 @@ function supportColor(block){
     return blockPalette.solid;
 }
 function sceneGeometry(layout,maxY,supports,separation=0){
+    if(layout.piano)return pianoSceneGeometry(layout,maxY,supports,separation);
     const blocks=[],boxes=[],details=[],moving=[],ticks=new Map(),power=new Map();
     const wires=new Map(),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
     const [width,,depth]=layout.size;
@@ -4874,7 +4937,7 @@ function setControlPose(box,pose){
 }
 // 本地资源包只读取预览中使用的方块 PNG，不加载脚本、音频、模型或远程引用。
 const textureAliases=new Map([
-    ['noteblock','note_block'],['planks_oak','oak_planks'],['wool_colored_white','white_wool'],
+    ['hardened_clay_stained_black','black_terracotta'],['concrete_black','black_concrete'],['noteblock','note_block'],['planks_oak','oak_planks'],['wool_colored_white','white_wool'],
     ['wool_colored_red','red_wool'],['ice_packed','packed_ice'],['grass_top','grass_block_top'],
     ['repeater_off','repeater'],['stonebrick','stone_bricks'],['brick','bricks'],
     ['quartz_block_side','quartz_block'],['quartz_block_lines','quartz_pillar'],
@@ -4883,7 +4946,7 @@ const textureAliases=new Map([
 ]);
 const commandTiles={impulse:'command_block',repeat:'repeating_command_block',chain:'chain_command_block'};
 const textureNames=new Set([
-    ...RS_INS_BLOCKS.map(b=>b.java.slice(10)),'note_block','stone','red_wool','grass_block_top',
+    'black_terracotta','smooth_quartz','black_concrete','polished_blackstone','gold_block','polished_blackstone_bricks','deepslate_tiles','gilded_blackstone','chiseled_polished_blackstone',...RS_INS_BLOCKS.map(b=>b.java.slice(10)),'note_block','stone','red_wool','grass_block_top',
     'repeater','obsidian','bricks','stone_bricks','quartz_block','quartz_block_top','quartz_block_bottom',
     'sandstone','sandstone_top','sandstone_bottom','diamond_block','redstone_block','netherite_block',
     'copper_block','smooth_stone','smooth_stone_top','deepslate','deepslate_top','quartz_pillar','quartz_pillar_top','bedrock','white_concrete',
@@ -5011,7 +5074,7 @@ const bedrockMirror='https://cdn.jsdelivr.net/gh/Mojang/bedrock-samples@'+bedroc
 const bedrockBlockRoot='https://raw.githubusercontent.com/Mojang/bedrock-samples/'+bedrockPath;
 const bedrockFiles=new Map([...textureNames].map(name=>[name,name]));
 for(const [file,key] of textureAliases)bedrockFiles.set(key,file);
-for(const key of ['deepslate','deepslate_top'])bedrockFiles.set(key,'deepslate/'+key);
+for(const key of ['deepslate','deepslate_top','deepslate_tiles'])bedrockFiles.set(key,'deepslate/'+key);
 // 多面方块在基岩版中没有统一贴图。仅请求渲染器会采样的面。
 for(const key of [...Object.values(commandTiles),'pumpkin','hay_block','bone_block'])bedrockFiles.delete(key);
 function visibleTextureKeys(blocks,ground){
@@ -5019,6 +5082,7 @@ function visibleTextureKeys(blocks,ground){
     if(!blocks?.length)return keys;
     const names=new Set();
     for(const block of blocks)names.add(blockTextureName(block));
+    if(names.has('smooth_quartz')){names.delete('smooth_quartz');names.add('quartz_block_top');}
     for(const name of names){
         if(!textureNames.has(name))continue;
         for(const suffix of ['','_side','_top','_bottom','_front','_back']){
@@ -5349,7 +5413,7 @@ function boxTextureFaces(pack,box,block){
     const dir=cmd?commandVectors[box.rotation]:name==='repeater'?commandVectors[box.rotation>>2]:null;
     const key=dir?name+':'+block.facing:name;
     if(pack.faces.has(key))return pack.faces.get(key);
-    const ids=pack.ids,all=ids.get(name);
+    const ids=pack.ids,all=ids.get(name)||(name==='smooth_quartz'?ids.get('quartz_block_top'):0);
     const side=ids.get(name+'_side')||all,top=ids.get(name+'_top')||all;
     const result=faceNormals.map((normal,i)=>{
         let id,turn=0;
@@ -5635,7 +5699,7 @@ function initStudio(){
     mobile.addEventListener('change',()=>collapse(mobile.matches||touchWalk||desktopCollapsed));
 
     function defaultView(){
-        if(sample)return 'modelView';
+        if(sample||hasScore()&&currentGoal()==='piano')return 'modelView';
         if(!hasScore())return '';
         return 'waterfallWrapper';
     }
@@ -5956,6 +6020,7 @@ function initStudio(){
     el('speedValue').onclick=()=>{el('previewSpeed').value=1;updateSpeed();};
 
     function exportType(){
+        if(currentGoal()==='piano')return 'piano_'+el('structureFormat').value;
         if(currentGoal()==='mini')return 'mini';
         if(currentGoal()==='media')return mediaFormat();
         if(isTextExport())return 'text';
@@ -6014,7 +6079,7 @@ function initStudio(){
         }catch(err){readout.classList.add('error');readout.textContent=t('miniMapLimit');}
     }
     function outputUI(){
-        const goal=currentGoal(),media=goal==='media',mini=goal==='mini',cmd=goal==='cmd',java=edition()==='java';
+        const goal=currentGoal(),media=goal==='media',mini=goal==='mini',cmd=goal==='cmd',piano=goal==='piano',java=edition()==='java';
         const selector=el('structureFormat');
         if(formatEdition!==edition()){
             if(!isMusicGoal(goal))goalFormats[formatEdition][goal]=selector.value;
@@ -6030,16 +6095,19 @@ function initStudio(){
         el('gameOptions').hidden=media||mini;
         el('groundToggle').closest('label').hidden=selector.value!=='world';
         el('fileOptions').hidden=!media||mediaFormat()==='nbs';
-        el('cmdControl').hidden=!cmd;
+        el('cmdControl').hidden=!cmd&&!piano;
+        el('pianoInfo').hidden=!piano;
+        el('targetPlatform').disabled=piano;
+        el('targetPlatform').options[0].textContent=t(piano?'pianoEdition':'bedrock');
         el('rsControl').hidden=el('supportControl').hidden=goal!=='rs';
-        el('layoutField').hidden=isTextExport();
+        el('layoutField').hidden=piano||isTextExport();
         el('structureStats').hidden=media||mini||isTextExport();
         el('snapRow').hidden=currentFileType!=='midi'||!hasScore();
         el('shiftRow').hidden=isCompactScore();
         el('soundHint').textContent=el('customSoundInput').disabled?'':t('customHint');
         const type=exportType(),ready=hasScore();
         updateMiniUI(mini);
-        const name=ready?(mini?miniFile():exportFileNameFor(type)):'';
+        const name=ready?(mini?miniFile():piano?pianoFile(type==='piano_world'):exportFileNameFor(type)):'';
         const button=el('exportBtn');
         button.hidden=!ready;
         button.disabled=!ready||button.hasAttribute('aria-busy');
@@ -6051,7 +6119,7 @@ function initStudio(){
         const miniHint=mini?t(el('miniReadout').classList.contains('error')?'miniMapLimit':'miniFreshHint'):'';
         el('miniScopeNote').textContent=miniHint;
         el('miniScopeNote').hidden=!mini;
-        el('formatHint').textContent=mini?miniHint:type==='cbnd'?'':t(hint+'Hint')+(goal==='rs'&&currentNotes.some(n=>n.pitch)?' '+t('cbndRedstone'):'');
+        el('formatHint').textContent=piano?t(selector.value==='world'?'pianoWorld':'pianoStructure'):mini?miniHint:type==='cbnd'?'':t(hint+'Hint')+(goal==='rs'&&currentNotes.some(n=>n.pitch)?' '+t('cbndRedstone'):'');
         el('wavRateRow').hidden=type!=='wav';
         el('exportInfo').hidden=!ready;
         el('blockLayoutHint').hidden=!cmd||isTextExport();
@@ -6072,7 +6140,7 @@ function initStudio(){
         displayedLayout=layout;
         const rs=currentGoal()==='rs',command=currentGoal()==='cmd'&&!isTextExport();
         el('trackName').textContent=hasScore()?originalFileName:t('sample');
-        el('modelLabel').textContent=t(rs?'6d25':'eed7');
+        el('modelLabel').textContent=t(currentGoal()==='piano'?'pianoGoal':rs?'6d25':'eed7');
         const stats=rs&&layout?layout.stats:null;
         const world=el('structureFormat').value==='world';
         const info=layout||(!stale&&command&&hasScore()?commandGrid(lastChainCmds.length,world?16:8):null);
@@ -6113,6 +6181,7 @@ function initStudio(){
     // 仅在用户确认的曲谱和布局下放宽自动预览预算；不改变导出，也不把授权写进分享链接。
     let allowedPreview=null,previewJob=0;
     function layoutKey(){
+        if(currentGoal()==='piano')return 'cmd:piano';
         return currentGoal()==='rs'?['rs',el('rsStyle').value,el('rsRowLen').value,el('rsNotesPerRow').value].join(':'):
             'cmd:'+el('cmdLayout').value;
     }
@@ -6139,6 +6208,8 @@ function initStudio(){
                 if(rs){
                     if(sample)layout=sampleCircuit();
                     else if(fitsRedstonePreview(currentNotes,manual))layout=buildCurrentRedstoneLayout();
+                }else if(currentGoal()==='piano'){
+                    layout=currentPianoLayout();
                 }else if(lastChainCmds.length<(manual?1000000:150000)){
                     layout=previewCommandLayout(el('structureFormat').value==='world');
                 }
@@ -6147,7 +6218,7 @@ function initStudio(){
             modelReady=!!(scene&&layout&&view==='modelView');
             el('sceneInfo').hidden=!modelReady;
             if(scene&&view==='modelView'){
-                scene.setLayout(layout,rs?'rs:'+el('rsStyle').value:'cmd:'+el('cmdLayout').value,force);
+                scene.setLayout(layout,layout?.piano?'cmd:piano':rs?'rs:'+el('rsStyle').value:'cmd:'+el('cmdLayout').value,force);
                 if(!layout&&manual)scene.notify('previewTooLarge');
             }
             else if(scene&&!hasBuild())scene.setLayout(null,'',true);
@@ -6197,7 +6268,7 @@ function initStudio(){
         }
         refreshControls(newFile);
         if(newFile)buildView='waterfallWrapper';
-        const next=newFile||fromSample?defaultView():changed&&hasBuild()?buildView:view;
+        const next=newFile||fromSample||changed&&currentGoal()==='piano'?defaultView():changed&&hasBuild()?buildView:view;
         viewUI(preferred||next);
         if(newFile&&mobile.matches)collapse(true);
         if(loaded)paintTimeline();
@@ -6245,16 +6316,21 @@ function initStudio(){
         else refresh();
     }
     function allowsFormat(platform,goal,value){
+        if(goal==='piano')return platform==='bedrock'&&(value==='structure'||value==='world');
         return value==='structure'||(value==='world'&&platform==='bedrock')||
             (value==='text'&&goal==='cmd')||(value==='schem'&&platform==='java'&&!isMusicGoal(goal));
     }
-    const defaultFormats=()=>({bedrock:{cmd:'world',rs:'world'},java:{cmd:'structure',rs:'structure'}});
+    const defaultFormats=()=>({bedrock:{cmd:'world',rs:'world',piano:'world'},java:{cmd:'structure',rs:'structure'}});
     let goalFormats=defaultFormats();
     let formatEdition=edition();
-    let commandSound=false;
+    let commandSound=false,previousEdition=edition();
     el('buildMode').onchange=()=>{
         const goal=currentGoal();
         if(lastGoal&&!isMusicGoal(lastGoal))goalFormats[formatEdition][lastGoal]=el('structureFormat').value;
+        if(goal==='piano'){previousEdition=edition();el('targetPlatform').value='bedrock';}
+        else if(lastGoal==='piano')el('targetPlatform').value=previousEdition;
+        formatEdition=edition();
+        refreshScoreboardExamples();
         if(lastGoal==='cmd')commandSound=document.querySelector('input[name=soundMode][value=custom]').checked;
         el('structureFormat').value=goalFormats[edition()][goal]??defaultFormats()[edition()].cmd;
         if(commandSound&&customSoundAllowed())document.querySelector('input[name=soundMode][value=custom]').checked=true;
@@ -6317,7 +6393,8 @@ function initStudio(){
         if(data.miniVoiceSlots!==8)return false;
         for(const k of ['miniClock','miniFormat','miniMode','miniMusic','miniRoot','miniVolume'])delete data[k];
         for(const [k,v] of Object.entries(miniDefaults))if(!Object.hasOwn(data,k))data[k]=v;
-        if(!['cmd','rs','media','mini'].includes(data.buildMode)||!['wav','nbs','cbnd'].includes(data.mediaFormat))return false;
+        if(!['cmd','rs','media','mini','piano'].includes(data.buildMode)||!['wav','nbs','cbnd'].includes(data.mediaFormat))return false;
+        if(data.buildMode==='piano')data.targetPlatform='bedrock';
         if(!allowsFormat(data.targetPlatform,data.buildMode,data.structureFormat))return false;
         if(data.buildMode!=='cmd'&&data.soundMode==='custom')return false;
         const keys=Object.keys(settings());
@@ -6369,7 +6446,7 @@ function initStudio(){
     }
     for(const id of extraChecks)formDefaults[id]=el(id).defaultChecked;
     for(const id of ranges)formDefaults[id]=Number(el(id).defaultValue);
-    const formatKeys=[['bedrock','cmd','bedrockCmd'],['bedrock','rs','bedrockRs'],['java','cmd','javaCmd'],['java','rs','javaRs']];
+    const formatKeys=[['bedrock','cmd','bedrockCmd'],['bedrock','rs','bedrockRs'],['bedrock','piano','bedrockPiano'],['java','cmd','javaCmd'],['java','rs','javaRs']];
     function shareSnapshot(){
         const data=settings(),formats={bedrock:{...goalFormats.bedrock},java:{...goalFormats.java}};
         if(!isMusicGoal(data.buildMode))formats[data.targetPlatform][data.buildMode]=data.structureFormat;
@@ -6397,7 +6474,8 @@ function initStudio(){
         for(const key of Object.keys(formDefaults))if(Object.hasOwn(raw,key))values[key]=raw[key];
         const {follow,progressUnit,...data}=values;
         data.schema='cb-noteblock/1';data.miniVoiceSlots=8;
-        if(!['cmd','rs','media','mini'].includes(data.buildMode))return null;
+        if(!['cmd','rs','media','mini','piano'].includes(data.buildMode))return null;
+        if(data.buildMode==='piano')common.plat='bedrock';
         if(common.mode==='custom'&&data.buildMode!=='cmd')common.mode='multi';
         const formats=defaultFormats();
         for(const [platform,goal,key] of formatKeys){

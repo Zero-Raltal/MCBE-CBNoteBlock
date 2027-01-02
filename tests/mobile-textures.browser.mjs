@@ -78,3 +78,25 @@ for(const file of ['dev.html','index.html'])test(`${file} 移动端材质：乱�
     });
     assert.equal(result.loaded,4);assert.ok(result.uploads>=9);assert.deepEqual(result.errors,[]);
 });
+
+for(const file of ['dev.html','index.html'])test(`${file} 超窄屏生成目标保留图标、选中态和读屏名称`,async t=>{
+    const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});
+    t.after(()=>browser.close());
+    const p=await browser.newPage({viewport:{width:259,height:730},isMobile:true,hasTouch:true,offline:true});
+    await p.goto(pathToFileURL(resolve(file)).href+'?notice=false&lang=zh-CN');
+    await p.waitForSelector('body:not(.loading)');
+    const check=async width=>{
+        await p.setViewportSize({width,height:730});
+        const result=await p.evaluate(()=>[...document.querySelectorAll('#inspector #buildMode label')].map(l=>{
+            const text=getComputedStyle(l.querySelector('span')),icon=l.querySelector('i');
+            return [text.clipPath!=='none',icon.offsetWidth>0,l.getBoundingClientRect().right<=innerWidth];
+        }));
+        assert.equal(result.length,5);
+        for(const [hidden,icon,fits] of result){assert.equal(hidden,width<260);if(hidden)assert.ok(icon&&fits);}
+    };
+    await check(259);
+    await p.getByRole('radio',{name:'红石音乐'}).tap();
+    await p.tap('#generate');await p.waitForSelector('.workspace.collapsed #buildMode');
+    await check(240);await check(259);await check(260);
+    assert.equal(await p.getByRole('radio',{name:'红石音乐'}).isChecked(),true);
+});

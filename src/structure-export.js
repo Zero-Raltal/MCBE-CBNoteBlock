@@ -233,7 +233,11 @@ function bPutVal(a,type,val){
         case 6:{BE_SCRATCH.setFloat64(0,val,true);for(let i=0;i<8;i++)a.push(BE_SCRATCH_U8[i]);break;}
         case 7:bPutI32(a,val.length);for(let i=0;i<val.length;i++)a.push(val[i]&0xFF);break;
         case 8:bPutStr(a,val);break;
-        case 9:a.push(val.itemType);bPutI32(a,val.items.length);for(const it of val.items)bPutVal(a,val.itemType,it);break;
+        case 9:
+            a.push(val.itemType);bPutI32(a,val.items.length);
+            if(val.itemType===3&&a.ints&&val.items instanceof Int32Array)a.ints(val.items);
+            else for(const it of val.items)bPutVal(a,val.itemType,it);
+            break;
         case 10:for(const t of val)bPutTag(a,t.type,t.name,t.value);a.push(0);break;
         case 11:bPutI32(a,val.length);for(const v of val)bPutI32(a,v);break;
     }
@@ -455,7 +459,7 @@ function mcwPackBits(buf,index,value,bits){
     }
 }
 // R.6 level.dat
-function mcwBuildLevelDat(worldName){
+function mcwBuildLevelDat(worldName,spawn){
     const flatLayersJson=JSON.stringify({
         biome_id:1,
         block_layers:[
@@ -473,9 +477,9 @@ function mcwBuildLevelDat(worldName){
         {name:'GameType',type:3,value:1},
         {name:'Difficulty',type:3,value:0},
         {name:'RandomSeed',type:4,value:12345},
-        {name:'SpawnX',type:3,value:-4},
-        {name:'SpawnY',type:3,value:-60},
-        {name:'SpawnZ',type:3,value:0},
+        {name:'SpawnX',type:3,value:spawn?spawn.x:-4},
+        {name:'SpawnY',type:3,value:spawn?RS_WORLD_BASE_Y+spawn.y:-60},
+        {name:'SpawnZ',type:3,value:spawn?spawn.z:0},
         {name:'Generator',type:3,value:2},
         {name:'FlatWorldLayers',type:8,value:flatLayersJson},
         {name:'StorageVersion',type:3,value:10},
@@ -497,6 +501,13 @@ function mcwBuildLevelDat(worldName){
         {name:'commandsEnabled',type:1,value:1},
         {name:'hasBeenLoadedInCreative',type:1,value:1}
     ];
+    if(spawn)root.push(
+        {name:'spawnradius',type:3,value:0},
+        {name:'commandblocksenabled',type:1,value:1},
+        {name:'maxcommandchainlength',type:3,value:65536},
+        {name:'doweathercycle',type:1,value:0},
+        {name:'serverChunkTickRange',type:3,value:12}
+    );
     const nbtBytes=bSerializeBE(root);
     const header=new Uint8Array(8);
     const dv=new DataView(header.buffer);
@@ -533,7 +544,10 @@ function mcwBuildSubChunk(paletteEntries,subChunkBlocks,subY){
 }
 // R.8 命令方块 NBT
 function mcwBuildCommandBlockNbt(cmd,x,y,z,auto){
-    return bSerializeBE([
+    return bSerializeBE(mcwCommandBlockTags(cmd,x,y,z,auto));
+}
+function mcwCommandBlockTags(cmd,x,y,z,auto){
+    return [
         {name:'BlockEntityVersion',type:3,value:0},
         {name:'Command',type:8,value:cmd},
         {name:'CustomName',type:8,value:''},
@@ -555,7 +569,7 @@ function mcwBuildCommandBlockNbt(cmd,x,y,z,auto){
         {name:'x',type:3,value:x},
         {name:'y',type:3,value:y},
         {name:'z',type:3,value:z},
-    ]);
+    ];
 }
 // R.9 告示牌 BlockEntity NBT
 function mcwSignBlockEntityTags(frontText,x,y,z){
@@ -655,18 +669,18 @@ function mcwBuildLogRecord(data,type){
     return result;
 }
 // R.12 SSTable 构建
+function mcwInternalKey(userKey){
+    const ik=new Uint8Array(userKey.length+8);
+    ik.set(userKey,0);
+    ik[userKey.length]=1;
+    return ik;
+}
 function mcwBuildSSTable(entries){
     const sorted=[...entries].sort((a,b)=>{
         const n=Math.min(a.key.length,b.key.length);
         for(let i=0;i<n;i++)if(a.key[i]!==b.key[i])return a.key[i]-b.key[i];
         return a.key.length-b.key.length;
     });
-    function makeInternalKey(userKey){
-        const ik=new Uint8Array(userKey.length+8);
-        ik.set(userKey,0);
-        ik[userKey.length]=1;
-        return ik;
-    }
     function blockWithTrailer(blockBytes){
         const crcInput=new Uint8Array(blockBytes.length+1);
         crcInput.set(blockBytes,0);
@@ -707,7 +721,7 @@ function mcwBuildSSTable(entries){
     let current=[];
     let currentSize=0;
     for(const entry of sorted){
-        const ik=makeInternalKey(entry.key);
+        const ik=mcwInternalKey(entry.key);
         const est=15+ik.length+entry.value.length;
         if(currentSize+est>BLOCK_TARGET&&current.length>0){groups.push(current);current=[];currentSize=0;}
         current.push({key:ik,value:entry.value});
@@ -1113,52 +1127,84 @@ function rsBedrockPaletteInfo(b){
         default:         return{name:'minecraft:air',states:[]};
     }
 }
-function rsBedrockNoteBlockEntity(note,x,y,z){
-    return bSerializeBE([
-        {name:'id',type:8,value:'Music'},
-        {name:'note',type:1,value:Math.max(0,Math.min(24,note))},
-        {name:'x',type:3,value:x},
-        {name:'y',type:3,value:y},
-        {name:'z',type:3,value:z}
-    ]);
+// 钢琴使用 1.21.60 的独立混凝土、羊毛和石英方块 ID，不改变旧红石导出的版本。
+const PIANO_BE_BLOCK_VERSION=18168865;
+const PIANO_COMMAND_BLOCKS={repeat:'minecraft:repeating_command_block',chain:'minecraft:chain_command_block',impulse:'minecraft:command_block'};
+function pianoBedrockPaletteInfo(b){
+    const name=PIANO_COMMAND_BLOCKS[b.t];
+    if(name)return {name,states:[
+        {name:'conditional_bit',type:1,value:0},
+        {name:'facing_direction',type:3,value:b.facing}
+    ]};
+    if(b.t==='lever')return {name:'minecraft:lever',states:[
+        {name:'lever_direction',type:8,value:b.facing},
+        {name:'open_bit',type:1,value:b.open?1:0}
+    ]};
+    if(b.t==='light')return {name:'minecraft:light_block_15',states:[]};
+    if(b.t==='solid'&&(b.block==='minecraft:quartz_block'||b.block==='minecraft:smooth_quartz'))return {name:b.block,states:[
+        {name:'pillar_axis',type:8,value:'y'}
+    ]};
+    return rsBedrockPaletteInfo(b);
 }
-function rsBuildBedrockStructure(layout){
+function rsBedrockEntityTags(b,y){
+    if(b.t==='sign')return mcwSignBlockEntityTags(String(b.text||''),b.x,y,b.z);
+    if(b.t==='noteblock')return [
+        {name:'id',type:8,value:'Music'},
+        {name:'note',type:1,value:Math.max(0,Math.min(24,b.note))},
+        {name:'x',type:3,value:b.x},
+        {name:'y',type:3,value:y},
+        {name:'z',type:3,value:b.z}
+    ];
+    if(PIANO_COMMAND_BLOCKS[b.t])return mcwCommandBlockTags(b.command,b.x,y,b.z,b.auto);
+}
+const RS_BEDROCK={paletteInfo:rsBedrockPaletteInfo,version:RS_BE_BLOCK_VERSION,clearAir:false};
+const PIANO_BEDROCK={paletteInfo:pianoBedrockPaletteInfo,version:PIANO_BE_BLOCK_VERSION,clearAir:true};
+function buildPianoStructure(layout){
+    return rsBuildBedrockStructure(layout,PIANO_BEDROCK).bytes;
+}
+// 整琴含两张各两百多万项的索引表，直接按小端字节写入，避免普通 JS 数组按字节扩容。
+function pianoStructureBytes(root,total){
+    let bytes=new Uint8Array(total*8+65536),offset=0;
+    function reserve(n){
+        if(offset+n<=bytes.length)return;
+        const next=new Uint8Array(Math.max(bytes.length+1048576,offset+n));next.set(bytes);bytes=next;
+    }
+    const writer={
+        push(...values){reserve(values.length);for(const v of values)bytes[offset++]=v;},
+        ints(array){
+            reserve(array.byteLength);
+            const view=new DataView(bytes.buffer,offset,array.byteLength);
+            for(let i=0;i<array.length;i++)view.setInt32(4*i,array[i],true);
+            offset+=array.byteLength;
+        }
+    };
+    bPutTag(writer,10,'',root);
+    return bytes.subarray(0,offset);
+}
+function rsBuildBedrockStructure(layout,format=RS_BEDROCK){
     const [sx,sy,sz]=layout.size;
     const total=sx*sy*sz;
     const palette=[];
     const palMap=new Map();
     function palIdx(b){
-        const info=rsBedrockPaletteInfo(b);
+        const info=format.paletteInfo(b);
         const key=info.name+'|'+JSON.stringify(info.states);
         if(palMap.has(key))return palMap.get(key);
-        palette.push({name:info.name,states:info.states,version:RS_BE_BLOCK_VERSION});
+        palette.push({name:info.name,states:info.states,version:format.version});
         const i=palette.length-1;
         palMap.set(key,i);
         return i;
     }
-    const indices=new Array(total).fill(-1);
+    // -1 会在放置时保留目标方块；琴键活动空间必须显式写入空气。
+    const indices=new Int32Array(total).fill(format.clearAir?palIdx({t:'solid',block:'minecraft:air'}):-1);
     const bpData=new Map();
     for(const b of layout.blocks){
         if(b.x<0||b.y<0||b.z<0||b.x>=sx||b.y>=sy||b.z>=sz)continue;
         const idx=palIdx(b);
         const flat=b.x*(sy*sz)+b.y*sz+b.z;
         indices[flat]=idx;
-        if(b.t==='noteblock'){
-            bpData.set(String(flat),[
-                {name:'block_entity_data',type:10,value:[
-                    {name:'id',type:8,value:'Music'},
-                    {name:'note',type:1,value:Math.max(0,Math.min(24,b.note))},
-                    {name:'x',type:3,value:b.x},
-                    {name:'y',type:3,value:b.y},
-                    {name:'z',type:3,value:b.z}
-                ]}
-            ]);
-        }else if(b.t==='sign'){
-            bpData.set(String(flat),[
-                {name:'block_entity_data',type:10,
-                 value:mcwSignBlockEntityTags(String(b.text||''),b.x,b.y,b.z)}
-            ]);
-        }
+        const entity=rsBedrockEntityTags(b,b.y);
+        if(entity)bpData.set(String(flat),[{name:'block_entity_data',type:10,value:entity}]);
     }
     const paletteEntries=palette.map(e=>[
         {name:'name',type:8,value:e.name},
@@ -1172,7 +1218,7 @@ function rsBuildBedrockStructure(layout){
         {name:'structure',type:10,value:[
             {name:'block_indices',type:9,value:{itemType:9,items:[
                 {itemType:3,items:indices},
-                {itemType:3,items:new Array(total).fill(-1)}
+                {itemType:3,items:new Int32Array(total).fill(-1)}
             ]}},
             {name:'entities',type:9,value:{itemType:10,items:[]}},
             {name:'palette',type:10,value:[
@@ -1184,7 +1230,7 @@ function rsBuildBedrockStructure(layout){
         ]},
         {name:'structure_world_origin',type:9,value:{itemType:3,items:[0,0,0]}}
     ];
-    return{bytes:bSerializeBE(root),paletteSize:palette.length,noteEntities:bpData.size,total};
+    return{bytes:format===PIANO_BEDROCK?pianoStructureBytes(root,total):bSerializeBE(root),paletteSize:palette.length,noteEntities:bpData.size,total};
 }
 // V.6 基岩版存档导出
 const RS_WORLD_BASE_Y=-60;
@@ -1198,18 +1244,26 @@ function rsChunkKey(cx,cz,tag,subY){
     if(subY!==undefined)k[9]=subY&0xFF;
     return k;
 }
-function rsBuildRedstoneWorldEntries(layout){
+function rsBuildRedstoneWorldEntries(layout,format=RS_BEDROCK,spawn){
     const chunks=new Map();
     {
         const [sx,,sz]=layout.size;
         const groundSubY=Math.floor((RS_WORLD_BASE_Y-4)/16);
         const maxCX=Math.floor((sx-1)/16),maxCZ=Math.floor((sz-1)/16);
-        for(let cx=0;cx<=maxCX;cx++)for(let cz=0;cz<=maxCZ;cz++){
+        function addGround(cx,cz){
             const ck=cx+','+cz;
-            if(!chunks.has(ck))chunks.set(ck,{cx,cz,subs:new Map()});
-            const ch=chunks.get(ck);
-            if(!ch.subs.has(groundSubY))ch.subs.set(groundSubY,{palette:[],palKeys:new Map(),blocks:[],entities:[]});
-            const sub=ch.subs.get(groundSubY);
+            if(chunks.has(ck))return;
+            const sub={palette:[],palKeys:new Map(),blocks:[],entities:[]};
+            const ch={cx,cz,subs:new Map([[groundSubY,sub]])};
+            chunks.set(ck,ch);
+            if(spawn){
+                // Data3D: 16×16 个相对 -64 的小端高度，随后是平原单值调色板和 23 个复用标记。
+                ch.data3d=new Uint8Array(540);
+                ch.heights=new DataView(ch.data3d.buffer,0,512);
+                for(let i=0;i<512;i+=2)ch.heights.setUint16(i,4,true);
+                ch.data3d[513]=1;
+                ch.data3d.fill(0xfe,517);
+            }
             const layers=[
                 {y:0,name:'minecraft:bedrock',states:[{name:'infiniburn_bit',type:1,value:0}]},
                 {y:1,name:'minecraft:dirt',states:[]},
@@ -1222,7 +1276,7 @@ function rsBuildRedstoneWorldEntries(layout){
                 let pi;
                 if(sub.palKeys.has(pk))pi=sub.palKeys.get(pk);
                 else{
-                    sub.palette.push({name:lay.name,states:lay.states,version:RS_BE_BLOCK_VERSION});
+                    sub.palette.push({name:lay.name,states:lay.states,version:format.version});
                     pi=sub.palette.length-1;
                     sub.palKeys.set(pk,pi);
                 }
@@ -1234,6 +1288,9 @@ function rsBuildRedstoneWorldEntries(layout){
                 }
             }
         }
+        for(let cx=0;cx<=maxCX;cx++)for(let cz=0;cz<=maxCZ;cz++)addGround(cx,cz);
+        // 钢琴出生点可在模型以西，不能只生成结构包围盒内的地面。
+        if(spawn)addGround(Math.floor(spawn.x/16),Math.floor(spawn.z/16));
     }
     for(const b of layout.blocks){
         const wx=b.x, wy=RS_WORLD_BASE_Y+b.y, wz=b.z;
@@ -1245,19 +1302,23 @@ function rsBuildRedstoneWorldEntries(layout){
         const subY=Math.floor(wy/16);
         if(!ch.subs.has(subY))ch.subs.set(subY,{palette:[],palKeys:new Map(),blocks:[],entities:[]});
         const sub=ch.subs.get(subY);
-        const info=rsBedrockPaletteInfo(b);
+        const info=format.paletteInfo(b);
         const pk=info.name+'|'+JSON.stringify(info.states);
         let pi;
         if(sub.palKeys.has(pk))pi=sub.palKeys.get(pk);
         else{
-            sub.palette.push({name:info.name,states:info.states,version:RS_BE_BLOCK_VERSION});
+            sub.palette.push({name:info.name,states:info.states,version:format.version});
             pi=sub.palette.length-1;
             sub.palKeys.set(pk,pi);
         }
         const lx=((wx%16)+16)%16, ly=((wy%16)+16)%16, lz=((wz%16)+16)%16;
         sub.blocks.push({x:lx,y:ly,z:lz,paletteIdx:pi});
-        if(b.t==='noteblock')sub.entities.push({kind:'noteblock',note:b.note,wx,wy,wz});
-        if(b.t==='sign')sub.entities.push({kind:'sign',text:String(b.text||''),wx,wy,wz});
+        if(ch.heights&&b.t!=='light'&&info.name!=='minecraft:air'){
+            const offset=2*(lz*16+lx),height=wy+1-(-64);
+            ch.heights.setUint16(offset,Math.max(height,ch.heights.getUint16(offset,true)),true);
+        }
+        const entity=rsBedrockEntityTags(b,wy);
+        if(entity)sub.entities.push(bSerializeBE(entity));
     }
     const v2b=new Uint8Array(540);
     for(let i=0;i<270;i++)v2b[i*2]=0x04;
@@ -1273,7 +1334,7 @@ function rsBuildRedstoneWorldEntries(layout){
         for(const[subY,sub]of ch.subs){
             const AIRKEY='minecraft:air|[]';
             if(!sub.palKeys.has(AIRKEY)){
-                sub.palette.unshift({name:'minecraft:air',states:[],version:RS_BE_BLOCK_VERSION});
+                sub.palette.unshift({name:'minecraft:air',states:[],version:format.version});
                 for(const k of [...sub.palKeys.keys()])sub.palKeys.set(k,sub.palKeys.get(k)+1);
                 sub.palKeys.set(AIRKEY,0);
                 for(const bb of sub.blocks)bb.paletteIdx+=1;
@@ -1285,12 +1346,9 @@ function rsBuildRedstoneWorldEntries(layout){
             ]));
             const sc=mcwBuildSubChunk(palBytes,sub.blocks,subY);
             entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2f,subY&0xFF),value:sc.bytes});
-            for(const en of sub.entities){
-                if(en.kind==='sign')beBytes.push(mcwBuildSignBlockEntityNbt(en.text||'',en.wx,en.wy,en.wz));
-                else beBytes.push(rsBedrockNoteBlockEntity(en.note,en.wx,en.wy,en.wz));
-            }
+            for(const entity of sub.entities)beBytes.push(entity);
         }
-        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2b),value:v2b});
+        entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2b),value:ch.data3d||v2b});
         entries.push({key:rsChunkKey(ch.cx,ch.cz,0x2c),value:tag2c});
         if(beBytes.length){
             let total=0;
@@ -1308,8 +1366,15 @@ function rsBuildRedstoneWorldEntries(layout){
     }
     return{entries,chunkCount:chunks.size};
 }
+async function buildPianoWorld(layout,worldName,meta){
+    const world=rsBuildRedstoneWorldEntries(layout,PIANO_BEDROCK,layout.spawn);
+    world.entries.push({key:NBT_ENCODER.encode('scoreboard'),value:buildScoreboardDat(layout.name)});
+    return (await rsPackMcWorld(world,worldName,meta,layout.spawn)).bytes;
+}
 async function rsBuildRedstoneMcWorld(layout,worldName,meta){
-    const{entries,chunkCount}=rsBuildRedstoneWorldEntries(layout);
+    return rsPackMcWorld(rsBuildRedstoneWorldEntries(layout),worldName,meta);
+}
+async function rsPackMcWorld({entries,chunkCount},worldName,meta,spawn){
     const LDB_FILE_NUMBER=5;
     const ldbBytes=mcwBuildSSTable(entries);
     const sortedKeys=entries.map(e=>e.key).sort((a,b)=>{
@@ -1317,11 +1382,13 @@ async function rsBuildRedstoneMcWorld(layout,worldName,meta){
         for(let i=0;i<n;i++)if(a[i]!==b[i])return a[i]-b[i];
         return a.length-b.length;
     });
-    const manifestBytes=mcwBuildManifestWithLdb(0,LDB_FILE_NUMBER,ldbBytes.length,sortedKeys[0],sortedKeys[sortedKeys.length-1]);
+    // 新存档的 MANIFEST 边界与 SSTable 一样包含 8 字节内部序列号；保留 Classic 原字节。
+    const boundary=key=>spawn?mcwInternalKey(key):key;
+    const manifestBytes=mcwBuildManifestWithLdb(0,LDB_FILE_NUMBER,ldbBytes.length,boundary(sortedKeys[0]),boundary(sortedKeys[sortedKeys.length-1]));
     const currentBytes=NBT_ENCODER.encode('MANIFEST-000004\n');
     const iconBytes=generateWorldIcon(worldName,meta.durationStr,meta.instrumentCount);
     const zip=new McwZipBuilder();
-    await zip.addFile('level.dat',mcwBuildLevelDat(worldName),true);
+    await zip.addFile('level.dat',mcwBuildLevelDat(worldName,spawn),true);
     await zip.addFile(`db/00000${LDB_FILE_NUMBER}.ldb`,ldbBytes,true);
     await zip.addFile('db/CURRENT',currentBytes,true);
     await zip.addFile('db/MANIFEST-000004',manifestBytes,true);

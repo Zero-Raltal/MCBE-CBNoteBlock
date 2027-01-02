@@ -114,7 +114,7 @@ function createWalker(geo){
             const score=n*.045+Math.abs(ty-y-(west ? .6 : 0))+(3-distance)*.26;
             if(score>=best)continue;
             const candidate={x,y,z,yaw:a,pitch,vy:0,grounded:true};
-            const view=walkFrame(candidate,2,2,{x:1,y:1,w:2,h:2});
+            const view=walkFrame(candidate,2,2,{x:1,y:1,w:2,h:2},geo);
             const visible=pickBlock(view,nearbyBoxes,1,1)===target.index;
             const rank=score+(visible?0:10);
             if(rank<best){best=rank;Object.assign(player,candidate);}
@@ -158,9 +158,20 @@ function createWalker(geo){
     reset();
     return Object.assign(player,{reset,advance,jump,fly});
 }
-function walkFrame(player,width,height,rect){
-    const eye=[player.x,player.y+1.62,player.z];
-    const frame=perspectiveFrame(cameraAxes(player),eye,width,height,rect,Math.min(rect.w*.88,rect.h*.73),96,.045);
+function walkFrame(player,width,height,rect,bounds){
+    const eye=[player.x,player.y+1.62,player.z],axes=cameraAxes(player);
+    // 用当前视线方向上最远的包围盒角点确定远裁面，避免漫游时切断超过 96 格的结构。
+    // 视线改变时只需三次投影，不扫描方块；近裁面和六格交互距离不变。
+    let far=96;
+    if(bounds){
+        let depth=0;
+        for(let i=0;i<3;i++){
+            const n=axes.normal[i];
+            depth+=(eye[i]-(n>=0?bounds.min[i]:bounds.max[i]))*n;
+        }
+        far=Math.max(far,depth+4);
+    }
+    const frame=perspectiveFrame(axes,eye,width,height,rect,Math.min(rect.w*.88,rect.h*.73),far,.045);
     frame.walk=true;
     return frame;
 }

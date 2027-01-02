@@ -1,6 +1,6 @@
 'use strict';
 // Studio 3D 视图：显示选项、镜头和输入、播放跟随、检查与截图。
-const layerModes=['cmd:default','cmd:vertical','cmd:horizontal','rs:default','rs:nbs'];
+const layerModes=['cmd:default','cmd:vertical','cmd:horizontal','cmd:piano','rs:default','rs:nbs'];
 function initDisplaySettings(){
     const el=id=>document.getElementById(id),menu=el('displayMenu');
     const switches=menu.querySelectorAll('input[type=checkbox]:not(#onlineTextures)');
@@ -152,7 +152,7 @@ function createStructureView(isStale,materials,display,walkPanel){
         canvas.focus({preventScroll:true});
         const wasPinned=pinned;
         // 转向和交互可能落在同一帧，拾取使用最新视线而不是上次绘制的方向。
-        frame=walkFrame(player,frame.width,frame.height,frame.rect);
+        frame=walkFrame(player,frame.width,frame.height,frame.rect,geo);
         hideTip();inspect(point||{x:frame.ox,y:frame.oy},true);
         if(wasPinned&&!pinned)hideTip();
     }
@@ -316,13 +316,20 @@ function createStructureView(isStale,materials,display,walkPanel){
         if(reset){
             const longX=layout&&layout.size[0]>layout.size[2];
             const world=layout?.blocks.at(-2)?.t==='lever';
-            cam.yaw=a==='top'?(longX?0:Math.PI*.5):world?-Math.PI*.65:Math.PI*.25;
-            cam.pitch=a==='top'?Math.PI*.5:Math.PI*40/180;
+            if(layout?.piano){
+                // 从西侧略偏南看向键盘，低音（-Z）在画面左侧。
+                cam.yaw=a==='top'?-Math.PI*.5:-Math.PI*.43;
+                cam.pitch=a==='top'?Math.PI*.5:Math.PI*29/180;
+            }else{
+                cam.yaw=a==='top'?(longX?0:Math.PI*.5):world?-Math.PI*.65:Math.PI*.25;
+                cam.pitch=a==='top'?Math.PI*.5:Math.PI*40/180;
+            }
         }
         cam.fit=0;cam.panX=cam.panY=0;cam.zoom=1;
         hideTip();request();
     }
     function setLayout(next,key,force){
+        if(next?.piano)key='cmd:piano';
         const size=next?.size.join('x')||'';
         const reset=force||size!==prevSize||key!==mode;
         layout=next;mode=key;prevSize=size;
@@ -476,7 +483,7 @@ function createStructureView(isStale,materials,display,walkPanel){
         if(player){
             advanceWalk(start);
             rect.w=stageRect.width;rect.h=Math.max(90,padBottom-padTop);
-            frame=walkFrame(player,width,height,rect);
+            frame=walkFrame(player,width,height,rect,geo);
             if(cross.style.left!==rect.x+'px')cross.style.left=rect.x+'px';
             if(cross.style.top!==rect.y+'px')cross.style.top=rect.y+'px';
         }else frame=projectView(width,height,rect);
@@ -505,15 +512,27 @@ function createStructureView(isStale,materials,display,walkPanel){
     function resize(){cam.fit=0;target=null;hideTip();request();}
     function focusPlaying(ids){
         if(player||!frame||!ids?.length||!cam.fit)return;
-        const block=geo.blocks[ids[0]];
+        let center=blockPosition(geo.blocks[ids[0]]),scale=Math.min(44,frame.rect.w/10);
+        if(geo.keyboard){
+            let low=Infinity,high=-Infinity;
+            for(const id of ids){
+                const key=geo.piano.get(geo.blocks[id].pianoKey);
+                low=Math.min(low,key.z0);high=Math.max(high,key.z1);
+            }
+            const {x,y,depth,height}=geo.keyboard;
+            center=[x,y,(low+high)/2];
+            // 不因单音和和弦交替反复推拉；遇到大跨度才适当退后。
+            scale=Math.min(38,frame.rect.w/Math.max(32,high-low+10),frame.rect.h/(depth+height));
+            if(!cam.perspective)scale=Math.max(cam.fit,scale);
+        }
         if(!target)followClock=performance.now();
         if(cam.perspective){
-            target=blockPosition(block);
-            cam.distance=Math.min(cam.distance,frame.scale/Math.min(44,frame.rect.w/10));
+            target=center;
+            cam.distance=geo.keyboard?frame.scale/scale:Math.min(cam.distance,frame.scale/scale);
             request();return;
         }
-        const point=blockCenter(block);
-        const zoom=Math.max(cam.zoom,Math.min(44,frame.rect.w/10)/cam.fit);
+        const point=frame.project(...center);
+        const zoom=geo.keyboard?scale/cam.fit:Math.max(cam.zoom,scale/cam.fit);
         // 一帧内可能经过多个 Tick；投影对应的是上一帧的比例，而非待绘制的 zoom。
         const ratio=cam.fit*zoom/frame.scale;
         target=[(frame.ox-point[0])*ratio,(frame.oy-point[1])*ratio];
@@ -529,6 +548,14 @@ function createStructureView(isStale,materials,display,walkPanel){
         lastTick=tick;
         lastPlaying=isPlaying;
         const playing=geo.ticks.get(tick);
+        if(geo.piano){
+            // events 已给出该刻的完整键位，不沿用音符盒的 135ms 余辉。暂停和停止均松键。
+            sounding=isPlaying?playing:null;
+            const previous=active;
+            updateActive();
+            if(playing&&follow.checked&&(active!==previous||!isPlaying&&!playbackChanged))focusPlaying(playing);
+            return;
+        }
         // 电路状态按当前刻查表，音符闪烁则可越过空拍；只合并提交同一帧的最终状态。
         if(playing||!isPlaying||isDraggingProgress){
             clearTimeout(noteTimer);
@@ -551,6 +578,11 @@ function createStructureView(isStale,materials,display,walkPanel){
             for(const id of next)if(!active.has(id)){same=false;break;}
             if(same)return;
         }
+        if(geo.piano){
+            setPianoKeys(geo,active,next);
+            const b=geo.blocks[hover];
+            if(b?.pianoKey!=null&&!player&&frame)outlineBlock(b);
+        }
         active=next;request();
     }
     function clearHighlight(){
@@ -559,7 +591,7 @@ function createStructureView(isStale,materials,display,walkPanel){
             pressed=false;buttonUntil=0;motionTime=performance.now();request();
         }
         lastTick=null;sounding=powered=null;
-        if(active.size){active=new Set();request();}
+        if(active.size)updateActive();
     }
     function clearSelection(){
         hideTip();
@@ -606,7 +638,10 @@ function createStructureView(isStale,materials,display,walkPanel){
         cam.yaw-=x*.009;cam.pitch=clamp(cam.pitch+y*.009,cam.perspective?-1.54:.13,Math.PI*.5);
         hideTip();request();
     }
-    function blockPosition(b){return [b.x+.5,b.y*(1+geo.separation)+.5,b.z+.5];}
+    function blockPosition(b){
+        const key=geo.piano?.get(b.pianoKey);
+        return [b.x+.5,b.y*(1+geo.separation)+.5-(key?.down?1:0),b.z+.5];
+    }
     function blockCenter(b){return frame.project(...blockPosition(b));}
     let pinned=false;
     function hideTip(){
@@ -619,8 +654,12 @@ function createStructureView(isStale,materials,display,walkPanel){
     // 单独绘制选中框，无需为一次悬停重新提交整条电路。
     function outlineBlock(b){
         const box=el('hoverFrame'),points=[];
-        const y=b.y*(1+geo.separation);
-        for(let i=0;i<8;i++)points.push(frame.project(b.x+(i&1),y+((i>>1)&1),b.z+((i>>2)&1)));
+        const key=geo.piano?.get(b.pianoKey);
+        const left=key?.x0??b.x,right=key?.x1??b.x+1;
+        const y=blockPosition(b)[1]-.5;
+        const bottom=key&&!geo.separation?Math.min(...key.parts.map(p=>p.cy))-.5:y;
+        const top=key&&!geo.separation?Math.max(...key.parts.map(p=>p.cy))+.5:y+1;
+        for(let i=0;i<8;i++)points.push(frame.project(i&1?right:left,i&2?top:bottom,i&4?(key?.z1??b.z+1):(key?.z0??b.z)));
         if(frame.eye&&points.some(p=>1-p[2]<frame.near)){box.hidden=true;return;}
         const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
         const x0=Math.max(0,Math.floor(Math.min(...xs))-3),y0=Math.max(0,Math.floor(Math.min(...ys))-3);
@@ -644,6 +683,7 @@ function createStructureView(isStale,materials,display,walkPanel){
     function blockTick(b){
         if(!currentNotes.length||!b)return;
         if(b.t==='noteblock')return b.rsTick??b.tick;
+        if(b.pianoKey!=null)return geo.piano.get(b.pianoKey).tick;
     }
     function showDetails(b,title,tick){
         pinned=true;
@@ -661,11 +701,11 @@ function createStructureView(isStale,materials,display,walkPanel){
             add('div','',t('blockSound',{name:instrumentLabel(b.ins)}));
             add('div','',t('blockPitch',{pitch:getNoteName(b.note+RS_KEY_MIN),n:b.note}));
         }
-        const seq=b.index!=null?t('blockPosition',{n:b.index+3})+' · ':'';
+        const seq=b.index!=null?t('blockPosition',{n:b.index+(geo.piano?1:3)})+' · ':'';
         add('div','tip-meta',seq+'X '+b.x+'   Y '+b.y+'   Z '+b.z+(tick==null?'':'   ·   Tick '+tick));
         if(b.command)add('pre','',b.command);
         if(b.t==='sign'&&b.text)add('pre','',b.text.replace(/§./g,''));
-        if(b.t==='noteblock'&&tick!=null&&!isStale()){
+        if((b.t==='noteblock'||b.pianoKey!=null)&&tick!=null&&!isStale()){
             const jump=add('button','primary tip-seek',t('blockSeek',{n:tick}));
             if(player&&locked)jump.textContent+=' · J';
             jump.onclick=()=>{
@@ -680,6 +720,13 @@ function createStructureView(isStale,materials,display,walkPanel){
         if(!frame||!geo.blocks.length)return;
         if(frame.eye?.[1]<0&&el('structureFormat').value==='world'&&el('groundToggle').checked){hideTip();return;}
         hover=pickBlock(frame,geo.boxes,p.x,p.y);
+        // 全景时拉杆底座只有几像素。只在琴身或空白处吸附，告示牌等精确命中优先。
+        const lever=geo.pianoLever,hit=geo.blocks[hover];
+        if(lever&&!player&&(!hit||hit.t==='solid'&&hit.pianoKey==null)){
+            const [x,y,d]=frame.project(lever.cx,lever.cy,lever.cz);
+            if((!frame.eye||1-d>=frame.near)&&Math.hypot(p.x-x,p.y-y)<=12&&
+                pickBlock(frame,geo.boxes,x,y)===lever.index)hover=lever.index;
+        }
         if(hover<0){hideTip();return;}
         const b=geo.blocks[hover];
         if(select&&(b.t==='lever'||b.t==='button')&&currentNotes.length){
@@ -691,16 +738,19 @@ function createStructureView(isStale,materials,display,walkPanel){
             return;
         }
         if(!player)outlineBlock(b);
-        let title=t(b.t==='solid'?'support':b.t);
+        const solid=geo.piano?(b.pianoKey!=null?'pianoKey':'pianoCase'):'support';
+        let title=t(b.t==='solid'?solid:b.t);
+        // 通用音名函数以 C0 为零，MIDI 的 C0 是 12。
+        if(b.pianoKey!=null)title+=' · '+getNoteName(b.pianoKey-12)+' (MIDI '+b.pianoKey+')';
         if(!select&&b.t==='noteblock')title+=' · '+instrumentLabel(b.ins)+' / '+getNoteName(b.note+RS_KEY_MIN)+' ('+b.note+')';
         if(b.t==='instrument')title+=' · '+RS_INS_BLOCKS[b.ins].java.replace('minecraft:','');
         if(b.block)title+=' · '+b.block.replace('minecraft:','');
         if(b.delay)title+=' · '+b.delay+' rt';
         if(b.t==='chain')title+=' #'+(b.index+1);
         if(b.t==='repeater')title+=' · '+t('repeaterOutput',{axis:commandAxes[repeaterOutput(b)]});
-        else if(b.facing&&commandAxes[commandFacingId(b.facing)])title+=' · '+commandAxes[commandFacingId(b.facing)];
+        else if(b.facing!=null&&commandAxes[commandFacingId(b.facing)])title+=' · '+commandAxes[commandFacingId(b.facing)];
         const tick=blockTick(b);
-        if(select&&(b.t==='noteblock'||b.t==='sign'||b.index!=null)){
+        if(select&&(b.t==='noteblock'||b.t==='sign'||b.index!=null||b.pianoKey!=null)){
             showDetails(b,title,tick);
             return;
         }

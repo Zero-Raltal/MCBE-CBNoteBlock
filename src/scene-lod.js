@@ -23,7 +23,8 @@ function createSceneLOD(boxes,blocks){
             const b=boxes[i],type=blocks[b.index].t;
             let next=i+1;
             while(next<end&&boxes[next].index===b.index)next++;
-            if(type==='lever'||type==='button'||type==='sign'){
+            // 动态键位必须一直使用可独立位移的原始实例，不能并入远景琴身。
+            if(type==='lever'||type==='button'||type==='sign'||b.restY!=null){
                 proxies.length=offset;return;
             }
             if(type==='repeater'){

@@ -1,6 +1,7 @@
 'use strict';
 // 视锥剔除、WebGL 2 与 Canvas 2D 渲染。场景输入由 sceneGeometry 提供。
 // 方块按电路顺序生成。保留原顺序和实例编号，分段缓存包围盒，仅提交与视窗相交的连续段。
+const pianoKeySurface=11;
 const sceneBatchCache=new WeakMap();
 function sceneBatches(boxes){
     const existing=sceneBatchCache.get(boxes);
@@ -22,7 +23,9 @@ function sceneBatches(boxes){
             }
             const hx=b.extents?.[0]??b.w/2,hy=b.extents?.[1]??b.h/2,hz=b.extents?.[2]??b.d/2;
             x0=Math.min(x0,b.cx-hx);x1=Math.max(x1,b.cx+hx);
-            y0=Math.min(y0,b.cy-hy);y1=Math.max(y1,b.cy+hy);
+            // 缓存包围盒覆盖按下和弹起两种位置（首次绘制可能已经在播放）。
+            const y=b.restY??b.cy;
+            y0=Math.min(y0,y-hy-(b.restY!=null?1:0));y1=Math.max(y1,y+hy);
             z0=Math.min(z0,b.cz-hz);z1=Math.max(z1,b.cz+hz);
         }
         batches.push({start,end,x0,x1,y0,y1,z0,z1});
@@ -190,7 +193,7 @@ function makeGLRenderer(gl){
             color=vec4(bg,1.);
         }`);
     const model=program(shape+`
-        layout(location=0) in vec3 center;
+        layout(location=0) in vec3 restCenter;
         layout(location=1) in vec3 size;
         layout(location=2) in vec3 tint;
         layout(location=3) in vec2 props;
@@ -202,6 +205,8 @@ function makeGLRenderer(gl){
         flat out float material,rotation,lit,layer;
         out vec2 tex,packUV;
         void main(){
+            vec3 center=restCenter;
+            if(props.x==${pianoKeySurface}.)center.y-=highlight;
             int face=gl_VertexID/6;
             bool tilted=props.x==${surface.handle}.||props.x==${surface.torchXY}.||props.x==${surface.torchZY}.;
             bool tiltZ=props.x==${surface.torchZY}.;
@@ -367,6 +372,17 @@ function makeGLRenderer(gl){
                 else if(material==1.)c=edge>.41?vec3(.54,1.,1.):c*1.24+vec3(.01,.085,.085);
                 else if(material!=0.)c=mix(c,vec3(.30,.95,1.),.56)+.18;
             }
+            // 琴键沿 X 延伸，只在 Z 边界画缝。远景保留亚像素分隔，近景限制缝宽。
+            if(material==${pianoKeySurface}.&&rotation>0.&&abs(normal.z)<.5){
+                float z=abs(normal.y)>.5?tex.y:tex.x;
+                float pixelWidth=abs(normal.y)>.5?abs(mx.x)+abs(my.x):abs(mx.y)+abs(my.y);
+                float seam=max(.026,min(.19,pixelWidth*.55));
+                // 低、高 Z 侧分别为 1 和 2。两格宽的白键中间不描缝，后半段按黑键槽收窄。
+                float side=abs(normal.y)>.5?normal.y:normal.x;
+                float edgeZ=side>0.?1.-z:z;
+                float gap=min(rotation==2.?1.:edgeZ,rotation==1.?1.:1.-edgeZ);
+                c=mix(vec3(.053,.055,.071),c,smoothstep(.0,seam*1.65,gap));
+            }
             bool note=material==1.&&uOverlays.y;
             if(top&&(note||(material==6.&&uOverlays.z))){
                 // origin 是实例中心；同一标记的所有片元共享透明度，不沿屏幕扫描线切字。
@@ -520,7 +536,7 @@ function makeGLRenderer(gl){
         gl.uniform1f(u.Near,f.near??0);gl.uniform1f(u.Far,f.far??1);
         gl.uniform1i(u.Light,light);gl.uniform1i(u.Grid,grid);gl.uniform1i(u.Ground,ground);
     }
-    return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
+    return function render(f,{boxes,blocks,moving,piano},active,light,grid,ground,pack=null){
         pack=detailPack(boxes,blocks,pack);
         gl.bindVertexArray(instances);
         if(cachedPack!==pack){uploaded=uploadTiles(pack);base=-1;}
@@ -537,7 +553,7 @@ function makeGLRenderer(gl){
             let j=0,id=0;
             for(const b of lod.instances){
                 if(j<boxes.length*stride)while(id<=b.index)first[id++]=j/stride;
-                values[j++]=b.cx;values[j++]=b.cy;values[j++]=b.cz;
+                values[j++]=b.cx;values[j++]=b.restY??b.cy;values[j++]=b.cz;
                 values[j++]=b.w;values[j++]=b.h;values[j++]=b.d;
                 values[j++]=(b.c>>16)/255;values[j++]=((b.c>>8)&255)/255;values[j++]=(b.c&255)/255;
                 values[j++]=b.material;values[j++]=b.rotation;
@@ -570,9 +586,17 @@ function makeGLRenderer(gl){
             let lo=lit.length,hi=0;
             const edits=[];
             function mark(id,value){
-                const start=first[id],end=first[id+1];
+                const block=blocks[id],start=first[id];
+                if(piano){
+                    // 每键只传一段标志位（每方块 1 字节），不更新静态顶点或中间未变化的键。
+                    const count=piano.get(block.pianoKey).parts.length;
+                    lit.fill(value,start,start+count);
+                    gl.bindBuffer(gl.ARRAY_BUFFER,flags);
+                    gl.bufferSubData(gl.ARRAY_BUFFER,start,lit,start,count);
+                    return;
+                }
+                const end=first[id+1];
                 if(start===end)return;
-                const block=blocks[id];
                 if(block.t==='torch')lit[end-1]=value?(block.lit?2:3):0;
                 else lit.fill(block.t==='wire'&&block.lit?1-value:value,start,end);
                 lo=Math.min(lo,start);hi=Math.max(hi,end);
@@ -663,6 +687,20 @@ function makeCanvasRenderer(ctx){
     const shades=new WeakMap();
     let defaultGrass,defaultDirt;
     let groundTile,grass,cachedBoxes,visible,lod,cachedFrame,cachedList,cachedRevision,cachedRatio;
+    // 与 WebGL 一样只描键间长边，避免整键变成棋盘格；贴图模式也保留分界。
+    function keyFace(f,plane,quad,axis,color,pixelSize,edges){
+        if(color)polygon(quad,color);
+        if(axis===2)return;
+        ctx.save();
+        ctx.strokeStyle='#12141cea';ctx.lineWidth=clamp(pixelSize*.055,.65,2.5);
+        for(const [a,b,mask] of axis===0?[[0,1,1],[2,3,2]]:[[0,3,1],[1,2,2]]){
+            if(!(edges&mask))continue;
+            const edge=[plane[a],plane[b]],line=f.eye?clipped(f,edge):edge;
+            if(line.length<2)continue;
+            ctx.beginPath();for(const p of line)ctx.lineTo(p[0],p[1]);ctx.stroke();
+        }
+        ctx.restore();
+    }
     // 角点按屏幕上的左上、右上、右下、左下排列，方向与着色器一致。
     const imageCorners=[[7,3,1,5],[2,6,4,0],[2,3,7,6],[4,5,1,0],[6,7,5,4],[3,2,0,1]];
     function shaded(tile,light,active){
@@ -791,7 +829,7 @@ function makeCanvasRenderer(ctx){
             line([x-size,0,z+i],[x+size,0,z+i],(z+i)%(step*4)===0);
         }
     }
-    return function render(f,{boxes,blocks,moving},active,light,grid,ground,pack=null){
+    return function render(f,{boxes,blocks},active,light,grid,ground,pack=null){
         pack=detailPack(boxes,blocks,pack);
         if(ground){
             const next=f.eye?.[1]<0?(pack?.dirt||(defaultDirt??=makeDirtTile())):(pack?.grass||(defaultGrass??=makeGrassTile()));
@@ -813,6 +851,14 @@ function makeCanvasRenderer(ctx){
             visible(f,false,(start,end)=>{
                 for(let i=start;i<end;i++){
                     const b=lod.instances[i];
+                    // 两种琴键姿态各排序一次，绘制时选实际姿态，按键不触发全琴重排。
+                    if(b.restY!=null){
+                        for(const cy of [b.restY,b.restY-1]){
+                            const depth=f.eye?-((b.cx-f.eye[0])**2+(cy-f.eye[1])**2+(b.cz-f.eye[2])**2):f.project(b.cx,cy,b.cz)[2];
+                            list.push([b,depth,cy]);
+                        }
+                        continue;
+                    }
                     if(f.eye){
                         const [x,y,k]=project(b.cx,b.cy,b.cz),r=.5*Math.hypot(b.w,b.h,b.d);
                         const margin=r*(f.scale+Math.max(f.ox,f.width-f.ox,f.oy,f.height-f.oy));
@@ -830,8 +876,8 @@ function makeCanvasRenderer(ctx){
         }
         if(ground&&f.scale>3&&!f.skipShadows){
             ctx.beginPath();
-            for(const [b] of list){
-                if(b.h<.9)continue;
+            for(const [b,,poseY] of list){
+                if(b.h<.9||poseY!=null&&poseY!==b.cy)continue;
                 const halfX=b.w/2,halfZ=b.d/2,cx=b.cx+.37*b.cy,cz=b.cz+.28*b.cy;
                 const pts=[[cx-halfX,cz-halfZ],[cx+halfX,cz-halfZ],[cx+halfX,cz+halfZ],[cx-halfX,cz+halfZ]];
                 const shadow=pts.map(([x,z])=>project(x,0,z));
@@ -846,7 +892,8 @@ function makeCanvasRenderer(ctx){
         ctx.lineWidth=Math.min(.8,f.scale*.04);
         const faces=[[0,2,6,4],[1,3,7,5],[0,4,5,1],[2,6,7,3],[0,1,3,2],[4,5,7,6]];
         const eyeDepth=f.eye?dot3(f.eye,f.normal):0;
-        for(const [b] of list){
+        for(const [b,,poseY] of list){
+            if(poseY!=null&&poseY!==b.cy)continue;
             const depth=eyeDepth-b.cx*f.normal[0]-b.cy*f.normal[1]-b.cz*f.normal[2];
             const pixelSize=f.eye?f.scale/Math.max(f.near,depth):f.scale;
             // 不到一个物理像素的远景实例，用一个色样代替三面多边形；放大即恢复。
@@ -854,7 +901,7 @@ function makeCanvasRenderer(ctx){
                 const [x,y]=f.project(b.cx,b.cy,b.cz);
                 const size=Math.max(.65/ratio,pixelSize*Math.max(b.w,b.h,b.d));
                 const color=b.material===surface.note&&!noteColors.checked?blockPalette.noteblock:b.c;
-                const changed=active.has(b.index);
+                const changed=b.restY!=null?b.cy!==b.restY:active.has(b.index);
                 if(b.material===surface.wire)ctx.fillStyle=changed!==!!blocks[b.index].lit?'#ff1709':rgb(color,.9);
                 else if(b.torchHead!=null)ctx.fillStyle=changed&&b.torchHead?(blocks[b.index].lit?'#872728':'#ff4846'):rgb(color,.9);
                 else ctx.fillStyle=changed?'#57f7ff':rgb(color,.9);
@@ -876,7 +923,8 @@ function makeCanvasRenderer(ctx){
             for(let axis=0;axis<3;axis++){
                 const eye=tilted?localEye[axis]:f.normal[axis]+(f.center[axis]-center[axis])*f.invDistance;
                 if(Math.abs(eye)<=.5*s[axis]*f.invDistance+1e-8)continue;
-                const changed=active.has(b.index),note=b.material===surface.note;
+                const key=b.material===pianoKeySurface;
+                const changed=key?b.cy!==b.restY:active.has(b.index),note=b.material===surface.note;
                 const lit=b.torchHead!=null?false:changed!==(b.material===surface.wire&&!!blocks[b.index].lit);
                 const powered=lit&&(b.material===surface.wire||b.material===surface.light);
                 const lightness=powered?1:(light?[.72,1.03,.86]:[.54,1.17,.76])[axis];
@@ -886,6 +934,11 @@ function makeCanvasRenderer(ctx){
                 const plane=faces[axis*2+(eye>0?1:0)].map(j=>corners[j]);
                 const quad=f.eye?clipped(f,plane):plane;
                 if(quad.length<3)continue;
+                if(key){
+                    if(mapped?.[face])texturedFace(f,corners,face,mapped[face],pack,lightness,lit);
+                    keyFace(f,plane,quad,axis,mapped?.[face]?null:rgb(c,lightness),pixelSize,b.rotation);
+                    continue;
+                }
                 if(mapped?.[face]){
                     texturedFace(f,corners,face,mapped[face],pack,lightness,lit&&b.material!==surface.slab);
                     if(note)noteFace(f,b,face,corners,quad,lit,lightness,pixelSize*ratio);

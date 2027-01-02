@@ -18,12 +18,13 @@ Choose an **Output type**. You can switch between all three with the same score.
 | Output type | First view | What you can do |
 | --- | --- | --- |
 | Commands (default) | 3D view | Export a structure or Bedrock world directly, or switch to the command list for manual placement |
+| Piano | 3D view | Preview an 88-key upright piano and export a Bedrock world or structure |
 | Redstone | 3D view | Inspect the circuit, adjust rows and supports, and export a structure or a Bedrock world |
 | Convert | Waterfall and format selector | Choose WAV audio, an NBS project or a CBND sequence |
 
 Use the bottom bar to listen. On phones, tap the sliders icon at the top left to open **Options**. If the circuit drops notes or a vertical command chain exceeds the build height, tap the yellow warning to open the relevant setting. The export button at the top right shows the file extension. Click it to download.
 
-To explore an example without a score, select **Commands** or **Redstone**, click **View sample**, then click **Back** to return to the announcement.
+To explore an example without a score, select **Commands**, **Piano** or **Redstone**, click **View sample**, then click **Back** to return to the announcement.
 
 ---
 
@@ -73,6 +74,7 @@ The [upstream demo](https://zero-raltal.github.io/MCBE-CBNoteBlock/) may differ 
 | Command music · Bedrock world | `.mcworld` | Open the world and the array is already built |
 | Redstone music · Bedrock structure | `.mcstructure` | Repeater delay line circuit, no command blocks |
 | Redstone music · Java structure | `.nbt` / `.schem` | Note pitches, instruments, repeater delays and signs |
+| Piano · Bedrock | `.mcstructure` / `.mcworld` | Upright piano with a lever, sign and internal command chains |
 | Redstone music · Bedrock world | `.mcworld` | Same, ready to open and listen |
 | CBND sequence | `.cbnd` | Bit-packed, re-importable |
 | NBS project | `.nbs` | Back into Note Block Studio |
@@ -102,7 +104,14 @@ Use **Choose a file** under **Open a score**, or drop a `.mid`, `.midi`, `.nbs` 
 
 ### 2. Adjust settings for your output
 
-**Commands** and **Redstone** share the game edition setting. Choose **Commands** for the scoreboard, velocity grouping and custom Bedrock sounds. **Redstone** offers circuit styles and support materials. **Convert** lets you choose a file type directly. Only WAV offers a sample rate. CBND v2 preserves original keys and fine pitch in cents. Playback, WAV and commands support fine pitch; redstone note blocks do not.
+**Commands** and **Redstone** share the game edition setting. Both **Commands** and **Piano** support scoreboard names and velocity grouping. Custom Bedrock sounds are only available in **Commands**. **Redstone** offers circuit styles and support materials. **Convert** lets you choose a file type directly. Only WAV offers a sample rate. CBND v2 preserves original keys and fine pitch in cents. Playback, WAV and commands support fine pitch; redstone note blocks do not.
+
+**Piano (Studio, Bedrock only):** Select **Piano**, then import a score or choose **View sample**. The black concrete upright spans A0–C8 with 52 smooth quartz keys and 36 black terracotta keys. The original instrument mapping plays while `fill` commands lower the corresponding keys by one block. Harp F♯4 moves the black key at MIDI 66. Percussion sounds do not move keys. The animation rounds fine pitch to the nearest semitone and folds out-of-range notes by octaves without changing the audio.
+
+- Import the world for a complete piano. Use Bedrock 1.21.60 or newer with command blocks enabled and a simulation distance of 12 chunks. Stay near the center during playback.
+- **Structure:** The entire piano exports to one `.mcstructure` file. Use a loader that supports large structures and allow 64 × 150 × 232 blocks of space. Load without rotation or mirroring.
+- Find the lever and sign on the platform under the center of the keyboard. Flip the lever to play. Switching it off triggers a reset via a redstone torch. The internal commands set up the scoreboard. Use different objective names for multiple instruments in one world.
+- Invisible light blocks illuminate the space beneath the raised keyboard and inside the cabinet. White concrete edges each white key on both sides and at the back, leaving a smooth quartz front. Each two-block-wide black key is centered over the seam between adjacent four-block-wide white keys. Recesses allow the keys to move independently. Polished blackstone, deepslate tiles, gilded blackstone and gold detail the lid, music desk, front and sides. Pressed white keys sit flush with the key bed, and pressed black keys sit flush with resting white keys. Unison parts share a key. Each press lasts up to three game ticks; consecutive hits one tick apart keep the key down.
 
 **Mini World** exports a standalone ZIP directly. Default and NBS Classic share a single folded structure with a button at (0, 9, 2). Choose from 24 settings across drums, electronic and mixed instruments. The 16 default mappings are player-calibrated. The description lists the license, duration, ticks and notes. The v9 thumbnail format was confirmed in-game. Do not open v1–4 music maps.
 
@@ -227,7 +236,7 @@ Only `index.html` is needed for offline use. The [HTTP contract](docs/library-ap
 
 ### Community upload
 
-In Studio, use **Submit to library** at the right end of the playback bar to submit a local file while online. For a library song, the same button becomes **Share** and copies a link. Narrow screens show upload and link icons. Links contain only non-default parameters. Opening a link restores the target (Commands, Redstone, File conversion or Mini World), generation options, instrument mappings, playback speed and preview settings. Omitted values use the application defaults, not the recipient’s last settings. Press Play when you’re ready to listen.
+In Studio, use **Submit to library** at the right end of the playback bar to submit a local file while online. For a library song, the same button becomes **Share** and copies a link. Narrow screens show upload and link icons. Links contain only non-default parameters. Opening a link restores the target (Commands, Redstone, Piano, File conversion or Mini World), generation options, instrument mappings, playback speed and preview settings. Omitted values use the application defaults, not the recipient’s last settings. Press Play when you’re ready to listen.
 
 - Choose a source type and license. By default, derivative works and reposts require a source description. It is optional for original works and works based on public domain material. Switching types preserves your text.
 - A blank optional field omits the `source` parameter. When you enter a source, the page trims surrounding whitespace and sends it with the score.
